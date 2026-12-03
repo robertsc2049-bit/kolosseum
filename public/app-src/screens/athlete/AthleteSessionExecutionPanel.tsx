@@ -735,7 +735,7 @@ export function AthleteSessionExecutionPanel() {
           {step && step.type !== "RETURN_DECISION" && step.type !== "GROUP_WORKOUT" && started ? (
             <div className="session-next">
               {shortConfirm === currentId && setsPlanned > 0 && setsLogged < setsPlanned ? (
-                <div className="skip-reason-panel" role="alertdialog" aria-labelledby="shortSetsTitle" data-testid="short-sets-confirm">
+                <div className="short-sets-panel" role="alertdialog" aria-labelledby="shortSetsTitle" data-testid="short-sets-confirm">
                   <h3 id="shortSetsTitle">{`Mark done with ${setsLogged} of ${setsPlanned} sets logged?`}</h3>
                   <p>Sets you don't log aren't saved, and your coach will see them as not done.</p>
                   <div className="button-row">
