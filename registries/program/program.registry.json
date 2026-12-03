@@ -44629,7 +44629,8 @@
         "pinch_block_hold",
         "rolling_handle_lift",
         "hammer_curl",
-        "dead_bug"
+        "dead_bug",
+        "reverse_curl"
       ],
       "item_prescriptions": [
         {
@@ -44654,13 +44655,14 @@
         },
         {
           "sets": 4,
-          "reps": 3,
+          "reps": 1,
           "intensity": {
             "type": "rpe",
             "value": 8
           },
           "rest_seconds": 150,
-          "fixed": true
+          "fixed": true,
+          "duration_seconds": 10
         },
         {
           "sets": 4,
@@ -44689,6 +44691,15 @@
             "value": 7
           },
           "rest_seconds": 60
+        },
+        {
+          "sets": 3,
+          "reps": 12,
+          "intensity": {
+            "type": "rpe",
+            "value": 7
+          },
+          "rest_seconds": 60
         }
       ],
       "level_variants": {
@@ -44699,7 +44710,8 @@
             "plate_pinch",
             "dumbbell_static_hold",
             "hammer_curl",
-            "dead_bug"
+            "dead_bug",
+            "reverse_curl"
           ],
           "item_prescriptions": [
             {
@@ -44714,23 +44726,25 @@
             },
             {
               "sets": 4,
-              "reps": 5,
+              "reps": 1,
               "intensity": {
                 "type": "rpe",
                 "value": 7
               },
               "rest_seconds": 120,
-              "fixed": true
+              "fixed": true,
+              "duration_seconds": 20
             },
             {
               "sets": 3,
-              "reps": 3,
+              "reps": 1,
               "intensity": {
                 "type": "rpe",
                 "value": 7
               },
               "rest_seconds": 150,
-              "fixed": true
+              "fixed": true,
+              "duration_seconds": 15
             },
             {
               "sets": 3,
@@ -44760,6 +44774,15 @@
                 "value": 6
               },
               "rest_seconds": 60
+            },
+            {
+              "sets": 3,
+              "reps": 12,
+              "intensity": {
+                "type": "rpe",
+                "value": 6
+              },
+              "rest_seconds": 60
             }
           ],
           "microcycle": [
@@ -44771,18 +44794,20 @@
                 "trap_bar_deadlift",
                 "band_assisted_pull_up",
                 "hammer_curl",
-                "dead_bug"
+                "dead_bug",
+                "reverse_curl"
               ],
               "item_prescriptions": [
                 {
                   "sets": 3,
-                  "reps": 5,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
                   "rest_seconds": 120,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 20
                 },
                 {
                   "sets": 3,
@@ -44820,6 +44845,15 @@
                     "value": 6
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 6
+                  },
+                  "rest_seconds": 60
                 }
               ]
             },
@@ -44830,18 +44864,20 @@
                 "plate_pinch",
                 "dumbbell_static_hold",
                 "barbell_row",
-                "face_pull"
+                "face_pull",
+                "barbell_reverse_wrist_curl"
               ],
               "item_prescriptions": [
                 {
                   "sets": 3,
-                  "reps": 3,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
                   "rest_seconds": 120,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 15
                 },
                 {
                   "sets": 2,
@@ -44866,6 +44902,15 @@
                 {
                   "sets": 3,
                   "reps": 15,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 6
+                  },
+                  "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
                   "intensity": {
                     "type": "rpe",
                     "value": 6
@@ -44934,7 +44979,8 @@
             "pinch_block_hold",
             "rolling_handle_lift",
             "hercules_hold",
-            "dead_bug"
+            "dead_bug",
+            "reverse_curl"
           ],
           "item_prescriptions": [
             {
@@ -44959,13 +45005,14 @@
             },
             {
               "sets": 5,
-              "reps": 3,
+              "reps": 1,
               "intensity": {
                 "type": "rpe",
                 "value": 9
               },
               "rest_seconds": 150,
-              "fixed": true
+              "fixed": true,
+              "duration_seconds": 10
             },
             {
               "sets": 5,
@@ -44995,6 +45042,15 @@
                 "value": 8
               },
               "rest_seconds": 60
+            },
+            {
+              "sets": 3,
+              "reps": 12,
+              "intensity": {
+                "type": "rpe",
+                "value": 8
+              },
+              "rest_seconds": 60
             }
           ],
           "microcycle": [
@@ -45006,7 +45062,8 @@
                 "axle_deadlift",
                 "pull_up",
                 "hercules_hold",
-                "dead_bug"
+                "dead_bug",
+                "reverse_curl"
               ],
               "item_prescriptions": [
                 {
@@ -45056,6 +45113,15 @@
                     "value": 8
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 8
+                  },
+                  "rest_seconds": 60
                 }
               ]
             },
@@ -45067,18 +45133,20 @@
                 "inch_dumbbell_deadlift",
                 "blob_lift",
                 "rope_climb",
-                "face_pull"
+                "face_pull",
+                "dumbbell_wrist_extension"
               ],
               "item_prescriptions": [
                 {
                   "sets": 6,
-                  "reps": 3,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 9
                   },
                   "rest_seconds": 150,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 10
                 },
                 {
                   "sets": 5,
@@ -45117,6 +45185,15 @@
                     "value": 8
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 15,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 8
+                  },
+                  "rest_seconds": 60
                 }
               ]
             },
@@ -45128,7 +45205,8 @@
                 "levering",
                 "wrist_roller_roll",
                 "overhead_press",
-                "side_plank"
+                "side_plank",
+                "barbell_reverse_wrist_curl"
               ],
               "item_prescriptions": [
                 {
@@ -45178,6 +45256,15 @@
                   },
                   "rest_seconds": 60,
                   "duration_seconds": 30
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 8
+                  },
+                  "rest_seconds": 60
                 }
               ]
             }
@@ -45193,7 +45280,8 @@
             "axle_deadlift",
             "pull_up",
             "hammer_curl",
-            "dead_bug"
+            "dead_bug",
+            "reverse_curl"
           ],
           "item_prescriptions": [
             {
@@ -45242,6 +45330,15 @@
                 "value": 7
               },
               "rest_seconds": 60
+            },
+            {
+              "sets": 3,
+              "reps": 12,
+              "intensity": {
+                "type": "rpe",
+                "value": 7
+              },
+              "rest_seconds": 60
             }
           ]
         },
@@ -45253,18 +45350,20 @@
             "inch_dumbbell_deadlift",
             "blob_lift",
             "barbell_row",
-            "face_pull"
+            "face_pull",
+            "dumbbell_wrist_extension"
           ],
           "item_prescriptions": [
             {
               "sets": 5,
-              "reps": 3,
+              "reps": 1,
               "intensity": {
                 "type": "rpe",
                 "value": 8
               },
               "rest_seconds": 150,
-              "fixed": true
+              "fixed": true,
+              "duration_seconds": 10
             },
             {
               "sets": 4,
@@ -45303,6 +45402,15 @@
                 "value": 7
               },
               "rest_seconds": 60
+            },
+            {
+              "sets": 3,
+              "reps": 15,
+              "intensity": {
+                "type": "rpe",
+                "value": 7
+              },
+              "rest_seconds": 60
             }
           ]
         },
@@ -45314,7 +45422,8 @@
             "levering",
             "wrist_roller_roll",
             "overhead_press",
-            "side_plank"
+            "side_plank",
+            "barbell_reverse_wrist_curl"
           ],
           "item_prescriptions": [
             {
@@ -45364,6 +45473,15 @@
               },
               "rest_seconds": 60,
               "duration_seconds": 30
+            },
+            {
+              "sets": 3,
+              "reps": 12,
+              "intensity": {
+                "type": "rpe",
+                "value": 7
+              },
+              "rest_seconds": 60
             }
           ]
         }
