@@ -123,7 +123,7 @@ export function MyTrainingCard() {
               <p className="muted small">{lighter ? "Every 4th week is lighter (a set off everything)." : "No lighter weeks."} Your weights come from how you've chosen to set them.</p>
             </>
           ) : (
-            <p className="muted">Choose your training days and the exercises for each - your sessions then follow it in order, week after week, with the weights set the way you've chosen. Until you do, your sessions come from Kolosseum's generated programme.</p>
+            <p className="muted">Choose your training days and the exercises for each - your sessions then follow it in order, week after week, with the weights set the way you've chosen. Until you do, you choose the exercises for each session when you start it.</p>
           )}
           <div className="button-row">
             <button className="button primary" type="button" onClick={() => setEditing(true)}>{week ? "Edit my training" : "Build my training"}</button>

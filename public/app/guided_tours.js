@@ -89,7 +89,7 @@ function selfCoachedAthleteSteps(account) {
   const name = firstName(account);
   return [
     { before: openView("today"), title: name ? `Welcome to Kolosseum, ${name}` : "Welcome to Kolosseum", body: "You're training without a coach, so you set up your own training week and Kolosseum fills in the weights. Here's a quick look round - replay it from Account any time." },
-    { before: openSetup, target: "[data-testid=\"my-training\"]", title: "Build your training", body: "Choose your training days and the exercises for each, with sets and reps. Your sessions follow it in order, week after week. Until you do, Kolosseum's generated programme for your sport and level fills in." },
+    { before: openSetup, target: "[data-testid=\"my-training\"]", title: "Build your training", body: "Choose your training days and the exercises for each, with sets and reps. Your sessions follow it in order, week after week. Until you do, you choose the exercises for each session when you start it." },
     { before: openSetup, target: "[data-testid=\"athlete-programme\"]", optional: true, title: "Your Kolosseum programme", body: "The coach-written programme you're running, and where you are in it." },
     { before: openSetup, target: "[data-testid=\"programme-exercises\"]", optional: true, title: "Choose your exercises", body: "Your competition lifts are set. Pick the rest yourself - we suggest ones that train the same thing - add your own, or repeat one." },
     { before: openSetup, target: "[data-testid=\"athlete-maxes\"]", title: "How your weights are set", body: "Build from what you lift, work from your max, or train by effort (RPE). Enter a max for a lift and every weight is worked out from it." },
