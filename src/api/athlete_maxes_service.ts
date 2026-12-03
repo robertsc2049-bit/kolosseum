@@ -26,6 +26,7 @@ import type { PoolClient } from "pg";
 
 import { pool } from "../db/pool.js";
 import { resolveStrengthReferenceLoad } from "../../shared/strength-reference/strengthReferenceLifecycle.mjs";
+import { liftAndParents } from "../../shared/strength-reference/parentLifts.mjs";
 import {
   defaultLoadingMethod,
   effectiveMax,
@@ -258,6 +259,20 @@ export async function resolveAthleteSessionLoads(userId: string, exercises: Json
     }))
   ];
   const profile = { preferred_weight_unit: unit, load_rounding_increment: unit === "lb" ? 5 : 2.5, benchmarks };
+  // A % of the lift's own max, or - with none - of the lift it's a variation
+  // of (paused bench from bench, power clean from clean), as for a coach's
+  // athletes (shared/strength-reference/parentLifts.mjs).
+  const fromMax = (lift: string, percent: number): Readonly<Json> | null => {
+    if (!benchmarks.length) return null;
+    for (const liftId of liftAndParents(lift)) {
+      try {
+        const resolved = resolveStrengthReferenceLoad(profile, liftId, percent) as Readonly<Json> | null;
+        if (resolved) return resolved;
+      }
+      catch { /* no usable max for this one: try the next */ }
+    }
+    return null;
+  };
 
   const progression = (exercise: Json, lift: string): Json => {
     const reps = targetRepsOf(exercise);
@@ -299,22 +314,16 @@ export async function resolveAthleteSessionLoads(userId: string, exercises: Json
     // old max for the whole programme. A beginner's effort target becomes a
     // conservative percentage (below).
     if (intensity.type === "rpe" && level !== "beginner") {
-      let fromMax: { value: number; unit: "kg" | "lb" } | null = null;
-      try {
-        const atEffort = benchmarks.length ? resolveStrengthReferenceLoad(profile, lift, Math.min(90, percentForRpe(Number(intensity.value), reps))) : null;
-        if (atEffort) fromMax = { value: Number(atEffort.value), unit: atEffort.unit === "lb" ? "lb" : "kg" };
-      }
-      catch { fromMax = null; }
-      const start = startingLoadForEffort(history.get(lift) ?? [], fromMax, unit);
+      const atEffort = fromMax(lift, Math.min(90, percentForRpe(Number(intensity.value), reps)));
+      const maxLoad = atEffort ? { value: Number(atEffort.value), unit: (atEffort.unit === "lb" ? "lb" : "kg") as "kg" | "lb" } : null;
+      const start = startingLoadForEffort(history.get(lift) ?? [], maxLoad, unit);
       return start ? { ...exercise, starting_load: start } : exercise;
     }
     const percent = intensity.type === "percent_1rm"
       ? Number(intensity.value)
       : Math.min(level === "beginner" ? 75 : 90, percentForRpe(Number(intensity.value), reps));
     const asPercent = { ...exercise, intensity: { type: "percent_1rm", value: percent } };
-    let resolved: Readonly<Json> | null = null;
-    try { resolved = benchmarks.length ? resolveStrengthReferenceLoad(profile, lift, percent) : null; }
-    catch { resolved = null; }
+    const resolved = fromMax(lift, percent);
     if (resolved) return { ...asPercent, resolved_load: resolved };
     // No max for this lift: a beginner goes by their last session; from
     // amateur up, an effort target.
