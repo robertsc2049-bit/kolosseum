@@ -337,3 +337,17 @@ PNG and SVG. Pinned to the exact version. No other package moved.
 This change does not alter Kolosseum engine law, deterministic output,
 registry content, sealed artefact bytes, access-policy decisions, or
 any existing user-facing behaviour beyond the new share link.
+
+## ws security update (2026-12-03)
+
+Commit subject: chore(deps): ws 8.23.1 for GHSA-37g9-w4hg-h9qr (pong memory DoS), dependency audit was failing
+
+package-lock.json changed by `npm audit fix`: ws 8.21.2 -> 8.23.1 (a
+transitive dependency, also used by jsdom). GHSA-37g9-w4hg-h9qr (high,
+memory exhaustion via unbounded automatic pong responses) covers ws
+8.0.0 - 8.22.2 and failed the BETA-28 production dependency audit. No other
+package moved.
+
+This change does not alter Kolosseum engine law, deterministic output,
+registry content, sealed artefact bytes, access-policy decisions, or
+any user-facing behaviour.
