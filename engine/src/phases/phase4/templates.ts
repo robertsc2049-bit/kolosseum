@@ -77,6 +77,12 @@ function validateGroup(raw: unknown, at: string): Phase4ItemGroup {
     if (!positiveInt(time_cap_seconds)) die(`${at}.group.time_cap_seconds required for ${group_type}`);
     group.time_cap_seconds = time_cap_seconds;
   }
+  // Rounds for time: the members in order, then again, that many times (a
+  // HYROX compromised run: 1 km, a station, 1 km, ...).
+  if (group_type === "for_time" && total_rounds !== undefined) {
+    if (!positiveInt(total_rounds)) die(`${at}.group.total_rounds must be a positive integer`);
+    group.total_rounds = total_rounds;
+  }
   if (group_type === "emom") {
     if (!positiveInt(round_seconds) || !positiveInt(total_rounds)) die(`${at}.group emom requires round_seconds and total_rounds`);
     group.round_seconds = round_seconds;

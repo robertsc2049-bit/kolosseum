@@ -996,6 +996,28 @@ test("a for_time GROUP_WORKOUT step shows an elapsed-time input by default and p
   assert.equal(forTimeBody?.hit_time_cap, false);
 });
 
+test("a HYROX compromised run reads as rounds for time, in order", async () => {
+  seedActiveSession("session_1");
+  installMocks({
+    sessionState: baseSessionState({
+      started: true,
+      current_step: {
+        type: "GROUP_WORKOUT",
+        group_id: "compromised",
+        group_type: "for_time",
+        time_cap_seconds: 3000,
+        total_rounds: 4,
+        exercises: [groupExercise({ exercise_id: "tempo_run", display_name: "Run" }), groupExercise({ exercise_id: "wall_ball", display_name: "Wall ball" })]
+      }
+    })
+  });
+  render(<AthleteSessionExecutionPanel />);
+
+  await waitFor(() => screen.getByText("Run + Wall ball"));
+  assert.ok(screen.getByText("4 rounds for time, 50 min cap"));
+  assert.equal(screen.getByTestId("rounds-for-time-order").textContent, "Do these in order, then start again - 4 times through.");
+});
+
 test("checking 'hit the time cap' on a for_time step hides the elapsed-time input and reports the group's own time cap as elapsed_seconds", async () => {
   seedActiveSession("session_1");
   let lastEventBody: unknown = null;

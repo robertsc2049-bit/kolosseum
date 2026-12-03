@@ -264,7 +264,10 @@ export function groupTimingLabel(source: JsonRecord | null | undefined): string 
   const totalRounds = Number(source?.group_total_rounds ?? source?.total_rounds ?? 0);
 
   if (groupType === "amrap") return capSeconds > 0 ? `AMRAP ${shortDurationLabel(capSeconds)}` : "AMRAP";
-  if (groupType === "for_time") return capSeconds > 0 ? `For time, ${shortDurationLabel(capSeconds)} cap` : "For time";
+  if (groupType === "for_time") {
+    const forTime = totalRounds > 1 ? `${totalRounds} rounds for time` : "For time";
+    return capSeconds > 0 ? `${forTime}, ${shortDurationLabel(capSeconds)} cap` : forTime;
+  }
   if (groupType === "emom") {
     if (totalRounds > 0 && roundSeconds > 0) return `EMOM ${totalRounds} × ${roundSeconds}s`;
     return "EMOM";

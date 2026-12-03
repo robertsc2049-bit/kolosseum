@@ -52902,46 +52902,70 @@
                   ],
                   "item_prescriptions": [
                     {
-                      "sets": 3,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
                       "distance_m": 1000,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 3,
+                      "sets": 1,
                       "reps": 15,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 2,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 2,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     }
                   ]
@@ -53160,46 +53184,70 @@
                   ],
                   "item_prescriptions": [
                     {
-                      "sets": 5,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
-                        "value": 8
+                        "value": 7
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
                       "distance_m": 1000,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 5,
+                      "sets": 1,
                       "reps": 15,
                       "intensity": {
                         "type": "rpe",
                         "value": 8
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 4,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 8
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 4,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 8
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     }
                   ]
@@ -53345,46 +53393,70 @@
               ],
               "item_prescriptions": [
                 {
-                  "sets": 4,
+                  "sets": 1,
                   "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
-                  "rest_seconds": 60,
+                  "rest_seconds": 0,
                   "distance_m": 1000,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 },
                 {
-                  "sets": 4,
+                  "sets": 1,
                   "reps": 15,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
-                  "rest_seconds": 60,
+                  "rest_seconds": 0,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 },
                 {
-                  "sets": 3,
+                  "sets": 1,
                   "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
-                  "rest_seconds": 90,
-                  "distance_m": 500,
+                  "rest_seconds": 0,
+                  "distance_m": 300,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 },
                 {
-                  "sets": 3,
+                  "sets": 1,
                   "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
-                  "rest_seconds": 90,
-                  "distance_m": 500,
+                  "rest_seconds": 0,
+                  "distance_m": 300,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 }
               ]
