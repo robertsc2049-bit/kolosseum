@@ -48,7 +48,12 @@ export function TrainingDayEditor({ label, items, options, onChange }: {
         <div key={i} className="my-training-item">
           <label className="field">
             <span>Exercise</span>
-            <select aria-label={`${label} exercise ${i + 1}`} value={item.exercise_id} onChange={(event) => update(i, { exercise_id: event.target.value, dose: undefined })}>
+            <select aria-label={`${label} exercise ${i + 1}`} value={item.exercise_id} onChange={(event) => onChange(items.map((current, j) => {
+              if (j !== i) return current;
+              // A different exercise doesn't keep the old one's dose.
+              const { dose: _dose, ...rest } = current;
+              return { ...rest, exercise_id: event.target.value };
+            }))}>
               <option value="">Choose an exercise</option>
               {options.filter((o) => o.exercise_id === item.exercise_id || (inMuscleGroup(o, muscleFilter) && matchesExerciseSearch(o.label, o, search))).map((o) => <option key={o.exercise_id} value={o.exercise_id}>{o.label}</option>)}
             </select>
