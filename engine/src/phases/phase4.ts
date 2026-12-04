@@ -175,7 +175,7 @@ export function describeProgrammeSlots(input: {
     ? {
         ...day,
         item_prescriptions: periodisePrescriptions(day.item_prescriptions, input.training_cycle, input.experience_level,
-          day.exercise_eligibility.map((id) => isPowerOrEccentricWork(id, fastExecution(id))))
+          day.exercise_eligibility.map((id) => isPowerOrEccentricWork(id, fastExecution(id))), input.activity_id)
       }
     : day));
   return listProgrammeSlots(days, slotContext(input.activity_id, input.experience_level, registry.entries, input.constraints), input.selections);
