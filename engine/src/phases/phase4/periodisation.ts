@@ -176,6 +176,63 @@ function applyMesoWeek(p: Phase4ItemPrescription, week: number): Phase4ItemPresc
   return q;
 }
 
+// Strength sports on a meet calendar (not beginners, whose ceiling is
+// already RPE 7, and not timed groups):
+// - accumulation builds volume, so nothing in it goes past RPE 8 - six sets
+//   at RPE 9 on grippers, pulls or events every week is how tendons go;
+// - intensification keeps RPE 9 for the day's first lift only, everything
+//   else RPE 8, and general strength's main lifts come down to 6 reps;
+// - the peak rehearses the competition: each competition lift among the
+//   day's main lifts becomes heavy singles - 3, or 5 for the Olympic lifts,
+//   which are practised more often - a notch heavier than the phase's top
+//   work: about 92.5% in its second week, 95% in its third. In powerlifting,
+//   whose lifts each have their own day, and grip sport, whose every
+//   implement is an event, only the day's first lift. The other main lifts
+//   lose a set, the next two come down to 5 reps at most, and everything that
+//   isn't a single stays at RPE 8 or below, so the athlete arrives fresh for
+//   the attempts. General strength has no meet: its peak is heavier sets of
+//   5, its first lift still up to RPE 9, never singles.
+const COMPETITION_LIFTS: Readonly<Record<string, ReadonlySet<string>>> = Object.freeze({
+  powerlifting: new Set(["back_squat", "bench_press", "paused_bench_press", "deadlift", "sumo_deadlift"]),
+  olympic_weightlifting: new Set(["snatch", "clean", "clean_and_jerk", "clean_jerk", "split_jerk", "jerk"]),
+  strongman: new Set(["deadlift", "strongman_log_press", "axle_bar_press", "axle_deadlift"]),
+  street_lifting: new Set(["pull_up", "dip", "back_squat", "muscle_up"])
+});
+function isCompetitionLift(activity: string, exerciseId: string | undefined, i: number): boolean {
+  if (activity === "grip_sport") return i === 0;
+  if (activity === "powerlifting" && i > 0) return false;
+  const id = String(exerciseId ?? "").replace(/__r[0-9]+$/u, "");
+  return i < PRIMARY_COUNT && COMPETITION_LIFTS[activity]?.has(id) === true;
+}
+
+function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, activity: string | undefined, level: string | undefined, powerWork: boolean, exerciseId: string | undefined): Phase4ItemPrescription {
+  if (!activity || cycleModelFor(activity) !== "meet" || level === "beginner" || isTimedGroup(p)) return p;
+  const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
+  const capRpe = (max: number) => {
+    if (q.intensity.type === "rpe" && q.intensity.value > max) q.intensity = { type: "rpe", value: max };
+  };
+  const primary = i < PRIMARY_COUNT;
+  if (phase === "accumulation") capRpe(8);
+  else if (phase === "intensification") {
+    if (activity === "general_strength" && i < 3 && !repsLocked(q) && q.reps > 6 && q.reps <= 10) q.reps = 6;
+    if (i > 0) capRpe(8);
+  }
+  else if (phase === "peak") {
+    if (isCompetitionLift(activity, exerciseId, i) && !repsLocked(q)) {
+      q.reps = 1;
+      q.sets = Math.min(q.sets, powerWork ? 5 : 3);
+      q.intensity = shiftIntensity(q.intensity, 2.5, 0);
+      return q;
+    }
+    if (primary) {
+      q.sets = Math.max(2, q.sets - 1);
+      if (i < 3 && !repsLocked(q) && q.reps > 5 && q.reps <= 10) q.reps = 5;
+    }
+    if (!(activity === "general_strength" && i === 0)) capRpe(8);
+  }
+  return q;
+}
+
 // Level ceilings survive every phase and week: beginners stay at or below
 // RPE 7 and never get % 1RM work (no tested max); nobody exceeds RPE 9.
 function applyLevelCeiling(p: Phase4ItemPrescription, level: string | undefined): Phase4ItemPrescription {
@@ -197,12 +254,15 @@ export function periodisePrescriptions(
   prescriptions: Phase4ItemPrescription[],
   cycle: TrainingCycle,
   level: string | undefined,
-  powerWork: readonly boolean[] = []
+  powerWork: readonly boolean[] = [],
+  activity?: string,
+  exerciseIds: readonly string[] = []
 ): Phase4ItemPrescription[] {
   const meso = cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
   return prescriptions.map((p, i) => {
     let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner");
     if (meso) q = applyMesoWeek(q, cycle.meso_week);
+    q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i]);
     return applyLevelCeiling(q, level);
   });
 }
