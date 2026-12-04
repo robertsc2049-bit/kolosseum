@@ -76,6 +76,27 @@ test("a match yesterday in a heavy week is still the day-after-match session, no
   assert.equal(exercises.find((x) => x.exercise_id === "trap_bar_deadlift").sets, 3);
 });
 
+// A fast bowler (coach review 2026-12-03): balls bowled were logged but never
+// changed the gym. After a long day's bowling - 120+ balls (20 overs) in the
+// last two days - the next session drops the reactive jumps and takes a set
+// and a notch off the heavy leg work, like the day after a match; a short
+// spell changes nothing.
+test("a fast bowler the day after 22 overs: no jumps, heavy legs a set shorter and lighter, bench as written", () => {
+  const today = sportLoadToday([...Array.from({ length: 20 }, (_, i) => practice(i + 3)), practice(1, { minutes: 60, srpe: 6, balls_bowled: 132 })], TODAY);
+  assert.equal(today.reason, "bowling_load");
+  assert.equal(today.balls_48h, 132);
+  const { exercises, adjustment } = applySportLoad(session, today, (id) => PATTERN[id]);
+  assert.deepEqual(exercises.map((x) => [x.exercise_id, x.sets, x.intensity.value]), [
+    ["drop_to_stick", 3, undefined], ["trap_bar_deadlift", 3, 75], ["split_squat", 2, 7], ["bench_press", 4, 78]
+  ]);
+  assert.equal(sportLoadNote(adjustment), "Lighter today after 132 balls bowled in the last two days: no jumps today, and your heavy leg work a set shorter and a little lighter.");
+});
+
+test("a short spell - 8 overs across two days - changes nothing", () => {
+  const usual = Array.from({ length: 20 }, (_, i) => practice(i + 3));
+  assert.equal(sportLoadToday([...usual, practice(1, { balls_bowled: 30 }), practice(2, { balls_bowled: 18 })], TODAY).reason, null);
+});
+
 test("the coach sees jumps and balls bowled per week, and a fast bowler's spike is an alert", () => {
   const other = [];
   for (let w = 6; w >= 1; w -= 1) other.push({ id: `b${w}`, date: day(w * 7 + 1), kind: "match", minutes: 90, srpe: 6, balls_bowled: w === 1 ? 240 : 90, jumps: 60 });
