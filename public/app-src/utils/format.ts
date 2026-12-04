@@ -245,7 +245,7 @@ export function isTimedGroupMember(exercise: JsonRecord | null | undefined): boo
   return Boolean(exercise?.group_id) && TIMED_GROUP_TYPES.has(String(exercise?.group_type ?? ""));
 }
 
-function shortDurationLabel(seconds: number): string {
+export function shortDurationLabel(seconds: number): string {
   if (seconds % 60 === 0) return `${seconds / 60} min`;
   if (seconds < 60) return `${seconds}s`;
   return `${Math.floor(seconds / 60)} min ${seconds % 60}s`;
