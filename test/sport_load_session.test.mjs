@@ -41,6 +41,41 @@ test("a big practice day against their usual, or 200+ jumps in two days, does th
   assert.equal(applySportLoad(session, normal, (id) => PATTERN[id]).adjustment, null);
 });
 
+// A heavy sport week (coach review 2026-12-03, pro athletes): a rugby player
+// whose last 7 days carried well over their usual sport load gets the week's
+// leg work and jumps a set shorter, at the same weight; a first week of
+// logging, or an ordinary week, changes nothing; a match yesterday still wins.
+const weekly = (load, weeksAgo) => ({ date: day(weeksAgo * 7 + 2), kind: "practice", minutes: load / 5, srpe: 5 });
+const usualMonth = [weekly(400, 1), weekly(400, 1), weekly(400, 2), weekly(400, 2), weekly(400, 3), weekly(400, 3)];
+const heavyDays = [day(2), day(3), day(4), day(5)].map((date) => ({ date, kind: "practice", minutes: 90, srpe: 6 }));
+
+test("a pro winger's heavy sport week: leg work and jumps a set shorter at the same weight, upper body and landing drills as written", () => {
+  const today = sportLoadToday([...usualMonth, ...heavyDays], TODAY);
+  assert.equal(today.reason, "heavy_week");
+  assert.equal(today.last_7d_load, 2160);
+  assert.equal(today.usual_weekly_load, 700);
+  const { exercises, adjustment } = applySportLoad(session, today, (id) => PATTERN[id]);
+  assert.deepEqual(exercises.map((x) => [x.exercise_id, x.sets, x.intensity.value]), [
+    ["countermovement_jump", 3, undefined], ["drop_to_stick", 3, undefined], ["trap_bar_deadlift", 3, 80], ["split_squat", 2, 8], ["bench_press", 4, 78]
+  ]);
+  assert.deepEqual(adjustment.lightened, ["countermovement_jump", "trap_bar_deadlift", "split_squat"]);
+  assert.equal(sportLoadNote(adjustment), "Lighter this week: 2160 sport load points in the last 7 days, against about 700 a week usually - your leg work and jumps a set shorter, at the same weight.");
+});
+
+test("a first week of logging, or a week like their usual, is never a heavy week", () => {
+  assert.equal(sportLoadToday(heavyDays, TODAY).reason, null, "nothing to compare against");
+  assert.equal(sportLoadToday([weekly(400, 1), ...heavyDays], TODAY).reason, null, "only one earlier week logged");
+  const ordinary = [day(2), day(4)].map((date) => ({ date, kind: "practice", minutes: 80, srpe: 5 }));
+  assert.equal(sportLoadToday([...usualMonth, ...ordinary], TODAY).reason, null);
+});
+
+test("a match yesterday in a heavy week is still the day-after-match session, not stacked on top", () => {
+  const today = sportLoadToday([...usualMonth, ...heavyDays, { date: day(1), kind: "match", minutes: 80, srpe: 8 }], TODAY);
+  assert.equal(today.reason, "match");
+  const { exercises } = applySportLoad(session, today, (id) => PATTERN[id]);
+  assert.equal(exercises.find((x) => x.exercise_id === "trap_bar_deadlift").sets, 3);
+});
+
 test("the coach sees jumps and balls bowled per week, and a fast bowler's spike is an alert", () => {
   const other = [];
   for (let w = 6; w >= 1; w -= 1) other.push({ id: `b${w}`, date: day(w * 7 + 1), kind: "match", minutes: 90, srpe: 6, balls_bowled: w === 1 ? 240 : 90, jumps: 60 });
@@ -50,5 +85,6 @@ test("the coach sees jumps and balls bowled per week, and a fast bowler's spike 
   const spike = findings(a).find((f) => f.id === "bowling_spike");
   assert.ok(spike, "240 balls against 90 a week");
   assert.equal(spike.level, "alert");
-  assert.match(spike.action, /lumbar stress/u);
+  // Findings state what happened, with no advice (the app gives none).
+  assert.match(spike.text, /240 balls/u);
 });

@@ -7,6 +7,7 @@
     "node test/exercise_slots_engine.test.mjs",
     "node test/sport_role_programme_engine.test.mjs",
     "node test/registry_exercise_entries.test.mjs",
+    "node test/sport_load_session.test.mjs",
     "node test/phase6_requires_planned_items.test.mjs"
   ]
 }
