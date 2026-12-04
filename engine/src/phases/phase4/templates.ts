@@ -445,7 +445,7 @@ export function templateForCycle(
     program_id: template.program_id,
     intent,
     day_id: day ? day.day_id : "base",
-    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id)))),
+    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity),
     training_cycle: {
       ...cycle,
       cycle_model: model,
