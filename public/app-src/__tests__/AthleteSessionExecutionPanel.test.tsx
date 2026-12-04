@@ -978,10 +978,11 @@ test("a for_time GROUP_WORKOUT step shows an elapsed-time input by default and p
   await waitFor(() => screen.getByText("Toes to bar + Pull-up"));
   assert.ok(screen.getByText("For time, 10 min cap"));
   assert.ok(screen.getByText("Time cap: 10 minutes"));
-  assert.ok(screen.getByLabelText("Elapsed time (seconds)"));
+  assert.equal((screen.getByText("Record for-time result") as HTMLButtonElement).disabled, true, "no time entered yet");
 
+  // 8:00 typed as a clock reads it, not as 480 seconds.
   await act(async () => {
-    fireEvent.change(screen.getByLabelText("Elapsed time (seconds)"), { target: { value: "480" } });
+    fireEvent.change(screen.getByLabelText("Minutes"), { target: { value: "8" } });
   });
 
   await act(async () => {
@@ -1022,7 +1023,7 @@ test("checking 'hit the time cap' on a for_time step hides the elapsed-time inpu
     fireEvent.click(screen.getByText("Hit the time cap before finishing"));
   });
 
-  assert.equal(screen.queryByLabelText("Elapsed time (seconds)"), null);
+  assert.equal(screen.queryByLabelText("Minutes"), null);
 
   await act(async () => {
     fireEvent.click(screen.getByText("Record for-time result"));
@@ -1034,6 +1035,52 @@ test("checking 'hit the time cap' on a for_time step hides the elapsed-time inpu
   assert.equal(forTimeCapBody?.group_id, "fortime1");
   assert.equal(forTimeCapBody?.elapsed_seconds, 600);
   assert.equal(forTimeCapBody?.hit_time_cap, true);
+});
+
+test("a HYROX athlete who finishes in 18:42 types 18 and 42, and a time at or over the cap points them to the cap box", async () => {
+  seedActiveSession("session_1");
+  let lastEventBody: unknown = null;
+  installMocks({
+    sessionState: baseSessionState({
+      started: true,
+      current_step: {
+        type: "GROUP_WORKOUT",
+        group_id: "compromised",
+        group_type: "for_time",
+        time_cap_seconds: 1500,
+        exercises: [groupExercise({ exercise_id: "tempo_run", display_name: "Tempo run" }), groupExercise({ exercise_id: "wall_ball", display_name: "Wall ball" })]
+      }
+    }),
+    onEvent: (path, method, body) => {
+      if (path.endsWith("/events") && method === "POST") lastEventBody = body;
+    }
+  });
+  render(<AthleteSessionExecutionPanel />);
+
+  await waitFor(() => screen.getByText("Tempo run + Wall ball"));
+  const record = () => screen.getByText("Record for-time result") as HTMLButtonElement;
+
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText("Minutes"), { target: { value: "25" } });
+  });
+  assert.ok(screen.getByText(/at or over the 25 min cap/u));
+  assert.equal(record().disabled, true);
+
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText("Minutes"), { target: { value: "18" } });
+  });
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText("Seconds"), { target: { value: "42" } });
+  });
+  assert.equal(screen.queryByText(/at or over/u), null);
+  assert.equal((screen.getByLabelText("Minutes") as HTMLInputElement).value, "18");
+  assert.equal((screen.getByLabelText("Seconds") as HTMLInputElement).value, "42");
+
+  await act(async () => {
+    fireEvent.click(record());
+  });
+  await waitFor(() => screen.getByText("Session complete"));
+  assert.equal((lastEventBody as { elapsed_seconds?: number }).elapsed_seconds, 1122);
 });
 
 function crossfitAmrapMember(overrides: Record<string, unknown> = {}) {
