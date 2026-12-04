@@ -120,7 +120,11 @@ export function normalisePersistedTemplateDraft(draft) {
       coaching_notes: String(workItem?.coaching_notes ?? ""),
       segment: ["warm_up", "cool_down"].includes(workItem?.segment) ? workItem.segment : "working",
       group_id: String(workItem?.group_id ?? ""),
-      group_type: ["superset", "circuit"].includes(workItem?.group_type) ? workItem.group_type : "straight"
+      // Same groupings and timing as coach/draft.js, so a reload keeps them.
+      group_type: ["superset", "circuit", "complex", "amrap", "emom", "for_time"].includes(workItem?.group_type) ? workItem.group_type : "straight",
+      group_time_cap_seconds: Math.max(0, Math.trunc(Number(workItem?.group_time_cap_seconds) || 0)),
+      group_round_seconds: Math.max(0, Math.trunc(Number(workItem?.group_round_seconds) || 0)),
+      group_total_rounds: Math.max(0, Math.trunc(Number(workItem?.group_total_rounds) || 0))
     };
   };
 
