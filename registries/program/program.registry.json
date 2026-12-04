@@ -26098,7 +26098,7 @@
             "backward_overhead_medicine_ball_throw",
             "back_squat",
             "bench_press",
-            "trap_bar_deadlift",
+            "romanian_deadlift",
             "medicine_ball_rotational_throw",
             "chin_up"
           ],
@@ -26131,12 +26131,12 @@
             },
             {
               "sets": 3,
-              "reps": 4,
+              "reps": 6,
               "intensity": {
-                "type": "percent_1rm",
-                "value": 80
+                "type": "rpe",
+                "value": 7
               },
-              "rest_seconds": 180
+              "rest_seconds": 120
             },
             {
               "sets": 3,
@@ -26363,7 +26363,7 @@
                 "backward_overhead_medicine_ball_throw",
                 "back_squat",
                 "bench_press",
-                "trap_bar_deadlift",
+                "romanian_deadlift",
                 "medicine_ball_rotational_throw",
                 "chin_up"
               ],
@@ -26396,12 +26396,12 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 3,
+                  "reps": 6,
                   "intensity": {
-                    "type": "percent_1rm",
-                    "value": 85
+                    "type": "rpe",
+                    "value": 7
                   },
-                  "rest_seconds": 180
+                  "rest_seconds": 120
                 },
                 {
                   "sets": 3,
@@ -26428,8 +26428,8 @@
                   "exercise_eligibility": [
                     "backward_overhead_medicine_ball_throw",
                     "back_squat",
-                    "trap_bar_deadlift",
-                    "pin_squat",
+                    "romanian_deadlift",
+                    "bulgarian_split_squat",
                     "nordic_curl",
                     "side_plank"
                   ],
@@ -26453,12 +26453,12 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 3,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 85
+                        "type": "rpe",
+                        "value": 7
                       },
-                      "rest_seconds": 180
+                      "rest_seconds": 120
                     },
                     {
                       "sets": 3,
@@ -26566,7 +26566,7 @@
               "exercise_eligibility": [
                 "backward_overhead_medicine_ball_throw",
                 "back_squat",
-                "trap_bar_deadlift",
+                "romanian_deadlift",
                 "bulgarian_split_squat",
                 "nordic_curl",
                 "side_plank"
@@ -26591,12 +26591,12 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 4,
+                  "reps": 6,
                   "intensity": {
-                    "type": "percent_1rm",
-                    "value": 80
+                    "type": "rpe",
+                    "value": 7
                   },
-                  "rest_seconds": 180
+                  "rest_seconds": 120
                 },
                 {
                   "sets": 3,

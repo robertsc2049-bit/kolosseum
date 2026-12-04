@@ -54,7 +54,8 @@ const PRO_SWAPS_BY_ACTIVITY = {
 };
 // Position groups with no jump to make reactive get their own pro step up.
 const PRO_SWAPS_BY_ROLE = {
-  "athletics/throws": { bulgarian_split_squat: "pin_squat", chest_supported_row: "pendlay_row" },
+  // Throws keep the split squat: a pin squat after the heavy back squat was a second heavy bilateral lift.
+  "athletics/throws": { chest_supported_row: "pendlay_row" },
   "swimming/distance": { split_squat: "bulgarian_split_squat", chin_up: "pull_up" },
   "rowing/sweep": { cable_woodchop: "medicine_ball_rotational_throw" },
   "triathlon/long_course": { split_squat: "bulgarian_split_squat", chin_up: "pull_up" }
