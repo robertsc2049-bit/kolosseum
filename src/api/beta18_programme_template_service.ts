@@ -967,8 +967,12 @@ function validateWorkItemGrouping(
     }
     else if (groupType === "amrap" || groupType === "for_time") {
       const cap = members[0].group_time_cap_seconds ?? 0;
+      // Rounds for time: every member goes round the same number of times.
+      const rounds = members[0].group_total_rounds ?? 0;
       const sameCap = members.every(
-        (member) => (member.group_time_cap_seconds ?? 0) === cap
+        (member) =>
+          (member.group_time_cap_seconds ?? 0) === cap &&
+          (groupType === "amrap" || (member.group_total_rounds ?? 0) === rounds)
       );
       if (!(cap > 0) || !sameCap) {
         throw new Beta18ProgrammeTemplateError(

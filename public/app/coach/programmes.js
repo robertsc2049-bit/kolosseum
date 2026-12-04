@@ -342,7 +342,7 @@ export function programmeActivationIssues(template) {
           }
 
           const groupType = String(workItem?.group_type ?? "");
-          if (!["straight", "superset", "circuit"].includes(groupType)) {
+          if (!["straight", "superset", "circuit", "complex", "amrap", "emom", "for_time"].includes(groupType)) {
             addIssue(
               "work_item_group_type_invalid",
               `${itemPath} has an unsupported grouping type.`,
