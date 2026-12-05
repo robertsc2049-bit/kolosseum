@@ -26,7 +26,7 @@
     },
     {
       "path": "registries/program/program.registry.json",
-      "sha256": "0b88ec69c4b19dbe33a38c4227442d844ba014ff175964268270a27faa846c0e"
+      "sha256": "047d880661331e3e200aa4810e3e6d61a0c70cd8fbe5fe98acd17248888146b7"
     },
     {
       "path": "registries/equipment/equipment.registry.json",
