@@ -185,6 +185,15 @@ function applyLevelCeiling(p: Phase4ItemPrescription, level: string | undefined)
   return q;
 }
 
+// Specific phase (the block before a race, fight or HYROX event): the gym
+// work keeps the athlete strong without leaving them sore for race-pace
+// sessions or sparring, so no set-based work goes above RPE 8. Timed groups
+// keep their own effort - their structure is the workout.
+function capSpecificEffort(p: Phase4ItemPrescription): Phase4ItemPrescription {
+  if (isTimedGroup(p) || p.intensity.type !== "rpe" || p.intensity.value <= 8) return p;
+  return { ...p, intensity: { type: "rpe", value: 8 } };
+}
+
 // Exercises whose volume never grows in general preparation: registry
 // fast-execution work (jumps, sprints, throws, Olympic lifts, conditioning)
 // plus eccentric overload.
@@ -203,6 +212,7 @@ export function periodisePrescriptions(
   return prescriptions.map((p, i) => {
     let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner");
     if (meso) q = applyMesoWeek(q, cycle.meso_week);
+    if (cycle.macro_phase === "specific") q = capSpecificEffort(q);
     return applyLevelCeiling(q, level);
   });
 }
