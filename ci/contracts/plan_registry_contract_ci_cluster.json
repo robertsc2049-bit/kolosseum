@@ -2,6 +2,7 @@
   "cluster": [
     "node test/phase4_rich_plan_minimum.test.mjs",
     "node test/athlete_level_engine.test.mjs",
+    "node test/block_day_rotation_engine.test.mjs",
     "node test/powerlifting_event_engine.test.mjs",
     "node test/periodisation_engine.test.mjs",
     "node test/exercise_slots_engine.test.mjs",

@@ -422,7 +422,11 @@ export function templateForCycle(
   // takes the upper-body day rather than repeating the lower-body/jump day.
   const extra = week !== null && perWeek < cycle.days_per_week && cycle.session_slot >= perWeek;
   const upperIndex = week ? week.findIndex((d) => /upper/u.test(d.focus)) : -1;
-  const day_index = week ? (extra && upperIndex >= 0 ? upperIndex : cycle.session_slot % week.length) : 0;
+  // The rotation runs on through the block rather than restarting each week,
+  // so 3 sessions over a 2-day week go A/B/A then B/A/B and both days get the
+  // same work over the block. When the week divides evenly it is unchanged.
+  const blockSlot = (Math.max(1, cycle.meso_week) - 1) * perWeek + cycle.session_slot;
+  const day_index = week ? (extra && upperIndex >= 0 ? upperIndex : blockSlot % week.length) : 0;
   const day = week ? week[day_index] : null;
   const dayIntent = day ? day.exercise_eligibility : template.intent;
   const declared = day ? day.item_prescriptions : template.prescriptions;
