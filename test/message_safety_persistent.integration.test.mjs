@@ -95,7 +95,7 @@ test("a reported abusive message is removed by an admin, the coach is restricted
 
   const dan = client(baseUrl);
   const danAccount = await register(dan, "athlete", "Dan", { activity_id: "powerlifting" });
-  const fields = { activity_id: "powerlifting", experience_level: "amateur", execution_scope: "coach_managed", product_acknowledged: true, jurisdiction_code: "england_wales", jurisdiction_acknowledged: true, training_days_per_week: 3, no_fixed_date: true, accessibility_preferences: { larger_text: false, high_contrast: false, reduced_motion: false, screen_reader_optimised: false }, instruction_density: "standard" };
+  const fields = { activity_id: "powerlifting", competition_event: "not_competing", experience_level: "amateur", execution_scope: "coach_managed", product_acknowledged: true, jurisdiction_code: "england_wales", jurisdiction_acknowledged: true, training_days_per_week: 3, no_fixed_date: true, accessibility_preferences: { larger_text: false, high_contrast: false, reduced_motion: false, screen_reader_optimised: false }, instruction_density: "standard" };
   for (const stage of STAGES.slice(1)) await dan.req("PATCH", "/account/onboarding/draft", { current_stage: stage, fields });
   ok(await dan.req("POST", "/account/onboarding/confirm", { review_confirmed: true }), 200, "Dan onboarded");
   await coach.refresh();

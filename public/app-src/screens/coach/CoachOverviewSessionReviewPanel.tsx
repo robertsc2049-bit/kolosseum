@@ -14,9 +14,9 @@ const REVIEW_QUEUE_SHOWN = 5;
 // the same kolosseum:open-session-review event the dashboard's removed
 // dashboard-action branch used to (app.js's own listener for that event
 // still owns the setView("review") navigation).
-function openReview(athleteUserId: string) {
+function openReview(athleteUserId: string, sessionId: string) {
   document.dispatchEvent(
-    new CustomEvent("kolosseum:open-session-review", { detail: { athlete_user_id: athleteUserId } })
+    new CustomEvent("kolosseum:open-session-review", { detail: { athlete_user_id: athleteUserId, ...(sessionId ? { session_id: sessionId } : {}) } })
   );
 }
 
@@ -40,7 +40,7 @@ function SessionCard({ record, athleteName, badgeClass, buttonLabel }: {
       </div>
       <div className="record-meta">
         <span className={badgeClass === "complete" ? "muted small" : `badge ${badgeClass}`}>{formatDate(record.updated_at ?? record.created_at)}</span>
-        <button className="button secondary small-button" type="button" aria-label={`${buttonLabel}: ${athleteName}, ${String(record.session_title || "Training session")}, ${formatDate(record.updated_at ?? record.created_at)}`} onClick={() => openReview(athleteUserId)}>
+        <button className="button secondary small-button" type="button" aria-label={`${buttonLabel}: ${athleteName}, ${String(record.session_title || "Training session")}, ${formatDate(record.updated_at ?? record.created_at)}`} onClick={() => openReview(athleteUserId, String(record.session_id ?? ""))}>
           {buttonLabel}
         </button>
       </div>

@@ -206,3 +206,15 @@ test("quick build makes a whole periodised draft from one short form", { timeout
   expect(await request(base, "POST", `/templates/${encodeURIComponent(peak.template_id)}/complete`, { coach_user_id: coach.userId }, coach), 200, "complete");
   expect(await request(base, "POST", `/templates/${encodeURIComponent(peak.template_id)}/activate`, { coach_user_id: coach.userId }, coach), 200, "activate");
 });
+
+test("My training starter week (coach review 2026-12-03): HYROX keeps its runs, sleds and carries and a wrestler keeps neck work, each with the engine's dose", async () => {
+  const { starterWeekDays } = await import("../dist/src/api/kolosseum_starter_template_service.js");
+  const hyrox = starterWeekDays("hyrox", "amateur", 3, null, 10).flatMap((day) => day.items);
+  assert.ok(hyrox.some((item) => item.exercise_id === "tempo_run" && item.dose.distance_m > 0), "a run in the HYROX week");
+  assert.ok(hyrox.some((item) => item.exercise_id === "sled_push" && item.dose.distance_m > 0), "a sled push by distance");
+  assert.ok(hyrox.every((item) => item.dose.rest_seconds >= 0 && ["rpe", "percent_1rm"].includes(item.dose.intensity.type)));
+  const wrestling = starterWeekDays("wrestling", "amateur", 3, null, 10).flatMap((day) => day.items);
+  assert.ok(wrestling.some((item) => item.exercise_id.startsWith("neck_") && item.dose.duration_seconds > 0), "neck holds by time");
+  const beginner = starterWeekDays("powerlifting", "beginner", 3, null, 10).flatMap((day) => day.items);
+  assert.ok(beginner.every((item) => item.dose.intensity.type === "rpe" && item.dose.intensity.value <= 7), "a beginner's starter is by effort, RPE 7 or below");
+});
