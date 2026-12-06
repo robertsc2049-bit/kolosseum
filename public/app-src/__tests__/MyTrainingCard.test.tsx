@@ -124,3 +124,31 @@ test("a starter week fills the days in to change before saving - nothing is save
     window.confirm = originalConfirm;
   }
 });
+
+test("a HYROX starter week keeps the sled push at 25 m and the run at 1 km, and saves the engine's dose with them (coach review 2026-12-03)", async () => {
+  const hyroxOptions = [...options, { exercise_id: "sled_push", label: "Sled push" }, { exercise_id: "tempo_run", label: "Tempo run" }];
+  const sled = { exercise_id: "sled_push", sets: 4, reps: 1, dose: { intensity: { type: "rpe", value: 8 }, rest_seconds: 120, distance_m: 25 } };
+  const run = { exercise_id: "tempo_run", sets: 1, reps: 1, dose: { intensity: { type: "rpe", value: 7 }, rest_seconds: 120, distance_m: 1000 } };
+  const squat = { exercise_id: "back_squat", sets: 4, reps: 5, dose: { intensity: { type: "rpe", value: 8 }, rest_seconds: 180 } };
+  const puts = installMocks({ week: null, next: null, exercise_options: hyroxOptions });
+  const base = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).startsWith("/account/onboarding/training-week/starter")) return jsonResponse({ ok: true, days: [{ items: [squat, sled, run] }] });
+    return base(input, init);
+  }) as typeof fetch;
+  render(<MyTrainingCard />);
+  await screen.findByText("Build your training");
+  fireEvent.click(screen.getByText("Build my training"));
+  fireEvent.change(screen.getByLabelText("Training days a week"), { target: { value: "1" } });
+  await act(async () => { fireEvent.click(screen.getByText("Fill in a starter week")); });
+  assert.ok(screen.getByText("25 m each set"));
+  assert.ok(screen.getByText("1 km each set"));
+  assert.equal(screen.queryByLabelText("Day 1 exercise 2 reps"), null, "a sled push isn't counted in reps");
+  // Changing the sets keeps the dose; swapping the exercise drops it.
+  fireEvent.change(screen.getByLabelText("Day 1 exercise 2 sets"), { target: { value: "5" } });
+  fireEvent.change(screen.getByLabelText("Day 1 exercise 1"), { target: { value: "deadlift" } });
+  await act(async () => { fireEvent.click(screen.getByText("Save my training")); });
+  await waitFor(() => assert.equal(puts.length, 1));
+  assert.deepEqual(puts[0].days, [{ items: [{ exercise_id: "deadlift", sets: 4, reps: 5 }, { ...sled, sets: 5 }, run] }]);
+  await screen.findByText("Deadlift 4x5 · Sled push 5x25 m · Tempo run 1x1 km");
+});
