@@ -599,6 +599,22 @@ test(
     assertStatus(missingEvent, 422, "a powerlifter cannot pass the training-level stage without an event");
     assert.ok(missingEvent.json.field_errors?.competition_event, "the refusal names competition_event");
     assertStatus(await draft("execution_scope", { ...base, competition_event: "bench" }), 422, "unknown event refused");
+    // A draft saved before the training-level stage can't be confirmed
+    // without the event either.
+    const allButEvent = {
+      ...base, execution_scope: "individual", product_acknowledged: true, jurisdiction_code: "england_wales", jurisdiction_acknowledged: true,
+      accessibility_preferences: { reduced_motion: false, high_contrast: false, larger_text: false, screen_reader_optimised: false },
+      instruction_density: "standard"
+    };
+    assertStatus(await draft("experience_level", allButEvent), 200, "early draft saved");
+    const earlyConfirm = await requestJson(server.baseUrl, "POST", "/account/onboarding/confirm", { cookie, csrf, body: { review_confirmed: true } });
+    assertStatus(earlyConfirm, 422, "confirm refused without an event");
+    assert.equal(earlyConfirm.json.field_errors?.competition_event, "Choose your competition event before continuing.");
+    const { experience_level: _level, ...noLevelFields } = allButEvent;
+    assertStatus(await draft("experience_level", noLevelFields), 200, "draft before the level");
+    const noLevel = await requestJson(server.baseUrl, "POST", "/account/onboarding/confirm", { cookie, csrf, body: { review_confirmed: true } });
+    assertStatus(noLevel, 422, "confirm refused without a training level");
+    assert.equal(noLevel.json.field_errors?.experience_level, "Choose your training level to continue.");
 
     const fields = {
       ...base,

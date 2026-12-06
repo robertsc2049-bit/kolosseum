@@ -510,6 +510,21 @@ const MISSING_ANSWER: Readonly<Record<string, string>> = Object.freeze({
   instruction_density: "Choose how much instruction you want to continue."
 });
 
+// Every answer a stage needs before it: the draft can't move on, and
+// onboarding can't be confirmed (as at "review"), without them. Powerlifters
+// declare their competition event on the training-level stage.
+function assertAnsweredBefore(currentStage: AthleteOnboardingStage, declared: Fields): void {
+  for (const key of REQUIRED_BEFORE[currentStage]) {
+    if (!Object.prototype.hasOwnProperty.call(declared, key)) {
+      fail(key, MISSING_ANSWER[key] ?? "Answer this to continue.");
+    }
+  }
+  if (REQUIRED_BEFORE[currentStage].includes("experience_level") &&
+      declared.activity_id === COMPETITION_EVENT_ACTIVITY && !declared.competition_event) {
+    fail("competition_event", "Choose your competition event before continuing.");
+  }
+}
+
 export function validateAthleteOnboardingDraftInput(value: unknown): Readonly<{
   current_stage: AthleteOnboardingStage;
   fields: Fields;
@@ -521,17 +536,8 @@ export function validateAthleteOnboardingDraftInput(value: unknown): Readonly<{
   const currentStage = stage(value.current_stage);
   const validatedFields = fields(value.fields, true);
   assertUkJurisdiction(validatedFields.jurisdiction_code);
-  for (const key of REQUIRED_BEFORE[currentStage]) {
-    if (!Object.prototype.hasOwnProperty.call(validatedFields, key)) {
-      fail(key, MISSING_ANSWER[key] ?? "Answer this to continue.");
-    }
-  }
+  assertAnsweredBefore(currentStage, validatedFields);
   assertCompetitionEventMatchesActivity(validatedFields.competition_event, validatedFields.activity_id);
-  // Powerlifters declare their competition event on the training-level stage.
-  if (REQUIRED_BEFORE[currentStage].includes("experience_level") &&
-      validatedFields.activity_id === COMPETITION_EVENT_ACTIVITY && !validatedFields.competition_event) {
-    fail("competition_event", "Choose your competition event before continuing.");
-  }
   // The training plan (days, and dates or "no fixed date") is complete before
   // any later stage.
   assertTrainingPlanMatchesActivity(validatedFields, REQUIRED_BEFORE[currentStage].includes("training_days_per_week"));
@@ -771,6 +777,10 @@ export async function confirmAthleteOnboarding(userId: string, input: unknown): 
     assertUkJurisdiction(declared.jurisdiction_code);
     // A draft saved before sport was required can reach review without one.
     if (!declared.activity_id) fail("activity_id", MISSING_ANSWER.activity_id);
+    // A draft saved at an earlier stage, or one whose later saves were
+    // refused, is confirmed only with every answer review needs - training
+    // level, and a powerlifter's competition event, included.
+    assertAnsweredBefore("review", declared);
     assertPositionMatchesActivity(declared.position, declared.activity_id);
     assertCompetitionEventMatchesActivity(declared.competition_event, declared.activity_id);
     assertTrainingPlanMatchesActivity(declared, true);
