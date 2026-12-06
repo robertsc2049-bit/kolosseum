@@ -9,10 +9,10 @@ import { MuscleGroupSelect } from "../../components/MuscleGroupSelect";
 import { ExerciseSearchInput } from "../../components/ExerciseSearchInput";
 import { inMuscleGroup, matchesExerciseSearch, musclesText } from "../../utils/muscleGroups";
 import { PlateWarmupCalculator } from "../../components/PlateWarmupCalculator";
-import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupTimingLabel, programmeReentryNote, rpeReserveLabel, titleCase } from "../../utils/format";
+import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupTimingLabel, programmeReentryNote, rpeReserveLabel, shortDurationLabel, titleCase } from "../../utils/format";
 import { trainingCycleSummary } from "../../utils/trainingPlan";
 import { programmePositionLine } from "./AthleteProgrammeCard";
-import { SetLogger } from "./SetLogger";
+import { SetLogger, setsToLog } from "./SetLogger";
 import { currentExerciseId, currentStepExercise, useAthleteSessionExecution } from "./useAthleteSessionExecution";
 import { SessionEffortCard } from "./SessionEffortCard";
 
@@ -156,6 +156,15 @@ function GroupWorkoutActions({ step, session }: { step: JsonRecord; session: Ret
   }
 
   if (groupType === "for_time") {
+    // The finishing time as a clock reads it - minutes and seconds - not a
+    // count of seconds the athlete has to work out between breaths.
+    const elapsed = session.groupForTimeElapsedSeconds;
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    const whole = (value: string, max: number) => Math.min(max, Math.max(0, Math.floor(Number(value) || 0)));
+    const capSeconds = Number(step.time_cap_seconds ?? 0);
+    const overCap = !session.groupForTimeHitTimeCap && capSeconds > 0 && elapsed >= capSeconds;
+    const noTime = !session.groupForTimeHitTimeCap && elapsed <= 0;
     return (
       <div className="group-workout-result-form">
         <label className="check-line">
@@ -163,10 +172,15 @@ function GroupWorkoutActions({ step, session }: { step: JsonRecord; session: Ret
           <span>Hit the time cap before finishing</span>
         </label>
         {!session.groupForTimeHitTimeCap ? (
-          <label><span>Elapsed time (seconds)</span><input type="number" min={1} step={1} value={session.groupForTimeElapsedSeconds} onChange={(event) => session.setGroupForTimeElapsedSeconds(Math.max(0, Number(event.target.value) || 0))} /></label>
+          <fieldset className="for-time-clock" data-testid="for-time-clock">
+            <legend>Your time</legend>
+            <label><span>Minutes</span><input type="number" inputMode="numeric" min={0} step={1} value={minutes || ""} placeholder="0" onChange={(event) => session.setGroupForTimeElapsedSeconds(whole(event.target.value, 600) * 60 + seconds)} /></label>
+            <label><span>Seconds</span><input type="number" inputMode="numeric" min={0} max={59} step={1} value={seconds || ""} placeholder="00" onChange={(event) => session.setGroupForTimeElapsedSeconds(minutes * 60 + whole(event.target.value, 59))} /></label>
+          </fieldset>
         ) : null}
+        {overCap ? <p className="muted" role="status">That is at or over the {shortDurationLabel(capSeconds)} cap - tick "Hit the time cap" instead.</p> : null}
         <ScaledToggle session={session} />
-        <button id="confirmForTimeResultButton" className="button primary wide" type="button" disabled={session.busy} onClick={() => session.confirmForTimeResult()}>Record for-time result</button>
+        <button id="confirmForTimeResultButton" className="button primary wide" type="button" disabled={session.busy || overCap || noTime} onClick={() => session.confirmForTimeResult()}>Record for-time result</button>
       </div>
     );
   }
@@ -267,6 +281,8 @@ export function AthleteSessionExecutionPanel() {
   const [painArea, setPainArea] = useState("");
   const [addMuscleFilter, setAddMuscleFilter] = useState("");
   const [addSearch, setAddSearch] = useState("");
+  // The exercise the athlete is being asked about marking done short of its sets.
+  const [shortConfirm, setShortConfirm] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const captionInputRef = useRef<HTMLTextAreaElement | null>(null);
   // A panel just opened (pain, skip, swap...) comes into view and takes focus.
@@ -340,7 +356,10 @@ export function AthleteSessionExecutionPanel() {
   const classification = sessionClassification(sessionState);
   const activity = titleCase("training");
   const currentId = currentExerciseId(sessionState);
+  const currentSetLogs = withPendingSetLogs(String(session.sessionId ?? ""), currentId, Array.isArray((sessionState.set_logs as JsonRecord | undefined)?.[currentId]) ? ((sessionState.set_logs as JsonRecord)[currentId] as JsonRecord[]) : []);
   const exercise = currentStepExercise(sessionState);
+  const setsPlanned = setsToLog(exercise);
+  const setsLogged = new Set(currentSetLogs.map((log) => Number(log.set_index)).filter((index) => Number.isInteger(index) && index >= 1 && index <= setsPlanned)).size;
   const step = sessionState.current_step as JsonRecord | undefined;
   const started = sessionState.started === true;
   const progress = total === 0 ? 0 : Math.round((counts.completed.length / total) * 100);
@@ -503,7 +522,7 @@ export function AthleteSessionExecutionPanel() {
                 {started && exercise && currentId ? (
                   <SetLogger
                     exercise={exercise}
-                    setLogs={withPendingSetLogs(String(session.sessionId ?? ""), currentId, Array.isArray((sessionState.set_logs as JsonRecord | undefined)?.[currentId]) ? ((sessionState.set_logs as JsonRecord)[currentId] as JsonRecord[]) : [])}
+                    setLogs={currentSetLogs}
                     busy={session.busy}
                     logSet={session.logSet}
                   />
@@ -729,7 +748,18 @@ export function AthleteSessionExecutionPanel() {
           ) : null}
           {step && step.type !== "RETURN_DECISION" && step.type !== "GROUP_WORKOUT" && started ? (
             <div className="session-next">
-              <button id="completeExerciseButton" className="button primary wide" type="button" disabled={session.busy} onClick={() => session.completeStep()}>Mark exercise complete{nextName ? <small>{`Next: ${nextName}`}</small> : null}</button>
+              {shortConfirm === currentId && setsPlanned > 0 && setsLogged < setsPlanned ? (
+                <div className="short-sets-panel" role="alertdialog" aria-labelledby="shortSetsTitle" data-testid="short-sets-confirm">
+                  <h3 id="shortSetsTitle">{`Mark done with ${setsLogged} of ${setsPlanned} sets logged?`}</h3>
+                  <p>Sets you don't log aren't saved, and your coach will see them as not done.</p>
+                  <div className="button-row">
+                    <button id="confirmShortCompleteButton" className="button primary" type="button" disabled={session.busy} onClick={() => { setShortConfirm(""); void session.completeStep(); }}>Mark done anyway</button>
+                    <button id="keepLoggingButton" className="button secondary" type="button" onClick={() => setShortConfirm("")}>Keep logging</button>
+                  </div>
+                </div>
+              ) : (
+                <button id="completeExerciseButton" className="button primary wide" type="button" disabled={session.busy} onClick={() => { if (setsPlanned > 0 && setsLogged < setsPlanned) setShortConfirm(currentId); else void session.completeStep(); }}>Mark exercise complete{nextName ? <small>{`Next: ${nextName}`}</small> : null}</button>
+              )}
             </div>
           ) : null}
         </article>

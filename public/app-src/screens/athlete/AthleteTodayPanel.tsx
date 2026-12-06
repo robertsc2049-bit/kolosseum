@@ -72,13 +72,13 @@ const MESSAGE_STATE_COPY: Record<string, { icon: string; heading: string; body: 
 const SELF_COACHED_COPY = {
   icon: "P",
   heading: "Your training",
-  body: "You're training without a coach: your sessions follow the training week you set up in My training (Kolosseum's generated sessions fill in until you do). Start a session when you're ready to train.",
+  body: "You're training without a coach: your sessions follow the training week you set up in My training. Until you build one, you choose the exercises for each session when you start it.",
   badgeLabel: "Self-coached",
   badgeClass: "neutral"
 };
 
 // Once they've built their own week, their sessions follow it - no more
-// "generated sessions fill in until you do".
+// "you choose the exercises for each session".
 const OWN_WEEK_COPY = {
   ...SELF_COACHED_COPY,
   body: "You're training without a coach: your sessions follow the training week you built in My training. Start a session when you're ready to train, or change your week there."

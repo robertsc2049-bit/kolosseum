@@ -4,8 +4,9 @@
 // come from their own way of setting them (athlete_maxes_service.ts: build
 // from what they lift, % of their max, or RPE), and every safety step (pain,
 // stand-down, readiness, match and competition days, equipment, coming back
-// after a break) still applies. An optional lighter week every 4th week takes
-// a set off everything.
+// after a break) still applies. Each session follows the athlete's plan like
+// the generated programme (athlete_training_week.ts ownTrainingProgram). An
+// optional lighter week every 4th week takes a set off everything.
 //
 // Kolosseum programmes are for coaches (programme_catalogue_service.ts); this
 // is the self-coached athlete's own builder.
@@ -18,11 +19,11 @@ import crypto from "node:crypto";
 import { pool } from "../db/pool.js";
 import { getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
 import { getCurrentProgrammeRun } from "./programme_catalogue_service.js";
-import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, exerciseOptionsFor, ownTrainingStamp, validateTrainingWeek } from "./athlete_training_week.js";
+import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, exerciseOptionsFor, ownTrainingStamp, readWeekDose, validateTrainingWeek } from "./athlete_training_week.js";
 import { getAthleteEquipment } from "./athlete_equipment_service.js";
 import { starterWeekDays } from "./kolosseum_starter_template_service.js";
 
-export { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, ownTrainingProgram, ownTrainingStamp, todaysSession } from "./athlete_training_week.js";
+export { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, ownTrainingProgram, ownTrainingStamp, todaysSession } from "./athlete_training_week.js";
 
 type Json = Record<string, unknown>;
 const isRecord = (v: unknown): v is Json => !!v && typeof v === "object" && !Array.isArray(v);
@@ -40,7 +41,7 @@ export async function getCurrentTrainingWeek(userId: string): Promise<TrainingWe
   const p = row.event_payload;
   return {
     week_id: text(p.week_id),
-    days: (p.days as unknown[]).filter(isRecord).map((d) => ({ items: (Array.isArray(d.items) ? d.items : []).filter(isRecord).map((i) => ({ exercise_id: text(i.exercise_id), sets: Number(i.sets), reps: Number(i.reps) })) })),
+    days: (p.days as unknown[]).filter(isRecord).map((d) => ({ items: (Array.isArray(d.items) ? d.items : []).filter(isRecord).map((i) => { const dose = readWeekDose(i.dose); return { exercise_id: text(i.exercise_id), sets: Number(i.sets), reps: Number(i.reps), ...(dose ? { dose } : {}) }; }) })),
     lighter_every_fourth: p.lighter_every_fourth === true,
     saved_at: row.occurred_at instanceof Date ? row.occurred_at.toISOString() : text(row.occurred_at)
   };
