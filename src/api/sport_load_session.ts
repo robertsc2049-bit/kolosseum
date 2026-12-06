@@ -3,8 +3,9 @@
 // conditioning, with minutes, effort and jumps - changes today's session the
 // way their S&C coach would:
 // - after a match yesterday, a big sport day (twice their usual daily sport
-//   load and at least 400 load points in the last 24 h), or 200+ jumps in the
-//   last 48 h: no reactive jumps today (landing drills stay), and the heavy
+//   load and at least 400 load points in the last 24 h), 200+ jumps in the
+//   last 48 h, or a fast bowler's 120+ balls (20 overs) in the last 48 h:
+//   no reactive jumps today (landing drills stay), and the heavy
 //   lower-body lifts are a set shorter and a notch lighter (5 points of %, or
 //   1 RPE);
 // - otherwise, in a heavy sport week - the last 7 days at least 1.5x their
@@ -19,11 +20,14 @@
 
 type Json = Record<string, unknown>;
 
-export type SportEntry = Readonly<{ date: string; kind: string; minutes: number; srpe: number; jumps?: number | null }>;
+export type SportEntry = Readonly<{ date: string; kind: string; minutes: number; srpe: number; jumps?: number | null; balls_bowled?: number | null }>;
 
 export const BIG_DAY_MIN_LOAD = 400;
 export const BIG_DAY_FACTOR = 2;
 export const JUMPS_48H_LIMIT = 200;
+// A long day's bowling: 20 overs. Front-foot landings and trunk rotation load
+// the same legs and back the heavy lifts do.
+export const BALLS_48H_LIMIT = 120;
 export const HEAVY_WEEK_FACTOR = 1.5;
 export const HEAVY_WEEK_MIN_LOAD = 600;
 
@@ -40,6 +44,7 @@ export function sportLoadToday(entries: readonly SportEntry[], today: string): J
   const window = entries.filter((entry) => entry.date >= addDays(today, -29) && entry.date < yesterday);
   const usualDaily = window.reduce((sum, entry) => sum + load(entry), 0) / 28;
   const jumps48h = entries.filter((entry) => entry.date >= addDays(today, -2)).reduce((sum, entry) => sum + (Number(entry.jumps) || 0), 0);
+  const balls48h = entries.filter((entry) => entry.date >= addDays(today, -2)).reduce((sum, entry) => sum + (Number(entry.balls_bowled) || 0), 0);
   const bigDay = last24h >= BIG_DAY_MIN_LOAD && last24h >= BIG_DAY_FACTOR * Math.max(usualDaily, 1);
   // This week against their usual week: the last 7 days, and the 24 days
   // before them (what the session's 31 days of entries hold) as a weekly rate.
@@ -51,8 +56,8 @@ export function sportLoadToday(entries: readonly SportEntry[], today: string): J
   const usualWeekly = (before.reduce((sum, entry) => sum + load(entry), 0) * 7) / 24;
   const weeksLogged = new Set(before.filter((entry) => load(entry) > 0).map((entry) => Math.floor((Date.parse(`${weekStart}T00:00:00Z`) - Date.parse(`${entry.date}T00:00:00Z`) - 1) / (7 * 86_400_000)))).size;
   const heavyWeek = weeksLogged >= 2 && lastWeek >= HEAVY_WEEK_MIN_LOAD && lastWeek >= HEAVY_WEEK_FACTOR * usualWeekly;
-  const reason = matchYesterday ? "match" : bigDay ? "big_sport_day" : jumps48h >= JUMPS_48H_LIMIT ? "jump_load" : heavyWeek ? "heavy_week" : null;
-  return { reason, last_24h_load: Math.round(last24h), usual_daily_load: Math.round(usualDaily), jumps_48h: jumps48h, last_7d_load: Math.round(lastWeek), usual_weekly_load: Math.round(usualWeekly) };
+  const reason = matchYesterday ? "match" : bigDay ? "big_sport_day" : jumps48h >= JUMPS_48H_LIMIT ? "jump_load" : balls48h >= BALLS_48H_LIMIT ? "bowling_load" : heavyWeek ? "heavy_week" : null;
+  return { reason, last_24h_load: Math.round(last24h), usual_daily_load: Math.round(usualDaily), jumps_48h: jumps48h, balls_48h: balls48h, last_7d_load: Math.round(lastWeek), usual_weekly_load: Math.round(usualWeekly) };
 }
 
 export function applySportLoad(exercises: readonly Json[], today: Json, patternOf: (exerciseId: string) => string | undefined): { exercises: Json[]; adjustment: Json | null } {
@@ -105,6 +110,7 @@ export function sportLoadNote(adjustment: Json): string {
   }
   const why = adjustment.reason === "match" ? "after your match"
     : adjustment.reason === "big_sport_day" ? `after a big day of training (${adjustment.last_24h_load} load points, against ${adjustment.usual_daily_load} usually)`
+    : adjustment.reason === "bowling_load" ? `after ${adjustment.balls_48h} balls bowled in the last two days`
     : `after ${adjustment.jumps_48h} jumps in the last two days`;
   const parts = [
     (adjustment.removed as string[]).length ? "no jumps today" : "",
