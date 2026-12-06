@@ -175,7 +175,7 @@ export function AthleteProgrammeCard() {
         <p className="muted">
           {options.length > 0
             ? "Programmes written by coaches for your level - your sessions then follow the programme you choose."
-            : "There are no Kolosseum programmes for your level yet - your sessions come from your generated programme for now."}
+            : "There are no Kolosseum programmes for your level yet - build your week in My training, or choose the exercises for each session when you start it."}
         </p>
       )}
       {showOptions && options.length > 0 ? (

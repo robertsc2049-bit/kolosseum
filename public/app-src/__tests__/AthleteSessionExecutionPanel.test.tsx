@@ -37,6 +37,9 @@ function baseExercise(overrides: Record<string, unknown> = {}) {
   };
 }
 
+// Every planned set of the back squat logged.
+const ALL_SETS_LOGGED = { back_squat: [1, 2, 3, 4].map((set_index) => ({ set_index, reps: 5, load_value: 100, load_unit: "kg" })) };
+
 function baseSessionState(overrides: Record<string, unknown> = {}) {
   return {
     started: false,
@@ -417,7 +420,7 @@ test("the CR10 panel shows a live anchor hint next to the raw 0-10 half-point va
 
 test("completing an exercise with work still to do starts a rest timer and moves to the next exercise", async () => {
   seedActiveSession("session_1");
-  installMocks({ sessionState: baseSessionState({ started: true }), completeLeavesWork: true });
+  installMocks({ sessionState: baseSessionState({ started: true, set_logs: ALL_SETS_LOGGED }), completeLeavesWork: true });
   render(<AthleteSessionExecutionPanel />);
   await waitFor(() => screen.getByText("Mark exercise complete"));
 
@@ -444,7 +447,7 @@ test("completing an exercise with work still to do starts a rest timer and moves
 
 test("completing the last exercise ends the session with no rest timer left running", async () => {
   seedActiveSession("session_1");
-  installMocks({ sessionState: baseSessionState({ started: true }) });
+  installMocks({ sessionState: baseSessionState({ started: true, set_logs: ALL_SETS_LOGGED }) });
   render(<AthleteSessionExecutionPanel />);
   await waitFor(() => screen.getByText("Mark exercise complete"));
   await act(async () => {
@@ -452,6 +455,31 @@ test("completing the last exercise ends the session with no rest timer left runn
   });
   await waitFor(() => screen.getByText("Session complete"));
   await waitFor(() => assert.equal(screen.queryByText("Resting"), null, "the rest timer stops when the session ends"));
+});
+
+test("a lifter who taps Mark exercise complete with no squat sets logged is asked first, and nothing is sent until they say so", async () => {
+  seedActiveSession("session_1");
+  const posted: unknown[] = [];
+  installMocks({ sessionState: baseSessionState({ started: true }), onEvent: (path, method, body) => { if (method === "POST" && path.includes("/events")) posted.push(body); } });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Mark exercise complete"));
+  await act(async () => {
+    fireEvent.click(screen.getByText("Mark exercise complete"));
+  });
+  assert.ok(screen.getByText("Mark done with 0 of 4 sets logged?"));
+  assert.equal(posted.length, 0, "nothing is completed before the athlete confirms");
+  await act(async () => {
+    fireEvent.click(screen.getByText("Keep logging"));
+  });
+  assert.equal(screen.queryByText("Mark done with 0 of 4 sets logged?"), null);
+  await act(async () => {
+    fireEvent.click(screen.getByText("Mark exercise complete"));
+  });
+  await act(async () => {
+    fireEvent.click(screen.getByText("Mark done anyway"));
+  });
+  await waitFor(() => screen.getByText("Session complete"));
+  assert.ok(posted.some((body) => JSON.stringify(body).includes("COMPLETE_STEP")), "Mark done anyway completes the exercise");
 });
 
 test("skipping an exercise requires a reason and posts SKIP_EXERCISE", async () => {
@@ -1374,6 +1402,9 @@ test("no signal in the gym basement: a logged set is saved on the phone and sent
   // A step action can't be queued: it says so, and the set stays saved.
   await act(async () => {
     fireEvent.click(screen.getByText("Mark exercise complete"));
+  });
+  await act(async () => {
+    fireEvent.click(screen.getByText("Mark done anyway"));
   });
   await screen.findByText("No connection. Your sets and ratings are saved on this phone - finish this step when you're back online.");
 

@@ -16,6 +16,7 @@ import {
   describeProgrammeSlots,
   phase4AssembleProgram
 } from "@kolosseum/engine/phases/phase4.js";
+import { type WeekDose, readWeekDose } from "./athlete_training_week.js";
 import { saveCoachProgrammeTemplate } from "./beta18_programme_template_service.js";
 import { CONDITIONING_EXERCISE_IDS, type GeneralShape, generalBlockLabel, shapeGeneralSession } from "./general_training_goals.js";
 
@@ -387,27 +388,31 @@ export async function createQuickBuildProgramme(coachUserId: string, input: unkn
 }
 
 // A self-coached athlete's starter week (My training, walkthrough 11): the
-// exercises, sets and reps quick build would give each training day of the
-// sport's first building phase (off-season / volume / base), week 1, within
-// the athlete's equipment. Only rep-based exercises, one of each a day, at
-// most `maxPerDay`; days the equipment leaves empty are left out. The
-// athlete edits it before saving; weights still follow how they set them.
+// exercises quick build would give each training day of the sport, within
+// the athlete's equipment, each with the engine's dose as written for a
+// building week (the phase that leaves it as written, block week 2) - sets,
+// reps, effort or % of max, rest, and the distance or time of carries, sleds,
+// runs and holds. The athlete's sessions then move that dose through their
+// own plan (athlete_training_week.ts). One of each exercise a day, at most
+// `maxPerDay`; days the equipment leaves empty are left out. The athlete
+// edits it before saving; weights still follow how they set them.
+export type StarterWeekItem = { exercise_id: string; sets: number; reps: number; dose: WeekDose };
 export function starterWeekDays(
   activity: string,
   level: string,
   daysPerWeek: number,
   availableEquipment: string[] | null,
   maxPerDay: number
-): { items: { exercise_id: string; sets: number; reps: number }[] }[] {
+): { items: StarterWeekItem[] }[] {
   const model = cycleModelFor(activity);
   if (!model || !LEVELS.has(level) || !Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 6) return [];
-  const phase = MACRO_PHASES_BY_MODEL[model][0];
+  const phase = MACRO_PHASES_BY_MODEL[model][1];
   const constraints: SlotConstraints = availableEquipment ? { available_equipment: availableEquipment } : {};
   const { selections, standIns } = selectionsWithinEquipment(activity, level, daysPerWeek, constraints);
-  const days: { items: { exercise_id: string; sets: number; reps: number }[] }[] = [];
+  const days: { items: StarterWeekItem[] }[] = [];
   for (let slot = 0; slot < sessionsPerWeek(phase, daysPerWeek); slot += 1) {
     const result = phase4AssembleProgram(
-      { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: 1, days_per_week: daysPerWeek, session_slot: slot }, exercise_selections: selections },
+      { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: 2, days_per_week: daysPerWeek, session_slot: slot }, exercise_selections: selections },
       { constraints: { constraints_version: "1.0.0" } } as never
     ) as unknown as Json;
     const program = isRecord(result.program) ? result.program : null;
@@ -416,12 +421,22 @@ export function starterWeekDays(
     const items = (Array.isArray(program.planned_items) ? program.planned_items.filter(isRecord) : [])
       .filter((item) => {
         const id = String(item.exercise_id ?? "");
-        const timedOrDistance = Number(item.distance_value ?? item.distance_m) > 0 || Number(item.duration_seconds) > 0;
-        if (!id || standIns.has(id) || /__r\d+$/u.test(id) || timedOrDistance || seen.has(id)) return false;
+        if (!id || standIns.has(id) || /__r\d+$/u.test(id) || seen.has(id)) return false;
         seen.add(id);
         return true;
       })
-      .map((item) => ({ exercise_id: String(item.exercise_id), sets: Math.max(1, Math.round(Number(item.sets ?? 3))), reps: Math.max(1, Math.round(Number(item.reps ?? 8))) }))
+      .map((item): StarterWeekItem | null => {
+        const distance = Number(item.distance_value ?? item.distance_m);
+        const duration = Number(item.duration_seconds);
+        const dose = readWeekDose({
+          intensity: item.intensity,
+          rest_seconds: Math.round(Number(item.rest_seconds ?? 90)),
+          ...(distance > 0 ? { distance_m: Math.round(distance) } : duration > 0 ? { duration_seconds: Math.round(duration) } : {})
+        });
+        if (!dose) return null;
+        return { exercise_id: String(item.exercise_id), sets: Math.max(1, Math.round(Number(item.sets ?? 3))), reps: Math.max(1, Math.round(Number(item.reps ?? 8))), dose };
+      })
+      .filter((item): item is StarterWeekItem => item !== null)
       .slice(0, maxPerDay);
     if (items.length) days.push({ items });
   }

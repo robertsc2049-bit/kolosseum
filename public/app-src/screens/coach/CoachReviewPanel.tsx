@@ -311,7 +311,9 @@ export function CoachReviewPanel() {
   useEffect(() => {
     const offClose = onClosePlace("review", () => setOpen(false));
     const offOpen = onOpenPlace("kolosseum:open-review-session", "session_id", (sessionId) => { setSelectedSessionId(sessionId); setOpen(true); });
-    return () => { offClose(); offOpen(); };
+    // "Review" on a session elsewhere (Overview) opens that session, not just its athlete.
+    const offSession = onOpenPlace("kolosseum:open-session-review", "session_id", (sessionId) => setSelectedSessionId(sessionId));
+    return () => { offClose(); offOpen(); offSession(); };
   }, []);
   const closeSession = () => { setOpen(false); closedPlace("coach_review_session"); };
   const [noteRecord, setNoteRecord] = useState<ReviewRecord | null>(null);
@@ -336,7 +338,14 @@ export function CoachReviewPanel() {
   const flagged = waitingList.filter((record) => flagsOf(record).length > 0);
   const asPlanned = waitingList.filter((record) => flagsOf(record).length === 0);
 
-  const selected = reviews.find((record) => record.session_id === selectedSessionId)
+  // The session open on the right always belongs to the athlete and search
+  // shown on the left: one the coach chose stays open while only its status
+  // changes (marked reviewed), but never under another athlete's filter.
+  const inView = (record: ReviewRecord) =>
+    (!selectedAthleteId || String(record.athlete_user_id ?? "") === selectedAthleteId)
+    && (!normalizedSearch || reviewRecordMatches(record, reviewAthleteName(record, athleteNamesById), normalizedSearch));
+  const selected = filtered.find((record) => record.session_id === selectedSessionId)
+    ?? reviews.find((record) => selectedSessionId !== "" && record.session_id === selectedSessionId && inView(record))
     ?? (filtered.length > 0 ? filtered[0] : null);
 
   if (selected && selected.session_id !== selectedSessionId) {
