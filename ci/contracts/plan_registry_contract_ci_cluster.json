@@ -3,11 +3,16 @@
     "node test/phase4_rich_plan_minimum.test.mjs",
     "node test/athlete_level_engine.test.mjs",
     "node test/weightlifting_pull_loads_engine.test.mjs",
+    "node test/general_prep_volume_engine.test.mjs",
+    "node test/block_day_rotation_engine.test.mjs",
+    "node test/specific_phase_effort_cap_engine.test.mjs",
+    "node test/strength_peaks_engine.test.mjs",
     "node test/powerlifting_event_engine.test.mjs",
     "node test/periodisation_engine.test.mjs",
     "node test/exercise_slots_engine.test.mjs",
     "node test/sport_role_programme_engine.test.mjs",
     "node test/registry_exercise_entries.test.mjs",
+    "node test/sport_load_session.test.mjs",
     "node test/phase6_requires_planned_items.test.mjs"
   ]
 }

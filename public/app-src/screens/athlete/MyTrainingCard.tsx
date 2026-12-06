@@ -3,19 +3,20 @@ import React, { useEffect, useState } from "react";
 import { loadStarterTrainingWeek, loadTrainingWeek, saveTrainingWeek } from "../../api/athleteOnboardingClient";
 import { loadAccountDetail } from "../../api/client";
 import { type JsonRecord } from "../../api/transport";
-import { type DayItem, type ExerciseOption, TrainingDayEditor, newDayItem, toExerciseOption } from "../../components/TrainingDayEditor";
+import { type DayItem, type ExerciseOption, TrainingDayEditor, doseAmount, newDayItem, toExerciseOption } from "../../components/TrainingDayEditor";
 
 // "My training" (src/api/athlete_training_week_service.ts): an athlete without
 // a coach builds one week - how many days, and on each day the exercises
 // with sets and reps - and their sessions follow it, day by day, week after
-// week. Weights come from their own way of setting them (build from what
-// they lift, % of max, or RPE); an optional lighter week every 4th.
+// week. Each session follows their plan's phase and block week; weights come
+// from their own way of setting them (build from what they lift, % of max, or
+// RPE); an optional lighter week every 4th.
 
 type Day = { items: DayItem[] };
 
 const MAX_DAYS = 6;
 const asDays = (value: unknown): Day[] => (Array.isArray(value) ? value : []).map((d) => ({
-  items: (Array.isArray((d as JsonRecord)?.items) ? ((d as JsonRecord).items as JsonRecord[]) : []).map((i) => ({ exercise_id: String(i.exercise_id ?? ""), sets: Number(i.sets) || 3, reps: Number(i.reps) || 8 }))
+  items: (Array.isArray((d as JsonRecord)?.items) ? ((d as JsonRecord).items as JsonRecord[]) : []).map((i) => ({ exercise_id: String(i.exercise_id ?? ""), sets: Number(i.sets) || 3, reps: Number(i.reps) || 8, ...(i.dose && typeof i.dose === "object" ? { dose: i.dose as JsonRecord } : {}) }))
 }));
 
 export function MyTrainingCard() {
@@ -117,13 +118,13 @@ export function MyTrainingCard() {
               ) : null}
               <ul className="my-training-days">
                 {days.map((day, d) => (
-                  <li key={d}><strong>{`Day ${d + 1}`}</strong>{` ${day.items.map((item) => `${labelOf(item.exercise_id)} ${item.sets}x${item.reps}`).join(" · ")}`}</li>
+                  <li key={d}><strong>{`Day ${d + 1}`}</strong>{` ${day.items.map((item) => `${labelOf(item.exercise_id)} ${item.sets}x${doseAmount(item) || item.reps}`).join(" · ")}`}</li>
                 ))}
               </ul>
-              <p className="muted small">{lighter ? "Every 4th week is lighter (a set off everything)." : "No lighter weeks."} Your weights come from how you've chosen to set them.</p>
+              <p className="muted small">{lighter ? "Every 4th week is lighter (a set off everything)." : "No extra lighter weeks."} Effort and sets follow your plan, with a lighter week at the end of each block. Your weights come from how you've chosen to set them.</p>
             </>
           ) : (
-            <p className="muted">Choose your training days and the exercises for each - your sessions then follow it in order, week after week, with the weights set the way you've chosen. Until you do, your sessions come from Kolosseum's generated programme.</p>
+            <p className="muted">Choose your training days and the exercises for each - your sessions then follow it in order, week after week, with the weights set the way you've chosen. Until you do, you choose the exercises for each session when you start it.</p>
           )}
           <div className="button-row">
             <button className="button primary" type="button" onClick={() => setEditing(true)}>{week ? "Edit my training" : "Build my training"}</button>
@@ -139,7 +140,7 @@ export function MyTrainingCard() {
           </label>
           <div className="my-training-starter">
             <button className="button secondary" type="button" disabled={busy} onClick={() => void fillStarter()}>Fill in a starter week</button>
-            <p className="muted small">{starterNote ?? "Exercises, sets and reps for your sport and level, using your equipment - a starting point you can change."}</p>
+            <p className="muted small">{starterNote ?? "Exercises, sets, reps, distances and times for your sport and level, using your equipment - a starting point you can change."}</p>
           </div>
           {days.map((day, d) => (
             <TrainingDayEditor key={d} label={`Day ${d + 1}`} items={day.items} options={options} onChange={(items) => setDays((current) => current.map((x, i) => (i === d ? { items } : x)))} />
