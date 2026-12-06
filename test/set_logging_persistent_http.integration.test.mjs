@@ -573,6 +573,20 @@ test(
     const raisedSquat = byId(after, "back_squat");
     assert.equal(raisedSquat.resolved_load.source.source_type, "estimated_1rm", "raised from logged training");
     assert.ok(raisedSquat.resolved_load.value > Math.round((150 * raisedSquat.intensity.value) / 100 / 2.5) * 2.5, JSON.stringify(raisedSquat.resolved_load));
+
+    // Coach review 2026-12-03: with a bench max and no paused-bench max, her
+    // paused bench (the IPF competition bench) is loaded from her bench, as
+    // a coach's athletes' is - not left as an RPE with no weight.
+    assertStatus(await requestJson(server.baseUrl, "PUT", "/account/onboarding/maxes", {
+      cookie, csrf, body: { preferred_weight_unit: "kg", maxes: [{ exercise_id: "back_squat", value: 150, unit: "kg", basis: "tested_1rm" }, { exercise_id: "bench_press", value: 110, unit: "kg", basis: "tested_1rm" }] }
+    }), 200, "add her bench max");
+    const withBench = await compile();
+    assertStatus(withBench, 201, "session with a bench max");
+    const pausedBench = byId(withBench, "paused_bench_press");
+    assert.ok(pausedBench.resolved_load, JSON.stringify(pausedBench));
+    assert.equal(pausedBench.resolved_load.source.exercise_id, "bench_press", "loaded from her bench max");
+    assert.equal(pausedBench.resolved_load.value, Math.round((110 * pausedBench.intensity.value) / 100 / 2.5) * 2.5);
+    assert.equal(pausedBench.load_guidance, undefined, "a weight, not an RPE target");
   }
 );
 

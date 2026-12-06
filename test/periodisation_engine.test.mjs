@@ -151,8 +151,10 @@ const TEMPLATE = {
 test("microcycle: sessions rotate through the week; one session a week is the full-body base; in-season uses the first two", () => {
   const focus = (c) => templateForCycle(TEMPLATE, "rugby_union", c, "amateur").training_cycle.day_focus;
   assert.deepEqual([0, 1, 2].map((slot) => focus(cycle("pre_season", 2, 3, slot))), ["lower_power", "upper_strength", "full_body_strength"]);
-  assert.deepEqual([0, 1, 2, 3, 4].map((slot) => focus(cycle("pre_season", 2, 5, slot))),
+  assert.deepEqual([0, 1, 2, 3, 4].map((slot) => focus(cycle("pre_season", 1, 5, slot))),
     ["lower_power", "upper_strength", "full_body_strength", "lower_power", "upper_strength"], "5 days rotate A B C A B");
+  assert.deepEqual([0, 1, 2, 3, 4].map((slot) => focus(cycle("pre_season", 2, 5, slot))),
+    ["full_body_strength", "lower_power", "upper_strength", "full_body_strength", "lower_power"], "week 2 carries the rotation on: C A B C A");
   assert.equal(focus(cycle("pre_season", 2, 1, 0)), "full_body", "1 day a week trains the full-body base session");
   assert.deepEqual([0, 1, 2, 3].map((slot) => focus(cycle("in_season", 2, 4, slot))), ["lower_power", "upper_strength", "upper_strength", "upper_strength"],
     "in season the planned two are A and B; any extra session takes the upper-body day, never a second lower-body day");

@@ -31,7 +31,7 @@ async function signalsFor(rows: readonly JsonRecord[]): Promise<Map<string, Revi
     pool.query(
       `SELECT session_id, event FROM runtime_events
        WHERE session_id = ANY($1::text[])
-         AND event->>'type' IN ('SET_LOG_REPORT', 'RPE_REPORT', 'BORG_REPORT', 'CR10_REPORT', 'PAIN_REPORT', 'SKIP_EXERCISE')
+         AND event->>'type' IN ('SET_LOG_REPORT', 'RPE_REPORT', 'BORG_REPORT', 'CR10_REPORT', 'PAIN_REPORT', 'SKIP_EXERCISE', 'COMPLETE_EXERCISE')
        ORDER BY session_id, seq`,
       [ids]
     ),
