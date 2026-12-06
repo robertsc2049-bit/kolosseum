@@ -276,7 +276,7 @@ function attachWeek(label, activity, target, levelTargets, days) {
 // than re-run wholesale.
 const FIXED_EXERCISES = {
   powerlifting: ["back_squat", "bench_press", "paused_bench_press", "deadlift"],
-  olympic_weightlifting: ["snatch", "power_clean", "push_jerk"],
+  olympic_weightlifting: ["snatch", "clean_and_jerk", "power_clean", "push_jerk"],
   strongman: ["yoke_walk", "farmers_carry", "sandbag_carry", "strongman_log_press", "axle_bar_press", "deadlift", "atlas_stone_carry", "tire_flip"],
   street_lifting: ["pull_up", "band_assisted_pull_up", "dip", "back_squat", "muscle_up"],
   hyrox: ["tempo_run", "sled_push", "sled_drag", "wall_ball", "burpee_broad_jump", "sandbag_lunge", "farmers_carry", "rowing_ergometer", "ski_erg"]

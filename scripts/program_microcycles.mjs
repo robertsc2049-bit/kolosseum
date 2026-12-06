@@ -34,7 +34,8 @@ export const MICROCYCLES = {
   ],
   olympic_weightlifting: [
     ["snatch", "snatch_day", ["snatch 6x2 @75% r150", "snatch_grip_deadlift 4x3 @90% r150", "front_squat 4x3 @75% r180", "back_extension 3x10 @rpe7 r60"]],
-    ["clean_jerk", "clean_and_jerk_day", ["power_clean 5x2 @78% r150", "push_jerk 5x2 @75% r150", "back_squat 4x4 @75% r180", "pull_up 3x6 @rpe7 r90"]],
+    // The clean day trains the competition lift itself - the clean and jerk - then extra jerks.
+    ["clean_jerk", "clean_and_jerk_day", ["clean_and_jerk 5x2 @75% r180", "push_jerk 3x2 @75% r150", "back_squat 4x4 @75% r180", "pull_up 3x6 @rpe7 r90"]],
     ["strength", "strength_day", ["back_squat 5x3 @80% r180", "snatch_grip_deadlift 3x3 @85% r150", "overhead_press 4x5 @70% r120", "pendlay_row 3x6 @rpe7 r90", "dead_bug 3x8 @rpe7 r60"]]
   ],
   strongman: [

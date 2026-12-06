@@ -74506,7 +74506,7 @@
           "template_id": "PROGRAM_OLYMPIC_WEIGHTLIFTING_V1",
           "exercise_eligibility": [
             "snatch",
-            "power_clean",
+            "clean_and_jerk",
             "push_jerk",
             "front_squat",
             "snatch_grip_deadlift"
@@ -74529,7 +74529,7 @@
                 "type": "percent_1rm",
                 "value": 75
               },
-              "rest_seconds": 150,
+              "rest_seconds": 180,
               "fixed": true
             },
             {
@@ -74783,7 +74783,7 @@
             "pro": {
               "exercise_eligibility": [
                 "snatch",
-                "clean",
+                "clean_and_jerk",
                 "split_jerk",
                 "front_squat",
                 "snatch_pull"
@@ -74804,7 +74804,7 @@
                   "reps": 2,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 82
+                    "value": 80
                   },
                   "rest_seconds": 180,
                   "fixed": true
@@ -74892,7 +74892,7 @@
                   "day_id": "clean_jerk",
                   "focus": "clean_and_jerk_day",
                   "exercise_eligibility": [
-                    "clean",
+                    "clean_and_jerk",
                     "split_jerk",
                     "back_squat",
                     "pull_up"
@@ -74903,13 +74903,13 @@
                       "reps": 2,
                       "intensity": {
                         "type": "percent_1rm",
-                        "value": 83
+                        "value": 80
                       },
-                      "rest_seconds": 150,
+                      "rest_seconds": 180,
                       "fixed": true
                     },
                     {
-                      "sets": 6,
+                      "sets": 4,
                       "reps": 2,
                       "intensity": {
                         "type": "percent_1rm",
@@ -75053,7 +75053,7 @@
               "day_id": "clean_jerk",
               "focus": "clean_and_jerk_day",
               "exercise_eligibility": [
-                "power_clean",
+                "clean_and_jerk",
                 "push_jerk",
                 "back_squat",
                 "pull_up"
@@ -75064,13 +75064,13 @@
                   "reps": 2,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 78
+                    "value": 75
                   },
-                  "rest_seconds": 150,
+                  "rest_seconds": 180,
                   "fixed": true
                 },
                 {
-                  "sets": 5,
+                  "sets": 3,
                   "reps": 2,
                   "intensity": {
                     "type": "percent_1rm",

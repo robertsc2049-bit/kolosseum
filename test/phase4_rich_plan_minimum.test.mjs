@@ -270,7 +270,7 @@ test("Phase4: olympic_weightlifting plans the classic lifts with their declared 
   const plan = r.program.planned_items.map((it) => [it.exercise_id, it.sets, it.reps, it.intensity.value, it.rest_seconds]);
   assert.deepEqual(plan, [
     ["snatch", 5, 2, 75, 150],
-    ["power_clean", 4, 2, 75, 150],
+    ["clean_and_jerk", 4, 2, 75, 180],
     ["push_jerk", 4, 2, 75, 150],
     ["front_squat", 4, 3, 80, 180],
     ["snatch_grip_deadlift", 3, 3, 75, 150]
@@ -285,7 +285,7 @@ test("Phase4: olympic_weightlifting plans the classic lifts with their declared 
 test("Phase4: olympic_weightlifting timebox keeps the classic lifts' declared prescriptions", () => {
   const r = phase4AssembleProgram(mkInput("olympic_weightlifting", 25), mkPhase3());
   assert.equal(r.ok, true);
-  assert.deepEqual(r.program.planned_exercise_ids, ["snatch", "power_clean", "push_jerk", "front_squat"]);
+  assert.deepEqual(r.program.planned_exercise_ids, ["snatch", "clean_and_jerk", "push_jerk", "front_squat"]);
   assert.equal(r.program.planned_items[0].reps, 2);
 });
 

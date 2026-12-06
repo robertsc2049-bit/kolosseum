@@ -39,9 +39,9 @@ test("a pro basketball player's power day: trap bar deadlift then depth jumps, a
   assert.equal(items[lift].group_id, items[lift + 1].group_id);
 });
 
-test("a pro weightlifter trains the full clean, snatch pulls and the split jerk; swapped-in skills keep their own dose", () => {
+test("a pro weightlifter trains the clean and jerk, snatch pulls and the split jerk; swapped-in skills keep their own dose", () => {
   const wl = PROGRAM.entries.find((entry) => entry.activity_id === "olympic_weightlifting").level_variants.pro.microcycle.flatMap((day) => day.exercise_eligibility);
-  for (const id of ["clean", "snatch_pull", "split_jerk"]) assert.ok(wl.includes(id), id);
+  for (const id of ["clean_and_jerk", "snatch_pull", "split_jerk"]) assert.ok(wl.includes(id), id);
   const street = PROGRAM.entries.find((entry) => entry.activity_id === "street_lifting").level_variants.pro.microcycle;
   for (const day of street) day.exercise_eligibility.forEach((id, i) => {
     if (id === "muscle_up") assert.ok(day.item_prescriptions[i].reps <= 3, "muscle-ups in triples, not a curl's tens");
