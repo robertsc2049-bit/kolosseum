@@ -102,8 +102,16 @@ const isTimedGroup = (p: Phase4ItemPrescription) => Boolean(p.group) && p.group!
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
-function shiftIntensity(intensity: PlannedItemIntensity, percent: number, rpe: number): PlannedItemIntensity {
-  if (intensity.type === "percent_1rm") return { type: "percent_1rm", value: round1(clamp(intensity.value + percent, 40, 95)) };
+// Pulls and partials are written as a % of the lift they build and go above
+// its max (a snatch pull at 105-110% of the snatch, as
+// shared/strength-reference/parentLifts.mjs loads them); every other % stays
+// at or below 95% when a phase or week shifts it.
+export const OVER_MAX_LIFTS: ReadonlySet<string> = new Set(["snatch_pull", "clean_pull", "snatch_grip_deadlift", "rack_pull", "block_pull", "partial_deadlift"]);
+export const OVER_MAX_PERCENT = 120;
+const percentCeiling = (exerciseId: string | undefined) => (exerciseId && OVER_MAX_LIFTS.has(exerciseId) ? OVER_MAX_PERCENT : 95);
+
+function shiftIntensity(intensity: PlannedItemIntensity, percent: number, rpe: number, top = 95): PlannedItemIntensity {
+  if (intensity.type === "percent_1rm") return { type: "percent_1rm", value: round1(clamp(intensity.value + percent, 40, top)) };
   if (intensity.type === "rpe") return { type: "rpe", value: clamp(intensity.value + rpe, 5, 10) };
   return { ...intensity } as PlannedItemIntensity;
 }
@@ -120,7 +128,7 @@ const repsLocked = (p: Phase4ItemPrescription) => p.distance_m !== undefined || 
 // eccentric volume invites exactly the injury it is there to prevent.
 // A beginner's volume isn't raised either: their programme's sets and reps
 // are already a novice dose, and they progress by adding weight, not sets.
-function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWork: boolean, beginner: boolean): Phase4ItemPrescription {
+function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWork: boolean, beginner: boolean, top: number): Phase4ItemPrescription {
   if (isTimedGroup(p)) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
   const primary = i < PRIMARY_COUNT;
@@ -133,14 +141,14 @@ function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWo
         q.sets = Math.min(primary ? 6 : 4, q.sets + 1);
         if (!repsLocked(q) && q.reps >= 2 && q.reps <= 6) q.reps += 2;
       }
-      q.intensity = shiftIntensity(q.intensity, -5, 0);
+      q.intensity = shiftIntensity(q.intensity, -5, 0, top);
       return q;
     // Competition-specific: heavier, fewer reps on the primaries, less accessory work.
     case "peak":
     case "specific":
       if (primary) {
         if (!repsLocked(q) && q.reps >= 2 && q.reps <= 6) q.reps -= 1;
-        q.intensity = shiftIntensity(q.intensity, 5, 1);
+        q.intensity = shiftIntensity(q.intensity, 5, 1, top);
       }
       else q.sets = Math.max(2, q.sets - 1);
       return q;
@@ -164,14 +172,14 @@ function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWo
 
 // Mesocycle week: 3 loading weeks (introduce, build, overreach) then a deload.
 // Not applied in taper or transition, which already set their own load.
-function applyMesoWeek(p: Phase4ItemPrescription, week: number): Phase4ItemPrescription {
+function applyMesoWeek(p: Phase4ItemPrescription, week: number, top: number): Phase4ItemPrescription {
   if (isTimedGroup(p)) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
-  if (week === 1) q.intensity = shiftIntensity(q.intensity, -5, -1);
-  else if (week === 3) q.intensity = shiftIntensity(q.intensity, 2.5, 1);
+  if (week === 1) q.intensity = shiftIntensity(q.intensity, -5, -1, top);
+  else if (week === 3) q.intensity = shiftIntensity(q.intensity, 2.5, 1, top);
   else if (week === 4) {
     q.sets = Math.max(1, Math.round(q.sets * 0.6));
-    q.intensity = shiftIntensity(q.intensity, -10, -2);
+    q.intensity = shiftIntensity(q.intensity, -10, -2, top);
   }
   return q;
 }
@@ -197,12 +205,14 @@ export function periodisePrescriptions(
   prescriptions: Phase4ItemPrescription[],
   cycle: TrainingCycle,
   level: string | undefined,
-  powerWork: readonly boolean[] = []
+  powerWork: readonly boolean[] = [],
+  exerciseIds: readonly string[] = []
 ): Phase4ItemPrescription[] {
   const meso = cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
   return prescriptions.map((p, i) => {
-    let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner");
-    if (meso) q = applyMesoWeek(q, cycle.meso_week);
+    const top = percentCeiling(exerciseIds[i]);
+    let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top);
+    if (meso) q = applyMesoWeek(q, cycle.meso_week, top);
     return applyLevelCeiling(q, level);
   });
 }
