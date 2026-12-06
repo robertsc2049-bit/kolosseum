@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { phase1Validate } from "../dist/engine/src/phases/phase1.js";
 import { phase4AssembleProgram } from "../dist/engine/src/phases/phase4.js";
 import { templateForCycle, validateProgramRegistry } from "../dist/engine/src/phases/phase4/templates.js";
-import { MACRO_PHASES_BY_MODEL, cycleModelFor, sessionsPerWeek } from "../dist/engine/src/phases/phase4/periodisation.js";
+import { MACRO_PHASES_BY_MODEL, OVER_MAX_LIFTS, cycleModelFor, sessionsPerWeek } from "../dist/engine/src/phases/phase4/periodisation.js";
 
 const ACTIVITIES = Object.keys(JSON.parse(fs.readFileSync("registries/activity/activity.registry.json", "utf8")).entries);
 const LEVELS = ["beginner", "amateur", "pro"];
@@ -185,7 +185,8 @@ test("periodisation: level ceilings, timed groups and distance/time doses hold i
           for (const it of program.planned_items) {
             if (it.intensity.type === "percent_1rm") {
               assert.notEqual(level, "beginner", `${activity}/${phase}/w${week}: beginners never get % 1RM`);
-              assert.ok(it.intensity.value >= 40 && it.intensity.value <= 95, `${activity} ${it.exercise_id} % in range`);
+              const top = OVER_MAX_LIFTS.has(it.exercise_id) ? 120 : 95; // pulls are a % of the lift they build
+              assert.ok(it.intensity.value >= 40 && it.intensity.value <= top, `${activity} ${it.exercise_id} % in range`);
             }
             if (it.intensity.type === "rpe") assert.ok(it.intensity.value <= (level === "beginner" ? 7 : 9), `${activity}/${level} ${it.exercise_id} RPE ceiling`);
             if (it.distance_value !== undefined || it.duration_seconds !== undefined) assert.equal(it.reps, 1, `${activity} ${it.exercise_id} keeps 1 rep per length/hold`);

@@ -33,9 +33,9 @@ export const MICROCYCLES = {
     ["deadlift", "deadlift_day", ["deadlift 4x3 @82% r240", "spoto_press 4x5 @70% r150", "front_squat 3x5 @65% r150", "pull_up 3x6 @rpe8 r120", "back_extension 3x12 @rpe7 r60"]]
   ],
   olympic_weightlifting: [
-    ["snatch", "snatch_day", ["snatch 6x2 @75% r150", "snatch_grip_deadlift 4x3 @90% r150", "front_squat 4x3 @75% r180", "back_extension 3x10 @rpe7 r60"]],
+    ["snatch", "snatch_day", ["snatch 6x2 @75% r150", "snatch_grip_deadlift 4x3 @100% r150", "front_squat 4x3 @75% r180", "back_extension 3x10 @rpe7 r60"]],
     ["clean_jerk", "clean_and_jerk_day", ["power_clean 5x2 @78% r150", "push_jerk 5x2 @75% r150", "back_squat 4x4 @75% r180", "pull_up 3x6 @rpe7 r90"]],
-    ["strength", "strength_day", ["back_squat 5x3 @80% r180", "snatch_grip_deadlift 3x3 @85% r150", "overhead_press 4x5 @70% r120", "pendlay_row 3x6 @rpe7 r90", "dead_bug 3x8 @rpe7 r60"]]
+    ["strength", "strength_day", ["back_squat 5x3 @80% r180", "snatch_grip_deadlift 3x3 @105% r150", "overhead_press 4x5 @70% r120", "pendlay_row 3x6 @rpe7 r90", "dead_bug 3x8 @rpe7 r60"]]
   ],
   strongman: [
     ["static", "static_strength", ["deadlift 5x3 @80% r210", "strongman_log_press 5x3 @78% r180", "zercher_squat 3x5 @70% r150", "barbell_row 3x8 @rpe8 r90"]],

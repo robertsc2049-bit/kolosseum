@@ -304,7 +304,7 @@ export async function resolveAthleteSessionLoads(userId: string, exercises: Json
     const reps = targetRepsOf(exercise);
 
     if (method === "rpe") {
-      return intensity.type === "rpe" ? exercise : { ...exercise, intensity: { type: "rpe", value: rpeForPercentage(Number(intensity.value), reps) } };
+      return intensity.type === "rpe" ? exercise : { ...exercise, intensity: { type: "rpe", value: rpeForPercentage(Number(intensity.value), reps, lift) } };
     }
     if (method === "progression") return progression(exercise, lift);
 
@@ -328,6 +328,6 @@ export async function resolveAthleteSessionLoads(userId: string, exercises: Json
     // No max for this lift: a beginner goes by their last session; from
     // amateur up, an effort target.
     if (level === "beginner") return progression(exercise, lift);
-    return { ...asPercent, load_guidance: { type: "rpe", value: effortWithoutMax(intensity, percent, reps), reason: "no_max_recorded" } };
+    return { ...asPercent, load_guidance: { type: "rpe", value: effortWithoutMax(intensity, percent, reps, lift), reason: "no_max_recorded" } };
   });
 }

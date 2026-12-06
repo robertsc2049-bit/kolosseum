@@ -4,7 +4,7 @@
 // canonical registries, and validated contracts only.
 
 import type { Phase4GroupType, Phase4ItemGroup, Phase4ItemPrescription, Phase4MicrocycleDay, Phase4Template } from "./types.js";
-import { cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek, type TrainingCycle } from "./periodisation.js";
+import { OVER_MAX_LIFTS, OVER_MAX_PERCENT, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek, type TrainingCycle } from "./periodisation.js";
 import { defaultPrescription } from "./planned_items.js";
 import { loadRegistryBundle } from "../../registries/loadRegistryBundle.js";
 
@@ -132,12 +132,12 @@ function validateItemPrescriptions(raw: unknown, i: number, eligibility: string[
     let out: Phase4ItemPrescription;
     if (type === "bodyweight") {
       out = { sets, reps, rest_seconds: rest, intensity: { type } };
-    } else if (type === "percent_1rm" && typeof value === "number" && value > 0 && value <= 100) {
+    } else if (type === "percent_1rm" && typeof value === "number" && value > 0 && value <= (OVER_MAX_LIFTS.has(eligibility[j]) ? OVER_MAX_PERCENT : 100)) {
       out = { sets, reps, rest_seconds: rest, intensity: { type, value } };
     } else if (type === "rpe" && typeof value === "number" && value >= 1 && value <= 10) {
       out = { sets, reps, rest_seconds: rest, intensity: { type, value } };
     } else {
-      die(`${at}[${j}].intensity must be bodyweight, percent_1rm (0-100] or rpe [1-10]`);
+      die(`${at}[${j}].intensity must be bodyweight, percent_1rm (0-100], up to ${OVER_MAX_PERCENT} for a pull or partial, or rpe [1-10]`);
     }
     if (group) out.group = group;
     const fixed = p["fixed"];
