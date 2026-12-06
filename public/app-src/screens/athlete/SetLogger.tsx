@@ -167,6 +167,17 @@ function SetRow({ exerciseId, setIndex, optional = false, defaults, logged, busy
   );
 }
 
+// How many sets the athlete logs one by one for this exercise; 0 when it is
+// done by completing it (warm-up, cool-down, timed or distance work).
+export function setsToLog(exercise: JsonRecord | null | undefined): number {
+  if (!exercise || !String(exercise.exercise_id ?? "")) return 0;
+  const sets = Number(exercise.sets);
+  if (!Number.isInteger(sets) || sets < 1) return 0;
+  if (exercise.segment === "warm_up" || exercise.segment === "cool_down") return 0;
+  if (exercise.distance_value !== undefined || exercise.duration_seconds !== undefined || exercise.distance_range || exercise.duration_range) return 0;
+  return sets;
+}
+
 export function SetLogger({ exercise, setLogs, busy, logSet }: {
   exercise: JsonRecord;
   setLogs: JsonRecord[];
@@ -174,11 +185,9 @@ export function SetLogger({ exercise, setLogs, busy, logSet }: {
   logSet: LogSet;
 }) {
   const exerciseId = String(exercise.exercise_id ?? "");
-  const sets = Number(exercise.sets);
-  if (!exerciseId || !Number.isInteger(sets) || sets < 1) return null;
-  // A warm-up drill or cool-down stretch is done by completing it, not logged set by set.
-  if (exercise.segment === "warm_up" || exercise.segment === "cool_down") return null;
-  if (exercise.distance_value !== undefined || exercise.duration_seconds !== undefined || exercise.distance_range || exercise.duration_range) return null;
+  // A warm-up drill, cool-down stretch or timed/distance item is done by completing it, not logged set by set.
+  const sets = setsToLog(exercise);
+  if (sets === 0) return null;
 
   const [speedOn, setSpeedOn] = useState(readSpeedSetting);
   const bySet = new Map(setLogs.map((log) => [Number(log.set_index), log]));
