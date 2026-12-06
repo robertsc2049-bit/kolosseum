@@ -147,6 +147,26 @@ test("an invalid percent-1RM load is flagged", () => {
   assert.ok(issues.some((issue) => issue.code === "percent_1rm_invalid"));
 });
 
+test("a weightlifting coach can write a snatch pull at 110% of the snatch, but not a back squat at 110% (coach review 2026-12-03)", () => {
+  const at = (exercise_id: string, value: number) => template({
+    template_structure: {
+      blocks: [block({
+        weeks: [week({
+          days: [{ day_id: "day_1", order_index: 1, sessions: [session({
+            work_items: [workItem({ exercise_id, loading_reference: { type: "percent_1rm", value } })]
+          })] }]
+        })]
+      })]
+    }
+  });
+  const pull = programmeActivationIssues(at("snatch_pull", 110), [{ exercise_id: "snatch_pull" }]);
+  assert.ok(!pull.some((issue) => issue.code === "percent_1rm_invalid"), JSON.stringify(pull));
+  const squat = programmeActivationIssues(at("back_squat", 110), [{ exercise_id: "back_squat" }]);
+  assert.ok(squat.some((issue) => issue.code === "percent_1rm_invalid"));
+  const tooFar = programmeActivationIssues(at("snatch_pull", 125), [{ exercise_id: "snatch_pull" }]);
+  assert.ok(tooFar.some((issue) => issue.code === "percent_1rm_invalid" && /between one and 120/u.test(issue.message)), JSON.stringify(tooFar));
+});
+
 test("an invalid Borg load is flagged", () => {
   const invalidBorg = template({
     template_structure: {

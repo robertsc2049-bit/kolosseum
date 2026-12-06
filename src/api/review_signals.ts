@@ -1,6 +1,6 @@
 // DEV NOTE: Pure. What a coach wants to know about a session before opening
 // it: one line of what was done, and the things worth a look (pain, reps
-// missed, very hard, skipped, not finished). Facts from what the athlete
+// missed, sets not logged, very hard, skipped, not finished). Facts from what the athlete
 // logged - no score, and nothing is judged for the coach.
 
 type Json = Record<string, unknown>;
@@ -25,6 +25,7 @@ export function reviewSignals(plannedSession: unknown, events: readonly unknown[
   const sets = new Map<string, Json>();
   const ratings = new Map<string, Json>();
   const skipped = new Set<string>();
+  const completed = new Set<string>();
   const painAreas = new Set<string>();
   let pain = false;
   for (const event of list) {
@@ -33,6 +34,7 @@ export function reviewSignals(plannedSession: unknown, events: readonly unknown[
     if (type === "SET_LOG_REPORT" && id && num(event.set_index) !== null) sets.set(`${id}|${num(event.set_index)}`, event);
     else if (SCALE[type] && id) ratings.set(`${type}|${id}`, event);
     else if (type === "SKIP_EXERCISE" && id) skipped.add(id);
+    else if (type === "COMPLETE_EXERCISE" && id) completed.add(id);
     else if (type === "PAIN_REPORT") { pain = true; if (text(event.pain_area)) painAreas.add(text(event.pain_area).replace(/_/gu, " ")); }
   }
 
@@ -40,6 +42,7 @@ export function reviewSignals(plannedSession: unknown, events: readonly unknown[
   if (pain) flags.push(painAreas.size ? `Pain reported: ${[...painAreas].join(", ")}` : "Pain reported");
   const missed: string[] = [];
   const hard: string[] = [];
+  const unlogged: string[] = [];
   for (const exercise of planned) {
     const id = text(exercise.exercise_id);
     const range = isRecord(exercise.rep_range) ? num(exercise.rep_range.minimum) : null;
@@ -52,12 +55,20 @@ export function reviewSignals(plannedSession: unknown, events: readonly unknown[
       return reps !== null && did !== null && did < reps;
     });
     if (short.length) missed.push(nameOf(exercise));
+    // Marked done with fewer sets logged than planned. Only set-by-set work:
+    // timed and distance items are done by completing them.
+    const plannedCount = num(exercise.sets);
+    const setLogged = plannedCount !== null && Number.isInteger(plannedCount) && plannedCount >= 1
+      && exercise.distance_value === undefined && exercise.duration_seconds === undefined && !exercise.distance_range && !exercise.duration_range;
+    const loggedCount = new Set(own.map((event) => num(event.set_index)).filter((index) => index !== null && index >= 1 && index <= (plannedCount ?? 0))).size;
+    if (setLogged && completed.has(id) && !skipped.has(id) && loggedCount < (plannedCount ?? 0)) unlogged.push(`${nameOf(exercise)} (${loggedCount} of ${plannedCount})`);
     for (const [type, [label, key]] of Object.entries(SCALE)) {
       const value = num(ratings.get(`${type}|${id}`)?.[key]);
       if (value !== null && value >= VERY_HARD[type]) hard.push(`${nameOf(exercise)} ${label} ${value}`);
     }
   }
   if (missed.length) flags.push(`Reps missed: ${missed.slice(0, 2).join(", ")}${missed.length > 2 ? ` and ${missed.length - 2} more` : ""}`);
+  if (unlogged.length) flags.push(`Sets not logged: ${unlogged.slice(0, 2).join(", ")}${unlogged.length > 2 ? ` and ${unlogged.length - 2} more` : ""}`);
   if (hard.length) flags.push(`Very hard: ${hard.slice(0, 2).join(", ")}${hard.length > 2 ? ` and ${hard.length - 2} more` : ""}`);
   const skippedWork = planned.filter((exercise) => skipped.has(text(exercise.exercise_id)));
   if (skippedWork.length) flags.push(`Skipped: ${skippedWork.slice(0, 2).map(nameOf).join(", ")}${skippedWork.length > 2 ? ` and ${skippedWork.length - 2} more` : ""}`);

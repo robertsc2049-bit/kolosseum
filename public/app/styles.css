@@ -724,7 +724,9 @@ button:focus-visible,
 .badge.partial { border-color: color-mix(in srgb, var(--k-danger) 40%, transparent); background: color-mix(in srgb, var(--k-danger) 10%, transparent); color: var(--k-danger-text); }
 
 .template-work-item-grouped { border-left: 3px solid var(--bronze-light); }
-.template-grouping-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.template-grouping-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.template-grouping-row > label { flex: 0 1 9rem; min-width: 7rem; }
+.template-grouping-row > p { flex-basis: 100%; margin: 0; }
 .template-work-item-notes-field, .template-session-notes-field { margin-top: 0.5rem; }
 .template-work-item-notes-field textarea, .template-session-notes-field textarea { min-height: 3rem; resize: vertical; }
 .programme-preview-notes { margin: 0.25rem 0; font-style: italic; }
@@ -1146,7 +1148,8 @@ button:focus-visible,
 
 .skip-reason-panel,
 .pain-report-panel,
-.substitution-panel {
+.substitution-panel,
+.short-sets-panel {
   display: grid;
   margin-top: var(--k-space-4);
   padding: var(--k-space-4);
@@ -4129,6 +4132,9 @@ html[data-a11y-screen-reader-optimised="true"] [tabindex]:focus-visible {
 .workout-score-results li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .rx-scaled-toggle { border: 0; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; }
 .rx-scaled-toggle .check-line { min-height: 44px; }
+.for-time-clock { border: 0; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.for-time-clock legend { grid-column: 1 / -1; margin-bottom: 4px; font-weight: 600; }
+.for-time-clock input { width: 100%; min-height: 44px; font-size: 1.25rem; }
 
 /* Choice chips: one tappable, thumb-sized control for every pick-one or
    pick-several choice (sport, readiness 1-5, match days, equipment,
@@ -5649,6 +5655,9 @@ summary:focus-visible { outline: 3px solid var(--k-focus); outline-offset: 2px; 
 .session-next { position: sticky; z-index: 5; bottom: 0; margin: var(--k-space-4) calc(-1 * var(--k-space-5)) calc(-1 * var(--k-space-5)); padding: var(--k-space-3) var(--k-space-5); background: var(--k-surface-1); border-top: 1px solid var(--k-hairline); border-radius: 0 0 14px 14px; }
 .session-next .button { width: 100%; min-height: 54px; display: grid; gap: 0; font-size: 1.05rem; }
 .session-next small { font-size: 0.85rem; font-weight: 600; }
+/* "Mark done with 0 of 4 sets logged?" sits in the bar in place of the button: no gap above it, the bar's own surface behind it. */
+.session-next .short-sets-panel { margin-top: 0; }
+.session-next .short-sets-panel .button-row .button { width: auto; flex: 1; }
 .rest-timer-panel { margin: 0 0 var(--k-space-4); }
 
 /* Today */

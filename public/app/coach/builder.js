@@ -5,7 +5,7 @@ import { hideBusy, showBusy, showNotice } from "../core/notices.js";
 import { closedPlace, openedPlace } from "../core/shell.js";
 import { currentTemplateDraftOwnerUserId, dropTemplateDraft, normalisePersistedTemplateDraft, saveState, state } from "../core/state.js";
 import { reindexTemplateDraft } from "./builderEdits.js";
-import { templateRecordToDraft, withSetPlanPayload } from "./draft.js";
+import { groupTiming, templateRecordToDraft, withSetPlanPayload } from "./draft.js";
 import { loadTemplateEventBindingStatusForDraft, renderEventCompiler, updateTemplateEventField } from "./eventPlan.js";
 import { activateTemplateById, completeTemplateById, refreshProgrammeLibrary, renderTemplateLibrary } from "./programmes.js";
 import { currentTemplateBuilderIssues } from "./validation.js";
@@ -417,7 +417,8 @@ function templatePayloadFromDraft() {
             coaching_notes: (workItem.coaching_notes ?? "").trim(),
             segment: workItem.segment,
             group_id: workItem.group_id,
-            group_type: workItem.group_type
+            group_type: workItem.group_type,
+            ...groupTiming(workItem)
           }))
         }))
       }))
