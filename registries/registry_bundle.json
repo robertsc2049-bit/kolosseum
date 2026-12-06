@@ -52064,7 +52064,7 @@
                   "exercise_eligibility": [
                     "yoke_walk",
                     "farmers_carry",
-                    "sandbag_carry",
+                    "atlas_stone_load",
                     "axle_bar_press",
                     "back_extension"
                   ],
@@ -52092,14 +52092,13 @@
                       "fixed": true
                     },
                     {
-                      "sets": 2,
-                      "reps": 1,
+                      "sets": 3,
+                      "reps": 3,
                       "intensity": {
                         "type": "rpe",
-                        "value": 7
+                        "value": 6
                       },
                       "rest_seconds": 150,
-                      "distance_m": 30,
                       "fixed": true
                     },
                     {
@@ -52313,7 +52312,7 @@
                   "exercise_eligibility": [
                     "yoke_walk",
                     "farmers_carry",
-                    "sandbag_carry",
+                    "atlas_stone_load",
                     "axle_bar_press",
                     "back_extension"
                   ],
@@ -52341,14 +52340,13 @@
                       "fixed": true
                     },
                     {
-                      "sets": 4,
-                      "reps": 1,
+                      "sets": 5,
+                      "reps": 3,
                       "intensity": {
                         "type": "rpe",
                         "value": 9
                       },
-                      "rest_seconds": 150,
-                      "distance_m": 30,
+                      "rest_seconds": 180,
                       "fixed": true
                     },
                     {
@@ -52492,7 +52490,7 @@
               "exercise_eligibility": [
                 "yoke_walk",
                 "farmers_carry",
-                "sandbag_carry",
+                "atlas_stone_load",
                 "axle_bar_press",
                 "back_extension"
               ],
@@ -52520,14 +52518,13 @@
                   "fixed": true
                 },
                 {
-                  "sets": 3,
-                  "reps": 1,
+                  "sets": 4,
+                  "reps": 3,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
                   "rest_seconds": 150,
-                  "distance_m": 30,
                   "fixed": true
                 },
                 {
@@ -53794,7 +53791,8 @@
                       "sets": 1,
                       "reps": 15,
                       "intensity": {
-                        "type": "bodyweight"
+                        "type": "rpe",
+                        "value": 6
                       },
                       "rest_seconds": 0,
                       "group": {
@@ -53832,9 +53830,9 @@
             "pro": {
               "exercise_eligibility": [
                 "clean",
-                "pull_up",
+                "muscle_up",
+                "thruster",
                 "burpee",
-                "air_squat",
                 "toes_to_bar",
                 "double_under"
               ],
@@ -53851,7 +53849,7 @@
                 },
                 {
                   "sets": 1,
-                  "reps": 5,
+                  "reps": 3,
                   "intensity": {
                     "type": "bodyweight"
                   },
@@ -53864,9 +53862,10 @@
                 },
                 {
                   "sets": 1,
-                  "reps": 10,
+                  "reps": 9,
                   "intensity": {
-                    "type": "bodyweight"
+                    "type": "rpe",
+                    "value": 8
                   },
                   "rest_seconds": 0,
                   "group": {
@@ -53877,7 +53876,7 @@
                 },
                 {
                   "sets": 1,
-                  "reps": 15,
+                  "reps": 12,
                   "intensity": {
                     "type": "bodyweight"
                   },
@@ -53911,9 +53910,9 @@
                   "focus": "strength_and_metcon",
                   "exercise_eligibility": [
                     "clean",
-                    "pull_up",
+                    "muscle_up",
+                    "thruster",
                     "burpee",
-                    "air_squat",
                     "toes_to_bar",
                     "double_under"
                   ],
@@ -53930,7 +53929,7 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 5,
+                      "reps": 3,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -53943,9 +53942,10 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 10,
+                      "reps": 9,
                       "intensity": {
-                        "type": "bodyweight"
+                        "type": "rpe",
+                        "value": 8
                       },
                       "rest_seconds": 0,
                       "group": {
@@ -53956,7 +53956,7 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 15,
+                      "reps": 12,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -54073,7 +54073,7 @@
                         "type": "bodyweight"
                       },
                       "rest_seconds": 0,
-                      "distance_m": 500,
+                      "distance_m": 1000,
                       "group": {
                         "group_id": "chipper",
                         "group_type": "for_time",
@@ -54082,9 +54082,10 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 15,
+                      "reps": 21,
                       "intensity": {
-                        "type": "bodyweight"
+                        "type": "rpe",
+                        "value": 8
                       },
                       "rest_seconds": 0,
                       "group": {
@@ -54095,7 +54096,7 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 15,
+                      "reps": 21,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -54298,7 +54299,8 @@
                   "sets": 1,
                   "reps": 15,
                   "intensity": {
-                    "type": "bodyweight"
+                    "type": "rpe",
+                    "value": 7
                   },
                   "rest_seconds": 0,
                   "group": {

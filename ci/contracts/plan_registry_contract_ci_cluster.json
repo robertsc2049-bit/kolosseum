@@ -15,6 +15,7 @@
     "node test/sport_load_session.test.mjs",
     "node test/phase6_requires_planned_items.test.mjs",
     "node test/hyrox_compromised_running_engine.test.mjs",
-    "node test/coach_builder_timed_groups.test.mjs"
+    "node test/coach_builder_timed_groups.test.mjs",
+    "node test/strongman_stones_crossfit_conditioning_engine.test.mjs"
   ]
 }

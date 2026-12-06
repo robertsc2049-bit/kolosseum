@@ -251,6 +251,45 @@ function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, act
   return q;
 }
 
+// CrossFit's conditioning pieces (AMRAPs and workouts for time) change with
+// the cycle the way a CrossFit coach changes them - the template is the
+// build-phase workout:
+// - base: longer and aerobic - an AMRAP runs a quarter longer, a single-pass
+//   workout for time becomes two rounds (with twice the cap);
+// - specific: shorter and harder - an AMRAP runs two-thirds as long and the
+//   loaded movements go up a notch of effort;
+// - taper: a primer - half the AMRAP, half the work for time;
+// - a deload week (week 4): two-thirds of the AMRAP or of the work.
+// Caps stay whole minutes. Other sports' timed groups are never altered.
+const capMinutes = (seconds: number) => Math.max(60, Math.round(seconds / 60) * 60);
+function applyConditioning(p: Phase4ItemPrescription, cycle: TrainingCycle): Phase4ItemPrescription {
+  const g = { ...p.group! };
+  const q: Phase4ItemPrescription = { ...p, group: g, intensity: { ...p.intensity } as PlannedItemIntensity };
+  const amrap = g.group_type === "amrap";
+  const forTime = g.group_type === "for_time";
+  const scaleCap = (f: number) => { if (g.time_cap_seconds !== undefined) g.time_cap_seconds = capMinutes(g.time_cap_seconds * f); };
+  const scaleWork = (f: number) => {
+    if (q.distance_m !== undefined) q.distance_m = Math.max(100, Math.round((q.distance_m * f) / 50) * 50);
+    else if (q.duration_seconds !== undefined) q.duration_seconds = Math.max(10, Math.round(q.duration_seconds * f));
+    else q.reps = Math.max(1, Math.round(q.reps * f));
+  };
+  if (cycle.macro_phase === "base") {
+    if (amrap) scaleCap(1.25);
+    if (forTime && g.total_rounds === undefined) { g.total_rounds = 2; scaleCap(2); }
+  } else if (cycle.macro_phase === "specific") {
+    if (amrap) scaleCap(2 / 3);
+    q.intensity = shiftIntensity(q.intensity, 0, 1);
+  } else if (cycle.macro_phase === "taper") {
+    if (amrap) scaleCap(0.5);
+    if (forTime) { scaleWork(0.5); scaleCap(0.5); }
+  }
+  if (cycle.meso_week === 4 && cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition") {
+    if (amrap) scaleCap(2 / 3);
+    if (forTime) { scaleWork(2 / 3); scaleCap(2 / 3); }
+  }
+  return q;
+}
+
 // Level ceilings survive every phase and week: beginners stay at or below
 // RPE 7 and never get % 1RM work (no tested max); nobody exceeds RPE 9.
 export function applyLevelCeiling(p: Phase4ItemPrescription, level: string | undefined): Phase4ItemPrescription {
@@ -273,8 +312,11 @@ function capSpecificEffort(p: Phase4ItemPrescription): Phase4ItemPrescription {
 // fast-execution work (jumps, sprints, throws, Olympic lifts, conditioning)
 // plus eccentric overload.
 const ECCENTRIC_OVERLOAD: ReadonlySet<string> = new Set(["nordic_curl", "glute_ham_raise"]);
+// Stone loads: every rep is a maximal pick, lap and extend - sets of 5 at
+// RPE 8-9 in a volume block is how biceps tear.
+const NO_VOLUME_GROWTH: ReadonlySet<string> = new Set(["atlas_stone_load"]);
 export function isPowerOrEccentricWork(exerciseId: string, fastExecution: boolean): boolean {
-  return fastExecution || ECCENTRIC_OVERLOAD.has(exerciseId);
+  return fastExecution || ECCENTRIC_OVERLOAD.has(exerciseId) || NO_VOLUME_GROWTH.has(exerciseId);
 }
 
 export function periodisePrescriptions(
@@ -287,6 +329,7 @@ export function periodisePrescriptions(
 ): Phase4ItemPrescription[] {
   const meso = cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
   return prescriptions.map((p, i) => {
+    if (activity === "crossfit" && isTimedGroup(p)) return applyLevelCeiling(applyConditioning(p, cycle), level);
     const top = percentCeiling(exerciseIds[i]);
     let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top);
     if (meso) q = applyMesoWeek(q, cycle.meso_week, top);
