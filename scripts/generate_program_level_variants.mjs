@@ -54,7 +54,7 @@ const HAND = {
     beginner: [["snatch", P(5, 2, rpe(6), 120)], ["power_clean", P(4, 3, rpe(6), 120)], ["push_jerk", P(3, 3, rpe(6), 120)],
       ["front_squat", P(3, 5, rpe(7), 150)], ["snatch_grip_deadlift", P(3, 4, rpe(6), 120)]],
     pro: [["snatch", P(6, 2, pct(82), 180)], ["power_clean", P(5, 2, pct(82), 180)], ["push_jerk", P(5, 2, pct(82), 180)],
-      ["front_squat", P(5, 3, pct(85), 210)], ["snatch_grip_deadlift", P(4, 3, pct(85), 180)]]
+      ["front_squat", P(5, 3, pct(85), 210)], ["snatch_grip_deadlift", P(4, 3, pct(105), 180)]]
   },
   strongman: {
     beginner: [["strongman_log_press", P(4, 5, rpe(6), 150)], ["deadlift", P(3, 5, rpe(6), 150)], ["yoke_walk", D(3, 20, rpe(6), 150)],

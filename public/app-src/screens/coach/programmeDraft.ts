@@ -2,6 +2,7 @@ import { durationText, formatDate, sentenceCase } from "../../utils/format";
 import { type JsonRecord } from "../../api/transport";
 // eslint-disable-next-line import/no-unresolved
 import { V1_ACTIVITY_IDS } from "../../../../shared/v1-boundary/v1ActivityRegistry.mjs";
+import { maxPercentFor } from "../../../../shared/strength-reference/parentLifts.mjs";
 
 // DEV NOTE: FULL-UI-05A programme structure conversion + activation
 // validation + structure preview formatting (read-only) - ported field-
@@ -788,13 +789,15 @@ export function programmeActivationIssues(template: JsonRecord, templateExercise
           }
           else if (loadMode === "percent_1rm") {
             const percentage = workItem.percent_1rm;
-            if (!Number.isFinite(percentage) || percentage < 1 || percentage > 100) {
-              addIssue("percent_1rm_invalid", `${itemPath} percentage must be between one and 100.`, itemPath);
+            // 120% for a pull or partial, written over the lift's max.
+            const cap = maxPercentFor(workItem.exercise_id);
+            if (!Number.isFinite(percentage) || percentage < 1 || percentage > cap) {
+              addIssue("percent_1rm_invalid", `${itemPath} percentage must be between one and ${cap}.`, itemPath);
             }
             if (workItem.load_range_mode === "range") {
               const top = workItem.percent_1rm_max;
-              if (!Number.isFinite(top) || top < 1 || top > 100) {
-                addIssue("percent_1rm_max_invalid", `${itemPath} top percentage must be between one and 100.`, itemPath);
+              if (!Number.isFinite(top) || top < 1 || top > cap) {
+                addIssue("percent_1rm_max_invalid", `${itemPath} top percentage must be between one and ${cap}.`, itemPath);
               }
               else if (Number.isFinite(percentage) && top < percentage) {
                 addIssue("percent_1rm_range_order_invalid", `${itemPath} top percentage can't be below the bottom.`, itemPath);

@@ -4,6 +4,7 @@ import { type JsonRecord } from "../../api/transport";
 import { InfoTooltip } from "../../components/InfoTooltip";
 import { borgAnchorLabel, cr10AnchorLabel, formatDate, parseRest, reserveToRpe, restDuration, restLabel, rpeReserveLabel, rpeToReserve, sentenceCase, titleCase } from "../../utils/format";
 import { lookupPrilepinZones } from "../../../../shared/prilepin-reference/prilepinChartReference.mjs";
+import { maxPercentFor } from "../../../../shared/strength-reference/parentLifts.mjs";
 import { ExerciseHowtoBody } from "../../components/ExerciseHowtoBody";
 import { MuscleGroupSelect } from "../../components/MuscleGroupSelect";
 import { PhoneMore, isPhone } from "../../components/PhoneMore";
@@ -281,7 +282,9 @@ const SET_LINE_VALUE: Record<string, { label: string; short: string; min: number
 };
 function SetPlanEditor({ workItem, blockIndex, weekIndex, sessionIndex, workItemIndex }: WorkItemControlProps) {
   const lines = workItem.set_plan ?? [];
-  const valueField = SET_LINE_VALUE[workItem.load_mode] ?? null;
+  const baseValueField = SET_LINE_VALUE[workItem.load_mode] ?? null;
+  // A pull or partial goes to 120% of the lift's max.
+  const valueField = baseValueField && workItem.load_mode === "percent_1rm" ? { ...baseValueField, max: maxPercentFor(workItem.exercise_id) } : baseValueField;
   const unsupported = !(workItem.load_mode in SET_LINE_VALUE);
   const lineAttrs = (lineIndex: number, field: string) => ({
     "data-template-kind": "set-line", "data-block-index": blockIndex, "data-week-index": weekIndex,
@@ -437,7 +440,9 @@ const PRILEPIN_SOURCE = "Source: A.S. Prilepin's analysis of Soviet weightlifter
 function PercentOneRmField({ workItem, blockIndex, weekIndex, sessionIndex, workItemIndex }: WorkItemControlProps) {
   const storedPercent = Number.isFinite(workItem.percent_1rm) ? workItem.percent_1rm : 75;
   const [hintPercent, setHintPercent] = React.useState(storedPercent);
-  const zones = lookupPrilepinZones(hintPercent).chart_matches;
+  const percentCap = maxPercentFor(workItem.exercise_id);
+  // Prilepin's chart stops at 100%: a pull over the max has no zone.
+  const zones = Number.isFinite(hintPercent) && hintPercent >= 1 && hintPercent <= 100 ? lookupPrilepinZones(hintPercent).chart_matches : [];
 
   return (
     <>
@@ -446,7 +451,7 @@ function PercentOneRmField({ workItem, blockIndex, weekIndex, sessionIndex, work
         <input
           type="number"
           min={1}
-          max={100}
+          max={percentCap}
           step={0.5}
           defaultValue={storedPercent}
           onChange={(event) => setHintPercent(Number(event.target.value))}
@@ -456,7 +461,7 @@ function PercentOneRmField({ workItem, blockIndex, weekIndex, sessionIndex, work
       {workItem.load_range_mode === "range" ? (
         <label className="core-field" data-short="Max %">
           <span>Highest % 1RM</span>
-          <input type="number" min={1} max={100} step={0.5} defaultValue={workItem.percent_1rm_max} {...workItemAttrs(blockIndex, weekIndex, sessionIndex, workItemIndex, "percent_1rm_max")} />
+          <input type="number" min={1} max={percentCap} step={0.5} defaultValue={workItem.percent_1rm_max} {...workItemAttrs(blockIndex, weekIndex, sessionIndex, workItemIndex, "percent_1rm_max")} />
         </label>
       ) : null}
       <div className="template-prilepin-reference muted small">
