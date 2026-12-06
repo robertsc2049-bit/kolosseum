@@ -26,15 +26,15 @@
           },
           {
             "block_id": "B0",
-            "exercise_id": "goblet_squat",
+            "exercise_id": "back_squat",
             "intensity": {
               "type": "rpe",
               "value": 7
             },
             "item_id": "B0_I1",
-            "reps": 8,
+            "reps": 6,
             "resolved_load": null,
-            "rest_seconds": 90,
+            "rest_seconds": 150,
             "segment": "working",
             "sets": 3,
             "source": "program"
