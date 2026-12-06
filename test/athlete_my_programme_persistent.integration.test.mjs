@@ -129,7 +129,7 @@ test("a coached powerlifter sees her whole programme with her weights, and it mo
   const athlete = client(baseUrl);
   const athleteAccount = await register(athlete, "athlete", "lifter", { activity_id: "powerlifting" });
   const fields = {
-    activity_id: "powerlifting", experience_level: "amateur", execution_scope: "coach_managed", product_acknowledged: true,
+    activity_id: "powerlifting", competition_event: "not_competing", experience_level: "amateur", execution_scope: "coach_managed", product_acknowledged: true,
     jurisdiction_code: "england_wales", jurisdiction_acknowledged: true, training_days_per_week: 3, no_fixed_date: true,
     accessibility_preferences: { larger_text: false, high_contrast: false, reduced_motion: false, screen_reader_optimised: false }, instruction_density: "standard"
   };

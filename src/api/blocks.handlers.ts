@@ -33,7 +33,7 @@ import { autoregulateSession } from "./autoregulation_service.js";
 import { resolveAthleteSessionLoads } from "./athlete_maxes_service.js";
 import { lighterForReentry } from "./programme_reentry.js";
 import { type ProgrammeRun, getCurrentProgrammeRun, programmeRunPosition, programmeRunTotalSessions } from "./programme_catalogue_service.js";
-import { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, getCurrentTrainingWeek, ownTrainingProgram, ownTrainingStamp, todaysSession, trainingWeekSessionCount } from "./athlete_training_week_service.js";
+import { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, getCurrentTrainingWeek, ownTrainingProgram, ownTrainingStamp, todaysSession, trainingWeekSessionCount } from "./athlete_training_week_service.js";
 import { getAthleteTrainingPlan, getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
 import { getAthleteCustomExerciseNames, getAthleteExerciseSelections, sessionExerciseDisplayNames } from "./athlete_onboarding_service.js";
 import { phase2CanonicaliseAndHash } from "@kolosseum/engine/phases/phase2.js";
@@ -636,7 +636,12 @@ export async function compileBlock(req: Request, res: Response) {
   const own_week = training_week ?? todays?.week ?? null;
   if (own_week && beta_individual_subject_user_id) {
     own_training_session = todays ? todays.stamp : ownTrainingStamp(own_week, await trainingWeekSessionCount(beta_individual_subject_user_id, own_week.week_id));
-    programForSession = ownTrainingProgram(p4.program as unknown as Record<string, unknown>, own_week, own_training_session);
+    // Dosed for where the athlete is in their plan, as the generated programme is.
+    const ownCycle = isRecord((canonical_input as any)?.training_cycle) ? (canonical_input as any).training_cycle : null;
+    const ownLevel = typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined;
+    programForSession = ownTrainingProgram(p4.program as unknown as Record<string, unknown>, own_week, own_training_session, ownCycle, ownLevel);
+    // The plan's own deload, taper or transition week is shown as a lighter week.
+    if (cycleIsLighter(ownCycle)) own_training_session = { ...own_training_session, lighter: true };
     canonical_hash = crypto.createHash("sha256").update(JSON.stringify({
       phase2_canonical_hash: canonical_hash,
       own_training_week_id: own_week.week_id,
