@@ -3,6 +3,8 @@
 // immutable replacement validation and resolved-load source reconstruction.
 // The module is limited to declared facts and deterministic reconstruction.
 
+import { OVER_MAX_PERCENT } from "./parentLifts.mjs";
+
 const SOURCE_TYPES =
   new Set([
     "tested_1rm",
@@ -995,9 +997,11 @@ export function resolveStrengthReferenceLoad(
       "strength_reference_percentage_invalid"
     );
 
+  // Up to 120%: a pull or partial written over the lift's max
+  // (parentLifts.mjs says which lifts may be).
   if (
     percentage < 1 ||
-    percentage > 100
+    percentage > OVER_MAX_PERCENT
   ) {
     fail(
       "strength_reference_percentage_invalid"

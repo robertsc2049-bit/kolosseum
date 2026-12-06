@@ -76,9 +76,10 @@ function formatLogged(log: JsonRecord): string {
   return `${Number(log.reps)} reps${load}${speed}${missed}${log.is_pr === true ? " · PR" : ""}${log.pending === true ? " · saved on this phone" : ""}`;
 }
 
-function SetRow({ exerciseId, setIndex, optional = false, defaults, logged, busy, logSet, speedOn = false, weightNeeded = false }: {
+function SetRow({ exerciseId, setIndex, optional = false, defaults, logged, busy, logSet, speedOn = false, weightNeeded = false, buildsFromLogged = false }: {
   speedOn?: boolean;
   weightNeeded?: boolean;
+  buildsFromLogged?: boolean;
   exerciseId: string;
   setIndex: number;
   optional?: boolean;
@@ -103,7 +104,7 @@ function SetRow({ exerciseId, setIndex, optional = false, defaults, logged, busy
     const trimmed = load.trim();
     const loadNumber = Number(trimmed);
     if (!trimmed && weightNeeded) {
-      setError("Enter the weight you lifted - your next session's weight is worked out from it.");
+      setError(buildsFromLogged ? "Enter the weight you lifted - your next session's weight is worked out from it." : "Enter the weight you lifted.");
       return;
     }
     if (trimmed && (!Number.isFinite(loadNumber) || loadNumber === 0)) {
@@ -197,8 +198,12 @@ export function SetLogger({ exercise, setLogs, busy, logSet }: {
   const loggedCount = [...bySet.keys()].filter((index) => index <= mostSets).length;
   // A lift whose weights build from what's logged (no weight given yet the
   // first time): a weight is needed, not bodyweight.
+  // So is a lift set by % of max or a weight, even with no max to work the
+  // weight out from yet (a paused bench is a barbell lift, not bodyweight).
   const guidance = exercise.load_guidance && typeof exercise.load_guidance === "object" ? (exercise.load_guidance as JsonRecord) : null;
-  const weightNeeded = guidance?.type === "progression";
+  const intensityType = exercise.intensity && typeof exercise.intensity === "object" ? String((exercise.intensity as JsonRecord).type ?? "") : "";
+  const buildsFromLogged = guidance?.type === "progression";
+  const weightNeeded = buildsFromLogged || intensityType === "percent_1rm" || intensityType === "load";
   // With no weight written for a set, the last weight logged in this
   // exercise carries over - "Log set 2" straight after set 1 at 60 kg is
   // 60 kg, not bodyweight (walkthrough 11).
@@ -225,6 +230,7 @@ export function SetLogger({ exercise, setLogs, busy, logSet }: {
             setIndex={setIndex}
             optional={setIndex > sets}
             weightNeeded={weightNeeded}
+            buildsFromLogged={buildsFromLogged}
             defaults={rowDefaults(setIndex)}
             logged={bySet.get(setIndex)}
             busy={busy}
@@ -233,8 +239,9 @@ export function SetLogger({ exercise, setLogs, busy, logSet }: {
           />
         ))}
       </ul>
-      {weightNeeded && !setDefaults(exercise, 1).load
+      {buildsFromLogged && !setDefaults(exercise, 1).load
         ? <p className="muted small set-log-hint">Enter the weight you lift - it carries over to your next sets, and your next session builds from it.</p>
+        : weightNeeded && !setDefaults(exercise, 1).load ? <p className="muted small set-log-hint">Enter the weight you lift - it carries over to your next sets.</p>
         : !setDefaults(exercise, 1).load ? <p className="muted small set-log-hint">No weight set: leave the weight blank for bodyweight, or enter what you added (a weighted pull-up or dip) or used.</p> : null}
       <label className="set-log-speed-toggle">
         <input type="checkbox" checked={speedOn} onChange={(event) => { setSpeedOn(event.target.checked); writeSpeedSetting(event.target.checked); }} />
