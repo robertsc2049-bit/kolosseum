@@ -32,7 +32,7 @@
     },
     "legacyProgram": {
       "path": "registries/program/program.registry.json",
-      "sha256": "2e788538678e1bb04f9cd376c6ee1dfc0b8d0805703adabd600de7ace5d3c589"
+      "sha256": "a2b370b9fc238475a390ad62509c461090c2380aa5ca13518753dd139f5e9f4b"
     },
     "legacyWarmup": {
       "path": "registries/exercise/exercise_warmup_mapping.registry.json",

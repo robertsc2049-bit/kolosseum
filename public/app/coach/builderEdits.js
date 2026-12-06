@@ -144,6 +144,22 @@ export function updateTemplateFieldFromControl(control) {
   }
 
   target[field] = control.type === "number" ? Number(control.value) : control.value;
+
+  // A group's type, cap and rounds are the group's, not one exercise's: they
+  // are edited on its first exercise and copied to every member, so the group
+  // never fails "the same time cap on every exercise" on save.
+  if (kind === "work-item" && GROUP_FIELDS.includes(field) && target.group_id) {
+    if (field === "group_type") applyGroupTypeDefaults(target);
+    const session = draft.blocks[blockIndex]?.weeks[weekIndex]?.sessions[sessionIndex];
+    for (const member of session?.work_items ?? []) {
+      if (member !== target && member.group_id === target.group_id) copyGroupSettings(target, member);
+    }
+    if (field === "group_type") {
+      rerenderTemplateBuilder();
+      return;
+    }
+  }
+
   if (kind === "block") {
     state.templateDraft.event_compile_summary = null;
   }
@@ -154,6 +170,21 @@ export function updateTemplateFieldFromControl(control) {
   }
 
   saveState();
+}
+
+const GROUP_FIELDS = ["group_type", "group_time_cap_seconds", "group_round_seconds", "group_total_rounds"];
+
+function copyGroupSettings(from, to) {
+  for (const key of GROUP_FIELDS) to[key] = from[key];
+}
+
+// What the inputs show for a newly chosen type is what is stored: a 12 min
+// cap, a 60 s EMOM round 10 times, or a single round for time.
+function applyGroupTypeDefaults(item) {
+  const timed = item.group_type === "amrap" || item.group_type === "for_time";
+  item.group_time_cap_seconds = timed ? (Number(item.group_time_cap_seconds) > 0 ? item.group_time_cap_seconds : 720) : 0;
+  item.group_round_seconds = item.group_type === "emom" ? (Number(item.group_round_seconds) > 0 ? item.group_round_seconds : 60) : 0;
+  item.group_total_rounds = item.group_type === "emom" ? 10 : item.group_type === "for_time" ? 1 : 0;
 }
 
 function cloneTemplateNode(value) {
@@ -341,7 +372,7 @@ export function groupWorkItemWithNext(blockIndex, weekIndex, sessionIndex, workI
   current.group_id = groupId;
   current.group_type = groupType;
   next.group_id = groupId;
-  next.group_type = groupType;
+  copyGroupSettings(current, next);
   rerenderTemplateBuilder();
 }
 

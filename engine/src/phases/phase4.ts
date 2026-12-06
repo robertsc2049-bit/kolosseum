@@ -175,7 +175,7 @@ export function describeProgrammeSlots(input: {
     ? {
         ...day,
         item_prescriptions: periodisePrescriptions(day.item_prescriptions, input.training_cycle, input.experience_level,
-          day.exercise_eligibility.map((id) => isPowerOrEccentricWork(id, fastExecution(id))), input.activity_id)
+          day.exercise_eligibility.map((id) => isPowerOrEccentricWork(id, fastExecution(id))), input.activity_id, day.exercise_eligibility)
       }
     : day));
   return listProgrammeSlots(days, slotContext(input.activity_id, input.experience_level, registry.entries, input.constraints), input.selections);
@@ -215,7 +215,7 @@ export function canDoWithEquipment(exerciseId: string, available: readonly strin
 export default phase4AssembleProgram;
 
 // Periodisation vocabulary for callers that declare an athlete's training cycle.
-export { ALL_MACRO_PHASES, MACRO_PHASES_BY_MODEL, cycleModelFor, sessionsPerWeek } from "./phase4/periodisation.js";
+export { ALL_MACRO_PHASES, MACRO_PHASES_BY_MODEL, applyLevelCeiling, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek } from "./phase4/periodisation.js";
 export type { CycleModel, TrainingCycle, TrainingCycleOutput } from "./phase4/periodisation.js";
 import { isPowerOrEccentricWork, periodisePrescriptions, type TrainingCycle } from "./phase4/periodisation.js";
 export { CUSTOM_EXERCISE_PREFIX, baseExerciseId, isCustomExerciseId, recommendedExercisesForSlot, repeatOf, slotFitIssue, slotIdsForDay } from "./phase4/exercise_slots.js";

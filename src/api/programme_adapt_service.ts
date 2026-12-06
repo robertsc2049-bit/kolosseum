@@ -11,6 +11,7 @@ import {
   saveCoachProgrammeTemplate,
   templateRecordInput
 } from "./beta18_programme_template_service.js";
+import { maxPercentFor } from "../../shared/strength-reference/parentLifts.mjs";
 
 type Json = Record<string, unknown>;
 const isRecord = (v: unknown): v is Json => !!v && typeof v === "object" && !Array.isArray(v);
@@ -30,10 +31,11 @@ const MAX_WEEKS = 52;
 const roundTo = (value: number, step: number) => Math.round(value / step) * step;
 
 // Heavier or lighter by a percentage: % of max to the nearest 0.5 (kept
-// within 1-100), weights to the nearest 0.5 kg or 1 lb.
-function scaledPercent(value: unknown, factor: number): unknown {
+// within 1-100, or 1-120 for a pull or partial), weights to the nearest 0.5
+// kg or 1 lb.
+function scaledPercent(value: unknown, factor: number, top = 100): unknown {
   const n = Number(value);
-  return Number.isFinite(n) ? Math.min(100, Math.max(1, roundTo(n * factor, 0.5))) : value;
+  return Number.isFinite(n) ? Math.min(top, Math.max(1, roundTo(n * factor, 0.5))) : value;
 }
 
 function scaledWeight(value: unknown, factor: number, unit: unknown): unknown {
@@ -50,9 +52,10 @@ function shiftedRpe(value: unknown, change: number): unknown {
 export function adaptWorkItem(item: Json, factor: number, rpeChange: number): Json {
   const mode = text(item.load_mode);
   const next: Json = { ...item };
+  const top = maxPercentFor(text(item.exercise_id));
   if (factor !== 1 && mode === "percent_1rm") {
-    next.percent_1rm = scaledPercent(item.percent_1rm, factor);
-    if (item.percent_1rm_max !== undefined) next.percent_1rm_max = scaledPercent(item.percent_1rm_max, factor);
+    next.percent_1rm = scaledPercent(item.percent_1rm, factor, top);
+    if (item.percent_1rm_max !== undefined) next.percent_1rm_max = scaledPercent(item.percent_1rm_max, factor, top);
   }
   if (factor !== 1 && mode === "fixed_weight") {
     next.weight_value = scaledWeight(item.weight_value, factor, item.weight_unit);
@@ -62,7 +65,7 @@ export function adaptWorkItem(item: Json, factor: number, rpeChange: number): Js
   if (Array.isArray(item.set_plan)) {
     next.set_plan = item.set_plan.filter(isRecord).map((line) => {
       if (typeof line.value !== "number") return line;
-      if (mode === "percent_1rm") return { ...line, value: scaledPercent(line.value, factor) };
+      if (mode === "percent_1rm") return { ...line, value: scaledPercent(line.value, factor, top) };
       if (mode === "fixed_weight") return { ...line, value: scaledWeight(line.value, factor, item.weight_unit) };
       if (mode === "rpe") return { ...line, value: shiftedRpe(line.value, rpeChange) };
       return line;

@@ -74630,7 +74630,7 @@
               "reps": 3,
               "intensity": {
                 "type": "percent_1rm",
-                "value": 75
+                "value": 100
               },
               "rest_seconds": 150
             }
@@ -74907,7 +74907,7 @@
                   "reps": 3,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 85
+                    "value": 105
                   },
                   "rest_seconds": 180
                 }
@@ -74938,7 +74938,7 @@
                       "reps": 3,
                       "intensity": {
                         "type": "percent_1rm",
-                        "value": 90
+                        "value": 105
                       },
                       "rest_seconds": 150
                     },
@@ -75037,7 +75037,7 @@
                       "reps": 3,
                       "intensity": {
                         "type": "percent_1rm",
-                        "value": 90
+                        "value": 110
                       },
                       "rest_seconds": 150
                     },
@@ -75099,7 +75099,7 @@
                   "reps": 3,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 90
+                    "value": 100
                   },
                   "rest_seconds": 150
                 },
@@ -75198,7 +75198,7 @@
                   "reps": 3,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 85
+                    "value": 105
                   },
                   "rest_seconds": 150
                 },
