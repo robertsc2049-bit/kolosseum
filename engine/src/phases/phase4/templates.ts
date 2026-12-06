@@ -4,7 +4,7 @@
 // canonical registries, and validated contracts only.
 
 import type { Phase4GroupType, Phase4ItemGroup, Phase4ItemPrescription, Phase4MicrocycleDay, Phase4Template } from "./types.js";
-import { cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek, type TrainingCycle } from "./periodisation.js";
+import { OVER_MAX_LIFTS, OVER_MAX_PERCENT, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek, type TrainingCycle } from "./periodisation.js";
 import { defaultPrescription } from "./planned_items.js";
 import { loadRegistryBundle } from "../../registries/loadRegistryBundle.js";
 
@@ -77,6 +77,12 @@ function validateGroup(raw: unknown, at: string): Phase4ItemGroup {
     if (!positiveInt(time_cap_seconds)) die(`${at}.group.time_cap_seconds required for ${group_type}`);
     group.time_cap_seconds = time_cap_seconds;
   }
+  // Rounds for time: the members in order, then again, that many times (a
+  // HYROX compromised run: 1 km, a station, 1 km, ...).
+  if (group_type === "for_time" && total_rounds !== undefined) {
+    if (!positiveInt(total_rounds)) die(`${at}.group.total_rounds must be a positive integer`);
+    group.total_rounds = total_rounds;
+  }
   if (group_type === "emom") {
     if (!positiveInt(round_seconds) || !positiveInt(total_rounds)) die(`${at}.group emom requires round_seconds and total_rounds`);
     group.round_seconds = round_seconds;
@@ -132,12 +138,12 @@ function validateItemPrescriptions(raw: unknown, i: number, eligibility: string[
     let out: Phase4ItemPrescription;
     if (type === "bodyweight") {
       out = { sets, reps, rest_seconds: rest, intensity: { type } };
-    } else if (type === "percent_1rm" && typeof value === "number" && value > 0 && value <= 100) {
+    } else if (type === "percent_1rm" && typeof value === "number" && value > 0 && value <= (OVER_MAX_LIFTS.has(eligibility[j]) ? OVER_MAX_PERCENT : 100)) {
       out = { sets, reps, rest_seconds: rest, intensity: { type, value } };
     } else if (type === "rpe" && typeof value === "number" && value >= 1 && value <= 10) {
       out = { sets, reps, rest_seconds: rest, intensity: { type, value } };
     } else {
-      die(`${at}[${j}].intensity must be bodyweight, percent_1rm (0-100] or rpe [1-10]`);
+      die(`${at}[${j}].intensity must be bodyweight, percent_1rm (0-100], up to ${OVER_MAX_PERCENT} for a pull or partial, or rpe [1-10]`);
     }
     if (group) out.group = group;
     const fixed = p["fixed"];
@@ -422,7 +428,11 @@ export function templateForCycle(
   // takes the upper-body day rather than repeating the lower-body/jump day.
   const extra = week !== null && perWeek < cycle.days_per_week && cycle.session_slot >= perWeek;
   const upperIndex = week ? week.findIndex((d) => /upper/u.test(d.focus)) : -1;
-  const day_index = week ? (extra && upperIndex >= 0 ? upperIndex : cycle.session_slot % week.length) : 0;
+  // The rotation runs on through the block rather than restarting each week,
+  // so 3 sessions over a 2-day week go A/B/A then B/A/B and both days get the
+  // same work over the block. When the week divides evenly it is unchanged.
+  const blockSlot = (Math.max(1, cycle.meso_week) - 1) * perWeek + cycle.session_slot;
+  const day_index = week ? (extra && upperIndex >= 0 ? upperIndex : blockSlot % week.length) : 0;
   const day = week ? week[day_index] : null;
   const dayIntent = day ? day.exercise_eligibility : template.intent;
   const declared = day ? day.item_prescriptions : template.prescriptions;
@@ -439,7 +449,7 @@ export function templateForCycle(
     program_id: template.program_id,
     intent,
     day_id: day ? day.day_id : "base",
-    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id)))),
+    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity, intent),
     training_cycle: {
       ...cycle,
       cycle_model: model,

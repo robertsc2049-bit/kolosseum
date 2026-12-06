@@ -245,7 +245,7 @@ export function isTimedGroupMember(exercise: JsonRecord | null | undefined): boo
   return Boolean(exercise?.group_id) && TIMED_GROUP_TYPES.has(String(exercise?.group_type ?? ""));
 }
 
-function shortDurationLabel(seconds: number): string {
+export function shortDurationLabel(seconds: number): string {
   if (seconds % 60 === 0) return `${seconds / 60} min`;
   if (seconds < 60) return `${seconds}s`;
   return `${Math.floor(seconds / 60)} min ${seconds % 60}s`;
@@ -264,7 +264,10 @@ export function groupTimingLabel(source: JsonRecord | null | undefined): string 
   const totalRounds = Number(source?.group_total_rounds ?? source?.total_rounds ?? 0);
 
   if (groupType === "amrap") return capSeconds > 0 ? `AMRAP ${shortDurationLabel(capSeconds)}` : "AMRAP";
-  if (groupType === "for_time") return capSeconds > 0 ? `For time, ${shortDurationLabel(capSeconds)} cap` : "For time";
+  if (groupType === "for_time") {
+    const forTime = totalRounds > 1 ? `${totalRounds} rounds for time` : "For time";
+    return capSeconds > 0 ? `${forTime}, ${shortDurationLabel(capSeconds)} cap` : forTime;
+  }
   if (groupType === "emom") {
     if (totalRounds > 0 && roundSeconds > 0) return `EMOM ${totalRounds} × ${roundSeconds}s`;
     return "EMOM";

@@ -4,7 +4,7 @@
 // (in-season, taper, transition) trains the first two; one session a week trains the
 // sport's full-body base session instead.
 //
-// Item format: "<exercise_id> <sets>x<reps|Nm|Ns> @<N%|rpeN|bw> r<rest seconds> [g=<id>:<type>:<cap seconds>]"
+// Item format: "<exercise_id> <sets>x<reps|Nm|Ns> @<N%|rpeN|bw> r<rest seconds> [g=<id>:<type>:<cap seconds>[:<rounds>]]"
 //   e.g. "back_squat 5x3 @80% r180", "yoke_walk 4x20m @rpe8 r180", "pull_up 1x5 @bw r0 g=metcon:amrap:720"
 
 // Collision sports: lower-body power, upper-body strength, full-body power.
@@ -33,13 +33,13 @@ export const MICROCYCLES = {
     ["deadlift", "deadlift_day", ["deadlift 4x3 @82% r240", "spoto_press 4x5 @70% r150", "front_squat 3x5 @65% r150", "pull_up 3x6 @rpe8 r120", "back_extension 3x12 @rpe7 r60"]]
   ],
   olympic_weightlifting: [
-    ["snatch", "snatch_day", ["snatch 6x2 @75% r150", "snatch_grip_deadlift 4x3 @90% r150", "front_squat 4x3 @75% r180", "back_extension 3x10 @rpe7 r60"]],
+    ["snatch", "snatch_day", ["snatch 6x2 @75% r150", "snatch_grip_deadlift 4x3 @100% r150", "front_squat 4x3 @75% r180", "back_extension 3x10 @rpe7 r60"]],
     ["clean_jerk", "clean_and_jerk_day", ["power_clean 5x2 @78% r150", "push_jerk 5x2 @75% r150", "back_squat 4x4 @75% r180", "pull_up 3x6 @rpe7 r90"]],
-    ["strength", "strength_day", ["back_squat 5x3 @80% r180", "snatch_grip_deadlift 3x3 @85% r150", "overhead_press 4x5 @70% r120", "pendlay_row 3x6 @rpe7 r90", "dead_bug 3x8 @rpe7 r60"]]
+    ["strength", "strength_day", ["back_squat 5x3 @80% r180", "snatch_grip_deadlift 3x3 @105% r150", "overhead_press 4x5 @70% r120", "pendlay_row 3x6 @rpe7 r90", "dead_bug 3x8 @rpe7 r60"]]
   ],
   strongman: [
     ["static", "static_strength", ["deadlift 5x3 @80% r210", "strongman_log_press 5x3 @78% r180", "zercher_squat 3x5 @70% r150", "barbell_row 3x8 @rpe8 r90"]],
-    ["events", "event_day", ["yoke_walk 5x20m @rpe8 r180", "farmers_carry 4x30m @rpe8 r150", "sandbag_carry 3x30m @rpe8 r150", "axle_bar_press 4x5 @rpe8 r150", "back_extension 3x12 @rpe7 r60"]],
+    ["events", "event_day", ["yoke_walk 5x20m @rpe8 r180", "farmers_carry 4x30m @rpe8 r150", "atlas_stone_load 4x3 @rpe8 r150", "axle_bar_press 4x5 @rpe8 r150", "back_extension 3x12 @rpe7 r60"]],
     ["volume", "volume_strength", ["front_squat 4x5 @72% r150", "romanian_deadlift 4x6 @rpe8 r120", "overhead_press 4x6 @70% r120", "chin_up 3x8 @rpe8 r90", "farmers_carry 3x30m @rpe7 r120"]]
   ],
   street_lifting: [
@@ -50,9 +50,10 @@ export const MICROCYCLES = {
   // Grip sport: crush (grippers), pinch and support (static holds), wrist and
   // lever work on separate days, so the forearms recover between them.
   grip_sport: [
-    ["crush", "crush_and_pull", ["gripper_close 5x5 @rpe8 r120", "axle_deadlift 5x3 @rpe8 r180", "pull_up 3x6 @rpe8 r120", "hammer_curl 3x10 @rpe7 r60", "dead_bug 3x8 @rpe7 r60"]],
-    ["pinch", "pinch_and_support", ["pinch_block_hold 5x3 @rpe8 r150", "inch_dumbbell_deadlift 4x3 @rpe8 r150", "blob_lift 3x3 @rpe8 r150", "barbell_row 3x8 @rpe7 r90", "face_pull 3x15 @rpe7 r60"]],
-    ["wrist", "wrist_and_lever", ["rolling_handle_lift 5x3 @rpe8 r150", "levering 4x5 @rpe8 r90", "wrist_roller_roll 3x3 @rpe7 r90", "overhead_press 3x6 @rpe7 r120", "side_plank 3x30s @rpe7 r60"]]
+    // Holds are timed; every day balances the flexor work with extensor work.
+    ["crush", "crush_and_pull", ["gripper_close 5x5 @rpe8 r120", "axle_deadlift 5x3 @rpe8 r180", "pull_up 3x6 @rpe8 r120", "hammer_curl 3x10 @rpe7 r60", "dead_bug 3x8 @rpe7 r60", "reverse_curl 3x12 @rpe7 r60"]],
+    ["pinch", "pinch_and_support", ["pinch_block_hold 5x10s @rpe8 r150", "inch_dumbbell_deadlift 4x3 @rpe8 r150", "blob_lift 3x3 @rpe8 r150", "barbell_row 3x8 @rpe7 r90", "face_pull 3x15 @rpe7 r60", "dumbbell_wrist_extension 3x15 @rpe7 r60"]],
+    ["wrist", "wrist_and_lever", ["rolling_handle_lift 5x3 @rpe8 r150", "levering 4x5 @rpe8 r90", "wrist_roller_roll 3x3 @rpe7 r90", "overhead_press 3x6 @rpe7 r120", "side_plank 3x30s @rpe7 r60", "barbell_reverse_wrist_curl 3x12 @rpe7 r60"]]
   ],
   general_strength: [
     ["lower", "lower_body", ["goblet_squat 4x8 @rpe7 r120", "romanian_deadlift 3x8 @rpe7 r120", "reverse_lunge 3x8 @rpe7 r90", "glute_bridge 3x12 @rpe7 r60", "dead_bug 3x8 @rpe6 r60"]],
@@ -64,12 +65,14 @@ export const MICROCYCLES = {
   hyrox: [
     ["strength", "strength_and_sleds", ["trap_bar_deadlift 4x5 @rpe8 r150", "sled_push 4x25m @rpe8 r120", "walking_lunge 3x12 @rpe8 r90", "single_arm_dumbbell_row 3x10 @rpe7 r90", "front_plank 3x45s @rpe7 r60"]],
     ["stations", "station_strength_endurance", ["wall_ball 4x20 @rpe8 r90", "sled_drag 4x25m @rpe8 r120", "sandbag_lunge 3x20 @rpe8 r90", "burpee_broad_jump 3x10 @rpe8 r90", "farmers_carry 3x50m @rpe8 r90"]],
-    ["compromised", "compromised_running", ["tempo_run 4x1000m @rpe7 r60", "wall_ball 4x15 @rpe8 r60", "rowing_ergometer 3x500m @rpe8 r90", "ski_erg 3x500m @rpe8 r90"]]
+    // Rounds for time: run 1 km, then the stations, then run again - running
+    // on tired legs, the way the race alternates them.
+    ["compromised", "compromised_running", ["tempo_run 1x1000m @rpe7 r0 g=compromised:for_time:3000:4", "wall_ball 1x15 @rpe8 r0 g=compromised:for_time:3000:4", "rowing_ergometer 1x300m @rpe8 r0 g=compromised:for_time:3000:4", "ski_erg 1x300m @rpe8 r0 g=compromised:for_time:3000:4"]]
   ],
   crossfit: [
     ["strength_metcon", "strength_and_metcon", ["power_clean 5x3 @75% r150", "pull_up 1x5 @bw r0 g=metcon:amrap:720", "burpee 1x10 @bw r0 g=metcon:amrap:720", "air_squat 1x15 @bw r0 g=metcon:amrap:720", "toes_to_bar 3x10 @rpe7 r60", "double_under 3x50 @rpe7 r60"]],
     ["lifting", "olympic_lifting_and_gymnastics", ["snatch 5x2 @72% r150", "front_squat 4x4 @75% r150", "handstand_push_up 4x5 @rpe8 r120", "chest_supported_row 3x10 @rpe7 r90", "front_plank 3x45s @rpe7 r60"]],
-    ["engine", "engine_and_strength", ["back_squat 5x5 @75% r180", "rowing_ergometer 1x500m @bw r0 g=chipper:for_time:900", "thruster 1x15 @bw r0 g=chipper:for_time:900", "pull_up 1x15 @bw r0 g=chipper:for_time:900", "kettlebell_swing 3x15 @rpe7 r60"]]
+    ["engine", "engine_and_strength", ["back_squat 5x5 @75% r180", "rowing_ergometer 1x500m @bw r0 g=chipper:for_time:900", "thruster 1x15 @rpe7 r0 g=chipper:for_time:900", "pull_up 1x15 @bw r0 g=chipper:for_time:900", "kettlebell_swing 3x15 @rpe7 r60"]]
   ],
 
   // --- Collision sports ---
