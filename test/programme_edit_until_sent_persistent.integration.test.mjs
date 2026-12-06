@@ -99,7 +99,7 @@ test("a finished programme can be edited until it is sent; after that the coach 
   // Sent to an athlete: now this version can't change under them.
   const athlete = client(baseUrl);
   const account = await register(athlete, "athlete", "ath", { activity_id: "powerlifting" });
-  const fields = { activity_id: "powerlifting", experience_level: "amateur", execution_scope: "coach_managed", product_acknowledged: true, jurisdiction_code: "england_wales", jurisdiction_acknowledged: true, training_days_per_week: 3, no_fixed_date: true, accessibility_preferences: { larger_text: false, high_contrast: false, reduced_motion: false, screen_reader_optimised: false }, instruction_density: "standard" };
+  const fields = { activity_id: "powerlifting", competition_event: "not_competing", experience_level: "amateur", execution_scope: "coach_managed", product_acknowledged: true, jurisdiction_code: "england_wales", jurisdiction_acknowledged: true, training_days_per_week: 3, no_fixed_date: true, accessibility_preferences: { larger_text: false, high_contrast: false, reduced_motion: false, screen_reader_optimised: false }, instruction_density: "standard" };
   for (const stage of STAGES.slice(1)) await athlete.req("PATCH", "/account/onboarding/draft", { current_stage: stage, fields });
   ok(await athlete.req("POST", "/account/onboarding/confirm", { review_confirmed: true }), 200, "onboarded");
   ok(await coach.req("POST", "/coach-workspace/relationship-invitations", { athlete_email: account.email }), 201, "invited");
