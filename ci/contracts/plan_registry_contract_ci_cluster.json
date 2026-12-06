@@ -13,6 +13,8 @@
     "node test/sport_role_programme_engine.test.mjs",
     "node test/registry_exercise_entries.test.mjs",
     "node test/sport_load_session.test.mjs",
-    "node test/phase6_requires_planned_items.test.mjs"
+    "node test/phase6_requires_planned_items.test.mjs",
+    "node test/hyrox_compromised_running_engine.test.mjs",
+    "node test/coach_builder_timed_groups.test.mjs"
   ]
 }

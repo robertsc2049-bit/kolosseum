@@ -1,6 +1,6 @@
 import { elements } from "../core/elements.js";
 import { state } from "../core/state.js";
-import { withSetPlanPayload } from "./draft.js";
+import { groupTiming, withSetPlanPayload } from "./draft.js";
 import { programmeActivationIssues } from "./programmes.js";
 
 function templateDraftValidationRecord() {
@@ -87,7 +87,8 @@ function templateDraftValidationRecord() {
                       coaching_notes: String(workItem?.coaching_notes ?? ""),
                       segment: String(workItem?.segment ?? "working"),
                       group_id: String(workItem?.group_id ?? ""),
-                      group_type: String(workItem?.group_type ?? "straight")
+                      group_type: String(workItem?.group_type ?? "straight"),
+                      ...groupTiming(workItem)
                     }))
                   }]
                 })

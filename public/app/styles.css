@@ -724,7 +724,9 @@ button:focus-visible,
 .badge.partial { border-color: color-mix(in srgb, var(--k-danger) 40%, transparent); background: color-mix(in srgb, var(--k-danger) 10%, transparent); color: var(--k-danger-text); }
 
 .template-work-item-grouped { border-left: 3px solid var(--bronze-light); }
-.template-grouping-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.template-grouping-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.template-grouping-row > label { flex: 0 1 9rem; min-width: 7rem; }
+.template-grouping-row > p { flex-basis: 100%; margin: 0; }
 .template-work-item-notes-field, .template-session-notes-field { margin-top: 0.5rem; }
 .template-work-item-notes-field textarea, .template-session-notes-field textarea { min-height: 3rem; resize: vertical; }
 .programme-preview-notes { margin: 0.25rem 0; font-style: italic; }

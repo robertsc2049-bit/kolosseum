@@ -405,6 +405,40 @@ test("a for_time-grouped work item also shows the shared time-cap input", async 
   assert.equal(timeCapInput.value, "480");
 });
 
+test("a coach writing a HYROX compromised run sets the rounds on a for-time group, next to its cap", async () => {
+  const { container } = render(<CoachProgrammeBuilderTree />);
+  await broadcast(draftWithWorkItem({ group_id: "group_1", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 }));
+
+  const rounds = container.querySelector('input[data-field="group_total_rounds"]') as HTMLInputElement;
+  assert.ok(rounds);
+  assert.equal(rounds.value, "4");
+  assert.equal(rounds.closest("label")?.textContent?.startsWith("Rounds"), true);
+  assert.ok(screen.getByText(/does every exercise in order, then starts again/u));
+});
+
+test("a for-time group with no rounds set shows one round", async () => {
+  const { container } = render(<CoachProgrammeBuilderTree />);
+  await broadcast(draftWithWorkItem({ group_id: "group_1", group_type: "for_time", group_time_cap_seconds: 480 }));
+  assert.equal((container.querySelector('input[data-field="group_total_rounds"]') as HTMLInputElement).value, "1");
+});
+
+test("a group's type, cap and rounds are set once, on its first exercise; the others say where", async () => {
+  const run = storedWorkItemToDraft({ exercise_id: "tempo_run", group_id: "g1", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 }, 0);
+  const wallBall = storedWorkItemToDraft({ exercise_id: "wall_ball", group_id: "g1", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 }, 1);
+  const session = { ...newTemplateSession(1), work_items: [run, wallBall] };
+  const week = { ...newTemplateWeek(1), sessions: [session] };
+  const { container } = render(<CoachProgrammeBuilderTree />);
+  await broadcast(draft({ blocks: [{ ...newTemplateBlock(1), weeks: [week] }] }));
+
+  for (const field of ["group_type", "group_time_cap_seconds", "group_total_rounds"]) {
+    const controls = container.querySelectorAll(`[data-field="${field}"]`);
+    assert.equal(controls.length, 1, `${field} shown once`);
+    assert.equal((controls[0] as HTMLElement).dataset.workItemIndex, "0");
+  }
+  assert.ok(screen.getByText("For time with exercise 1 - set the grouping there."));
+  assert.equal(screen.getAllByText("Ungroup").length, 2, "either exercise can still leave the group");
+});
+
 test("an emom-grouped work item shows round-length and total-rounds inputs instead of a time cap", async () => {
   const { container } = render(<CoachProgrammeBuilderTree />);
   await broadcast(draftWithWorkItem({ group_id: "group_1", group_type: "emom", group_round_seconds: 60, group_total_rounds: 10 }));

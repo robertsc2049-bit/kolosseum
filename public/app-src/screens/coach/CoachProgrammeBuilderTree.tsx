@@ -771,10 +771,14 @@ function BuilderWorkItem({
   sessionIndex,
   workItemIndex,
   workItemCount,
+  groupLeadIndex,
   templateExercises,
   equipmentCatalog
-}: WorkItemControlProps & { workItemCount: number; templateExercises: JsonRecord[]; equipmentCatalog: JsonRecord[] }) {
+}: WorkItemControlProps & { workItemCount: number; groupLeadIndex: number; templateExercises: JsonRecord[]; equipmentCatalog: JsonRecord[] }) {
   const grouped = Boolean(workItem.group_id);
+  // A group's type, cap and rounds belong to the whole group, so they are set
+  // once - on its first exercise - and builderEdits.js copies them to the rest.
+  const groupLead = grouped && groupLeadIndex === workItemIndex;
   // DEV NOTE: local-only state so the timed-group inputs (time cap for
   // amrap/for_time, round length/count for emom) show or hide immediately
   // when the coach changes the Grouping select - independent of the actual
@@ -855,7 +859,12 @@ function BuilderWorkItem({
         <RestInput workItem={workItem} blockIndex={blockIndex} weekIndex={weekIndex} sessionIndex={sessionIndex} workItemIndex={workItemIndex} />
       </div>
       <div className="template-grouping-row">
-        {grouped ? (
+        {grouped && !groupLead ? (
+          <>
+            <p className="muted small template-group-follower">{`${GROUP_LABELS[workItem.group_type] ?? "Grouped"} with exercise ${groupLeadIndex + 1} - set the grouping there.`}</p>
+            <button className="button secondary small-button ungroup-work-item" type="button" data-block-index={blockIndex} data-week-index={weekIndex} data-session-index={sessionIndex} data-work-item-index={workItemIndex}>Ungroup</button>
+          </>
+        ) : grouped ? (
           <>
             <label className="template-group-type-field">
               <span>Grouping</span>
@@ -877,6 +886,15 @@ function BuilderWorkItem({
                 <span>Time cap (seconds)</span>
                 <input type="number" min={1} max={7200} step={1} defaultValue={workItem.group_time_cap_seconds || 720} {...workItemAttrs(blockIndex, weekIndex, sessionIndex, workItemIndex, "group_time_cap_seconds")} />
               </label>
+            ) : null}
+            {groupTypeHint === "for_time" ? (
+              <label className="template-group-total-rounds-field">
+                <span>Rounds</span>
+                <input type="number" min={1} max={100} step={1} defaultValue={workItem.group_total_rounds || 1} {...workItemAttrs(blockIndex, weekIndex, sessionIndex, workItemIndex, "group_total_rounds")} />
+              </label>
+            ) : null}
+            {groupTypeHint === "for_time" ? (
+              <p className="muted small">More than one round: the athlete does every exercise in order, then starts again.</p>
             ) : null}
             {groupTypeHint === "emom" ? (
               <>
@@ -1011,6 +1029,7 @@ function BuilderSession({
               sessionIndex={sessionIndex}
               workItemIndex={workItemIndex}
               workItemCount={session.work_items.length}
+              groupLeadIndex={session.work_items.findIndex((item) => Boolean(item.group_id) && item.group_id === session.work_items[workItemIndex].group_id)}
               templateExercises={templateExercises}
               equipmentCatalog={equipmentCatalog}
             />
