@@ -12,7 +12,7 @@ import { PlateWarmupCalculator } from "../../components/PlateWarmupCalculator";
 import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupTimingLabel, programmeReentryNote, rpeReserveLabel, titleCase } from "../../utils/format";
 import { trainingCycleSummary } from "../../utils/trainingPlan";
 import { programmePositionLine } from "./AthleteProgrammeCard";
-import { SetLogger } from "./SetLogger";
+import { SetLogger, setsToLog } from "./SetLogger";
 import { currentExerciseId, currentStepExercise, useAthleteSessionExecution } from "./useAthleteSessionExecution";
 import { SessionEffortCard } from "./SessionEffortCard";
 
@@ -267,6 +267,8 @@ export function AthleteSessionExecutionPanel() {
   const [painArea, setPainArea] = useState("");
   const [addMuscleFilter, setAddMuscleFilter] = useState("");
   const [addSearch, setAddSearch] = useState("");
+  // The exercise the athlete is being asked about marking done short of its sets.
+  const [shortConfirm, setShortConfirm] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const captionInputRef = useRef<HTMLTextAreaElement | null>(null);
   // A panel just opened (pain, skip, swap...) comes into view and takes focus.
@@ -340,7 +342,10 @@ export function AthleteSessionExecutionPanel() {
   const classification = sessionClassification(sessionState);
   const activity = titleCase("training");
   const currentId = currentExerciseId(sessionState);
+  const currentSetLogs = withPendingSetLogs(String(session.sessionId ?? ""), currentId, Array.isArray((sessionState.set_logs as JsonRecord | undefined)?.[currentId]) ? ((sessionState.set_logs as JsonRecord)[currentId] as JsonRecord[]) : []);
   const exercise = currentStepExercise(sessionState);
+  const setsPlanned = setsToLog(exercise);
+  const setsLogged = new Set(currentSetLogs.map((log) => Number(log.set_index)).filter((index) => Number.isInteger(index) && index >= 1 && index <= setsPlanned)).size;
   const step = sessionState.current_step as JsonRecord | undefined;
   const started = sessionState.started === true;
   const progress = total === 0 ? 0 : Math.round((counts.completed.length / total) * 100);
@@ -503,7 +508,7 @@ export function AthleteSessionExecutionPanel() {
                 {started && exercise && currentId ? (
                   <SetLogger
                     exercise={exercise}
-                    setLogs={withPendingSetLogs(String(session.sessionId ?? ""), currentId, Array.isArray((sessionState.set_logs as JsonRecord | undefined)?.[currentId]) ? ((sessionState.set_logs as JsonRecord)[currentId] as JsonRecord[]) : [])}
+                    setLogs={currentSetLogs}
                     busy={session.busy}
                     logSet={session.logSet}
                   />
@@ -729,7 +734,18 @@ export function AthleteSessionExecutionPanel() {
           ) : null}
           {step && step.type !== "RETURN_DECISION" && step.type !== "GROUP_WORKOUT" && started ? (
             <div className="session-next">
-              <button id="completeExerciseButton" className="button primary wide" type="button" disabled={session.busy} onClick={() => session.completeStep()}>Mark exercise complete{nextName ? <small>{`Next: ${nextName}`}</small> : null}</button>
+              {shortConfirm === currentId && setsPlanned > 0 && setsLogged < setsPlanned ? (
+                <div className="short-sets-panel" role="alertdialog" aria-labelledby="shortSetsTitle" data-testid="short-sets-confirm">
+                  <h3 id="shortSetsTitle">{`Mark done with ${setsLogged} of ${setsPlanned} sets logged?`}</h3>
+                  <p>Sets you don't log aren't saved, and your coach will see them as not done.</p>
+                  <div className="button-row">
+                    <button id="confirmShortCompleteButton" className="button primary" type="button" disabled={session.busy} onClick={() => { setShortConfirm(""); void session.completeStep(); }}>Mark done anyway</button>
+                    <button id="keepLoggingButton" className="button secondary" type="button" onClick={() => setShortConfirm("")}>Keep logging</button>
+                  </div>
+                </div>
+              ) : (
+                <button id="completeExerciseButton" className="button primary wide" type="button" disabled={session.busy} onClick={() => { if (setsPlanned > 0 && setsLogged < setsPlanned) setShortConfirm(currentId); else void session.completeStep(); }}>Mark exercise complete{nextName ? <small>{`Next: ${nextName}`}</small> : null}</button>
+              )}
             </div>
           ) : null}
         </article>
