@@ -46,6 +46,10 @@ const PRO_SWAPS_BY_ACTIVITY = {
   crossfit: { power_clean: "clean", air_squat: "pistol_squat" },
   // General strength pros train the barbell and bodyweight versions.
   general_strength: { goblet_squat: "back_squat", dumbbell_bench_press: "bench_press", lat_pulldown: "pull_up", split_squat: "bulgarian_split_squat" },
+  // A rugby player with no position may be a forward: box jumps beside the
+  // heavy pull, not depth jumps (the forwards' variants do the same).
+  rugby_union: { countermovement_jump: "box_jump" },
+  rugby_league: { countermovement_jump: "box_jump" },
   rugby_sevens: { sprint_to_stick: "hurdle_hop", split_squat: "bulgarian_split_squat" },
   rowing: { split_squat: "bulgarian_split_squat" },
   kayaking: { dumbbell_bench_press: "bench_press" },

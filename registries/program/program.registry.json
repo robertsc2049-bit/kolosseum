@@ -4077,7 +4077,7 @@
         },
         "pro": {
           "exercise_eligibility": [
-            "depth_jump",
+            "box_jump",
             "trap_bar_deadlift",
             "landmine_press",
             "chin_up",
@@ -4156,7 +4156,7 @@
               "focus": "lower_body_power",
               "exercise_eligibility": [
                 "trap_bar_deadlift",
-                "depth_jump",
+                "box_jump",
                 "bulgarian_split_squat",
                 "nordic_curl",
                 "neck_flexion_isometric",
@@ -6271,7 +6271,7 @@
       "template_id": "PROGRAM_GENERAL_STRENGTH_V1",
       "exercise_eligibility": [
         "trap_bar_deadlift",
-        "goblet_squat",
+        "back_squat",
         "dumbbell_bench_press",
         "single_arm_dumbbell_row",
         "farmers_carry",
@@ -6289,12 +6289,12 @@
         },
         {
           "sets": 3,
-          "reps": 8,
+          "reps": 6,
           "intensity": {
             "type": "rpe",
             "value": 7
           },
-          "rest_seconds": 90
+          "rest_seconds": 150
         },
         {
           "sets": 3,
@@ -6851,7 +6851,7 @@
           "day_id": "lower",
           "focus": "lower_body",
           "exercise_eligibility": [
-            "goblet_squat",
+            "back_squat",
             "romanian_deadlift",
             "reverse_lunge",
             "glute_bridge",
@@ -6860,12 +6860,12 @@
           "item_prescriptions": [
             {
               "sets": 4,
-              "reps": 8,
+              "reps": 6,
               "intensity": {
                 "type": "rpe",
                 "value": 7
               },
-              "rest_seconds": 120
+              "rest_seconds": 180
             },
             {
               "sets": 3,
@@ -41791,7 +41791,7 @@
               "focus": "lower_body_power",
               "exercise_eligibility": [
                 "trap_bar_deadlift",
-                "depth_jump",
+                "box_jump",
                 "bulgarian_split_squat",
                 "nordic_curl",
                 "self_resisted_neck_isometric",
