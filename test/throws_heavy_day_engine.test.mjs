@@ -20,7 +20,7 @@ function throwsDay(level, phase, slot, days = 3) {
       activity_id: "athletics",
       sport_role_id: "athletics__throws",
       experience_level: level,
-      training_cycle: { macro_phase: phase, meso_week: 2, days_per_week: days, session_slot: slot }
+      training_cycle: { macro_phase: phase, meso_week: 1, days_per_week: days, session_slot: slot }
     },
     { constraints: { constraints_version: "1.0.0" } }
   );
