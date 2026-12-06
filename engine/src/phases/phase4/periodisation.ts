@@ -235,7 +235,7 @@ function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, act
 
 // Level ceilings survive every phase and week: beginners stay at or below
 // RPE 7 and never get % 1RM work (no tested max); nobody exceeds RPE 9.
-function applyLevelCeiling(p: Phase4ItemPrescription, level: string | undefined): Phase4ItemPrescription {
+export function applyLevelCeiling(p: Phase4ItemPrescription, level: string | undefined): Phase4ItemPrescription {
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
   if (q.intensity.type === "rpe") q.intensity = { type: "rpe", value: Math.min(level === "beginner" ? 7 : 9, q.intensity.value) };
   if (level === "beginner" && q.intensity.type === "percent_1rm") q.intensity = { type: "rpe", value: 6 };

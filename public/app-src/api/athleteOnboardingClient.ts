@@ -179,7 +179,7 @@ export function setAthleteProgramme(listingId: string | null, csrfToken: string)
 export function loadTrainingWeek(): Promise<JsonRecord> {
   return request("GET", "/account/onboarding/training-week");
 }
-export function saveTrainingWeek(input: { days: { items: { exercise_id: string; sets: number; reps: number }[] }[]; lighter_every_fourth: boolean }, csrfToken: string): Promise<JsonRecord> {
+export function saveTrainingWeek(input: { days: { items: { exercise_id: string; sets: number; reps: number; dose?: Record<string, unknown> }[] }[]; lighter_every_fourth: boolean }, csrfToken: string): Promise<JsonRecord> {
   return request("PUT", "/account/onboarding/training-week", input, csrfToken);
 }
 
