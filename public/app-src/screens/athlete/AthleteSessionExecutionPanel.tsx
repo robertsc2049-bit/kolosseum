@@ -9,7 +9,7 @@ import { MuscleGroupSelect } from "../../components/MuscleGroupSelect";
 import { ExerciseSearchInput } from "../../components/ExerciseSearchInput";
 import { inMuscleGroup, matchesExerciseSearch, musclesText } from "../../utils/muscleGroups";
 import { PlateWarmupCalculator } from "../../components/PlateWarmupCalculator";
-import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupTimingLabel, programmeReentryNote, rpeReserveLabel, titleCase } from "../../utils/format";
+import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupTimingLabel, programmeReentryNote, rpeReserveLabel, shortDurationLabel, titleCase } from "../../utils/format";
 import { trainingCycleSummary } from "../../utils/trainingPlan";
 import { programmePositionLine } from "./AthleteProgrammeCard";
 import { SetLogger, setsToLog } from "./SetLogger";
@@ -156,6 +156,15 @@ function GroupWorkoutActions({ step, session }: { step: JsonRecord; session: Ret
   }
 
   if (groupType === "for_time") {
+    // The finishing time as a clock reads it - minutes and seconds - not a
+    // count of seconds the athlete has to work out between breaths.
+    const elapsed = session.groupForTimeElapsedSeconds;
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    const whole = (value: string, max: number) => Math.min(max, Math.max(0, Math.floor(Number(value) || 0)));
+    const capSeconds = Number(step.time_cap_seconds ?? 0);
+    const overCap = !session.groupForTimeHitTimeCap && capSeconds > 0 && elapsed >= capSeconds;
+    const noTime = !session.groupForTimeHitTimeCap && elapsed <= 0;
     return (
       <div className="group-workout-result-form">
         <label className="check-line">
@@ -163,10 +172,15 @@ function GroupWorkoutActions({ step, session }: { step: JsonRecord; session: Ret
           <span>Hit the time cap before finishing</span>
         </label>
         {!session.groupForTimeHitTimeCap ? (
-          <label><span>Elapsed time (seconds)</span><input type="number" min={1} step={1} value={session.groupForTimeElapsedSeconds} onChange={(event) => session.setGroupForTimeElapsedSeconds(Math.max(0, Number(event.target.value) || 0))} /></label>
+          <fieldset className="for-time-clock" data-testid="for-time-clock">
+            <legend>Your time</legend>
+            <label><span>Minutes</span><input type="number" inputMode="numeric" min={0} step={1} value={minutes || ""} placeholder="0" onChange={(event) => session.setGroupForTimeElapsedSeconds(whole(event.target.value, 600) * 60 + seconds)} /></label>
+            <label><span>Seconds</span><input type="number" inputMode="numeric" min={0} max={59} step={1} value={seconds || ""} placeholder="00" onChange={(event) => session.setGroupForTimeElapsedSeconds(minutes * 60 + whole(event.target.value, 59))} /></label>
+          </fieldset>
         ) : null}
+        {overCap ? <p className="muted" role="status">That is at or over the {shortDurationLabel(capSeconds)} cap - tick "Hit the time cap" instead.</p> : null}
         <ScaledToggle session={session} />
-        <button id="confirmForTimeResultButton" className="button primary wide" type="button" disabled={session.busy} onClick={() => session.confirmForTimeResult()}>Record for-time result</button>
+        <button id="confirmForTimeResultButton" className="button primary wide" type="button" disabled={session.busy || overCap || noTime} onClick={() => session.confirmForTimeResult()}>Record for-time result</button>
       </div>
     );
   }
