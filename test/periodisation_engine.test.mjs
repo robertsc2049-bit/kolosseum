@@ -236,7 +236,7 @@ test("general preparation never adds sets or reps to jumps, sprints, throws, Oly
   // Strength lifts still build volume in general preparation.
   const acc = run("rugby_union", "amateur", cycle("off_season")).planned_items.find((x) => x.exercise_id === "trap_bar_deadlift");
   const pre = run("rugby_union", "amateur", cycle("pre_season")).planned_items.find((x) => x.exercise_id === "trap_bar_deadlift");
-  assert.ok(acc.sets > pre.sets && acc.reps > pre.reps, "trap-bar deadlift still gains sets and reps off-season");
+  assert.ok(acc.sets * acc.reps > pre.sets * pre.reps && acc.intensity.value < pre.intensity.value, "trap-bar deadlift still gains volume, at a lighter load, off-season");
 });
 
 // --- Programme content: every sport trains a real week ---

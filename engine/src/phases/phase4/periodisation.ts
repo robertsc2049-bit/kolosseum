@@ -129,9 +129,19 @@ function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWo
     case "off_season":
     case "accumulation":
     case "base":
+      // A % load whose reps go up by 2 comes down 10%, not 5% (two more reps
+      // is about 5-7.5% on a rep max; the rest keeps it a volume block), and
+      // keeps its sets to a total of 25 reps or fewer -
+      // 5x3 at 85% becomes 5x5 at 75%, not 6x5 at 80% (30 reps at 80%+).
       if (!powerWork && !beginner) {
-        q.sets = Math.min(primary ? 6 : 4, q.sets + 1);
-        if (!repsLocked(q) && q.reps >= 2 && q.reps <= 6) q.reps += 2;
+        const repsUp = !repsLocked(q) && q.reps >= 2 && q.reps <= 6;
+        const reps = repsUp ? q.reps + 2 : q.reps;
+        const sets = Math.min(primary ? 6 : 4, q.sets + 1);
+        const percent = q.intensity.type === "percent_1rm";
+        q.sets = percent && repsUp ? Math.min(sets, Math.max(2, Math.floor(25 / reps))) : sets;
+        q.reps = reps;
+        q.intensity = shiftIntensity(q.intensity, percent && repsUp ? -10 : -5, 0);
+        return q;
       }
       q.intensity = shiftIntensity(q.intensity, -5, 0);
       return q;
