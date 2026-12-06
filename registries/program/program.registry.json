@@ -4729,7 +4729,7 @@
                   "exercise_eligibility": [
                     "countermovement_jump",
                     "trap_bar_deadlift",
-                    "front_squat",
+                    "bulgarian_split_squat",
                     "sled_push",
                     "neck_flexion_isometric",
                     "neck_extension_isometric"
@@ -4754,12 +4754,12 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 8,
+                      "reps": 6,
                       "intensity": {
                         "type": "rpe",
-                        "value": 6
+                        "value": 7
                       },
-                      "rest_seconds": 150
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 3,
@@ -5008,7 +5008,7 @@
                   "exercise_eligibility": [
                     "trap_bar_deadlift",
                     "depth_jump",
-                    "front_squat",
+                    "bulgarian_split_squat",
                     "sled_push",
                     "neck_flexion_isometric",
                     "neck_extension_isometric"
@@ -5043,12 +5043,12 @@
                     },
                     {
                       "sets": 4,
-                      "reps": 3,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 83
+                        "type": "rpe",
+                        "value": 8
                       },
-                      "rest_seconds": 150
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 5,
@@ -5230,7 +5230,7 @@
               "exercise_eligibility": [
                 "countermovement_jump",
                 "trap_bar_deadlift",
-                "front_squat",
+                "bulgarian_split_squat",
                 "sled_push",
                 "neck_flexion_isometric",
                 "neck_extension_isometric"
@@ -5255,12 +5255,12 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 4,
+                  "reps": 6,
                   "intensity": {
-                    "type": "percent_1rm",
-                    "value": 78
+                    "type": "rpe",
+                    "value": 8
                   },
-                  "rest_seconds": 150
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 4,
@@ -24072,7 +24072,7 @@
                   "exercise_eligibility": [
                     "medicine_ball_chest_pass",
                     "goblet_squat",
-                    "trap_bar_deadlift",
+                    "barbell_hip_thrust",
                     "bulgarian_split_squat",
                     "self_resisted_neck_isometric",
                     "sled_push"
@@ -24097,12 +24097,12 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 8,
+                      "reps": 6,
                       "intensity": {
                         "type": "rpe",
-                        "value": 6
+                        "value": 7
                       },
-                      "rest_seconds": 180
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -24350,7 +24350,7 @@
                   "exercise_eligibility": [
                     "medicine_ball_chest_pass",
                     "back_squat",
-                    "trap_bar_deadlift",
+                    "barbell_hip_thrust",
                     "bulgarian_split_squat",
                     "self_resisted_neck_isometric",
                     "sled_push"
@@ -24375,12 +24375,12 @@
                     },
                     {
                       "sets": 4,
-                      "reps": 3,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 83
+                        "type": "rpe",
+                        "value": 8
                       },
-                      "rest_seconds": 180
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 4,
@@ -24572,7 +24572,7 @@
               "exercise_eligibility": [
                 "medicine_ball_chest_pass",
                 "back_squat",
-                "trap_bar_deadlift",
+                "barbell_hip_thrust",
                 "bulgarian_split_squat",
                 "self_resisted_neck_isometric",
                 "sled_push"
@@ -24597,12 +24597,12 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 4,
+                  "reps": 6,
                   "intensity": {
-                    "type": "percent_1rm",
-                    "value": 78
+                    "type": "rpe",
+                    "value": 8
                   },
-                  "rest_seconds": 180
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 3,
@@ -42436,7 +42436,7 @@
                   "exercise_eligibility": [
                     "countermovement_jump",
                     "trap_bar_deadlift",
-                    "front_squat",
+                    "bulgarian_split_squat",
                     "band_leg_curl",
                     "self_resisted_neck_isometric",
                     "sled_push"
@@ -42461,12 +42461,12 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 8,
+                      "reps": 6,
                       "intensity": {
                         "type": "rpe",
-                        "value": 6
+                        "value": 7
                       },
-                      "rest_seconds": 150
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -42714,7 +42714,7 @@
                   "exercise_eligibility": [
                     "trap_bar_deadlift",
                     "depth_jump",
-                    "front_squat",
+                    "bulgarian_split_squat",
                     "nordic_curl",
                     "self_resisted_neck_isometric",
                     "sled_push"
@@ -42749,12 +42749,12 @@
                     },
                     {
                       "sets": 4,
-                      "reps": 3,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 83
+                        "type": "rpe",
+                        "value": 8
                       },
-                      "rest_seconds": 150
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 4,
@@ -42935,7 +42935,7 @@
               "exercise_eligibility": [
                 "countermovement_jump",
                 "trap_bar_deadlift",
-                "front_squat",
+                "bulgarian_split_squat",
                 "nordic_curl",
                 "self_resisted_neck_isometric",
                 "sled_push"
@@ -42960,12 +42960,12 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 4,
+                  "reps": 6,
                   "intensity": {
-                    "type": "percent_1rm",
-                    "value": 78
+                    "type": "rpe",
+                    "value": 8
                   },
-                  "rest_seconds": 150
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 3,
