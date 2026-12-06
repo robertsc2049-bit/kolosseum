@@ -99,3 +99,19 @@ test("a lift whose weights build from what's logged asks for a weight, not bodyw
   await act(async () => { fireEvent.click(screen.getByText("Log set 1")); });
   assert.deepEqual(calls[0].slice(0, 4), ["back_squat", 1, 5, { value: 60, unit: "kg" }]);
 });
+
+test("a paused bench set by % with no max yet asks for the weight in kg, not 'BW' (coach review 2026-12-03)", async () => {
+  const calls: unknown[][] = [];
+  const pausedBench = { exercise_id: "paused_bench_press", sets: 3, reps: 3, intensity: { type: "percent_1rm", value: 75 }, load_guidance: { type: "rpe", value: 7, reason: "no_max_recorded" }, resolved_load: null };
+  render(<SetLogger exercise={pausedBench} setLogs={[]} busy={false} logSet={async (...args: unknown[]) => { calls.push(args); return true; }} />);
+  assert.equal((screen.getByLabelText("Set 1 load (kg)") as HTMLInputElement).placeholder, "kg");
+  assert.ok(screen.getByText("Enter the weight you lift - it carries over to your next sets."));
+  await act(async () => { fireEvent.click(screen.getByText("Log set 1")); });
+  assert.ok(screen.getByText("Enter the weight you lifted."));
+  assert.equal(calls.length, 0);
+});
+
+test("a pull-up by effort still takes a blank weight as bodyweight", () => {
+  render(<SetLogger exercise={{ exercise_id: "pull_up", sets: 3, reps: 8, intensity: { type: "rpe", value: 8 }, resolved_load: null }} setLogs={[]} busy={false} logSet={async () => true} />);
+  assert.equal((screen.getByLabelText("Set 1 load (kg)") as HTMLInputElement).placeholder, "BW");
+});

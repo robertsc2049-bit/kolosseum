@@ -31,6 +31,7 @@ import { peakTimedIndex } from "./peak_timing.js";
 import { getAthleteExperienceLevel } from "./athlete_onboarding_service.js";
 import { loadProgrammeOverrides } from "./athlete_programme_override_service.js";
 import { exerciseMuscleFields } from "./exercise_muscles.js";
+import { maxPercentFor } from "../../shared/strength-reference/parentLifts.mjs";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -517,11 +518,13 @@ function loadingReferenceFromInput(
     });
   }
 
+  // 100% at most, or 120% for a pull or partial (parentLifts.mjs).
+  const percentCap = maxPercentFor(cleanString(workItem.exercise_id));
   const percent =
     numberInRange(
       workItem.percent_1rm,
       1,
-      100,
+      percentCap,
       "percent_1rm_invalid"
     );
 
@@ -530,7 +533,7 @@ function loadingReferenceFromInput(
       ? numberInRange(
           workItem.percent_1rm_max,
           1,
-          100,
+          percentCap,
           "percent_1rm_max_invalid"
         )
       : percent;
@@ -586,11 +589,11 @@ export type SetPlanLine = Readonly<{ sets: number; reps: number; value?: number;
 export const MAX_SET_PLAN_LINES = 12;
 const SET_PLAN_LOAD_MODES = new Set(["percent_1rm", "fixed_weight", "rpe", "bodyweight"]);
 
-function setPlanValue(raw: unknown, loadMode: string): number | undefined {
+function setPlanValue(raw: unknown, loadMode: string, exerciseId: string): number | undefined {
   if (loadMode === "bodyweight") return undefined;
   if (loadMode === "rpe") return integerInRange(raw, 1, 10, "set_plan_value_invalid");
   if (loadMode === "fixed_weight") return numberInSymmetricRange(raw, 0.25, 1000, "set_plan_value_invalid");
-  return numberInRange(raw, 1, 100, "set_plan_value_invalid");
+  return numberInRange(raw, 1, maxPercentFor(exerciseId), "set_plan_value_invalid");
 }
 
 function setPlanFromInput(workItem: JsonRecord): readonly SetPlanLine[] | null {
@@ -607,7 +610,7 @@ function setPlanFromInput(workItem: JsonRecord): readonly SetPlanLine[] | null {
   const lines = workItem.set_plan.map((raw) => {
     if (!isRecord(raw)) throw new Beta18ProgrammeTemplateError("set_plan_invalid");
     exactKeys(raw, ["sets", "reps", "value", "amrap"], "set_plan_line");
-    const value = setPlanValue(raw.value, loadMode);
+    const value = setPlanValue(raw.value, loadMode, cleanString(workItem.exercise_id));
     return deepFreeze({
       sets: integerInRange(raw.sets, 1, MAX_PLANNED_SETS, "set_plan_sets_invalid"),
       reps: integerInRange(raw.reps, 1, 100, "set_plan_reps_invalid"),
@@ -1145,11 +1148,12 @@ function loadingReferenceFromStored(
     );
   }
 
+  const storedCap = maxPercentFor(cleanString(workItem.exercise_id));
   const percent =
     numberInRange(
       raw.value,
       1,
-      100,
+      storedCap,
       "stored_percent_1rm_invalid"
     );
 
@@ -1159,7 +1163,7 @@ function loadingReferenceFromStored(
   return deepFreeze({
     type: "percent_1rm",
     value: percent,
-    ...(percentMaximum !== null && percentMaximum <= 100 ? { maximum: percentMaximum } : {})
+    ...(percentMaximum !== null && percentMaximum <= storedCap ? { maximum: percentMaximum } : {})
   });
 }
 
