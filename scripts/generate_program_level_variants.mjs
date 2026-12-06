@@ -186,17 +186,26 @@ function proOf(entry) {
 const variant = (items) => ({ exercise_eligibility: items.map(([id]) => id), item_prescriptions: items.map(([, p]) => p) });
 
 // --- Microcycles (training weeks) ---
-// "<id> <sets>x<reps|Nm|Ns> @<N%|rpeN|bw> r<rest> [g=<id>:<type>:<cap>]" -> [id, prescription]
+// "<id> <sets>x<reps|Nm|Ns> @<N%|rpeN|bw> r<rest> [g=<id>:<type>:<cap>[:<rounds>]]" -> [id, prescription]
 function parseItem(text) {
-  const m = /^([a-z0-9_]+) (\d+)x(\d+)(m|s)? @(\d+(?:\.\d+)?%|rpe\d+|bw) r(\d+)(?: g=([a-z0-9_]+):([a-z_]+):(\d+))?$/.exec(text);
+  const m = /^([a-z0-9_]+) (\d+)x(\d+)(m|s)? @(\d+(?:\.\d+)?%|rpe\d+|bw) r(\d+)(?: g=([a-z0-9_]+):([a-z_]+):(\d+)(?::(\d+))?)?$/.exec(text);
   if (!m) throw new Error(`bad microcycle item: ${text}`);
-  const [, id, sets, dose, unit, inten, rest, gid, gtype, cap] = m;
+  const [, id, sets, dose, unit, inten, rest, gid, gtype, cap, rounds] = m;
   const intensity = inten === "bw" ? bw : inten.startsWith("rpe") ? rpe(Number(inten.slice(3))) : pct(Number(inten.slice(0, -1)));
   const q = P(Number(sets), unit ? 1 : Number(dose), intensity, Number(rest));
   if (unit === "m") q.distance_m = Number(dose);
   if (unit === "s") q.duration_seconds = Number(dose);
-  if (gid) q.group = { group_id: gid, group_type: gtype, time_cap_seconds: Number(cap) };
+  if (gid) q.group = { group_id: gid, group_type: gtype, time_cap_seconds: Number(cap), ...(rounds ? { total_rounds: Number(rounds) } : {}) };
   return [id, q];
+}
+// Rounds for time scale by level: a beginner does one round fewer (min 2), a
+// pro one more, with the time cap kept per round (to the minute).
+function scaleRounds(q, delta) {
+  const g = q.group;
+  if (!g || g.group_type !== "for_time" || !g.total_rounds) return q;
+  const rounds = Math.max(2, g.total_rounds + delta);
+  const cap = Math.round((g.time_cap_seconds / g.total_rounds) * rounds / 60) * 60;
+  return { ...q, group: { ...g, time_cap_seconds: cap, total_rounds: rounds } };
 }
 const parseDays = (days) => days.map(([day_id, focus, items]) => ({ day_id, focus, items: items.map(parseItem) }));
 const dayOut = (d) => ({ day_id: d.day_id, focus: d.focus, ...variant(d.items) });
@@ -244,10 +253,11 @@ function weekForLevels(activity, days) {
   if (STRENGTH.has(activity)) {
     return { amateur: days, beginner: level((items) => strengthBeginner(items, activity)), pro: level(strengthPro) };
   }
+  const rounds = (delta) => (items) => items.map(([id, q]) => [id, scaleRounds(q, delta)]);
   return {
     amateur: days,
-    beginner: level((items) => beginnerOf(asEntry(activity, items))),
-    pro: level((items) => proOf(asEntry(activity, items)))
+    beginner: level((items) => rounds(-1)(beginnerOf(asEntry(activity, items)))),
+    pro: level((items) => rounds(1)(proOf(asEntry(activity, items))))
   };
 }
 function checkWeek(label, activity, week) {

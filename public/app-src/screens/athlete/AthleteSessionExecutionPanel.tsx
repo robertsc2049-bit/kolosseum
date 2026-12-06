@@ -95,6 +95,9 @@ function GroupWorkoutFocus({ step }: { step: JsonRecord }) {
       {roundSeconds > 0 && totalRounds > 0 ? (
         <p className="muted">{`${totalRounds} rounds, one every ${roundSeconds} second${roundSeconds === 1 ? "" : "s"}`}</p>
       ) : null}
+      {groupType === "for_time" && totalRounds > 1 ? (
+        <p className="muted" data-testid="rounds-for-time-order">{`Do these in order, then start again - ${totalRounds} times through.`}</p>
+      ) : null}
       <ul className="group-workout-exercise-list">
         {exercises.map((exercise, index) => (
           <li key={String(exercise.exercise_id ?? index)}>

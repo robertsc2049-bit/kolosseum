@@ -4,7 +4,7 @@
 // (in-season, taper, transition) trains the first two; one session a week trains the
 // sport's full-body base session instead.
 //
-// Item format: "<exercise_id> <sets>x<reps|Nm|Ns> @<N%|rpeN|bw> r<rest seconds> [g=<id>:<type>:<cap seconds>]"
+// Item format: "<exercise_id> <sets>x<reps|Nm|Ns> @<N%|rpeN|bw> r<rest seconds> [g=<id>:<type>:<cap seconds>[:<rounds>]]"
 //   e.g. "back_squat 5x3 @80% r180", "yoke_walk 4x20m @rpe8 r180", "pull_up 1x5 @bw r0 g=metcon:amrap:720"
 
 // Collision sports: lower-body power, upper-body strength, full-body power.
@@ -64,7 +64,9 @@ export const MICROCYCLES = {
   hyrox: [
     ["strength", "strength_and_sleds", ["trap_bar_deadlift 4x5 @rpe8 r150", "sled_push 4x25m @rpe8 r120", "walking_lunge 3x12 @rpe8 r90", "single_arm_dumbbell_row 3x10 @rpe7 r90", "front_plank 3x45s @rpe7 r60"]],
     ["stations", "station_strength_endurance", ["wall_ball 4x20 @rpe8 r90", "sled_drag 4x25m @rpe8 r120", "sandbag_lunge 3x20 @rpe8 r90", "burpee_broad_jump 3x10 @rpe8 r90", "farmers_carry 3x50m @rpe8 r90"]],
-    ["compromised", "compromised_running", ["tempo_run 4x1000m @rpe7 r60", "wall_ball 4x15 @rpe8 r60", "rowing_ergometer 3x500m @rpe8 r90", "ski_erg 3x500m @rpe8 r90"]]
+    // Rounds for time: run 1 km, then the stations, then run again - running
+    // on tired legs, the way the race alternates them.
+    ["compromised", "compromised_running", ["tempo_run 1x1000m @rpe7 r0 g=compromised:for_time:3000:4", "wall_ball 1x15 @rpe8 r0 g=compromised:for_time:3000:4", "rowing_ergometer 1x300m @rpe8 r0 g=compromised:for_time:3000:4", "ski_erg 1x300m @rpe8 r0 g=compromised:for_time:3000:4"]]
   ],
   crossfit: [
     ["strength_metcon", "strength_and_metcon", ["power_clean 5x3 @75% r150", "pull_up 1x5 @bw r0 g=metcon:amrap:720", "burpee 1x10 @bw r0 g=metcon:amrap:720", "air_squat 1x15 @bw r0 g=metcon:amrap:720", "toes_to_bar 3x10 @rpe7 r60", "double_under 3x50 @rpe7 r60"]],
