@@ -1,6 +1,8 @@
 // DEV NOTE: How a self-directed athlete's weights are set - pure rules, no
 // database (see athlete_maxes_service.ts for where they're applied).
 
+import { OVER_MAX_PERCENT, maxPercentFor } from "../../shared/strength-reference/parentLifts.mjs";
+
 export type LoadingMethod = "progression" | "percent_1rm" | "rpe";
 export const LOADING_METHODS: ReadonlySet<string> = new Set(["progression", "percent_1rm", "rpe"]);
 
@@ -46,9 +48,15 @@ function chartStep(percent: number): number {
 // RPE, no harder than RPE 9. Light work - a deload or the easy end of a wave -
 // stays visible as RPE 5 (about 5 reps in the tank) rather than vanishing
 // into the same number as moderate work.
-export function rpeForPercentage(percent: number, reps: number): number {
-  const rpe = 10 - (chartStep(percent) - 2 * (reps - 1)) / 2;
-  return Math.min(9, Math.max(5, Math.round(rpe * 2) / 2));
+// A pull or partial is written as a % of the lift it builds and goes past
+// that lift's max (a snatch pull at 105% of the snatch): its effort is read
+// against roughly its own max (120% of the lift) and never asks for more
+// than RPE 8 - a pull is speed and position work, not a grinder.
+export function rpeForPercentage(percent: number, reps: number, exerciseId?: string): number {
+  const overMax = exerciseId !== undefined && maxPercentFor(exerciseId) > 100;
+  const basis = overMax ? (percent * 100) / OVER_MAX_PERCENT : percent;
+  const rpe = 10 - (chartStep(basis) - 2 * (reps - 1)) / 2;
+  return Math.min(overMax ? 8 : 9, Math.max(5, Math.round(rpe * 2) / 2));
 }
 
 // The %1RM for an effort target: the inverse of rpeForPercentage, kept
@@ -61,8 +69,8 @@ export function percentForRpe(rpe: number, reps: number): number {
 // The effort target for an athlete with no max for a lift: the one the
 // programme wrote, if it wrote one. Converting it to a % and back drifts at
 // high reps (15 reps at RPE 6 would come back as RPE 8.5).
-export function effortWithoutMax(intensity: { type?: unknown; value?: unknown }, percent: number, reps: number): number {
-  return intensity.type === "rpe" ? Number(intensity.value) : rpeForPercentage(percent, reps);
+export function effortWithoutMax(intensity: { type?: unknown; value?: unknown }, percent: number, reps: number, exerciseId?: string): number {
+  return intensity.type === "rpe" ? Number(intensity.value) : rpeForPercentage(percent, reps, exerciseId);
 }
 
 // The max a % is taken from: the athlete's entered max, raised when what they

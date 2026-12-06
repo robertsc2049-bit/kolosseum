@@ -21,6 +21,7 @@ import {
   projectStrengthReferenceLifecycle,
   resolveStrengthReferenceLoad
 } from "../../shared/strength-reference/strengthReferenceLifecycle.mjs";
+import { PARENT_LIFT, liftAndParents } from "../../shared/strength-reference/parentLifts.mjs";
 import { V1_ACTIVITY_IDS } from "../../shared/v1-boundary/v1ActivityRegistry.mjs";
 import { getAthleteDeclaredActivityAndPosition } from "./athlete_onboarding_service.js";
 import { plannedSessionTitle } from "./session_title.js";
@@ -1164,14 +1165,10 @@ export function currentBenchmarkForExercise(
   });
 }
 
-// A competition-lift variation a coach loads from the competition lift's max
-// (paused bench at 70% means 70% of their bench) when the athlete has no max
-// for the variation itself.
-export const PARENT_LIFT: Readonly<Record<string, string>> = Object.freeze({
-  paused_bench_press: "bench_press", spoto_press: "bench_press", close_grip_bench_press: "bench_press", pin_press: "bench_press",
-  paused_back_squat: "back_squat", pin_squat: "back_squat", box_squat: "back_squat", tempo_back_squat: "back_squat",
-  deficit_deadlift: "deadlift", block_pull: "deadlift", paused_deadlift: "deadlift", rack_pull: "deadlift"
-});
+// Which max a variation loads from when the athlete has none of its own
+// (shared/strength-reference/parentLifts.mjs), for coach and self-coached
+// sessions alike.
+export { PARENT_LIFT };
 
 export function resolvePercentageLoad(
   profile: Readonly<JsonRecord> | null,
@@ -1205,10 +1202,15 @@ export function resolvePercentageLoad(
             asOfDateInput
         }
       );
-    const baseId = cleanString(exerciseIdInput).replace(/__r[0-9]+$/u, "");
-    const own = resolveFor(exerciseIdInput);
-    const parentId = !own ? PARENT_LIFT[baseId] : undefined;
-    const resolved = own ?? (parentId ? resolveFor(parentId) : null);
+    let resolved: ReturnType<typeof resolveFor> = null;
+    let parentId: string | undefined;
+    for (const liftId of liftAndParents(exerciseIdInput)) {
+      resolved = resolveFor(liftId);
+      if (resolved) {
+        if (liftId !== exerciseIdInput) parentId = liftId;
+        break;
+      }
+    }
 
     if (!resolved) {
       return null;
