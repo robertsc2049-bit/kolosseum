@@ -64,7 +64,7 @@ test("pro accumulation never asks for RPE 9: grippers, weighted pulls and strong
 
 test("pro intensification keeps RPE 9 for the day's first lift only", () => {
   const d1 = session("grip_sport", "pro", "intensification", 2, 0);
-  assert.deepEqual(dose(item(d1, "gripper_close")), [6, 5, "rpe9"]);
+  assert.deepEqual(dose(item(d1, "gripper_close")), [4, 5, "rpe9"]);
   assert.equal(item(d1, "axle_deadlift").intensity.value, 8);
   assert.equal(item(session("strongman", "pro", "intensification", 2, 0), "barbell_row").intensity.value, 8);
 });
@@ -121,4 +121,32 @@ test("in every meet sport's peak block, a heavy pull that isn't the competition 
     });
   }
   assert.ok(checked >= 2, `checked ${checked} pulls`);
+});
+
+test("a pro general-strength overreach week squats 4x5 at RPE 9, not 5x6 at RPE 9 on every set", () => {
+  assert.deepEqual(dose(item(session("general_strength", "pro", "intensification", 3, 0), "back_squat")), [4, 5, "rpe9"]);
+  assert.deepEqual(dose(item(session("general_strength", "pro", "intensification", 2, 0), "back_squat")), [5, 6, "rpe8"]);
+});
+
+test("a pro grip athlete's intensification gripper work at RPE 9 is 4x5, not 6x5", () => {
+  assert.deepEqual(dose(item(session("grip_sport", "pro", "intensification", 2, 0), "gripper_close")), [4, 5, "rpe9"]);
+});
+
+test("a street lifter's RPE 9 pull-up doubles keep all their sets", () => {
+  const pull = item(session("street_lifting", "pro", "intensification", 2, 0), "pull_up") ?? item(session("street_lifting", "pro", "intensification", 2, 1), "pull_up");
+  assert.deepEqual(dose(pull), [6, 2, "rpe9"]);
+});
+
+test("in every meet sport, no straight sets of 5 or more reps at RPE 9 run past 4 sets", () => {
+  let checked = 0;
+  for (const activity of ["powerlifting", "olympic_weightlifting", "street_lifting", "strongman", "general_strength", "grip_sport"]) {
+    for (const level of ["amateur", "pro"]) for (const phase of ["intensification", "peak"]) for (const week of [1, 2, 3]) for (const slot of [0, 1, 2]) {
+      for (const x of session(activity, level, phase, week, slot)) {
+        if (x.intensity.type !== "rpe" || x.intensity.value < 9 || x.group_type) continue;
+        checked++;
+        if (x.reps >= 5) assert.ok(x.sets <= 4, `${activity}/${level} ${phase} w${week} s${slot}: ${x.exercise_id} ${dose(x).join(" ")}`);
+      }
+    }
+  }
+  assert.ok(checked > 10, `checked ${checked}`);
 });
