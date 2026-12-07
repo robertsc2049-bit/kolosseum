@@ -128,7 +128,16 @@ const repsLocked = (p: Phase4ItemPrescription) => p.distance_m !== undefined || 
 // eccentric volume invites exactly the injury it is there to prevent.
 // A beginner's volume isn't raised either: their programme's sets and reps
 // are already a novice dose, and they progress by adding weight, not sets.
-function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWork: boolean, beginner: boolean, top: number): Phase4ItemPrescription {
+// Barbell squats and pulls that load the spine heaviest: their general-prep
+// volume is capped whether they are written as a % or an RPE.
+const HEAVY_BARBELL_LIFTS: ReadonlySet<string> = new Set([
+  "back_squat", "front_squat", "zercher_squat", "pin_squat", "paused_back_squat", "box_squat", "safety_bar_squat",
+  "deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull"
+]);
+const isHeavyBarbellLift = (exerciseId: string | undefined) =>
+  exerciseId !== undefined && HEAVY_BARBELL_LIFTS.has(exerciseId.replace(/__r[0-9]+$/u, ""));
+
+function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWork: boolean, beginner: boolean, top: number, exerciseId?: string): Phase4ItemPrescription {
   if (isTimedGroup(p)) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
   const primary = i < PRIMARY_COUNT;
@@ -141,11 +150,22 @@ function applyPhase(p: Phase4ItemPrescription, i: number, phase: string, powerWo
       // is about 5-7.5% on a rep max; the rest keeps it a volume block), and
       // keeps its sets to a total of 25 reps or fewer -
       // 5x3 at 85% becomes 5x5 at 75%, not 6x5 at 80% (30 reps at 80%+).
+      // A heavy barbell squat or pull set by effort does the same in RPE
+      // terms: the reps go up 2 but not the sets, a notch easier, and no more
+      // than 32 reps - a strongman's deficit deadlift 5x6 at RPE 8 becomes
+      // 4x8 at RPE 7, not 6x8 at RPE 8 (48 reps of the hardest pull).
       if (!powerWork && !beginner) {
         const repsUp = !repsLocked(q) && q.reps >= 2 && q.reps <= 6;
         const reps = repsUp ? q.reps + 2 : q.reps;
         const sets = Math.min(primary ? 6 : 4, q.sets + 1);
         const percent = q.intensity.type === "percent_1rm";
+        const heavyByEffort = q.intensity.type === "rpe" && isHeavyBarbellLift(exerciseId);
+        if (heavyByEffort) {
+          q.sets = Math.min(repsUp ? q.sets : sets, Math.max(3, Math.floor(32 / reps)));
+          q.reps = reps;
+          q.intensity = shiftIntensity(q.intensity, 0, repsUp ? -1 : 0, top);
+          return q;
+        }
         q.sets = percent && repsUp ? Math.min(sets, Math.max(2, Math.floor(25 / reps))) : sets;
         q.reps = reps;
         q.intensity = shiftIntensity(q.intensity, percent && repsUp ? -10 : -5, 0, top);
@@ -347,7 +367,7 @@ export function periodisePrescriptions(
   return prescriptions.map((p, i) => {
     if (activity === "crossfit" && isTimedGroup(p)) return applyLevelCeiling(applyConditioning(p, cycle), level);
     const top = percentCeiling(exerciseIds[i]);
-    let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top);
+    let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top, exerciseIds[i]);
     if (meso) q = applyMesoWeek(q, cycle.meso_week, top);
     q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i]);
     if (cycle.macro_phase === "specific") q = capSpecificEffort(q);
