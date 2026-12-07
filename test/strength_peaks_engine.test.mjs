@@ -96,3 +96,29 @@ test("beginners in a strength sport are unchanged: no singles, nothing past RPE 
     assert.ok(peak.some((x) => x.reps > 1), activity);
   }
 });
+
+test("a pro strongman's peak-week deficit deadlift is two easy triples, not 4x5 at RPE 8 after a 92.5% pull", () => {
+  assert.deepEqual(dose(item(session("strongman", "pro", "peak", 2, 0), "deadlift")), [3, 1, 92.5]);
+  assert.deepEqual(dose(item(session("strongman", "pro", "peak", 2, 2), "deficit_deadlift")), [2, 3, "rpe7"]);
+});
+
+test("a pro powerlifter's bench day in the peak block pulls 2x3 at RPE 7 from a deficit, not 3x5 at RPE 8", () => {
+  assert.deepEqual(dose(item(session("powerlifting", "pro", "peak", 2, 1), "deficit_deadlift")), [2, 3, "rpe7"]);
+});
+
+test("in every meet sport's peak block, a heavy pull that isn't the competition lift is at most 2 sets of 3 at RPE 7", () => {
+  const PULLS = new Set(["deficit_deadlift", "trap_bar_deadlift", "rack_pull", "sumo_deadlift", "deadlift", "axle_deadlift"]);
+  const COMP = { powerlifting: ["deadlift", "sumo_deadlift"], strongman: ["deadlift", "axle_deadlift"], street_lifting: [], general_strength: [] };
+  let checked = 0;
+  for (const activity of Object.keys(COMP)) for (const level of ["amateur", "pro"]) for (const week of [1, 2, 3]) for (const slot of [0, 1, 2]) {
+    session(activity, level, "peak", week, slot).forEach((x, i) => {
+      const id = x.exercise_id.replace(/__r[0-9]+$/u, "");
+      if (i === 0 || !PULLS.has(id) || COMP[activity].includes(id)) return;
+      const label = `${activity}/${level} w${week} slot ${slot}: ${id} ${dose(x).join(" ")}`;
+      assert.ok(x.sets <= 2 && x.reps <= 3, label);
+      if (x.intensity.type === "rpe") assert.ok(x.intensity.value <= 7, label);
+      checked++;
+    });
+  }
+  assert.ok(checked >= 2, `checked ${checked} pulls`);
+});
