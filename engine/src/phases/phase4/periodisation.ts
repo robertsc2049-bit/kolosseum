@@ -284,6 +284,14 @@ function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, act
     }
     if (!(activity === "general_strength" && i === 0)) capRpe(8);
   }
+  // Straight sets of 5 or more at RPE 9 stay short: fatigue builds set to
+  // set, so RPE 9 on set 1 of 5x6 is a grind to failure by set 4. A pro's
+  // overreach-week squat is 4x5 at RPE 9, not 5x6 (30 reps near failure).
+  // Doubles and triples at RPE 9 build little fatigue and are left alone.
+  if ((phase === "intensification" || phase === "peak") && q.intensity.type === "rpe" && q.intensity.value >= 9 && q.reps >= 5 && !repsLocked(q)) {
+    q.sets = Math.min(q.sets, 4);
+    q.reps = Math.min(q.reps, 5);
+  }
   return q;
 }
 
