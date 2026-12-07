@@ -328,7 +328,7 @@ export function periodisePrescriptions(
   exerciseIds: readonly string[] = []
 ): Phase4ItemPrescription[] {
   const meso = cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
-  return prescriptions.map((p, i) => {
+  return levelSupersetSets(prescriptions.map((p, i) => {
     if (activity === "crossfit" && isTimedGroup(p)) return applyLevelCeiling(applyConditioning(p, cycle), level);
     const top = percentCeiling(exerciseIds[i]);
     let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top);
@@ -336,6 +336,23 @@ export function periodisePrescriptions(
     q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i]);
     if (cycle.macro_phase === "specific") q = capSpecificEffort(q);
     return applyLevelCeiling(q, level);
+  }));
+}
+
+// A superset (a contrast pair: heavy lift then jump) is done as pairs, so
+// every exercise in it has the same number of sets - the fewest any of them
+// has. Power work keeps its sets while the lift gains one in general prep,
+// and some pairs are written with fewer jump sets; the lift comes down to
+// match rather than the jumps going up (no extra landings).
+function levelSupersetSets(items: Phase4ItemPrescription[]): Phase4ItemPrescription[] {
+  const fewest = new Map<string, number>();
+  for (const p of items) {
+    if (p.group?.group_type !== "superset") continue;
+    fewest.set(p.group.group_id, Math.min(fewest.get(p.group.group_id) ?? Infinity, p.sets));
+  }
+  return items.map((p) => {
+    const sets = p.group?.group_type === "superset" ? fewest.get(p.group.group_id) : undefined;
+    return sets !== undefined && sets !== p.sets ? { ...p, sets } : p;
   });
 }
 
