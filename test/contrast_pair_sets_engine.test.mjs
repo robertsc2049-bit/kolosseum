@@ -52,3 +52,12 @@ test("in every sport, level, position and phase, both halves of a contrast pair 
   }
   assert.ok(checked > 100, `checked ${checked} pairs`);
 });
+
+test("a pro triathlete's base-block trap bar is 3x5, not 2x5 beside 4 sets of split squats", () => {
+  for (const [activity, role] of [["triathlon", null], ["athletics", "endurance"]]) {
+    const items = [0, 1, 2].flatMap((slot) => run(activity, "pro", "base", slot, role));
+    const lift = items.find((x) => x.exercise_id === "trap_bar_deadlift" && x.group_type === "superset");
+    const hops = items.find((x) => x.exercise_id === "hurdle_hop");
+    assert.deepEqual([lift.sets, lift.reps, hops.sets, hops.reps], [3, 5, 3, 3], activity);
+  }
+});
