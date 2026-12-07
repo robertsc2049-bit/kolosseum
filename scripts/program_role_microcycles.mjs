@@ -10,6 +10,9 @@
 
 const NECK = "self_resisted_neck_isometric 3x4 @rpe6 r60";
 
+// One heavy bilateral lift a day: the second lower-body lift on a heavy day is
+// single-leg or a hip thrust, never a second heavy squat or pull, so a contact
+// week's spine isn't loaded twice in a session.
 // Rugby forwards: scrum, maul and ruck - maximal strength and upper-body pushing
 // carry over most; heavier and lower-rep than backs, loaded carries/sled for
 // drive, neck work every lifting day. Backs: acceleration and top speed with
@@ -20,7 +23,7 @@ const RUGBY = {
     session: ["trap_bar_deadlift 5x3 @85% r180", "bench_press 4x4 @82% r150", "chin_up 4x5 @rpe8 r120",
       "front_squat 3x4 @78% r150", NECK, "sled_push 4x15m @rpe8 r120"],
     week: [
-      ["a", "lower_body_strength", ["countermovement_jump 3x3 @bw r90", "trap_bar_deadlift 5x3 @85% r180", "front_squat 3x4 @78% r150",
+      ["a", "lower_body_strength", ["countermovement_jump 3x3 @bw r90", "trap_bar_deadlift 5x3 @85% r180", "bulgarian_split_squat 3x6 @rpe8 r90",
         "nordic_curl 3x4 @bw r90", NECK, "sled_push 4x15m @rpe8 r120"]],
       ["b", "upper_body_strength", ["bench_press 5x4 @82% r150", "chin_up 4x5 @rpe8 r120", "landmine_press 3x6 @rpe8 r90",
         "chest_supported_row 4x6 @rpe8 r90", NECK, "front_rack_carry 3x30m @rpe8 r90"]],
@@ -63,7 +66,7 @@ const UNION_FORWARDS = {
   session: ["trap_bar_deadlift 5x3 @85% r180", "bench_press 4x4 @82% r150", "overhead_press 3x5 @rpe8 r120",
     "front_squat 3x4 @78% r150", "neck_flexion_isometric 3x5 @rpe7 r60", "sled_push 4x15m @rpe8 r120"],
   week: [
-    ["a", "lower_body_strength_and_scrum", ["countermovement_jump 3x3 @bw r90", "trap_bar_deadlift 5x3 @85% r180", "front_squat 3x4 @78% r150",
+    ["a", "lower_body_strength_and_scrum", ["countermovement_jump 3x3 @bw r90", "trap_bar_deadlift 5x3 @85% r180", "bulgarian_split_squat 3x6 @rpe8 r90",
       "sled_push 4x15m @rpe8 r120", "neck_flexion_isometric 3x5 @rpe7 r60", "neck_extension_isometric 3x5 @rpe7 r60"]],
     ["b", "upper_body_strength_and_lineout", ["bench_press 5x4 @82% r150", "overhead_press 4x5 @rpe8 r120", "chin_up 4x5 @rpe8 r120",
       "chest_supported_row 3x6 @rpe8 r90", "neck_lateral_flexion_isometric 3x5 @rpe7 r60", "front_rack_carry 3x30m @rpe8 r90"]],
@@ -82,7 +85,7 @@ export const ROLE_MICROCYCLES = {
       session: ["trap_bar_deadlift 5x3 @85% r180", "bench_press 5x4 @82% r150", "back_squat 4x4 @80% r180",
         "chest_supported_row 4x6 @rpe8 r90", NECK, "sled_push 4x15m @rpe8 r120"],
       week: [
-        ["a", "lower_body_strength", ["medicine_ball_chest_pass 3x4 @bw r60", "back_squat 5x3 @85% r180", "trap_bar_deadlift 3x4 @78% r180",
+        ["a", "lower_body_strength", ["medicine_ball_chest_pass 3x4 @bw r60", "back_squat 5x3 @85% r180", "barbell_hip_thrust 3x6 @rpe8 r90",
           "bulgarian_split_squat 3x6 @rpe8 r90", NECK, "sled_push 4x15m @rpe8 r120"]],
         ["b", "upper_body_strength", ["bench_press 5x4 @82% r150", "chin_up 4x6 @rpe8 r120", "landmine_press 3x6 @rpe8 r90",
           "chest_supported_row 4x6 @rpe8 r90", NECK, "farmers_carry 3x30m @rpe8 r90"]],

@@ -10,6 +10,17 @@ export function workItemLoadValue(workItem) {
 
 // A set-by-set item as the server takes it: the plan, the total sets, and the
 // first line's reps and value in the single fields (they must stay valid).
+export const GROUP_TYPES = Object.freeze(["superset", "circuit", "complex", "amrap", "emom", "for_time"]);
+
+export function groupTiming(workItem) {
+  const whole = (value) => (Number.isInteger(Number(value)) && Number(value) > 0 ? Number(value) : 0);
+  return {
+    group_time_cap_seconds: whole(workItem?.group_time_cap_seconds),
+    group_round_seconds: whole(workItem?.group_round_seconds),
+    group_total_rounds: whole(workItem?.group_total_rounds)
+  };
+}
+
 export function withSetPlanPayload(workItem, payload) {
   if (workItem?.set_mode !== "per_set") return payload;
   const lines = normaliseSetPlan(workItem.set_plan);
@@ -73,7 +84,10 @@ export function newTemplateWorkItem(index) {
     coaching_notes: "",
     segment: "working",
     group_id: "",
-    group_type: "straight"
+    group_type: "straight",
+    group_time_cap_seconds: 0,
+    group_round_seconds: 0,
+    group_total_rounds: 0
   };
 }
 
@@ -221,7 +235,11 @@ function storedWorkItemToDraft(workItem, workItemIndex) {
     coaching_notes: String(workItem?.coaching_notes ?? ""),
     segment: ["warm_up", "cool_down"].includes(workItem?.segment) ? workItem.segment : "working",
     group_id: String(workItem?.group_id ?? ""),
-    group_type: ["superset", "circuit"].includes(workItem?.group_type) ? workItem.group_type : "straight"
+    // Every grouping the server stores, with its cap, round length and rounds:
+    // reopening a saved AMRAP, EMOM or rounds-for-time used to turn it into a
+    // plain group with no timing.
+    group_type: GROUP_TYPES.includes(workItem?.group_type) ? workItem.group_type : "straight",
+    ...groupTiming(workItem)
   };
 }
 

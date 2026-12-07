@@ -220,6 +220,47 @@ test("the kolosseum:open-session-review bridge event preselects the athlete filt
   await waitFor(() => assert.deepEqual(cardTitles(), ["Athlete two session"]));
 });
 
+function twoAthletes() {
+  installMocks({
+    records: [
+      baseRecord({ session_id: "s1", athlete_user_id: "athlete_1", session_title: "Bea squat day", updated_at: "2026-08-21T10:00:00.000Z" }),
+      baseRecord({ session_id: "s2", athlete_user_id: "athlete_2", session_title: "Alex squat day" }),
+      baseRecord({ session_id: "s3", athlete_user_id: "athlete_2", session_title: "Alex bench day", updated_at: "2026-08-19T10:00:00.000Z" })
+    ],
+    relationships: [
+      { athlete_user_id: "athlete_1", display_name: "Bea", relationship: { relationship_id: "rel_1" } },
+      { athlete_user_id: "athlete_2", display_name: "Alex", relationship: { relationship_id: "rel_2" } }
+    ]
+  });
+}
+
+test("Review on Alex's session from Overview opens Alex's session, never the first athlete's that was open before the filter applied", async () => {
+  twoAthletes();
+  render(<CoachReviewPanel />);
+  await screen.findByText("What Bea did");
+
+  await act(async () => {
+    document.dispatchEvent(new CustomEvent("kolosseum:open-session-review", { detail: { athlete_user_id: "athlete_2" } }));
+  });
+
+  await waitFor(() => assert.deepEqual(cardTitles().sort(), ["Alex bench day", "Alex squat day"]));
+  await screen.findByText("What Alex did");
+  assert.equal(screen.queryByText("What Bea did"), null);
+});
+
+test("Review carrying a session id opens that exact session", async () => {
+  twoAthletes();
+  render(<CoachReviewPanel />);
+  await screen.findByText("What Bea did");
+
+  await act(async () => {
+    document.dispatchEvent(new CustomEvent("kolosseum:open-session-review", { detail: { athlete_user_id: "athlete_2", session_id: "s3" } }));
+  });
+
+  await screen.findByText("What Alex did");
+  await waitFor(() => assert.ok(document.querySelector(".review-detail, aside")?.textContent?.includes("Alex bench day")));
+});
+
 test("the kolosseum:open-session-review bridge dispatches a not-found event for an unknown athlete", async () => {
   installMocks({});
   render(<CoachReviewPanel />);
