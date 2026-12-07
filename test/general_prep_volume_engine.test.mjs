@@ -63,3 +63,42 @@ test("beginners' general prep is still their authored dose, only lighter", () =>
     general.forEach((it, i) => assert.deepEqual([it.sets, it.reps], [build[i].sets, build[i].reps], `${activity}: ${dose(build[i])} -> ${dose(it)}`));
   }
 });
+
+const HEAVY = new Set(["back_squat", "front_squat", "zercher_squat", "pin_squat", "paused_back_squat", "box_squat", "safety_bar_squat",
+  "deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull"]);
+const base = (id) => id.replace(/__r[0-9]+$/u, "");
+
+test("a pro strongman's accumulation deficit deadlift is 4x8, not 6x8 (48 reps of the hardest pull)", () => {
+  const build = run("strongman", "pro", "intensification", 2).find((x) => x.exercise_id === "deficit_deadlift");
+  const acc = run("strongman", "pro", "accumulation", 2).find((x) => x.exercise_id === "deficit_deadlift");
+  assert.equal(`${build.sets}x${build.reps}`, "5x6");
+  assert.equal(dose(acc), "deficit_deadlift 4x8 @8");
+});
+
+test("an amateur's general-strength accumulation squat by RPE is a notch easier with no extra set", () => {
+  const acc = run("general_strength", "amateur", "accumulation", 0).find((x) => x.exercise_id === "back_squat");
+  assert.equal(dose(acc), "back_squat 4x8 @6");
+});
+
+test("in every sport, a heavy squat or pull set by RPE stays at 32 reps or fewer in general prep and gains no set", () => {
+  let checked = 0;
+  for (const activity of ACTIVITIES) {
+    const model = cycleModelFor(activity);
+    for (const level of ["amateur", "pro"]) {
+      for (const slot of [0, 1, 2]) {
+        const general = run(activity, level, GENERAL[model], slot);
+        const build = run(activity, level, BUILD[model], slot);
+        for (const [i, it] of general.entries()) {
+          const b = build[i];
+          if (it.exercise_id !== b?.exercise_id || !HEAVY.has(base(it.exercise_id)) || it.intensity.type !== "rpe") continue;
+          const label = `${activity}/${level} slot ${slot}: ${dose(b)} -> ${dose(it)}`;
+          assert.ok(it.sets * it.reps <= 32, label);
+          assert.ok(it.sets <= b.sets, label);
+          checked++;
+        }
+      }
+    }
+  }
+  assert.ok(checked > 10, `checked ${checked} lifts`);
+});
+
