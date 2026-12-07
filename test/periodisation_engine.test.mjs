@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { phase1Validate } from "../dist/engine/src/phases/phase1.js";
 import { phase4AssembleProgram } from "../dist/engine/src/phases/phase4.js";
 import { templateForCycle, validateProgramRegistry } from "../dist/engine/src/phases/phase4/templates.js";
-import { MACRO_PHASES_BY_MODEL, cycleModelFor, sessionsPerWeek } from "../dist/engine/src/phases/phase4/periodisation.js";
+import { MACRO_PHASES_BY_MODEL, OVER_MAX_LIFTS, cycleModelFor, sessionsPerWeek } from "../dist/engine/src/phases/phase4/periodisation.js";
 
 const ACTIVITIES = Object.keys(JSON.parse(fs.readFileSync("registries/activity/activity.registry.json", "utf8")).entries);
 const LEVELS = ["beginner", "amateur", "pro"];
@@ -151,8 +151,10 @@ const TEMPLATE = {
 test("microcycle: sessions rotate through the week; one session a week is the full-body base; in-season uses the first two", () => {
   const focus = (c) => templateForCycle(TEMPLATE, "rugby_union", c, "amateur").training_cycle.day_focus;
   assert.deepEqual([0, 1, 2].map((slot) => focus(cycle("pre_season", 2, 3, slot))), ["lower_power", "upper_strength", "full_body_strength"]);
-  assert.deepEqual([0, 1, 2, 3, 4].map((slot) => focus(cycle("pre_season", 2, 5, slot))),
+  assert.deepEqual([0, 1, 2, 3, 4].map((slot) => focus(cycle("pre_season", 1, 5, slot))),
     ["lower_power", "upper_strength", "full_body_strength", "lower_power", "upper_strength"], "5 days rotate A B C A B");
+  assert.deepEqual([0, 1, 2, 3, 4].map((slot) => focus(cycle("pre_season", 2, 5, slot))),
+    ["full_body_strength", "lower_power", "upper_strength", "full_body_strength", "lower_power"], "week 2 carries the rotation on: C A B C A");
   assert.equal(focus(cycle("pre_season", 2, 1, 0)), "full_body", "1 day a week trains the full-body base session");
   assert.deepEqual([0, 1, 2, 3].map((slot) => focus(cycle("in_season", 2, 4, slot))), ["lower_power", "upper_strength", "upper_strength", "upper_strength"],
     "in season the planned two are A and B; any extra session takes the upper-body day, never a second lower-body day");
@@ -183,14 +185,17 @@ test("periodisation: level ceilings, timed groups and distance/time doses hold i
           for (const it of program.planned_items) {
             if (it.intensity.type === "percent_1rm") {
               assert.notEqual(level, "beginner", `${activity}/${phase}/w${week}: beginners never get % 1RM`);
-              assert.ok(it.intensity.value >= 40 && it.intensity.value <= 95, `${activity} ${it.exercise_id} % in range`);
+              const top = OVER_MAX_LIFTS.has(it.exercise_id) ? 120 : 95; // pulls are a % of the lift they build
+              assert.ok(it.intensity.value >= 40 && it.intensity.value <= top, `${activity} ${it.exercise_id} % in range`);
             }
             if (it.intensity.type === "rpe") assert.ok(it.intensity.value <= (level === "beginner" ? 7 : 9), `${activity}/${level} ${it.exercise_id} RPE ceiling`);
             if (it.distance_value !== undefined || it.duration_seconds !== undefined) assert.equal(it.reps, 1, `${activity} ${it.exercise_id} keeps 1 rep per length/hold`);
             assert.ok(it.sets >= 1);
           }
           const groups = (items) => items.filter((x) => x.group_id && x.group_type !== "superset").map((x) => [x.exercise_id, x.sets, x.reps, x.group_time_cap_seconds]);
-          assert.deepEqual(groups(program.planned_items), groups(base[level]), `${activity}/${level}/${phase}/w${week}: timed groups untouched`);
+          // CrossFit's conditioning changes with the cycle on purpose
+          // (test/strongman_stones_crossfit_conditioning_engine.test.mjs).
+          if (activity !== "crossfit") assert.deepEqual(groups(program.planned_items), groups(base[level]), `${activity}/${level}/${phase}/w${week}: timed groups untouched`);
           checked++;
         }
       }
@@ -234,7 +239,7 @@ test("general preparation never adds sets or reps to jumps, sprints, throws, Oly
   // Strength lifts still build volume in general preparation.
   const acc = run("rugby_union", "amateur", cycle("off_season")).planned_items.find((x) => x.exercise_id === "trap_bar_deadlift");
   const pre = run("rugby_union", "amateur", cycle("pre_season")).planned_items.find((x) => x.exercise_id === "trap_bar_deadlift");
-  assert.ok(acc.sets > pre.sets && acc.reps > pre.reps, "trap-bar deadlift still gains sets and reps off-season");
+  assert.ok(acc.sets * acc.reps > pre.sets * pre.reps && acc.intensity.value < pre.intensity.value, "trap-bar deadlift still gains volume, at a lighter load, off-season");
 });
 
 // --- Programme content: every sport trains a real week ---
@@ -292,7 +297,7 @@ test("content: strength sports train each competition lift on its own day", () =
     assert.deepEqual(leads("powerlifting", level), ["back_squat", "paused_bench_press", "deadlift"], `powerlifting/${level}`);
     // A beginner learns the lifts top-down, from the hang and caught high; a
     // pro trains the full clean.
-    assert.deepEqual(leads("olympic_weightlifting", level).slice(0, 2), level === "beginner" ? ["hang_power_snatch", "hang_power_clean"] : level === "pro" ? ["snatch", "clean"] : ["snatch", "power_clean"], `weightlifting/${level}`);
+    assert.deepEqual(leads("olympic_weightlifting", level).slice(0, 2), level === "beginner" ? ["hang_power_snatch", "hang_power_clean"] : ["snatch", "clean_and_jerk"], `weightlifting/${level}`);
     assert.equal(leads("powerlifting", level, { competition_event: "bench_only" })[0], "paused_bench_press");
     assert.equal(leads("powerlifting", level, { competition_event: "deadlift_only" })[0], "deadlift");
     assert.equal(leads("powerlifting", level, { competition_event: "squat_only" })[0], "back_squat");

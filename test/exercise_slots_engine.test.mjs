@@ -14,7 +14,8 @@ const ACTIVITIES = Object.keys(JSON.parse(fs.readFileSync("registries/activity/a
 const REGISTRY = JSON.parse(fs.readFileSync("registries/exercise/exercise.registry.json", "utf8")).entries;
 const LEVELS = ["beginner", "amateur", "pro"];
 const EVENTS = ["bench_only", "deadlift_only", "push_pull", "squat_only"];
-const cycle = (slot, days = 3) => ({ macro_phase: "pre_season", meso_week: 2, days_per_week: days, session_slot: slot });
+// Week 1: the rotation starts there, so session slot N is the week's day N.
+const cycle = (slot, days = 3) => ({ macro_phase: "pre_season", meso_week: 1, days_per_week: days, session_slot: slot });
 const phaseFor = { season: "pre_season", meet: "intensification", event: "build" };
 const modelOf = (activity) => (["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "general_strength"].includes(activity) ? "meet"
   : ["rugby_union", "rugby_league", "rugby_sevens", "american_football", "ice_hockey", "football_soccer", "basketball", "netball", "volleyball", "field_hockey", "cricket", "tennis"].includes(activity) ? "season" : "event");
@@ -88,7 +89,7 @@ test("exercise slots: competition lifts, race stations, event implements and tim
   const slotsIn = (activity, extra = {}) => slotsOf(activity, "amateur", extra).flatMap((d) => d.items.filter((i) => i.kind === "slot"));
   for (const lift of ["back_squat", "paused_bench_press", "deadlift"]) assert.ok(fixedIn("powerlifting").has(lift), `powerlifting ${lift}`);
   assert.ok(fixedIn("powerlifting", { competition_event: "bench_only" }).has("paused_bench_press"));
-  for (const lift of ["snatch", "power_clean", "push_jerk"]) assert.ok(fixedIn("olympic_weightlifting").has(lift), lift);
+  for (const lift of ["snatch", "clean_and_jerk", "push_jerk"]) assert.ok(fixedIn("olympic_weightlifting").has(lift), lift);
   for (const station of ["sled_push", "sled_drag", "wall_ball", "burpee_broad_jump", "sandbag_lunge", "tempo_run"]) assert.ok(fixedIn("hyrox").has(station), station);
   for (const implement of ["yoke_walk", "strongman_log_press", "axle_bar_press"]) assert.ok(fixedIn("strongman").has(implement), implement);
   for (const lift of ["pull_up", "dip"]) assert.ok(fixedIn("street_lifting").has(lift), lift);
