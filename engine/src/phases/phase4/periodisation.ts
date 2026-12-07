@@ -243,6 +243,15 @@ function isCompetitionLift(activity: string, exerciseId: string | undefined, i: 
   return i < PRIMARY_COUNT && COMPETITION_LIFTS[activity]?.has(id) === true;
 }
 
+// Heavy barbell pulls other than the competition deadlift: in a peak block
+// they are kept to two easy triples, so they keep the groove without eating
+// into recovery for the heavy singles - a pro strongman's deficit deadlift is
+// 2x3 at RPE 7 in peak week, not 4x5 at RPE 8 three days after a 92.5% pull.
+const HEAVY_PULLS: ReadonlySet<string> = new Set(["deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull"]);
+const isSupplementaryHeavyPull = (activity: string, exerciseId: string | undefined, i: number) =>
+  activity !== "grip_sport" && i > 0 && !isCompetitionLift(activity, exerciseId, i) &&
+  HEAVY_PULLS.has(String(exerciseId ?? "").replace(/__r[0-9]+$/u, ""));
+
 function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, activity: string | undefined, level: string | undefined, powerWork: boolean, exerciseId: string | undefined): Phase4ItemPrescription {
   if (!activity || cycleModelFor(activity) !== "meet" || level === "beginner" || isTimedGroup(p)) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
@@ -260,6 +269,13 @@ function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, act
       q.reps = 1;
       q.sets = Math.min(q.sets, powerWork ? 5 : 3);
       q.intensity = shiftIntensity(q.intensity, 2.5, 0);
+      return q;
+    }
+    if (isSupplementaryHeavyPull(activity, exerciseId, i) && !repsLocked(q)) {
+      q.sets = Math.min(q.sets, 2);
+      q.reps = Math.min(q.reps, 3);
+      if (q.intensity.type === "rpe") q.intensity = { type: "rpe", value: Math.min(q.intensity.value, 7) };
+      else q.intensity = shiftIntensity(q.intensity, -5, 0);
       return q;
     }
     if (primary) {
