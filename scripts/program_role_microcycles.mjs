@@ -145,12 +145,13 @@ export const ROLE_MICROCYCLES = {
   // Athletics event groups (the sport's own programme is the sprints/jumps one).
   // Throws: maximal strength and rotational/overhead power. Endurance (middle and
   // long distance): minimum-effective-dose strength and calf/Achilles capacity.
+  // Throws: one heavy bilateral lift a day - the back squat; the hinge after it is a Romanian deadlift at RPE 7, not a second heavy pull.
   athletics: {
     throws: {
       session: ["backward_overhead_medicine_ball_throw 4x3 @bw r90", "back_squat 4x4 @82% r180", "bench_press 4x4 @80% r150",
-        "trap_bar_deadlift 3x4 @80% r180", "medicine_ball_rotational_throw 3x4 @bw r90", "chin_up 3x6 @rpe8 r120"],
+        "romanian_deadlift 3x6 @rpe7 r120", "medicine_ball_rotational_throw 3x4 @bw r90", "chin_up 3x6 @rpe8 r120"],
       week: [
-        ["a", "lower_body_strength_and_power", ["backward_overhead_medicine_ball_throw 4x3 @bw r90", "back_squat 5x3 @85% r180", "trap_bar_deadlift 3x4 @80% r180",
+        ["a", "lower_body_strength_and_power", ["backward_overhead_medicine_ball_throw 4x3 @bw r90", "back_squat 5x3 @85% r180", "romanian_deadlift 3x6 @rpe7 r120",
           "bulgarian_split_squat 3x6 @rpe8 r90", "nordic_curl 3x4 @bw r90", "side_plank 3x30s @rpe7 r60"]],
         ["b", "upper_body_strength_and_rotation", ["medicine_ball_rotational_throw 4x4 @bw r90", "bench_press 5x4 @80% r150", "chin_up 4x6 @rpe8 r120",
           "landmine_press 3x6 @rpe8 r90", "chest_supported_row 3x8 @rpe8 r90", "pallof_press 3x10 @rpe7 r60"]]

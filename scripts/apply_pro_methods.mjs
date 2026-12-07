@@ -57,7 +57,8 @@ const PRO_SWAPS_BY_ROLE = {
   // Forwards are the heaviest players: their contrast jump lands on a box, not off one.
   "rugby_union/forwards": { countermovement_jump: "box_jump" },
   "rugby_league/forwards": { countermovement_jump: "box_jump" },
-  "athletics/throws": { bulgarian_split_squat: "pin_squat", chest_supported_row: "pendlay_row" },
+  // Throws keep the split squat: a pin squat after the heavy back squat was a second heavy bilateral lift.
+  "athletics/throws": { chest_supported_row: "pendlay_row" },
   "swimming/distance": { split_squat: "bulgarian_split_squat", chin_up: "pull_up" },
   "rowing/sweep": { cable_woodchop: "medicine_ball_rotational_throw" },
   "triathlon/long_course": { split_squat: "bulgarian_split_squat", chin_up: "pull_up" }
