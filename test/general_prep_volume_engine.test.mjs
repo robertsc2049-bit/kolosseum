@@ -68,11 +68,16 @@ const HEAVY = new Set(["back_squat", "front_squat", "zercher_squat", "pin_squat"
   "deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull"]);
 const base = (id) => id.replace(/__r[0-9]+$/u, "");
 
-test("a pro strongman's accumulation deficit deadlift is 4x8, not 6x8 (48 reps of the hardest pull)", () => {
+test("a pro strongman's deficit deadlift is 4x5 in intensification and 4x7 in accumulation, not 5x6 and 6x8", () => {
   const build = run("strongman", "pro", "intensification", 2).find((x) => x.exercise_id === "deficit_deadlift");
   const acc = run("strongman", "pro", "accumulation", 2).find((x) => x.exercise_id === "deficit_deadlift");
-  assert.equal(`${build.sets}x${build.reps}`, "5x6");
-  assert.equal(dose(acc), "deficit_deadlift 4x8 @8");
+  assert.equal(dose(build), "deficit_deadlift 4x5 @8");
+  assert.equal(dose(acc), "deficit_deadlift 4x7 @8");
+});
+
+test("a pro rugby player's off-season Romanian deadlift is 4x8 at RPE 7, not 5x8 at RPE 8", () => {
+  const rdl = [0, 1, 2].flatMap((slot) => run("rugby_union", "pro", "off_season", slot)).find((x) => x.exercise_id === "romanian_deadlift");
+  assert.equal(dose(rdl), "romanian_deadlift 4x8 @7");
 });
 
 test("an amateur's general-strength accumulation squat by RPE is a notch easier with no extra set", () => {

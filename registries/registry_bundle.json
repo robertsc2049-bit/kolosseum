@@ -52391,8 +52391,8 @@
                       "rest_seconds": 150
                     },
                     {
-                      "sets": 5,
-                      "reps": 6,
+                      "sets": 4,
+                      "reps": 5,
                       "intensity": {
                         "type": "rpe",
                         "value": 9
