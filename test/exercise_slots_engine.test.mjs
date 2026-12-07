@@ -14,7 +14,8 @@ const ACTIVITIES = Object.keys(JSON.parse(fs.readFileSync("registries/activity/a
 const REGISTRY = JSON.parse(fs.readFileSync("registries/exercise/exercise.registry.json", "utf8")).entries;
 const LEVELS = ["beginner", "amateur", "pro"];
 const EVENTS = ["bench_only", "deadlift_only", "push_pull", "squat_only"];
-const cycle = (slot, days = 3) => ({ macro_phase: "pre_season", meso_week: 2, days_per_week: days, session_slot: slot });
+// Week 1: the rotation starts there, so session slot N is the week's day N.
+const cycle = (slot, days = 3) => ({ macro_phase: "pre_season", meso_week: 1, days_per_week: days, session_slot: slot });
 const phaseFor = { season: "pre_season", meet: "intensification", event: "build" };
 const modelOf = (activity) => (["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "general_strength"].includes(activity) ? "meet"
   : ["rugby_union", "rugby_league", "rugby_sevens", "american_football", "ice_hockey", "football_soccer", "basketball", "netball", "volleyball", "field_hockey", "cricket", "tennis"].includes(activity) ? "season" : "event");

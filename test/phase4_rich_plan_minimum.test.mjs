@@ -273,7 +273,7 @@ test("Phase4: olympic_weightlifting plans the classic lifts with their declared 
     ["clean_and_jerk", 4, 2, 75, 180],
     ["push_jerk", 4, 2, 75, 150],
     ["front_squat", 4, 3, 80, 180],
-    ["snatch_grip_deadlift", 3, 3, 75, 150]
+    ["snatch_grip_deadlift", 3, 3, 100, 150]
   ]);
   for (const generic of ["bench_press", "incline_bench_press", "push_up", "overhead_press"]) {
     assert.ok(!r.program.planned_exercise_ids.includes(generic), `olympic_weightlifting must not plan ${generic}`);

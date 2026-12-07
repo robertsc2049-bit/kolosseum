@@ -32,3 +32,14 @@ test("finished early with nothing skipped, set by set targets, and a session wit
   assert.deepEqual(reviewSignals(perSet, [set("bench_press", 1, 5), set("bench_press", 2, 3)], "completed").flags, []);
   assert.deepEqual(reviewSignals(null, [], "completed"), { summary: "", flags: [] });
 });
+
+test("powerlifter marks back squat done with 0 of 2 sets logged: coach sees sets not logged", () => {
+  const done = (exercise_id) => ({ type: "COMPLETE_EXERCISE", exercise_id });
+  const events = [done("back_squat"), set("row", 1, 6), done("row"), done("stretch")];
+  assert.deepEqual(reviewSignals(planned, events, "completed").flags, ["Sets not logged: Back squat (0 of 2), Barbell row (1 of 2)"]);
+  // Every set logged, a skip, or timed work marked done is not flagged.
+  assert.deepEqual(reviewSignals(planned, [...all, done("back_squat"), done("row")], "completed").flags, []);
+  const timed = { exercises: [{ exercise_id: "plank", sets: 3, duration_seconds: 30 }, { exercise_id: "sled_push", sets: 4, distance_value: 25 }] };
+  assert.deepEqual(reviewSignals(timed, [done("plank"), done("sled_push")], "completed").flags, []);
+  assert.deepEqual(reviewSignals(planned, [{ type: "SKIP_EXERCISE", exercise_id: "back_squat" }, done("back_squat")], "partial").flags, ["Skipped: Back squat"]);
+});

@@ -49556,7 +49556,7 @@
                       "exercise_eligibility": [
                         "countermovement_jump",
                         "trap_bar_deadlift",
-                        "front_squat",
+                        "bulgarian_split_squat",
                         "sled_push",
                         "neck_flexion_isometric",
                         "neck_extension_isometric"
@@ -49581,12 +49581,12 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 8,
+                          "reps": 6,
                           "intensity": {
                             "type": "rpe",
-                            "value": 6
+                            "value": 7
                           },
-                          "rest_seconds": 150
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 3,
@@ -49834,8 +49834,8 @@
                       "focus": "lower_body_strength_and_scrum",
                       "exercise_eligibility": [
                         "trap_bar_deadlift",
-                        "depth_jump",
-                        "front_squat",
+                        "box_jump",
+                        "bulgarian_split_squat",
                         "sled_push",
                         "neck_flexion_isometric",
                         "neck_extension_isometric"
@@ -49857,7 +49857,7 @@
                         },
                         {
                           "sets": 6,
-                          "reps": 3,
+                          "reps": 2,
                           "intensity": {
                             "type": "bodyweight"
                           },
@@ -49870,12 +49870,12 @@
                         },
                         {
                           "sets": 4,
-                          "reps": 3,
+                          "reps": 6,
                           "intensity": {
-                            "type": "percent_1rm",
-                            "value": 83
+                            "type": "rpe",
+                            "value": 8
                           },
-                          "rest_seconds": 150
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 5,
@@ -50057,7 +50057,7 @@
                   "exercise_eligibility": [
                     "countermovement_jump",
                     "trap_bar_deadlift",
-                    "front_squat",
+                    "bulgarian_split_squat",
                     "sled_push",
                     "neck_flexion_isometric",
                     "neck_extension_isometric"
@@ -50082,12 +50082,12 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 4,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 78
+                        "type": "rpe",
+                        "value": 8
                       },
-                      "rest_seconds": 150
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 4,
@@ -52064,7 +52064,7 @@
                   "exercise_eligibility": [
                     "yoke_walk",
                     "farmers_carry",
-                    "sandbag_carry",
+                    "atlas_stone_load",
                     "axle_bar_press",
                     "back_extension"
                   ],
@@ -52092,14 +52092,13 @@
                       "fixed": true
                     },
                     {
-                      "sets": 2,
-                      "reps": 1,
+                      "sets": 3,
+                      "reps": 3,
                       "intensity": {
                         "type": "rpe",
-                        "value": 7
+                        "value": 6
                       },
                       "rest_seconds": 150,
-                      "distance_m": 30,
                       "fixed": true
                     },
                     {
@@ -52313,7 +52312,7 @@
                   "exercise_eligibility": [
                     "yoke_walk",
                     "farmers_carry",
-                    "sandbag_carry",
+                    "atlas_stone_load",
                     "axle_bar_press",
                     "back_extension"
                   ],
@@ -52341,14 +52340,13 @@
                       "fixed": true
                     },
                     {
-                      "sets": 4,
-                      "reps": 1,
+                      "sets": 5,
+                      "reps": 3,
                       "intensity": {
                         "type": "rpe",
                         "value": 9
                       },
-                      "rest_seconds": 150,
-                      "distance_m": 30,
+                      "rest_seconds": 180,
                       "fixed": true
                     },
                     {
@@ -52492,7 +52490,7 @@
               "exercise_eligibility": [
                 "yoke_walk",
                 "farmers_carry",
-                "sandbag_carry",
+                "atlas_stone_load",
                 "axle_bar_press",
                 "back_extension"
               ],
@@ -52520,14 +52518,13 @@
                   "fixed": true
                 },
                 {
-                  "sets": 3,
-                  "reps": 1,
+                  "sets": 4,
+                  "reps": 3,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
                   "rest_seconds": 150,
-                  "distance_m": 30,
                   "fixed": true
                 },
                 {
@@ -52902,46 +52899,70 @@
                   ],
                   "item_prescriptions": [
                     {
-                      "sets": 3,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
                       "distance_m": 1000,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 3,
+                      "sets": 1,
                       "reps": 15,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 2,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 2,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 2280,
+                        "total_rounds": 3
+                      },
                       "fixed": true
                     }
                   ]
@@ -53160,46 +53181,70 @@
                   ],
                   "item_prescriptions": [
                     {
-                      "sets": 5,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
-                        "value": 8
+                        "value": 7
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
                       "distance_m": 1000,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 5,
+                      "sets": 1,
                       "reps": 15,
                       "intensity": {
                         "type": "rpe",
                         "value": 8
                       },
-                      "rest_seconds": 60,
+                      "rest_seconds": 0,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 4,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 8
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     },
                     {
-                      "sets": 4,
+                      "sets": 1,
                       "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 8
                       },
-                      "rest_seconds": 90,
-                      "distance_m": 500,
+                      "rest_seconds": 0,
+                      "distance_m": 300,
+                      "group": {
+                        "group_id": "compromised",
+                        "group_type": "for_time",
+                        "time_cap_seconds": 3780,
+                        "total_rounds": 5
+                      },
                       "fixed": true
                     }
                   ]
@@ -53345,46 +53390,70 @@
               ],
               "item_prescriptions": [
                 {
-                  "sets": 4,
+                  "sets": 1,
                   "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
-                  "rest_seconds": 60,
+                  "rest_seconds": 0,
                   "distance_m": 1000,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 },
                 {
-                  "sets": 4,
+                  "sets": 1,
                   "reps": 15,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
-                  "rest_seconds": 60,
+                  "rest_seconds": 0,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 },
                 {
-                  "sets": 3,
+                  "sets": 1,
                   "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
-                  "rest_seconds": 90,
-                  "distance_m": 500,
+                  "rest_seconds": 0,
+                  "distance_m": 300,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 },
                 {
-                  "sets": 3,
+                  "sets": 1,
                   "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
-                  "rest_seconds": 90,
-                  "distance_m": 500,
+                  "rest_seconds": 0,
+                  "distance_m": 300,
+                  "group": {
+                    "group_id": "compromised",
+                    "group_type": "for_time",
+                    "time_cap_seconds": 3000,
+                    "total_rounds": 4
+                  },
                   "fixed": true
                 }
               ]
@@ -53722,7 +53791,8 @@
                       "sets": 1,
                       "reps": 15,
                       "intensity": {
-                        "type": "bodyweight"
+                        "type": "rpe",
+                        "value": 6
                       },
                       "rest_seconds": 0,
                       "group": {
@@ -53760,9 +53830,9 @@
             "pro": {
               "exercise_eligibility": [
                 "clean",
-                "pull_up",
+                "muscle_up",
+                "thruster",
                 "burpee",
-                "air_squat",
                 "toes_to_bar",
                 "double_under"
               ],
@@ -53779,7 +53849,7 @@
                 },
                 {
                   "sets": 1,
-                  "reps": 5,
+                  "reps": 3,
                   "intensity": {
                     "type": "bodyweight"
                   },
@@ -53792,9 +53862,10 @@
                 },
                 {
                   "sets": 1,
-                  "reps": 10,
+                  "reps": 9,
                   "intensity": {
-                    "type": "bodyweight"
+                    "type": "rpe",
+                    "value": 8
                   },
                   "rest_seconds": 0,
                   "group": {
@@ -53805,7 +53876,7 @@
                 },
                 {
                   "sets": 1,
-                  "reps": 15,
+                  "reps": 12,
                   "intensity": {
                     "type": "bodyweight"
                   },
@@ -53839,9 +53910,9 @@
                   "focus": "strength_and_metcon",
                   "exercise_eligibility": [
                     "clean",
-                    "pull_up",
+                    "muscle_up",
+                    "thruster",
                     "burpee",
-                    "air_squat",
                     "toes_to_bar",
                     "double_under"
                   ],
@@ -53858,7 +53929,7 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 5,
+                      "reps": 3,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -53871,9 +53942,10 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 10,
+                      "reps": 9,
                       "intensity": {
-                        "type": "bodyweight"
+                        "type": "rpe",
+                        "value": 8
                       },
                       "rest_seconds": 0,
                       "group": {
@@ -53884,7 +53956,7 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 15,
+                      "reps": 12,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -54001,7 +54073,7 @@
                         "type": "bodyweight"
                       },
                       "rest_seconds": 0,
-                      "distance_m": 500,
+                      "distance_m": 1000,
                       "group": {
                         "group_id": "chipper",
                         "group_type": "for_time",
@@ -54010,9 +54082,10 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 15,
+                      "reps": 21,
                       "intensity": {
-                        "type": "bodyweight"
+                        "type": "rpe",
+                        "value": 8
                       },
                       "rest_seconds": 0,
                       "group": {
@@ -54023,7 +54096,7 @@
                     },
                     {
                       "sets": 1,
-                      "reps": 15,
+                      "reps": 21,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -54226,7 +54299,8 @@
                   "sets": 1,
                   "reps": 15,
                   "intensity": {
-                    "type": "bodyweight"
+                    "type": "rpe",
+                    "value": 7
                   },
                   "rest_seconds": 0,
                   "group": {
@@ -68825,7 +68899,7 @@
                       "exercise_eligibility": [
                         "medicine_ball_chest_pass",
                         "goblet_squat",
-                        "trap_bar_deadlift",
+                        "barbell_hip_thrust",
                         "bulgarian_split_squat",
                         "self_resisted_neck_isometric",
                         "sled_push"
@@ -68850,12 +68924,12 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 8,
+                          "reps": 6,
                           "intensity": {
                             "type": "rpe",
-                            "value": 6
+                            "value": 7
                           },
-                          "rest_seconds": 180
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -69103,7 +69177,7 @@
                       "exercise_eligibility": [
                         "medicine_ball_chest_pass",
                         "back_squat",
-                        "trap_bar_deadlift",
+                        "barbell_hip_thrust",
                         "bulgarian_split_squat",
                         "self_resisted_neck_isometric",
                         "sled_push"
@@ -69128,12 +69202,12 @@
                         },
                         {
                           "sets": 4,
-                          "reps": 3,
+                          "reps": 6,
                           "intensity": {
-                            "type": "percent_1rm",
-                            "value": 83
+                            "type": "rpe",
+                            "value": 8
                           },
-                          "rest_seconds": 180
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 4,
@@ -69325,7 +69399,7 @@
                   "exercise_eligibility": [
                     "medicine_ball_chest_pass",
                     "back_squat",
-                    "trap_bar_deadlift",
+                    "barbell_hip_thrust",
                     "bulgarian_split_squat",
                     "self_resisted_neck_isometric",
                     "sled_push"
@@ -69350,12 +69424,12 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 4,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 78
+                        "type": "rpe",
+                        "value": 8
                       },
-                      "rest_seconds": 180
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 3,
@@ -70925,7 +70999,7 @@
                 "backward_overhead_medicine_ball_throw",
                 "back_squat",
                 "bench_press",
-                "trap_bar_deadlift",
+                "romanian_deadlift",
                 "medicine_ball_rotational_throw",
                 "chin_up"
               ],
@@ -70958,12 +71032,12 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 4,
+                  "reps": 6,
                   "intensity": {
-                    "type": "percent_1rm",
-                    "value": 80
+                    "type": "rpe",
+                    "value": 7
                   },
-                  "rest_seconds": 180
+                  "rest_seconds": 120
                 },
                 {
                   "sets": 3,
@@ -71190,7 +71264,7 @@
                     "backward_overhead_medicine_ball_throw",
                     "back_squat",
                     "bench_press",
-                    "trap_bar_deadlift",
+                    "romanian_deadlift",
                     "medicine_ball_rotational_throw",
                     "chin_up"
                   ],
@@ -71223,12 +71297,12 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 3,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 85
+                        "type": "rpe",
+                        "value": 7
                       },
-                      "rest_seconds": 180
+                      "rest_seconds": 120
                     },
                     {
                       "sets": 3,
@@ -71255,8 +71329,8 @@
                       "exercise_eligibility": [
                         "backward_overhead_medicine_ball_throw",
                         "back_squat",
-                        "trap_bar_deadlift",
-                        "pin_squat",
+                        "romanian_deadlift",
+                        "bulgarian_split_squat",
                         "nordic_curl",
                         "side_plank"
                       ],
@@ -71280,12 +71354,12 @@
                         },
                         {
                           "sets": 3,
-                          "reps": 3,
+                          "reps": 6,
                           "intensity": {
-                            "type": "percent_1rm",
-                            "value": 85
+                            "type": "rpe",
+                            "value": 7
                           },
-                          "rest_seconds": 180
+                          "rest_seconds": 120
                         },
                         {
                           "sets": 3,
@@ -71393,7 +71467,7 @@
                   "exercise_eligibility": [
                     "backward_overhead_medicine_ball_throw",
                     "back_squat",
-                    "trap_bar_deadlift",
+                    "romanian_deadlift",
                     "bulgarian_split_squat",
                     "nordic_curl",
                     "side_plank"
@@ -71418,12 +71492,12 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 4,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 80
+                        "type": "rpe",
+                        "value": 7
                       },
-                      "rest_seconds": 180
+                      "rest_seconds": 120
                     },
                     {
                       "sets": 3,
@@ -74556,7 +74630,7 @@
               "reps": 3,
               "intensity": {
                 "type": "percent_1rm",
-                "value": 75
+                "value": 100
               },
               "rest_seconds": 150
             }
@@ -74833,7 +74907,7 @@
                   "reps": 3,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 85
+                    "value": 105
                   },
                   "rest_seconds": 180
                 }
@@ -74864,7 +74938,7 @@
                       "reps": 3,
                       "intensity": {
                         "type": "percent_1rm",
-                        "value": 90
+                        "value": 105
                       },
                       "rest_seconds": 150
                     },
@@ -74963,7 +75037,7 @@
                       "reps": 3,
                       "intensity": {
                         "type": "percent_1rm",
-                        "value": 90
+                        "value": 110
                       },
                       "rest_seconds": 150
                     },
@@ -75025,7 +75099,7 @@
                   "reps": 3,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 90
+                    "value": 100
                   },
                   "rest_seconds": 150
                 },
@@ -75124,7 +75198,7 @@
                   "reps": 3,
                   "intensity": {
                     "type": "percent_1rm",
-                    "value": 85
+                    "value": 105
                   },
                   "rest_seconds": 150
                 },
@@ -87189,7 +87263,7 @@
                       "exercise_eligibility": [
                         "countermovement_jump",
                         "trap_bar_deadlift",
-                        "front_squat",
+                        "bulgarian_split_squat",
                         "band_leg_curl",
                         "self_resisted_neck_isometric",
                         "sled_push"
@@ -87214,12 +87288,12 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 8,
+                          "reps": 6,
                           "intensity": {
                             "type": "rpe",
-                            "value": 6
+                            "value": 7
                           },
-                          "rest_seconds": 150
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -87466,8 +87540,8 @@
                       "focus": "lower_body_strength",
                       "exercise_eligibility": [
                         "trap_bar_deadlift",
-                        "depth_jump",
-                        "front_squat",
+                        "box_jump",
+                        "bulgarian_split_squat",
                         "nordic_curl",
                         "self_resisted_neck_isometric",
                         "sled_push"
@@ -87489,7 +87563,7 @@
                         },
                         {
                           "sets": 6,
-                          "reps": 3,
+                          "reps": 2,
                           "intensity": {
                             "type": "bodyweight"
                           },
@@ -87502,12 +87576,12 @@
                         },
                         {
                           "sets": 4,
-                          "reps": 3,
+                          "reps": 6,
                           "intensity": {
-                            "type": "percent_1rm",
-                            "value": 83
+                            "type": "rpe",
+                            "value": 8
                           },
-                          "rest_seconds": 150
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 4,
@@ -87688,7 +87762,7 @@
                   "exercise_eligibility": [
                     "countermovement_jump",
                     "trap_bar_deadlift",
-                    "front_squat",
+                    "bulgarian_split_squat",
                     "nordic_curl",
                     "self_resisted_neck_isometric",
                     "sled_push"
@@ -87713,12 +87787,12 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 4,
+                      "reps": 6,
                       "intensity": {
-                        "type": "percent_1rm",
-                        "value": 78
+                        "type": "rpe",
+                        "value": 8
                       },
-                      "rest_seconds": 150
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 3,
@@ -89456,7 +89530,8 @@
             "pinch_block_hold",
             "rolling_handle_lift",
             "hammer_curl",
-            "dead_bug"
+            "dead_bug",
+            "reverse_curl"
           ],
           "item_prescriptions": [
             {
@@ -89481,13 +89556,14 @@
             },
             {
               "sets": 4,
-              "reps": 3,
+              "reps": 1,
               "intensity": {
                 "type": "rpe",
                 "value": 8
               },
               "rest_seconds": 150,
-              "fixed": true
+              "fixed": true,
+              "duration_seconds": 10
             },
             {
               "sets": 4,
@@ -89516,6 +89592,15 @@
                 "value": 7
               },
               "rest_seconds": 60
+            },
+            {
+              "sets": 3,
+              "reps": 12,
+              "intensity": {
+                "type": "rpe",
+                "value": 7
+              },
+              "rest_seconds": 60
             }
           ],
           "level_variants": {
@@ -89526,7 +89611,8 @@
                 "plate_pinch",
                 "dumbbell_static_hold",
                 "hammer_curl",
-                "dead_bug"
+                "dead_bug",
+                "reverse_curl"
               ],
               "item_prescriptions": [
                 {
@@ -89541,23 +89627,25 @@
                 },
                 {
                   "sets": 4,
-                  "reps": 5,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
                   "rest_seconds": 120,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 20
                 },
                 {
                   "sets": 3,
-                  "reps": 3,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
                   "rest_seconds": 150,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 15
                 },
                 {
                   "sets": 3,
@@ -89587,6 +89675,15 @@
                     "value": 6
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 6
+                  },
+                  "rest_seconds": 60
                 }
               ],
               "microcycle": [
@@ -89598,18 +89695,20 @@
                     "trap_bar_deadlift",
                     "band_assisted_pull_up",
                     "hammer_curl",
-                    "dead_bug"
+                    "dead_bug",
+                    "reverse_curl"
                   ],
                   "item_prescriptions": [
                     {
                       "sets": 3,
-                      "reps": 5,
+                      "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
                       "rest_seconds": 120,
-                      "fixed": true
+                      "fixed": true,
+                      "duration_seconds": 20
                     },
                     {
                       "sets": 3,
@@ -89647,6 +89746,15 @@
                         "value": 6
                       },
                       "rest_seconds": 60
+                    },
+                    {
+                      "sets": 3,
+                      "reps": 12,
+                      "intensity": {
+                        "type": "rpe",
+                        "value": 6
+                      },
+                      "rest_seconds": 60
                     }
                   ]
                 },
@@ -89657,18 +89765,20 @@
                     "plate_pinch",
                     "dumbbell_static_hold",
                     "barbell_row",
-                    "face_pull"
+                    "face_pull",
+                    "barbell_reverse_wrist_curl"
                   ],
                   "item_prescriptions": [
                     {
                       "sets": 3,
-                      "reps": 3,
+                      "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
                       "rest_seconds": 120,
-                      "fixed": true
+                      "fixed": true,
+                      "duration_seconds": 15
                     },
                     {
                       "sets": 2,
@@ -89693,6 +89803,15 @@
                     {
                       "sets": 3,
                       "reps": 15,
+                      "intensity": {
+                        "type": "rpe",
+                        "value": 6
+                      },
+                      "rest_seconds": 60
+                    },
+                    {
+                      "sets": 3,
+                      "reps": 12,
                       "intensity": {
                         "type": "rpe",
                         "value": 6
@@ -89761,7 +89880,8 @@
                 "pinch_block_hold",
                 "rolling_handle_lift",
                 "hercules_hold",
-                "dead_bug"
+                "dead_bug",
+                "reverse_curl"
               ],
               "item_prescriptions": [
                 {
@@ -89786,13 +89906,14 @@
                 },
                 {
                   "sets": 5,
-                  "reps": 3,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 9
                   },
                   "rest_seconds": 150,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 10
                 },
                 {
                   "sets": 5,
@@ -89822,6 +89943,15 @@
                     "value": 8
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 8
+                  },
+                  "rest_seconds": 60
                 }
               ],
               "microcycle": [
@@ -89833,7 +89963,8 @@
                     "axle_deadlift",
                     "pull_up",
                     "hercules_hold",
-                    "dead_bug"
+                    "dead_bug",
+                    "reverse_curl"
                   ],
                   "item_prescriptions": [
                     {
@@ -89883,6 +90014,15 @@
                         "value": 8
                       },
                       "rest_seconds": 60
+                    },
+                    {
+                      "sets": 3,
+                      "reps": 12,
+                      "intensity": {
+                        "type": "rpe",
+                        "value": 8
+                      },
+                      "rest_seconds": 60
                     }
                   ]
                 },
@@ -89894,18 +90034,20 @@
                     "inch_dumbbell_deadlift",
                     "blob_lift",
                     "rope_climb",
-                    "face_pull"
+                    "face_pull",
+                    "dumbbell_wrist_extension"
                   ],
                   "item_prescriptions": [
                     {
                       "sets": 6,
-                      "reps": 3,
+                      "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 9
                       },
                       "rest_seconds": 150,
-                      "fixed": true
+                      "fixed": true,
+                      "duration_seconds": 10
                     },
                     {
                       "sets": 5,
@@ -89944,6 +90086,15 @@
                         "value": 8
                       },
                       "rest_seconds": 60
+                    },
+                    {
+                      "sets": 3,
+                      "reps": 15,
+                      "intensity": {
+                        "type": "rpe",
+                        "value": 8
+                      },
+                      "rest_seconds": 60
                     }
                   ]
                 },
@@ -89955,7 +90106,8 @@
                     "levering",
                     "wrist_roller_roll",
                     "overhead_press",
-                    "side_plank"
+                    "side_plank",
+                    "barbell_reverse_wrist_curl"
                   ],
                   "item_prescriptions": [
                     {
@@ -90005,6 +90157,15 @@
                       },
                       "rest_seconds": 60,
                       "duration_seconds": 30
+                    },
+                    {
+                      "sets": 3,
+                      "reps": 12,
+                      "intensity": {
+                        "type": "rpe",
+                        "value": 8
+                      },
+                      "rest_seconds": 60
                     }
                   ]
                 }
@@ -90020,7 +90181,8 @@
                 "axle_deadlift",
                 "pull_up",
                 "hammer_curl",
-                "dead_bug"
+                "dead_bug",
+                "reverse_curl"
               ],
               "item_prescriptions": [
                 {
@@ -90069,6 +90231,15 @@
                     "value": 7
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 7
+                  },
+                  "rest_seconds": 60
                 }
               ]
             },
@@ -90080,18 +90251,20 @@
                 "inch_dumbbell_deadlift",
                 "blob_lift",
                 "barbell_row",
-                "face_pull"
+                "face_pull",
+                "dumbbell_wrist_extension"
               ],
               "item_prescriptions": [
                 {
                   "sets": 5,
-                  "reps": 3,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 8
                   },
                   "rest_seconds": 150,
-                  "fixed": true
+                  "fixed": true,
+                  "duration_seconds": 10
                 },
                 {
                   "sets": 4,
@@ -90130,6 +90303,15 @@
                     "value": 7
                   },
                   "rest_seconds": 60
+                },
+                {
+                  "sets": 3,
+                  "reps": 15,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 7
+                  },
+                  "rest_seconds": 60
                 }
               ]
             },
@@ -90141,7 +90323,8 @@
                 "levering",
                 "wrist_roller_roll",
                 "overhead_press",
-                "side_plank"
+                "side_plank",
+                "barbell_reverse_wrist_curl"
               ],
               "item_prescriptions": [
                 {
@@ -90191,6 +90374,15 @@
                   },
                   "rest_seconds": 60,
                   "duration_seconds": 30
+                },
+                {
+                  "sets": 3,
+                  "reps": 12,
+                  "intensity": {
+                    "type": "rpe",
+                    "value": 7
+                  },
+                  "rest_seconds": 60
                 }
               ]
             }

@@ -142,6 +142,26 @@ test("flags an emom group whose members carry different round parameters", () =>
   assert.ok(issues.some((issue) => issue.code === "work_item_group_emom_params_invalid"));
 });
 
+test("flags a HYROX rounds-for-time group whose members go round a different number of times", () => {
+  const record = draftToValidationRecord(draftWithGroupedWorkItems([
+    { exercise_id: "tempo_run", group_id: "g4", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 },
+    { exercise_id: "wall_ball", group_id: "g4", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 3 }
+  ]));
+  const issues = programmeActivationIssues(record, [{ exercise_id: "tempo_run" }, { exercise_id: "wall_ball" }]);
+  const issue = issues.find((entry) => entry.code === "work_item_group_time_cap_invalid");
+  assert.ok(issue);
+  assert.match(issue.message, /same positive time cap and rounds/u);
+});
+
+test("a 4-rounds-for-time group with the same cap and rounds on every member raises no timing issue", () => {
+  const record = draftToValidationRecord(draftWithGroupedWorkItems([
+    { exercise_id: "tempo_run", group_id: "g4", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 },
+    { exercise_id: "wall_ball", group_id: "g4", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 }
+  ]));
+  const issues = programmeActivationIssues(record, [{ exercise_id: "tempo_run" }, { exercise_id: "wall_ball" }]);
+  assert.ok(!issues.some((entry) => entry.code === "work_item_group_time_cap_invalid"));
+});
+
 test("renders nothing until the legacy builder broadcasts an open draft", () => {
   installMocks();
   const { container } = render(<CoachProgrammeBuilderValidationList />);
