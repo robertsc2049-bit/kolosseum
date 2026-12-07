@@ -5007,7 +5007,7 @@
                   "focus": "lower_body_strength_and_scrum",
                   "exercise_eligibility": [
                     "trap_bar_deadlift",
-                    "depth_jump",
+                    "box_jump",
                     "bulgarian_split_squat",
                     "sled_push",
                     "neck_flexion_isometric",
@@ -5030,7 +5030,7 @@
                     },
                     {
                       "sets": 6,
-                      "reps": 3,
+                      "reps": 2,
                       "intensity": {
                         "type": "bodyweight"
                       },
@@ -42713,7 +42713,7 @@
                   "focus": "lower_body_strength",
                   "exercise_eligibility": [
                     "trap_bar_deadlift",
-                    "depth_jump",
+                    "box_jump",
                     "bulgarian_split_squat",
                     "nordic_curl",
                     "self_resisted_neck_isometric",
@@ -42736,7 +42736,7 @@
                     },
                     {
                       "sets": 6,
-                      "reps": 3,
+                      "reps": 2,
                       "intensity": {
                         "type": "bodyweight"
                       },

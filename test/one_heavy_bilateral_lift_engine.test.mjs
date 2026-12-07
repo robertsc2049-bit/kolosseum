@@ -57,3 +57,16 @@ test("a beginner forward's split squat stays at RPE 7 or below; a pro's is set b
   assert.equal(dose("beginner").value <= 7, true);
   assert.equal(dose("pro").type, "rpe");
 });
+
+test("a pro forward's contrast jump lands on a box: 2 box jumps a set beside the trap bar, no depth jumps, in every phase", () => {
+  for (const activity of ["rugby_league", "rugby_union"]) {
+    for (const phase of ["off_season", "pre_season", "in_season"]) {
+      const items = heavyDay(activity, "forwards", "pro", phase);
+      assert.ok(!items.some((x) => x.exercise_id === "depth_jump"), `${activity}/${phase}: no depth jumps`);
+      const jump = items.find((x) => x.exercise_id === "box_jump");
+      assert.ok(jump, `${activity}/${phase}: box jump`);
+      assert.equal(jump.reps, 2);
+      assert.ok(jump.sets * jump.reps <= 12, `${activity}/${phase}: ${jump.sets}x${jump.reps} contacts`);
+    }
+  }
+});
