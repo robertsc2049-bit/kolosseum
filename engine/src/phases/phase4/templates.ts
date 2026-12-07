@@ -423,7 +423,15 @@ export function templateForCycle(
   const model = cycleModelFor(activity);
   if (!model) throw new Error(`PHASE4_TEMPLATE_REGISTRY: activity ${activity} has no cycle model`);
   const perWeek = sessionsPerWeek(cycle.macro_phase, cycle.days_per_week);
-  const week = perWeek > 1 && template.microcycle ? template.microcycle.slice(0, Math.min(template.microcycle.length, perWeek)) : null;
+  // An athlete who trains fewer days than the template has (2 days on a
+  // 3-day week) works through every day of it over the block - A/B, C/A,
+  // B/C - rather than losing the last day for good: a full-power
+  // powerlifter on 2 days a week still deadlifts, a HYROX athlete still
+  // runs. Team sports keep their first days (lower-body power and upper
+  // strength), the sound 2-day split around matches; a phase that cuts the
+  // sessions (in season, taper) also keeps the first days.
+  const rotateAll = model !== "season" && perWeek > 1 && perWeek === cycle.days_per_week && (template.microcycle?.length ?? 0) > perWeek;
+  const week = perWeek > 1 && template.microcycle ? (rotateAll ? template.microcycle : template.microcycle.slice(0, Math.min(template.microcycle.length, perWeek))) : null;
   // A session beyond the week's planned count (e.g. a third session in season)
   // takes the upper-body day rather than repeating the lower-body/jump day.
   const extra = week !== null && perWeek < cycle.days_per_week && cycle.session_slot >= perWeek;
