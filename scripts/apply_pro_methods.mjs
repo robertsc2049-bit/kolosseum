@@ -54,9 +54,6 @@ const PRO_SWAPS_BY_ACTIVITY = {
 };
 // Position groups with no jump to make reactive get their own pro step up.
 const PRO_SWAPS_BY_ROLE = {
-  // Forwards are the heaviest players: their contrast jump lands on a box, not off one.
-  "rugby_union/forwards": { countermovement_jump: "box_jump" },
-  "rugby_league/forwards": { countermovement_jump: "box_jump" },
   "athletics/throws": { bulgarian_split_squat: "pin_squat", chest_supported_row: "pendlay_row" },
   "swimming/distance": { split_squat: "bulgarian_split_squat", chin_up: "pull_up" },
   "rowing/sweep": { cable_woodchop: "medicine_ball_rotational_throw" },
@@ -114,9 +111,7 @@ function heavier(ids, items, activity) {
   });
 }
 
-// Forwards contrast with 2 box jumps a set: 12 low-impact contacts beside a heavy pull, not 18 depth jumps.
-const LOW_IMPACT_CONTRAST_ROLES = new Set(["rugby_union/forwards", "rugby_league/forwards"]);
-function contrast(ids, items, dayId, activity, role = null) {
+function contrast(ids, items, dayId, activity) {
   if (STRENGTH.has(activity) || ["crossfit", "hyrox", "grip_sport"].includes(activity)) return [ids, items];
   const lift = ids.findIndex((id, i) => LOWER_STRENGTH.has(ex[id]?.movement_pattern_id) && items[i].intensity?.type === "percent_1rm" && items[i].intensity.value >= 70 && !items[i].group);
   const jump = ids.findIndex((id, i) => /^jump_/u.test(ex[id]?.movement_pattern_id ?? "") && !items[i].group && !items[i].distance_m && !items[i].duration_seconds);
@@ -128,7 +123,7 @@ function contrast(ids, items, dayId, activity, role = null) {
   const at = outIds.indexOf(ids[lift]);
   const group = { group_id: `contrast_${dayId}`, group_type: "superset", time_cap_seconds: 0 };
   const heavy = { ...structuredClone(outItems[at]), group, rest_seconds: 30 };
-  const pop = { ...structuredClone(jumpItem), group, sets: ENDURANCE.has(activity) ? jumpItem.sets : heavy.sets, reps: Math.min(jumpItem.reps, LOW_IMPACT_CONTRAST_ROLES.has(`${activity}/${role}`) ? 2 : 3), rest_seconds: Math.max(outItems[at].rest_seconds ?? 0, 180) };
+  const pop = { ...structuredClone(jumpItem), group, sets: ENDURANCE.has(activity) ? jumpItem.sets : heavy.sets, reps: Math.min(jumpItem.reps, 3), rest_seconds: Math.max(outItems[at].rest_seconds ?? 0, 180) };
   outItems[at] = heavy;
   outIds.splice(at + 1, 0, jumpId);
   outItems.splice(at + 1, 0, pop);
@@ -139,7 +134,7 @@ function upgrade(target, activity, dayId, role = null) {
   if (!target?.exercise_eligibility || !target.item_prescriptions) return;
   let [ids, items] = swapItems(target.exercise_eligibility, target.item_prescriptions, activity, role);
   items = heavier(ids, items, activity);
-  if (dayId) [ids, items] = contrast(ids, items, dayId, activity, role);
+  if (dayId) [ids, items] = contrast(ids, items, dayId, activity);
   if (new Set(ids).size !== ids.length) throw new Error(`${activity}/${dayId ?? "session"}: duplicate exercise after pro methods`);
   target.exercise_eligibility = ids;
   target.item_prescriptions = items;
