@@ -469,7 +469,7 @@ test("Phase4: general_strength covers every major pattern with novice-safe loadi
   const r = phase4AssembleProgram(mkInput("general_strength"), mkPhase3());
   assert.equal(r.ok, true);
   const ids = r.program.planned_exercise_ids;
-  assert.deepEqual(ids, ["trap_bar_deadlift", "goblet_squat", "dumbbell_bench_press", "single_arm_dumbbell_row", "farmers_carry", "pallof_press"]);
+  assert.deepEqual(ids, ["trap_bar_deadlift", "back_squat", "dumbbell_bench_press", "single_arm_dumbbell_row", "farmers_carry", "pallof_press"]);
   for (const it of r.program.planned_items.filter((x) => x.intensity.type === "percent_1rm")) {
     assert.ok(it.intensity.value <= 75, `${it.exercise_id}: no heavy % 1RM work for an unknown-level adult`);
   }

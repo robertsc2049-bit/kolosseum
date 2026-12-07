@@ -57,7 +57,7 @@ export const MICROCYCLES = {
     ["wrist", "wrist_and_lever", ["rolling_handle_lift 5x3 @rpe8 r150", "levering 4x5 @rpe8 r90", "wrist_roller_roll 3x3 @rpe7 r90", "overhead_press 3x6 @rpe7 r120", "side_plank 3x30s @rpe7 r60", "barbell_reverse_wrist_curl 3x12 @rpe7 r60"]]
   ],
   general_strength: [
-    ["lower", "lower_body", ["goblet_squat 4x8 @rpe7 r120", "romanian_deadlift 3x8 @rpe7 r120", "reverse_lunge 3x8 @rpe7 r90", "glute_bridge 3x12 @rpe7 r60", "dead_bug 3x8 @rpe6 r60"]],
+    ["lower", "lower_body", ["back_squat 4x6 @rpe7 r180", "romanian_deadlift 3x8 @rpe7 r120", "reverse_lunge 3x8 @rpe7 r90", "glute_bridge 3x12 @rpe7 r60", "dead_bug 3x8 @rpe6 r60"]],
     ["upper", "upper_body", ["dumbbell_bench_press 3x8 @rpe7 r120", "single_arm_dumbbell_row 3x10 @rpe7 r90", "dumbbell_overhead_press 3x8 @rpe7 r90", "lat_pulldown 3x10 @rpe7 r90", "face_pull 3x12 @rpe7 r60"]],
     ["full", "full_body", ["trap_bar_deadlift 3x5 @rpe7 r150", "push_up 3x10 @rpe7 r90", "split_squat 3x8 @rpe7 r90", "seated_cable_row 3x10 @rpe7 r90", "farmers_carry 3x30m @rpe7 r90", "side_plank 3x30s @rpe6 r60"]]
   ],
