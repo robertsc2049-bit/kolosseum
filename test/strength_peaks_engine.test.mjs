@@ -38,11 +38,11 @@ test("an amateur powerlifter's peak is singles too, a notch lighter than a pro's
   assert.deepEqual(dose(item(session("powerlifting", "amateur", "peak", 2, 0), "back_squat")), [3, 1, 87.5]);
 });
 
-test("a pro weightlifter's peak is 5 singles on the snatch, clean and jerk, up to 90% and over", () => {
+test("a pro weightlifter's peak is singles on the snatch and the clean and jerk, then single jerks, at 90%", () => {
   assert.deepEqual(dose(item(session("olympic_weightlifting", "pro", "peak", 3, 0), "snatch")), [5, 1, 90]);
   const d2 = session("olympic_weightlifting", "pro", "peak", 3, 1);
-  assert.deepEqual(dose(item(d2, "clean")), [5, 1, 93]);
-  assert.deepEqual(dose(item(d2, "split_jerk")), [5, 1, 90]);
+  assert.deepEqual(dose(item(d2, "clean_and_jerk")), [5, 1, 90]);
+  assert.deepEqual(dose(item(d2, "split_jerk")), [4, 1, 90]);
 });
 
 test("a pro strongman peaks with deadlift and log singles; their front squat stays sets of 4", () => {
