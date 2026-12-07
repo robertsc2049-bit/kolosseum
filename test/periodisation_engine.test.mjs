@@ -297,7 +297,7 @@ test("content: strength sports train each competition lift on its own day", () =
     assert.deepEqual(leads("powerlifting", level), ["back_squat", "paused_bench_press", "deadlift"], `powerlifting/${level}`);
     // A beginner learns the lifts top-down, from the hang and caught high; a
     // pro trains the full clean.
-    assert.deepEqual(leads("olympic_weightlifting", level).slice(0, 2), level === "beginner" ? ["hang_power_snatch", "hang_power_clean"] : level === "pro" ? ["snatch", "clean"] : ["snatch", "power_clean"], `weightlifting/${level}`);
+    assert.deepEqual(leads("olympic_weightlifting", level).slice(0, 2), level === "beginner" ? ["hang_power_snatch", "hang_power_clean"] : ["snatch", "clean_and_jerk"], `weightlifting/${level}`);
     assert.equal(leads("powerlifting", level, { competition_event: "bench_only" })[0], "paused_bench_press");
     assert.equal(leads("powerlifting", level, { competition_event: "deadlift_only" })[0], "deadlift");
     assert.equal(leads("powerlifting", level, { competition_event: "squat_only" })[0], "back_squat");

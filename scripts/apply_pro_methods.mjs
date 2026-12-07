@@ -64,7 +64,7 @@ const PRO_SWAPS_BY_ROLE = {
   "triathlon/long_course": { split_squat: "bulgarian_split_squat", chin_up: "pull_up" }
 };
 // The competition movements stay named (fixed), as the level generator does.
-const FIXED_AFTER_SWAP = new Set(["clean", "split_jerk", "muscle_up"]);
+const FIXED_AFTER_SWAP = new Set(["clean", "clean_and_jerk", "split_jerk", "muscle_up"]);
 // Swapped-in reactive work: low, high-quality contacts.
 const REACTIVE_DOSE = { depth_jump: [4, 3], hurdle_hop: [4, 5], repeated_broad_jump: [4, 3], lateral_bound: [4, 4] };
 // Other swaps take their own dose, never the dose of what they replace (a

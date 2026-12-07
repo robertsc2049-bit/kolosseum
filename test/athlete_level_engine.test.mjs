@@ -145,7 +145,7 @@ test("athlete level: strength-sport beginners still learn their competition lift
   // in a power position, before the full lift from the floor.
   for (const lift of ["hang_power_snatch", "hang_power_clean", "push_jerk"]) assert.ok(ids("olympic_weightlifting").includes(lift), `weightlifting beginner: ${lift}`);
   for (const lift of ["snatch", "power_clean", "clean_and_jerk"]) assert.ok(!ids("olympic_weightlifting").includes(lift), `weightlifting beginner: no ${lift} from the floor yet`);
-  for (const lift of ["snatch", "power_clean"]) assert.ok(plan("olympic_weightlifting", "amateur").map((x) => x.exercise_id).includes(lift), `weightlifting amateur: ${lift}`);
+  for (const lift of ["snatch", "clean_and_jerk"]) assert.ok(plan("olympic_weightlifting", "amateur").map((x) => x.exercise_id).includes(lift), `weightlifting amateur: ${lift}`);
   assert.ok(ids("street_lifting").includes("band_assisted_pull_up"), "street lifting beginner: assisted pull-up");
   assert.ok(!ids("street_lifting").includes("muscle_up"), "street lifting beginner: no muscle-ups");
 });
