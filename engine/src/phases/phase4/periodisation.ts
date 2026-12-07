@@ -128,11 +128,13 @@ const repsLocked = (p: Phase4ItemPrescription) => p.distance_m !== undefined || 
 // eccentric volume invites exactly the injury it is there to prevent.
 // A beginner's volume isn't raised either: their programme's sets and reps
 // are already a novice dose, and they progress by adding weight, not sets.
-// Barbell squats and pulls that load the spine heaviest: their general-prep
-// volume is capped whether they are written as a % or an RPE.
+// Barbell squats and pulls that load the spine heaviest, and the Romanian
+// deadlift (the hamstring hinge that sits beside sprints and Nordics):
+// their general-prep volume is capped whether they are written as a % or an
+// RPE - a pro rugby player's off-season RDL is 4x8 at RPE 8, not 5x8.
 const HEAVY_BARBELL_LIFTS: ReadonlySet<string> = new Set([
   "back_squat", "front_squat", "zercher_squat", "pin_squat", "paused_back_squat", "box_squat", "safety_bar_squat",
-  "deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull"
+  "deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull", "romanian_deadlift"
 ]);
 const isHeavyBarbellLift = (exerciseId: string | undefined) =>
   exerciseId !== undefined && HEAVY_BARBELL_LIFTS.has(exerciseId.replace(/__r[0-9]+$/u, ""));
