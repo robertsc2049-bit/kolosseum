@@ -168,3 +168,23 @@ test("a deadlift-only pro's peak week pulls heavy twice, and the posterior chain
     assert.ok(!ids.includes("deficit_deadlift") && !ids.includes("deadlift"), `${phase}: ${ids.join(", ")}`);
   }
 });
+
+test("a squat-only, bench-only or push-pull pro hinges with a Romanian deadlift, never a deficit deadlift at build volume", () => {
+  const day = (event, phase, slot) => {
+    const r = phase4AssembleProgram(
+      { activity_id: "powerlifting", experience_level: "pro", competition_event: event, training_cycle: { macro_phase: phase, meso_week: 3, days_per_week: 3, session_slot: slot } },
+      { constraints: { constraints_version: "1.0.0" } }
+    );
+    assert.equal(r.ok, true, JSON.stringify(r.failure_token ?? r).slice(0, 200));
+    return r.program.planned_items;
+  };
+  assert.deepEqual(dose(item(day("squat_only", "intensification", 1), "romanian_deadlift")), [4, 6, "rpe8"]);
+  for (const event of ["squat_only", "bench_only", "push_pull"]) {
+    for (const phase of ["accumulation", "intensification", "peak"]) {
+      for (const slot of [0, 1, 2]) {
+        const ids = day(event, phase, slot).map((x) => x.exercise_id);
+        assert.ok(!ids.includes("deficit_deadlift"), `${event} ${phase} day ${slot + 1}: ${ids.join(", ")}`);
+      }
+    }
+  }
+});
