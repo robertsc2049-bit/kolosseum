@@ -45955,7 +45955,7 @@
                       "exercise_eligibility": [
                         "paused_bench_press",
                         "back_squat",
-                        "deficit_deadlift",
+                        "romanian_deadlift",
                         "pull_up",
                         "dumbbell_curl"
                       ],
@@ -47453,7 +47453,7 @@
                       "focus": "volume_and_support",
                       "exercise_eligibility": [
                         "bench_press",
-                        "deficit_deadlift",
+                        "romanian_deadlift",
                         "chest_supported_row",
                         "face_pull"
                       ],
@@ -47473,7 +47473,7 @@
                           "reps": 8,
                           "intensity": {
                             "type": "rpe",
-                            "value": 8
+                            "value": 7
                           },
                           "rest_seconds": 120
                         },
@@ -48099,7 +48099,7 @@
                       "focus": "squat_variation_and_hinge",
                       "exercise_eligibility": [
                         "pin_squat",
-                        "deficit_deadlift",
+                        "romanian_deadlift",
                         "bench_press",
                         "back_extension"
                       ],
@@ -48114,7 +48114,7 @@
                           "rest_seconds": 180
                         },
                         {
-                          "sets": 5,
+                          "sets": 4,
                           "reps": 6,
                           "intensity": {
                             "type": "rpe",
