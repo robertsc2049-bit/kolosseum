@@ -54,8 +54,9 @@ export function trainingCycleSummary(cycle: Record<string, unknown> | null | und
   const session = cycle.extra_session === true
     ? (cycle.power_work_removed === true ? "Extra session (no power work)" : "Extra session")
     : Number.isInteger(perWeek) && Number.isInteger(slot) ? `Session ${(slot % perWeek) + 1} of ${perWeek}` : "";
+  const lighter = cycle.lighter_repeat === true && session ? `${session}, lighter repeat` : session;
   const focus = focusLabel(cycle.day_focus);
-  if (session || focus) parts.push([session, focus].filter(Boolean).join(": "));
+  if (lighter || focus) parts.push([lighter, focus].filter(Boolean).join(": "));
   return parts.length ? parts.join(" · ") : null;
 }
 

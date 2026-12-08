@@ -439,8 +439,14 @@ export function templateForCycle(
   // The rotation runs on through the block rather than restarting each week,
   // so 3 sessions over a 2-day week go A/B/A then B/A/B and both days get the
   // same work over the block. When the week divides evenly it is unchanged.
-  const blockSlot = (Math.max(1, cycle.meso_week) - 1) * perWeek + cycle.session_slot;
-  const day_index = week ? (extra && upperIndex >= 0 ? upperIndex : blockSlot % week.length) : 0;
+  const dayIndexFor = (slot: number) => {
+    if (!week) return 0;
+    const isExtra = perWeek < cycle.days_per_week && slot >= perWeek;
+    return isExtra && upperIndex >= 0 ? upperIndex : ((Math.max(1, cycle.meso_week) - 1) * perWeek + slot) % week.length;
+  };
+  const day_index = dayIndexFor(cycle.session_slot);
+  // A day already trained earlier this week comes round again lighter.
+  const repeatedDay = week !== null && Array.from({ length: cycle.session_slot }, (_, s) => dayIndexFor(s)).includes(day_index);
   const day = week ? week[day_index] : null;
   const dayIntent = day ? day.exercise_eligibility : template.intent;
   const declared = day ? day.item_prescriptions : template.prescriptions;
@@ -457,7 +463,7 @@ export function templateForCycle(
     program_id: template.program_id,
     intent,
     day_id: day ? day.day_id : "base",
-    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity, intent),
+    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity, intent, repeatedDay),
     training_cycle: {
       ...cycle,
       cycle_model: model,
@@ -466,6 +472,7 @@ export function templateForCycle(
       day_focus: day ? day.focus : "full_body",
       ...(extra ? { extra_session: true } : {}),
       ...(powerRemoved ? { power_work_removed: true } : {}),
+      ...(repeatedDay ? { lighter_repeat: true } : {}),
       deload
     }
   };
