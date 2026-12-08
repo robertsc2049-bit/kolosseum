@@ -227,7 +227,9 @@ function applyMesoWeek(p: Phase4ItemPrescription, week: number, top: number): Ph
 //   which are practised more often - a notch heavier than the phase's top
 //   work: about 92.5% in its second week, 95% in its third. In powerlifting,
 //   whose lifts each have their own day, and grip sport, whose every
-//   implement is an event, only the day's first lift. The other main lifts
+//   implement is an event, only the day's first lift - unless the day holds
+//   every lift of the meet (a one-day full-power or push-pull week), when
+//   each is a single, as on the platform. The other main lifts
 //   lose a set, the next two come down to 5 reps at most, and everything that
 //   isn't a single stays at RPE 8 or below, so the athlete arrives fresh for
 //   the attempts. General strength has no meet: its peak is heavier sets of
@@ -238,9 +240,19 @@ const COMPETITION_LIFTS: Readonly<Record<string, ReadonlySet<string>>> = Object.
   strongman: new Set(["deadlift", "strongman_log_press", "axle_bar_press", "axle_deadlift"]),
   street_lifting: new Set(["pull_up", "dip", "back_squat", "muscle_up"])
 });
-function isCompetitionLift(activity: string, exerciseId: string | undefined, i: number): boolean {
+const POWERLIFTING_LIFT: Readonly<Record<string, string>> = Object.freeze({
+  back_squat: "squat", bench_press: "bench", paused_bench_press: "bench", deadlift: "deadlift", sumo_deadlift: "deadlift"
+});
+// A powerlifting day whose main lifts include the bench and the deadlift:
+// a one-day week's whole meet (squat, bench and deadlift, or push-pull's
+// bench and deadlift). A squat day's paused bench at second is not a meet.
+export function isWholeMeetDay(exerciseIds: readonly string[]): boolean {
+  const lifts = new Set(exerciseIds.slice(0, PRIMARY_COUNT).map((id) => POWERLIFTING_LIFT[id.replace(/__r[0-9]+$/u, "")]));
+  return lifts.has("bench") && lifts.has("deadlift");
+}
+function isCompetitionLift(activity: string, exerciseId: string | undefined, i: number, wholeMeet = false): boolean {
   if (activity === "grip_sport") return i === 0;
-  if (activity === "powerlifting" && i > 0) return false;
+  if (activity === "powerlifting" && i > 0 && !wholeMeet) return false;
   const id = String(exerciseId ?? "").replace(/__r[0-9]+$/u, "");
   return i < PRIMARY_COUNT && COMPETITION_LIFTS[activity]?.has(id) === true;
 }
@@ -250,11 +262,11 @@ function isCompetitionLift(activity: string, exerciseId: string | undefined, i: 
 // into recovery for the heavy singles - a pro strongman's deficit deadlift is
 // 2x3 at RPE 7 in peak week, not 4x5 at RPE 8 three days after a 92.5% pull.
 const HEAVY_PULLS: ReadonlySet<string> = new Set(["deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull"]);
-const isSupplementaryHeavyPull = (activity: string, exerciseId: string | undefined, i: number) =>
-  activity !== "grip_sport" && i > 0 && !isCompetitionLift(activity, exerciseId, i) &&
+const isSupplementaryHeavyPull = (activity: string, exerciseId: string | undefined, i: number, wholeMeet: boolean) =>
+  activity !== "grip_sport" && i > 0 && !isCompetitionLift(activity, exerciseId, i, wholeMeet) &&
   HEAVY_PULLS.has(String(exerciseId ?? "").replace(/__r[0-9]+$/u, ""));
 
-function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, activity: string | undefined, level: string | undefined, powerWork: boolean, exerciseId: string | undefined): Phase4ItemPrescription {
+function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, activity: string | undefined, level: string | undefined, powerWork: boolean, exerciseId: string | undefined, wholeMeet = false): Phase4ItemPrescription {
   if (!activity || cycleModelFor(activity) !== "meet" || level === "beginner" || isTimedGroup(p)) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
   const capRpe = (max: number) => {
@@ -267,13 +279,13 @@ function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, act
     if (i > 0) capRpe(8);
   }
   else if (phase === "peak") {
-    if (isCompetitionLift(activity, exerciseId, i) && !repsLocked(q)) {
+    if (isCompetitionLift(activity, exerciseId, i, wholeMeet) && !repsLocked(q)) {
       q.reps = 1;
       q.sets = Math.min(q.sets, powerWork ? 5 : 3);
       q.intensity = shiftIntensity(q.intensity, 2.5, 0);
       return q;
     }
-    if (isSupplementaryHeavyPull(activity, exerciseId, i) && !repsLocked(q)) {
+    if (isSupplementaryHeavyPull(activity, exerciseId, i, wholeMeet) && !repsLocked(q)) {
       q.sets = Math.min(q.sets, 2);
       q.reps = Math.min(q.reps, 3);
       if (q.intensity.type === "rpe") q.intensity = { type: "rpe", value: Math.min(q.intensity.value, 7) };
@@ -374,12 +386,13 @@ export function periodisePrescriptions(
   exerciseIds: readonly string[] = []
 ): Phase4ItemPrescription[] {
   const meso = cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
+  const wholeMeet = activity === "powerlifting" && isWholeMeetDay(exerciseIds);
   return levelSupersetSets(prescriptions.map((p, i) => {
     if (activity === "crossfit" && isTimedGroup(p)) return applyLevelCeiling(applyConditioning(p, cycle), level);
     const top = percentCeiling(exerciseIds[i]);
     let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top, exerciseIds[i]);
     if (meso) q = applyMesoWeek(q, cycle.meso_week, top);
-    q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i]);
+    q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i], wholeMeet);
     if (cycle.macro_phase === "specific") q = capSpecificEffort(q);
     return applyLevelCeiling(q, level);
   }));
