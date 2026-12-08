@@ -188,3 +188,22 @@ test("a squat-only, bench-only or push-pull pro hinges with a Romanian deadlift,
     }
   }
 });
+
+test("a powerlifter training once a week peaks the squat, bench and deadlift as singles, not bench doubles and deadlift doubles at 84.5%", () => {
+  const oneDay = (level, event) => {
+    const r = phase4AssembleProgram(
+      { activity_id: "powerlifting", experience_level: level, ...(event ? { competition_event: event } : {}), training_cycle: { macro_phase: "peak", meso_week: 3, days_per_week: 1, session_slot: 0 } },
+      { constraints: { constraints_version: "1.0.0" } }
+    );
+    assert.equal(r.ok, true, JSON.stringify(r.failure_token ?? r).slice(0, 200));
+    return r.program.planned_items;
+  };
+  const amateur = oneDay("amateur");
+  assert.deepEqual(dose(item(amateur, "back_squat")), [3, 1, 90]);
+  assert.deepEqual(dose(item(amateur, "paused_bench_press")), [3, 1, 87]);
+  assert.deepEqual(dose(item(amateur, "deadlift")), [3, 1, 92]);
+  const pushPull = oneDay("amateur", "push_pull");
+  assert.deepEqual(dose(item(pushPull, "deadlift")), [3, 1, 92]);
+  // A squat day's paused bench is still a secondary lift, not a single.
+  assert.notEqual(item(session("powerlifting", "amateur", "peak", 3, 0), "paused_bench_press").reps, 1);
+});
