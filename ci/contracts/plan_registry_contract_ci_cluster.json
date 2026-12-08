@@ -6,6 +6,7 @@
     "node test/general_prep_volume_engine.test.mjs",
     "node test/contrast_pair_sets_engine.test.mjs",
     "node test/two_day_week_rotation_engine.test.mjs",
+    "node test/coaching_sweep_engine.test.mjs",
     "node test/block_day_rotation_engine.test.mjs",
     "node test/specific_phase_effort_cap_engine.test.mjs",
     "node test/strength_peaks_engine.test.mjs",
