@@ -1885,7 +1885,7 @@
                   "day_id": "support",
                   "focus": "posterior_chain_and_upper",
                   "exercise_eligibility": [
-                    "deficit_deadlift",
+                    "romanian_deadlift",
                     "bench_press",
                     "chest_supported_row",
                     "farmers_carry",
@@ -1893,11 +1893,11 @@
                   ],
                   "item_prescriptions": [
                     {
-                      "sets": 5,
+                      "sets": 4,
                       "reps": 6,
                       "intensity": {
                         "type": "rpe",
-                        "value": 9
+                        "value": 8
                       },
                       "rest_seconds": 120
                     },

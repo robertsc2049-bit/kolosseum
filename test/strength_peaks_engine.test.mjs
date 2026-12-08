@@ -150,3 +150,21 @@ test("in every meet sport, no straight sets of 5 or more reps at RPE 9 run past 
   }
   assert.ok(checked > 10, `checked ${checked}`);
 });
+
+test("a deadlift-only pro's peak week pulls heavy twice, and the posterior chain day opens with a Romanian deadlift", () => {
+  const day = (phase, slot) => {
+    const r = phase4AssembleProgram(
+      { activity_id: "powerlifting", experience_level: "pro", competition_event: "deadlift_only", training_cycle: { macro_phase: phase, meso_week: 3, days_per_week: 3, session_slot: slot } },
+      { constraints: { constraints_version: "1.0.0" } }
+    );
+    assert.equal(r.ok, true, JSON.stringify(r.failure_token ?? r).slice(0, 200));
+    return r.program.planned_items;
+  };
+  const third = day("peak", 2);
+  assert.equal(third[0].exercise_id, "romanian_deadlift");
+  assert.deepEqual(dose(third[0]), [3, 5, "rpe8"]);
+  for (const phase of ["accumulation", "intensification", "peak"]) {
+    const ids = day(phase, 2).map((x) => x.exercise_id);
+    assert.ok(!ids.includes("deficit_deadlift") && !ids.includes("deadlift"), `${phase}: ${ids.join(", ")}`);
+  }
+});
