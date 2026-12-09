@@ -759,10 +759,12 @@ test(
       assert.equal(c.meso_week, 1, "a new plan starts on week 1 of its first block, never on a deload");
       assert.equal(c.deload, false);
     }
-    assert.deepEqual(cycles.map((c) => c.session_slot), [0, 1, 2, 0], "the week rotates through the declared days");
+    assert.deepEqual(cycles.map((c) => c.session_slot), [0, 1, 2, 3], "the week rotates through the declared days, then keeps counting");
     const focus = cycles.map((c) => c.day_focus);
     assert.deepEqual(focus.slice(0, 3), ["lower_body_power", "upper_body_strength", "full_body_power"]);
-    assert.equal(focus[3], focus[0]);
+    // A 4th session on a 3-day plan is a recovery session, not day 1 again at full load.
+    assert.deepEqual(cycles.map((c) => c.recovery_session === true), [false, false, false, true]);
+    assert.ok(training(sessions[3].planned_session.exercises).every((e) => e.sets <= 2), "a recovery session is easy sets");
     const ids = sessions.map((s) => s.planned_session.exercises.map((e) => e.exercise_id).join(","));
     assert.equal(new Set(ids.slice(0, 3)).size, 3, "three different sessions in the week");
     // Every exercise in the sessions is the athlete's own choice (rugby names nothing).
