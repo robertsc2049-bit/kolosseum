@@ -1,15 +1,15 @@
 {
   "schema_version": "kolosseum.full_ui_25.relationship_lifecycle.v1.0.0",
   "slice_id": "FULL-UI-25",
-  "recorded_at_iso8601": "2026-12-09T16:52:41.518Z",
-  "nonce": "33fd959b979d4d96",
+  "recorded_at_iso8601": "2026-11-11T14:26:11.884Z",
+  "nonce": "5fd3d069271248ee",
   "steps": [
     {
       "id": "relationship_decline",
       "label": "Athlete declines a pending invitation",
       "result": "PASS",
       "detail": {
-        "relationship_id": "relationship_ffa78b379e144cbea64ffeb2e9c3abd6"
+        "relationship_id": "relationship_4ab5e0d3360e4ee3ad8e2ecdf8dc86cf"
       }
     },
     {
@@ -17,7 +17,7 @@
       "label": "Athlete ends an accepted relationship from their own profile",
       "result": "PASS",
       "detail": {
-        "relationship_id": "relationship_62728408e30c4cb6a0051522cc6c8548"
+        "relationship_id": "relationship_02f81145ddef4098a5a11df9fb8d3438"
       }
     },
     {
@@ -25,7 +25,7 @@
       "label": "A relationship the athlete ended is preserved and visible as past history, not deleted",
       "result": "PASS",
       "detail": {
-        "relationship_id": "relationship_62728408e30c4cb6a0051522cc6c8548"
+        "relationship_id": "relationship_02f81145ddef4098a5a11df9fb8d3438"
       }
     },
     {
@@ -33,7 +33,7 @@
       "label": "Coach revokes an accepted relationship",
       "result": "PASS",
       "detail": {
-        "relationship_id": "relationship_1bfbc0fc1eb844829e1988fcb788a5e6"
+        "relationship_id": "relationship_33af068200bf4eacbbbc3415e04e7869"
       }
     },
     {
@@ -41,7 +41,7 @@
       "label": "Coach cancels a pending invitation",
       "result": "PASS",
       "detail": {
-        "relationship_id": "relationship_d6533d237b934256aaeaee4aa96fbb41"
+        "relationship_id": "relationship_26c4e9b074394180b00176ab2c509165"
       }
     },
     {
@@ -49,7 +49,7 @@
       "label": "Coach sees an expired relationship as a distinct, correctly labelled state",
       "result": "PASS",
       "detail": {
-        "athlete_user_id": "athlete_42b799f538794577b55cf74f3df9112a"
+        "athlete_user_id": "athlete_fce1ffb652684081ad4bb735e4401bd4"
       }
     },
     {
@@ -57,7 +57,7 @@
       "label": "Coach sees relationship detail and audit facts (ids and timestamps), not just a name",
       "result": "PASS",
       "detail": {
-        "relationship_id": "relationship_1bfbc0fc1eb844829e1988fcb788a5e6"
+        "relationship_id": "relationship_33af068200bf4eacbbbc3415e04e7869"
       }
     },
     {
@@ -85,11 +85,11 @@
       "label": "A fresh operating-system process reconstructs the same relationship-lifecycle state",
       "result": "PASS",
       "detail": {
-        "first_pid": 218136,
-        "restarted_pid": 220832
+        "first_pid": 5580,
+        "restarted_pid": 14848
       }
     }
   ],
   "status": "PASS",
-  "coach_user_id": "coach_96d8d4055b844172805458104a234e64"
+  "coach_user_id": "coach_7abc14f3dbcd49fba56c45b5f6069d3d"
 }
