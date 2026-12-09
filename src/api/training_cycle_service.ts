@@ -27,7 +27,9 @@ export async function trainingCycleForAthlete(userId: string, now: Date = new Da
   const plan = await getAthleteTrainingPlan(userId);
   if (!plan) return null;
   const result = await pool.query(
-    `SELECT COUNT(*)::int AS n FROM sessions WHERE beta_subject_user_id = $1 AND created_at >= $2::timestamptz`,
+    // Only sessions the athlete started: one created and left unstarted (an
+    // abandoned start) doesn't move them on a day.
+    `SELECT COUNT(*)::int AS n FROM sessions WHERE beta_subject_user_id = $1 AND created_at >= $2::timestamptz AND status <> 'created'`,
     [userId, new Date(weekStartMs(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))).toISOString()]
   );
   const sessionsThisWeek = Number(result.rows?.[0]?.n ?? 0);
