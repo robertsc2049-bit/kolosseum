@@ -171,6 +171,13 @@ async function withClient(databaseUrl, operation) {
 
 // Choose the athlete's own exercise for every open slot of their week (the
 // first eligible one not already in that day), as they would in the app.
+// Moves a trained session into last week. A self-directed athlete's 2nd
+// session in a week on a 1-day plan is a recovery session, so a test of
+// "her next session" trains it a week later.
+async function toLastWeek(databaseUrl, sessionId) {
+  await withClient(databaseUrl, (client) => client.query("UPDATE sessions SET created_at = created_at - interval '7 days' WHERE session_id = $1", [sessionId]));
+}
+
 async function chooseAllExercises(baseUrl, cookie, csrf, pick = (options) => options[0]) {
   const listing = await requestJson(baseUrl, "GET", "/account/onboarding/exercises", { cookie });
   assertStatus(listing, 200, "load programme exercises");
@@ -281,6 +288,7 @@ test(
     assert.equal(open[0].check_in_due, true);
 
     // Session 2 is refused until she checks in.
+    await toLastWeek(databaseUrl, sid); // her next session is next week's, not a 2nd on a 1-day plan
     const refused = await compile();
     assertStatus(refused, 400, "no elbow session without a check-in");
     assert.equal(refused.json.details.failure_token, "pain_check_in_required");

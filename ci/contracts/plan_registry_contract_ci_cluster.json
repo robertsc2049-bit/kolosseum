@@ -8,6 +8,7 @@
     "node test/two_day_week_rotation_engine.test.mjs",
     "node test/coaching_sweep_engine.test.mjs",
     "node test/repeated_day_engine.test.mjs",
+    "node test/recovery_session_engine.test.mjs",
     "node test/block_day_rotation_engine.test.mjs",
     "node test/specific_phase_effort_cap_engine.test.mjs",
     "node test/strength_peaks_engine.test.mjs",

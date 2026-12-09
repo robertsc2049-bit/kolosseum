@@ -3,7 +3,7 @@
 // training_cycle the engine consumes. The engine never reads a clock; this is
 // the only place "today" enters a self-directed athlete's programme.
 
-import { MACRO_PHASES_BY_MODEL, cycleModelFor, type TrainingCycle } from "@kolosseum/engine/phases/phase4.js";
+import { MACRO_PHASES_BY_MODEL, MAX_SESSIONS_BEYOND_PLAN, cycleModelFor, type TrainingCycle } from "@kolosseum/engine/phases/phase4.js";
 
 export type AthleteTrainingPlan = Readonly<{
   activity_id: string;
@@ -139,7 +139,9 @@ export function computeTrainingCycle(plan: AthleteTrainingPlan, today: Date, ses
     macro_phase,
     meso_week: reentry?.reentry_week ? 4 : mesoWeekFor(effective, macro_phase, today),
     days_per_week: plan.training_days_per_week,
-    session_slot: Math.max(0, sessionsThisWeek) % plan.training_days_per_week
+    // A session past the declared days keeps counting (the engine serves it
+    // as a recovery session) rather than starting the week again at day 1.
+    session_slot: Math.min(Math.max(0, sessionsThisWeek), plan.training_days_per_week + MAX_SESSIONS_BEYOND_PLAN - 1)
   };
 }
 

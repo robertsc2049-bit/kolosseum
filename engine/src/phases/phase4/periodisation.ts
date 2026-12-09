@@ -80,9 +80,13 @@ export function trainingCycleProblem(activity: string, cycle: TrainingCycle): st
   if (!MACRO_PHASES_BY_MODEL[model].includes(cycle.macro_phase)) {
     return `macro_phase ${cycle.macro_phase} is not a ${model} phase (${MACRO_PHASES_BY_MODEL[model].join(", ")})`;
   }
-  if (cycle.session_slot >= cycle.days_per_week) return "session_slot must be below days_per_week";
+  // A slot past the declared days is a session beyond the plan (a 4th
+  // session on a 3-day week): it is served as a recovery session.
+  if (cycle.session_slot >= cycle.days_per_week + MAX_SESSIONS_BEYOND_PLAN) return `session_slot must be below days_per_week + ${MAX_SESSIONS_BEYOND_PLAN}`;
   return null;
 }
+
+export const MAX_SESSIONS_BEYOND_PLAN = 6;
 
 // Strength sessions a week the phase supports, whatever the athlete has free:
 // in-season and taper keep strength to maintenance, transition is recovery,
@@ -377,6 +381,14 @@ export function isPowerOrEccentricWork(exerciseId: string, fastExecution: boolea
   return fastExecution || ECCENTRIC_OVERLOAD.has(exerciseId) || NO_VOLUME_GROWTH.has(exerciseId);
 }
 
+// A recovery session's dose: two easy sets, never above RPE 6 or 65%.
+export function recoveryDose(p: Phase4ItemPrescription): Phase4ItemPrescription {
+  const q: Phase4ItemPrescription = { ...p, sets: Math.min(2, p.sets), intensity: { ...p.intensity } as PlannedItemIntensity };
+  if (q.intensity.type === "rpe") q.intensity = { type: "rpe", value: Math.min(q.intensity.value, 6) };
+  else if (q.intensity.type === "percent_1rm") q.intensity = { type: "percent_1rm", value: Math.min(q.intensity.value, 65) };
+  return q;
+}
+
 // A day the athlete has already trained this week, served again (a fourth
 // session on a three-day week, or an extra session in a peak or taper week)
 // is a lighter day, never a second set of top sets: loads come down 10%, to
@@ -449,5 +461,8 @@ export type TrainingCycleOutput = TrainingCycle & {
   power_work_removed?: true;
   // The day was already trained this week, so it is served lighter.
   lighter_repeat?: true;
+  // A short recovery session: beyond the phase's planned sessions in a taper,
+  // transition, in-season or peak week, or beyond the declared days.
+  recovery_session?: true;
   deload: boolean;
 };

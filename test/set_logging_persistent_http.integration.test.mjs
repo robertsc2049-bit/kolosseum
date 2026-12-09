@@ -174,6 +174,13 @@ async function withClient(databaseUrl, operation) {
 
 // Choose the athlete's own exercise for every open slot of their week (the
 // first eligible one not already in that day), as they would in the app.
+// Moves a trained session into last week. A self-directed athlete's 2nd
+// session in a week on a 1-day plan is a recovery session, so a test of
+// "her next session" trains it a week later.
+async function toLastWeek(databaseUrl, sessionId) {
+  await withClient(databaseUrl, (client) => client.query("UPDATE sessions SET created_at = created_at - interval '7 days' WHERE session_id = $1", [sessionId]));
+}
+
 async function chooseAllExercises(baseUrl, cookie, csrf, pick = (options) => options[0]) {
   const listing = await requestJson(baseUrl, "GET", "/account/onboarding/exercises", { cookie });
   assertStatus(listing, 200, "load programme exercises");
@@ -547,6 +554,7 @@ test(
     assert.equal(deadliftRow.entered, null);
     assert.equal(deadliftRow.from_training.value, 198, "Epley 180 x (1 + 3/30)");
 
+    await toLastWeek(databaseUrl, sid); // her next session is next week's, not a 2nd on a 1-day plan
     const next = await compile();
     assertStatus(next, 201, "next session");
     const nextSquat = byId(next, "back_squat");
@@ -568,6 +576,7 @@ test(
     assertStatus(await requestJson(server.baseUrl, "POST", `/sessions/${nid}/events`, {
       cookie, csrf, body: { type: "SET_LOG_REPORT", client_request_id: crypto.randomUUID(), exercise_id: "back_squat", set_index: 1, reps: 8, load_value: 140, load_unit: "kg" }
     }), 201, "log a squat rep-out");
+    await toLastWeek(databaseUrl, nid);
     const after = await compile();
     assertStatus(after, 201, "session after the rep-out");
     const raisedSquat = byId(after, "back_squat");
@@ -663,6 +672,7 @@ test(
     const rpe = await event({ type: "RPE_REPORT", exercise_id: "deadlift", rpe_value: 10 });
     assertStatus(rpe, 201, "deadlift RPE 10");
 
+    await toLastWeek(databaseUrl, sid); // her next session is next week's, not a 2nd on a 1-day plan
     const next = await compile();
     assertStatus(next, 201, "next session");
     const nextSquat = byId(next, "back_squat");
