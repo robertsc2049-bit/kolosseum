@@ -208,7 +208,7 @@ test("periodisation: the session output records where it sits in the plan", () =
   const program = run("rugby_union", "pro", cycle("in_season", 4, 5, 3));
   assert.deepEqual(program.training_cycle, {
     macro_phase: "in_season", meso_week: 4, days_per_week: 5, session_slot: 3,
-    cycle_model: "season", sessions_per_week: 2, day_index: 1, day_focus: "upper_body_strength", extra_session: true, deload: true
+    cycle_model: "season", sessions_per_week: 2, day_index: 1, day_focus: "upper_body_strength", extra_session: true, lighter_repeat: true, deload: true
   });
 });
 

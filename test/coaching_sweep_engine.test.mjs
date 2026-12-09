@@ -7,6 +7,10 @@
 // powerlifter's full-power day, a forward's one-day week). Those sessions are
 // listed in test/fixtures/coaching_sweep/two_heavy_accepted.json. A new one
 // fails; one that no longer happens fails too, so the list shrinks with fixes.
+//
+// Each week's sessions are also held together: no lift is singled at 90%+ on
+// two days of a peak week, no week has three heavy pull days, and a taper
+// week has at most two heavy squat or pull days.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
@@ -36,7 +40,8 @@ function* sessions() {
         if (variant?.[0] === "role") input.sport_role_id = `${activity}__${variant[1]}`;
         if (variant?.[0] === "event") input.competition_event = variant[1];
         const where = `${activity}/${variant?.[1] ?? "-"}/${level}/${phase}/d${days}s${slot}`;
-        yield { where, week, level, phase, result: phase4AssembleProgram(input, { constraints: { constraints_version: "1.0.0" } }) };
+        const weekKey = `${activity}/${variant?.[1] ?? "-"}/${level}/${phase}/w${week}/${days} days`;
+        yield { where, weekKey, week, level, phase, result: phase4AssembleProgram(input, { constraints: { constraints_version: "1.0.0" } }) };
       }
     }
   }
@@ -74,20 +79,45 @@ function breaches({ level, phase, items }) {
   return out;
 }
 
+const HEAVY_PULLS = new Set(["deadlift", "sumo_deadlift", "deficit_deadlift", "trap_bar_deadlift", "axle_deadlift", "rack_pull", "paused_deadlift", "block_pull"]);
+const isHard = (x) => (x.intensity.type === "percent_1rm" && x.intensity.value >= 80) || (x.intensity.type === "rpe" && x.intensity.value >= 8);
+
+function weekBreaches(phase, level, week) {
+  const out = [];
+  if (level === "beginner") return out;
+  const days = (test) => week.filter((items) => items.some(test)).length;
+  const pullDays = days((x) => HEAVY_PULLS.has(base(x.exercise_id)) && isHard(x));
+  if (pullDays > 2) out.push(`${pullDays} heavy pull days`);
+  if (phase === "taper") {
+    const lowerDays = days((x) => (HEAVY.has(base(x.exercise_id)) || HEAVY_PULLS.has(base(x.exercise_id))) && isHard(x));
+    if (lowerDays > 2) out.push(`${lowerDays} heavy squat or pull days in a taper week`);
+  }
+  if (phase === "peak") {
+    const singles = new Map();
+    for (const items of week) for (const x of items) if (x.reps === 1 && x.intensity.type === "percent_1rm" && x.intensity.value >= 90) singles.set(x.exercise_id, (singles.get(x.exercise_id) ?? 0) + 1);
+    for (const [id, n] of singles) if (n > 1) out.push(`${id} singled at 90%+ on ${n} days`);
+  }
+  return out;
+}
+
 const twoHeavy = (items) => items.filter((x) => HEAVY.has(base(x.exercise_id))
   && ((x.intensity.type === "percent_1rm" && x.intensity.value >= 75) || (x.intensity.type === "rpe" && x.intensity.value >= 8))).length > 1;
 
 test("every sport, level, position, phase and week passes the coaching rules", () => {
   const failures = [];
   const heavyPairs = new Set();
+  const weeks = new Map();
   let count = 0;
-  for (const { where, week, level, phase, result } of sessions()) {
+  for (const { where, weekKey, week, level, phase, result } of sessions()) {
     count++;
     if (!result.ok) { failures.push(`${where} w${week}: did not assemble ${JSON.stringify(result.failure_token ?? result).slice(0, 160)}`); continue; }
     const items = result.program.planned_items;
+    if (!weeks.has(weekKey)) weeks.set(weekKey, { phase, level, days: [] });
+    weeks.get(weekKey).days.push(items);
     for (const b of breaches({ level, phase, items })) failures.push(`${where} w${week}: ${b}`);
     if (twoHeavy(items)) heavyPairs.add(where);
   }
+  for (const [key, { phase, level, days }] of weeks) for (const b of weekBreaches(phase, level, days)) failures.push(`${key}: ${b}`);
   assert.ok(count > 20000, `generated ${count} sessions`);
   assert.deepEqual(failures.slice(0, 40), [], `${failures.length} breaches`);
 

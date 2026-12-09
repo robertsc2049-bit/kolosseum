@@ -377,13 +377,34 @@ export function isPowerOrEccentricWork(exerciseId: string, fastExecution: boolea
   return fastExecution || ECCENTRIC_OVERLOAD.has(exerciseId) || NO_VOLUME_GROWTH.has(exerciseId);
 }
 
+// A day the athlete has already trained this week, served again (a fourth
+// session on a three-day week, or an extra session in a peak or taper week)
+// is a lighter day, never a second set of top sets: loads come down 10%, to
+// 75% at most, effort comes down a notch, to RPE 7 at most, singles become
+// doubles and each lift loses a set. A pro powerlifter's second squat day in
+// peak week is 2x2 at 75%, not 3x1 at 95% again. Power work is unchanged.
+export function lightenRepeat(p: Phase4ItemPrescription, exerciseId: string | undefined): Phase4ItemPrescription {
+  if (isTimedGroup(p) || (p.intensity.type !== "percent_1rm" && p.intensity.type !== "rpe")) return p;
+  const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
+  if (q.intensity.type === "percent_1rm") {
+    const top = exerciseId && OVER_MAX_LIFTS.has(exerciseId) ? OVER_MAX_PERCENT : 75;
+    q.intensity = { type: "percent_1rm", value: round1(clamp(q.intensity.value - 10, 40, top)) };
+    if (q.reps === 1 && !repsLocked(q)) q.reps = 2;
+  } else if (q.intensity.type === "rpe") {
+    q.intensity = { type: "rpe", value: clamp(Math.min(q.intensity.value - 1, 7), 5, 10) };
+  }
+  q.sets = Math.max(2, q.sets - 1);
+  return q;
+}
+
 export function periodisePrescriptions(
   prescriptions: Phase4ItemPrescription[],
   cycle: TrainingCycle,
   level: string | undefined,
   powerWork: readonly boolean[] = [],
   activity?: string,
-  exerciseIds: readonly string[] = []
+  exerciseIds: readonly string[] = [],
+  repeatedDay = false
 ): Phase4ItemPrescription[] {
   const meso = cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
   const wholeMeet = activity === "powerlifting" && isWholeMeetDay(exerciseIds);
@@ -394,7 +415,8 @@ export function periodisePrescriptions(
     if (meso) q = applyMesoWeek(q, cycle.meso_week, top);
     q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i], wholeMeet);
     if (cycle.macro_phase === "specific") q = capSpecificEffort(q);
-    return applyLevelCeiling(q, level);
+    q = applyLevelCeiling(q, level);
+    return repeatedDay && level !== "beginner" && powerWork[i] !== true ? lightenRepeat(q, exerciseIds[i]) : q;
   }));
 }
 
@@ -425,5 +447,7 @@ export type TrainingCycleOutput = TrainingCycle & {
   extra_session?: true;
   // The extra session had its power and impact drills taken out.
   power_work_removed?: true;
+  // The day was already trained this week, so it is served lighter.
+  lighter_repeat?: true;
   deload: boolean;
 };
