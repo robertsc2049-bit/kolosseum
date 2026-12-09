@@ -147,7 +147,7 @@
       },
       {
         "path": "ci/schemas/phase1.input.schema.v1.0.0.json",
-        "sha256": "3B45547722739A2D65363AA994A7CEC518B914F1EFE518AADA0EC582F3506473"
+        "sha256": "67F6228084374ACEAE8C023A3F3F6F9A4A1E65C51D63EBF9CEA324A0134A1589"
       },
       {
         "path": "ci/schemas/phase4.output.schema.v1.0.0.json",

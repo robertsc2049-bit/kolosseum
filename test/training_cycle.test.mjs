@@ -76,9 +76,11 @@ test("training cycle: mesocycle weeks follow the calendar (Monday-based), and co
   assert.equal(weekIndex(Date.UTC(1970, 0, 5)), 0);
 });
 
-test("training cycle: the session slot counts this week's sessions, wrapping at the declared days", () => {
+test("training cycle: a 4th session on a 3-day plan is past the plan, not day 1 again", () => {
   const p = plan("netball", { training_days_per_week: 3, no_fixed_date: true });
-  assert.deepEqual([0, 1, 2, 3, 4].map((n) => computeTrainingCycle(p, on("2026-09-23"), n).session_slot), [0, 1, 2, 0, 1]);
+  // Past the declared days the slot keeps counting (the engine serves a
+  // recovery session), up to the engine's limit.
+  assert.deepEqual([0, 1, 2, 3, 4, 20].map((n) => computeTrainingCycle(p, on("2026-09-23"), n).session_slot), [0, 1, 2, 3, 4, 8]);
 });
 
 test("training cycle: every computed cycle is one the engine accepts, for every sport and every day of a year", () => {

@@ -113,7 +113,8 @@ export function phase4AssembleProgram(
   const selected = selectTemplate(activity, level, event, role);
   const cycle = canonicalInput?.training_cycle;
   const fastExecution = (exerciseId: string) => (registry.entries[exerciseId] as { fast_execution?: unknown } | undefined)?.fast_execution === true;
-  const cycled = selected && cycle ? templateForCycle(selected, activity, cycle, level, fastExecution) : selected;
+  const movementPattern = (exerciseId: string) => String((registry.entries[exerciseId] as { movement_pattern_id?: unknown } | undefined)?.movement_pattern_id ?? "");
+  const cycled = selected && cycle ? templateForCycle(selected, activity, cycle, level, fastExecution, movementPattern) : selected;
 
   // A caller that declares exercise choices gets the athlete's own exercises
   // in every open slot - and a refusal, never a default, for an empty one.
@@ -215,7 +216,7 @@ export function canDoWithEquipment(exerciseId: string, available: readonly strin
 export default phase4AssembleProgram;
 
 // Periodisation vocabulary for callers that declare an athlete's training cycle.
-export { ALL_MACRO_PHASES, MACRO_PHASES_BY_MODEL, applyLevelCeiling, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek } from "./phase4/periodisation.js";
+export { ALL_MACRO_PHASES, MACRO_PHASES_BY_MODEL, MAX_SESSIONS_BEYOND_PLAN, applyLevelCeiling, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek } from "./phase4/periodisation.js";
 export type { CycleModel, TrainingCycle, TrainingCycleOutput } from "./phase4/periodisation.js";
 import { isPowerOrEccentricWork, periodisePrescriptions, type TrainingCycle } from "./phase4/periodisation.js";
 export { CUSTOM_EXERCISE_PREFIX, baseExerciseId, isCustomExerciseId, recommendedExercisesForSlot, repeatOf, slotFitIssue, slotIdsForDay } from "./phase4/exercise_slots.js";

@@ -11,6 +11,9 @@
 // Each week's sessions are also held together: no lift is singled at 90%+ on
 // two days of a peak week, no week has three heavy pull days, and a taper
 // week has at most two heavy squat or pull days.
+//
+// Taper and transition weeks plan two sessions; any other day the athlete
+// trains is a recovery session: at most 4 exercises of 2 easy sets.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
@@ -35,13 +38,13 @@ function* sessions() {
     const activity = entry.activity_id;
     const variants = [null, ...Object.keys(entry.role_variants ?? {}).map((r) => ["role", r]), ...Object.keys(entry.event_variants ?? {}).map((e) => ["event", e])];
     for (const level of ["beginner", "amateur", "pro"]) for (const variant of variants) for (const phase of MACRO_PHASES_BY_MODEL[cycleModelFor(activity)]) {
-      for (const week of [1, 3, 4]) for (const days of [1, 2, 3, 4]) for (let slot = 0; slot < days; slot++) {
+      for (const week of [1, 3, 4]) for (const days of [1, 2, 3, 4, 5, 6]) for (let slot = 0; slot < days; slot++) {
         const input = { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: week, days_per_week: days, session_slot: slot } };
         if (variant?.[0] === "role") input.sport_role_id = `${activity}__${variant[1]}`;
         if (variant?.[0] === "event") input.competition_event = variant[1];
         const where = `${activity}/${variant?.[1] ?? "-"}/${level}/${phase}/d${days}s${slot}`;
         const weekKey = `${activity}/${variant?.[1] ?? "-"}/${level}/${phase}/w${week}/${days} days`;
-        yield { where, weekKey, week, level, phase, result: phase4AssembleProgram(input, { constraints: { constraints_version: "1.0.0" } }) };
+        yield { where, weekKey, week, level, phase, slot, result: phase4AssembleProgram(input, { constraints: { constraints_version: "1.0.0" } }) };
       }
     }
   }
@@ -100,6 +103,17 @@ function weekBreaches(phase, level, week) {
   return out;
 }
 
+function recoveryBreaches(phase, slot, cycle, items) {
+  const out = [];
+  if ((phase === "taper" || phase === "transition") && slot >= 2 && cycle?.recovery_session !== true) out.push("a third session in a taper or transition week is not a recovery session");
+  if (cycle?.recovery_session !== true) return out;
+  if (items.length > 4) out.push(`recovery session has ${items.length} exercises`);
+  for (const x of items) {
+    if (x.sets > 2 || (x.intensity.type === "rpe" && x.intensity.value > 6) || (x.intensity.type === "percent_1rm" && x.intensity.value > 65)) out.push(`recovery session: ${dose(x)}`);
+  }
+  return out;
+}
+
 const twoHeavy = (items) => items.filter((x) => HEAVY.has(base(x.exercise_id))
   && ((x.intensity.type === "percent_1rm" && x.intensity.value >= 75) || (x.intensity.type === "rpe" && x.intensity.value >= 8))).length > 1;
 
@@ -108,13 +122,14 @@ test("every sport, level, position, phase and week passes the coaching rules", (
   const heavyPairs = new Set();
   const weeks = new Map();
   let count = 0;
-  for (const { where, weekKey, week, level, phase, result } of sessions()) {
+  for (const { where, weekKey, week, level, phase, slot, result } of sessions()) {
     count++;
     if (!result.ok) { failures.push(`${where} w${week}: did not assemble ${JSON.stringify(result.failure_token ?? result).slice(0, 160)}`); continue; }
     const items = result.program.planned_items;
     if (!weeks.has(weekKey)) weeks.set(weekKey, { phase, level, days: [] });
     weeks.get(weekKey).days.push(items);
     for (const b of breaches({ level, phase, items })) failures.push(`${where} w${week}: ${b}`);
+    for (const b of recoveryBreaches(phase, slot, result.program.training_cycle, items)) failures.push(`${where} w${week}: ${b}`);
     if (twoHeavy(items)) heavyPairs.add(where);
   }
   for (const [key, { phase, level, days }] of weeks) for (const b of weekBreaches(phase, level, days)) failures.push(`${key}: ${b}`);

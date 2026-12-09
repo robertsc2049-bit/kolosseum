@@ -4,7 +4,7 @@
 // canonical registries, and validated contracts only.
 
 import type { Phase4GroupType, Phase4ItemGroup, Phase4ItemPrescription, Phase4MicrocycleDay, Phase4Template } from "./types.js";
-import { OVER_MAX_LIFTS, OVER_MAX_PERCENT, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek, type TrainingCycle } from "./periodisation.js";
+import { OVER_MAX_LIFTS, OVER_MAX_PERCENT, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, recoveryDose, sessionsPerWeek, type TrainingCycle } from "./periodisation.js";
 import { defaultPrescription } from "./planned_items.js";
 import { loadRegistryBundle } from "../../registries/loadRegistryBundle.js";
 
@@ -409,6 +409,45 @@ export function templateForLevel(entry: ProgramTemplateEntry, level?: string): P
   return t;
 }
 
+// A recovery session keeps the day's upper-body, trunk, carry, neck and
+// mobility work - at most 4 exercises - and drops squats, hinges, hamstring
+// and knee work, jumps, sprints, throws, conditioning and timed workouts.
+const RECOVERY_DROPS = /^(squat|single_leg_squat|hinge|single_leg_hinge|knee_flexion_isolation|knee_extension_isolation|jump_|sprint_|deceleration|change_of_direction|throw_slam|conditioning_|locomotion_run)/u;
+const RECOVERY_MAX_ITEMS = 4;
+function recoveryKeep(
+  intent: readonly string[],
+  prescriptions: readonly Phase4ItemPrescription[],
+  isFastExecution: (exerciseId: string) => boolean,
+  movementPatternOf: (exerciseId: string) => string,
+  strict = false
+): boolean[] {
+  const pick = (byPattern: boolean) => {
+    let room = RECOVERY_MAX_ITEMS;
+    return intent.map((id, i) => {
+      const group = prescriptions[i]?.group;
+      const ok = !isPowerOrEccentricWork(id, isFastExecution(id)) && !(byPattern && RECOVERY_DROPS.test(movementPatternOf(id))) && !(group && group.group_type !== "superset");
+      if (!ok || room === 0) return false;
+      room--;
+      return true;
+    });
+  };
+  // A day with nothing but lower-body work keeps its strength exercises,
+  // at the recovery dose, rather than serving nothing.
+  const kept = pick(true);
+  return kept.some(Boolean) || strict ? kept : pick(false);
+}
+
+// A superset whose partner was taken out is a straight set.
+function withoutLoneSupersets(prescriptions: Phase4ItemPrescription[]): Phase4ItemPrescription[] {
+  const count = new Map<string, number>();
+  for (const p of prescriptions) if (p.group) count.set(p.group.group_id, (count.get(p.group.group_id) ?? 0) + 1);
+  return prescriptions.map((p) => {
+    if (!p.group || (count.get(p.group.group_id) ?? 0) > 1) return p;
+    const { group: _group, ...rest } = p;
+    return rest as Phase4ItemPrescription;
+  });
+}
+
 // Pure periodisation of a resolved template: pick this week's session for the
 // slot (the single full-body session when the phase allows one session a week
 // or the sport declares no microcycle), then apply the macrocycle phase,
@@ -418,7 +457,8 @@ export function templateForCycle(
   activity: string,
   cycle: TrainingCycle,
   level?: string,
-  isFastExecution: (exerciseId: string) => boolean = () => false
+  isFastExecution: (exerciseId: string) => boolean = () => false,
+  movementPatternOf: (exerciseId: string) => string = () => ""
 ): Phase4Template {
   const model = cycleModelFor(activity);
   if (!model) throw new Error(`PHASE4_TEMPLATE_REGISTRY: activity ${activity} has no cycle model`);
@@ -435,7 +475,10 @@ export function templateForCycle(
   // A session beyond the week's planned count (e.g. a third session in season)
   // takes the upper-body day rather than repeating the lower-body/jump day.
   const extra = week !== null && perWeek < cycle.days_per_week && cycle.session_slot >= perWeek;
-  const upperIndex = week ? week.findIndex((d) => /upper/u.test(d.focus)) : -1;
+  // An upper-body day by its focus - "upper_body_strength", "clinch_and_upper_body",
+  // "upper_pull_and_press" - never a lower day that only mentions the upper
+  // body ("power_and_upper" opens with the trap bar, "legs_and_upper_back").
+  const upperIndex = week ? week.findIndex((d) => /^upper|(^|_)upper_body/u.test(d.focus)) : -1;
   // The rotation runs on through the block rather than restarting each week,
   // so 3 sessions over a 2-day week go A/B/A then B/A/B and both days get the
   // same work over the block. When the week divides evenly it is unchanged.
@@ -444,9 +487,26 @@ export function templateForCycle(
     const isExtra = perWeek < cycle.days_per_week && slot >= perWeek;
     return isExtra && upperIndex >= 0 ? upperIndex : ((Math.max(1, cycle.meso_week) - 1) * perWeek + slot) % week.length;
   };
-  const day_index = dayIndexFor(cycle.session_slot);
+  // Beyond the sessions the phase plans, a recovery session rather than
+  // another lighter copy: taper and transition plan no extra session at all,
+  // in season and peak allow one, and a session beyond the declared days
+  // (a 4th on a 3-day plan) is always recovery. A road cyclist on 7 days
+  // trains twice in race week and recovers on the other days.
+  const beyondPlan = cycle.session_slot >= cycle.days_per_week;
+  const extrasAllowed = cycle.macro_phase === "taper" || cycle.macro_phase === "transition" ? 0 : 1;
+  const recovery = beyondPlan || (perWeek < cycle.days_per_week && cycle.session_slot >= perWeek + extrasAllowed);
+  // A recovery session comes from the day with the most work it can keep
+  // (upper body, trunk, carries), the upper-body day first.
+  const recoveryCount = (d: Phase4MicrocycleDay) =>
+    recoveryKeep(d.exercise_eligibility, d.item_prescriptions ?? [], isFastExecution, movementPatternOf, true).filter(Boolean).length;
+  const recoveryDay = () => {
+    if (!week) return 0;
+    const order = [...(upperIndex >= 0 ? [upperIndex] : []), ...week.map((_, i) => i).filter((i) => i !== upperIndex)];
+    return order.reduce((best, i) => (recoveryCount(week[i]) > recoveryCount(week[best]) ? i : best), order[0]);
+  };
+  const day_index = recovery ? recoveryDay() : dayIndexFor(cycle.session_slot);
   // A day already trained earlier this week comes round again lighter.
-  const repeatedDay = week !== null && Array.from({ length: cycle.session_slot }, (_, s) => dayIndexFor(s)).includes(day_index);
+  const repeatedDay = !recovery && week !== null && Array.from({ length: cycle.session_slot }, (_, s) => dayIndexFor(s)).includes(day_index);
   const day = week ? week[day_index] : null;
   const dayIntent = day ? day.exercise_eligibility : template.intent;
   const declared = day ? day.item_prescriptions : template.prescriptions;
@@ -454,16 +514,21 @@ export function templateForCycle(
   // With no upper-body day to fall back on (a taper or transition week in a
   // fight, race or meet calendar), an extra session keeps the day's strength
   // work and drops its power and impact drills - never a second power day.
-  const keep = extra && upperIndex < 0 ? dayIntent.map((id) => !isFastExecution(id)) : dayIntent.map(() => true);
+  const keep = recovery
+    ? recoveryKeep(dayIntent, dayBase, isFastExecution, movementPatternOf)
+    : extra && upperIndex < 0 ? dayIntent.map((id) => !isFastExecution(id)) : dayIntent.map(() => true);
   const powerRemoved = keep.some((k) => !k) && keep.some((k) => k);
   const intent = powerRemoved ? dayIntent.filter((_, i) => keep[i]) : dayIntent;
-  const base = powerRemoved ? dayBase.filter((_, i) => keep[i]) : dayBase;
+  const kept = powerRemoved ? dayBase.filter((_, i) => keep[i]) : dayBase;
+  const base = recovery ? withoutLoneSupersets(kept) : kept;
   const deload = cycle.meso_week === 4 && cycle.macro_phase !== "taper" && cycle.macro_phase !== "transition";
   return {
     program_id: template.program_id,
     intent,
     day_id: day ? day.day_id : "base",
-    prescriptions: periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity, intent, repeatedDay),
+    prescriptions: recovery
+      ? periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity, intent, false).map(recoveryDose)
+      : periodisePrescriptions(base, cycle, level, intent.map((id) => isPowerOrEccentricWork(id, isFastExecution(id))), activity, intent, repeatedDay),
     training_cycle: {
       ...cycle,
       cycle_model: model,
@@ -471,7 +536,8 @@ export function templateForCycle(
       day_index,
       day_focus: day ? day.focus : "full_body",
       ...(extra ? { extra_session: true } : {}),
-      ...(powerRemoved ? { power_work_removed: true } : {}),
+      ...(powerRemoved && !recovery ? { power_work_removed: true } : {}),
+      ...(recovery ? { recovery_session: true } : {}),
       ...(repeatedDay ? { lighter_repeat: true } : {}),
       deload
     }

@@ -28,5 +28,14 @@ test("the session summary names the phase, block week, session and focus", () =>
 test("an extra session beyond the week's plan is labelled as one, not as session 1 again", () => {
   assert.equal(trainingCycleSummary({ macro_phase: "taper", meso_week: 1, sessions_per_week: 2, session_slot: 2, day_focus: "lower_body_power_and_footwork", extra_session: true, power_work_removed: true }),
     "Taper · Week 1 of 4 · Extra session (no power work): Lower body power and footwork");
+  assert.equal(trainingCycleSummary({ macro_phase: "peak", meso_week: 3, sessions_per_week: 3, session_slot: 3, day_focus: "squat_day", extra_session: true, lighter_repeat: true }),
+    "Peak · Week 3 of 4 · Extra session, lighter repeat: Squat day");
   assert.match(trainingCycleSummary({ macro_phase: "in_season", meso_week: 2, sessions_per_week: 2, session_slot: 2, day_focus: "upper_body_strength", extra_session: true }) ?? "", /Extra session: Upper body strength/u);
+});
+
+test("a session beyond the phase's plan or the declared days is labelled a recovery session", () => {
+  assert.equal(trainingCycleSummary({ macro_phase: "taper", meso_week: 1, sessions_per_week: 2, session_slot: 4, day_focus: "strength", extra_session: true, recovery_session: true }),
+    "Taper · Week 1 of 4 · Recovery session");
+  assert.equal(trainingCycleSummary({ macro_phase: "accumulation", meso_week: 2, sessions_per_week: 3, session_slot: 3, day_focus: "bench_day", recovery_session: true }),
+    "Accumulation · Week 2 of 4 · Recovery session");
 });

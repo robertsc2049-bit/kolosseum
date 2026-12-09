@@ -62,7 +62,7 @@ test("periodisation: every activity has a cycle model, and phase 1 accepts exact
 test("periodisation: malformed cycles are refused, and an undeclared cycle stays absent", () => {
   for (const bad of [
     cycle("accumulation", 0), cycle("accumulation", 5), cycle("accumulation", 2, 0), cycle("accumulation", 2, 7),
-    cycle("accumulation", 2, 3, 3), cycle("accumulation", 2, 3, -1), { ...cycle("accumulation"), extra: 1 }, { macro_phase: "accumulation" }
+    cycle("accumulation", 2, 3, 9), cycle("accumulation", 2, 3, -1), { ...cycle("accumulation"), extra: 1 }, { macro_phase: "accumulation" }
   ]) {
     const r = phase1Validate(phase1Input({ training_cycle: bad }));
     assert.equal(r.ok, false, JSON.stringify(bad));
@@ -208,7 +208,7 @@ test("periodisation: the session output records where it sits in the plan", () =
   const program = run("rugby_union", "pro", cycle("in_season", 4, 5, 3));
   assert.deepEqual(program.training_cycle, {
     macro_phase: "in_season", meso_week: 4, days_per_week: 5, session_slot: 3,
-    cycle_model: "season", sessions_per_week: 2, day_index: 1, day_focus: "upper_body_strength", extra_session: true, lighter_repeat: true, deload: true
+    cycle_model: "season", sessions_per_week: 2, day_index: 1, day_focus: "upper_body_strength", extra_session: true, recovery_session: true, deload: true
   });
 });
 
