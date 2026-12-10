@@ -42,7 +42,7 @@ export function BreakAdjustmentCard() {
         <input type="checkbox" checked={on} disabled={busy || !choice} onChange={(event) => void change(event.target.checked)} />
         <span>Adjust for breaks</span>
       </label>
-      <p className="muted small">When ticked, your first week back is lighter. Your own week: a set fewer on everything, weights 10% lighter (20% after 28 days) and RPE 1 easier (2 after 28 days). Kolosseum's generated sessions: a deload week, then your training blocks start again from week 1. Not ticked, your sessions carry on as they are. A programme written by a coach follows that coach's own setting. It's a rule you choose - not an assessment of your health or of what you should do.</p>
+      <p className="muted small">When ticked, your first week back is lighter. Your own week: the sets of a lighter week, weights 10% lighter (20% after 28 days) and RPE 1 easier (2 after 28 days). Kolosseum's generated sessions: a deload week, then your training blocks start again from week 1. Not ticked, your sessions carry on as they are. A programme written by a coach follows that coach's own setting. It's a rule you choose - not an assessment of your health or of what you should do.</p>
       {choice?.changed_at ? <p className="muted small" data-testid="break-adjustment-logged">{`Turned ${on ? "on" : "off"} ${formatDate(choice.changed_at)}. Each change is recorded on your account.`}</p> : null}
       {error ? <p className="field-error" role="alert">{error}</p> : null}
     </article>

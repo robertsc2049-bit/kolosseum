@@ -11,6 +11,8 @@ import { ActivityCategoryFilter } from "../../components/ActivityCategoryFilter"
 // to the session length (kolosseum_starter_template_service.ts). It opens
 // in the builder as a draft; nothing is assigned.
 type Goal = { goal_id: string; label: string; summary: string };
+// A position or event group with its own programme (rugby forwards, bench only).
+type Variant = { variant_id: string; label: string };
 
 // The first-programme guide opens the form from Overview.
 export const OPEN_QUICK_BUILD_EVENT = "kolosseum:open-quick-build";
@@ -23,6 +25,8 @@ export function QuickBuildForm({ onCreated, startOpen = false }: { onCreated: (t
   const [weeks, setWeeks] = useState(8);
   const [goals, setGoals] = useState<Goal[]>([]);
   const [goal, setGoal] = useState("");
+  const [variants, setVariants] = useState<Variant[]>([]);
+  const [variant, setVariant] = useState("");
   const [minutes, setMinutes] = useState("");
   const [equipment, setEquipment] = useState("full_gym");
   const [weights, setWeights] = useState("percent_1rm");
@@ -40,6 +44,8 @@ export function QuickBuildForm({ onCreated, startOpen = false }: { onCreated: (t
   useEffect(() => {
     setGoals([]);
     setGoal("");
+    setVariants([]);
+    setVariant("");
     if (!activityId) return undefined;
     let live = true;
     loadQuickBuildGoals(activityId).then(
@@ -48,6 +54,7 @@ export function QuickBuildForm({ onCreated, startOpen = false }: { onCreated: (t
         const list = Array.isArray(payload.goals) ? (payload.goals as Goal[]) : [];
         setGoals(list);
         setGoal(list[0]?.goal_id ?? "");
+        setVariants(Array.isArray(payload.variants) ? (payload.variants as Variant[]) : []);
       },
       () => { if (live) setGoals([]); }
     );
@@ -70,7 +77,8 @@ export function QuickBuildForm({ onCreated, startOpen = false }: { onCreated: (t
         goal,
         session_minutes: minutes ? Number(minutes) : null,
         equipment,
-        weights
+        weights,
+        ...(variant ? { variant } : {})
       }, typeof account.csrf_token === "string" ? account.csrf_token : "");
       const template = (result.template as JsonRecord | undefined) ?? {};
       setOpen(false);
@@ -103,6 +111,15 @@ export function QuickBuildForm({ onCreated, startOpen = false }: { onCreated: (t
       </div>
       <p className="muted">Answer a few questions and get a whole programme as a draft - 4-week blocks, each ending in a deload - to change and assign.</p>
       <ActivityCategoryFilter value={activityId} onChange={setActivityId} sportLabel="Training for" />
+      {variants.length ? (
+        <label className="field">
+          <span>Position or event</span>
+          <select aria-label="Position or event" value={variant} onChange={(event) => setVariant(event.target.value)}>
+            <option value="">{activityId === "powerlifting" ? "Full power" : "Any other"}</option>
+            {variants.map((v) => <option key={v.variant_id} value={v.variant_id}>{v.label}</option>)}
+          </select>
+        </label>
+      ) : null}
       <label className="field">
         <span>Level</span>
         <select aria-label="Level" value={level} onChange={(event) => setLevel(event.target.value)}>

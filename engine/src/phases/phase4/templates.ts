@@ -485,7 +485,7 @@ export function templateForCycle(
 ): Phase4Template {
   const model = cycleModelFor(activity);
   if (!model) throw new Error(`PHASE4_TEMPLATE_REGISTRY: activity ${activity} has no cycle model`);
-  const perWeek = sessionsPerWeek(cycle.macro_phase, cycle.days_per_week);
+  const perWeek = sessionsPerWeek(cycle.macro_phase, cycle.days_per_week, cycle.meso_week);
   // An athlete who trains fewer days than the template has (2 days on a
   // 3-day week) works through every day of it over the block - A/B, C/A,
   // B/C - rather than losing the last day for good: a full-power
@@ -515,7 +515,7 @@ export function templateForCycle(
   // in season and peak allow one, and a session beyond the declared days
   // (a 4th on a 3-day plan) is always recovery. A road cyclist on 7 days
   // trains twice in race week and recovers on the other days.
-  const firstRecovery = firstRecoverySlot(cycle.macro_phase, cycle.days_per_week);
+  const firstRecovery = firstRecoverySlot(cycle.macro_phase, cycle.days_per_week, cycle.meso_week);
   const recovery = cycle.session_slot >= firstRecovery;
   // A recovery session comes from the day of the sport's whole week with the
   // most work it can keep, the upper-body day first. (A week with nothing easy

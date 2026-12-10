@@ -35,7 +35,7 @@ import { sessionEase } from "./athlete_loading_rules.js";
 import { localClock, utcOffsetMinutes } from "./local_day.js";
 import { lighterForReentry } from "./programme_reentry.js";
 import { type ProgrammeRun, getCurrentProgrammeRun, programmeRunPosition, programmeRunTotalSessions } from "./programme_catalogue_service.js";
-import { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, getCurrentTrainingWeek, ownTrainingProgram, ownTrainingStampFor, todaysSession, trainingWeekSessionCount } from "./athlete_training_week_service.js";
+import { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, firstWeekBackProgram, getCurrentTrainingWeek, ownTrainingProgram, ownTrainingStampFor, todaysSession, trainingWeekSessionCount } from "./athlete_training_week_service.js";
 import { getAthleteTrainingPlan, getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
 import { getAthleteCustomExerciseNames, getAthleteExerciseSelections, sessionExerciseDisplayNames } from "./athlete_onboarding_service.js";
 import { phase2CanonicaliseAndHash } from "@kolosseum/engine/phases/phase2.js";
@@ -639,16 +639,14 @@ export async function compileBlock(req: Request, res: Response) {
   const own_week = training_week ?? todays?.week ?? null;
   if (own_week && beta_individual_subject_user_id) {
     // Dosed for where the athlete is in their plan, as the generated programme is.
-    // The first week back after a break is lightened once, below (a set fewer
-    // and lighter than their week), not deloaded as well: 3 sets become 2, not 1.
-    const planCycle = isRecord((canonical_input as any)?.training_cycle) ? (canonical_input as any).training_cycle as any : null;
-    const ownCycle = planCycle && session_reentry?.reentry_week ? { ...planCycle, meso_week: 1 } : planCycle;
+    const ownCycle = isRecord((canonical_input as any)?.training_cycle) ? (canonical_input as any).training_cycle as any : null;
     const ownLevel = typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined;
     const ownActivity = typeof (canonical_input as any)?.activity_id === "string" ? (canonical_input as any).activity_id : undefined;
     // Today's day of it - or, once the week has the training the phase plans,
     // a lighter extra or a recovery session.
     own_training_session = todays ? todays.stamp : ownTrainingStampFor(own_week, await trainingWeekSessionCount(beta_individual_subject_user_id, own_week.week_id), ownCycle);
-    programForSession = ownTrainingProgram(p4.program as unknown as Record<string, unknown>, own_week, own_training_session, ownCycle, ownLevel, ownActivity);
+    const buildOwn = ownCycle && session_reentry?.reentry_week ? firstWeekBackProgram : ownTrainingProgram;
+    programForSession = buildOwn(p4.program as unknown as Record<string, unknown>, own_week, own_training_session, ownCycle, ownLevel, ownActivity);
     // The plan's own deload, taper or transition week is shown as a lighter week.
     if (cycleIsLighter(ownCycle)) own_training_session = { ...own_training_session, lighter: true };
     canonical_hash = crypto.createHash("sha256").update(JSON.stringify({
@@ -898,7 +896,7 @@ export async function compileBlock(req: Request, res: Response) {
   if (create_session && (programme_run_session || own_training_session) && session_reentry?.reentry_week) {
     planned_session_from_engine = {
       ...planned_session_from_engine,
-      exercises: lighterForReentry(planned_session_from_engine.exercises as any, session_reentry as any) as any,
+      exercises: lighterForReentry(planned_session_from_engine.exercises as any, session_reentry as any, !!own_training_session) as any,
       ...(programme_run_session ? { programme_run: { ...programme_run_session, reentry: session_reentry } } : {}),
       ...(own_training_session ? { own_training: { ...own_training_session, reentry: session_reentry } } : {})
     } as any;

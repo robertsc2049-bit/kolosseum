@@ -87,9 +87,17 @@ export function macroPhaseFor(plan: AthleteTrainingPlan, today: Date): string {
 
 // Mesocycle weeks follow the calendar from the plan's first week (3 loading
 // weeks then a deload). A competition-specific phase never deloads - it is
-// already short and sharp.
+// already short and sharp. A peak counts back from the meet, whatever week the
+// athlete's blocks are on: the heaviest singles 8-14 days out, then the last 7
+// days are the light meet week (week 4). An athlete who has only just started
+// their plan still begins at its first week's loads.
 export function mesoWeekFor(plan: AthleteTrainingPlan, macroPhase: string, today: Date): number {
-  const week = (planWeek(plan, utcDayMs(today)) % 4) + 1;
+  const weeksIn = planWeek(plan, utcDayMs(today));
+  if (macroPhase === "peak" && plan.competition_date) {
+    const daysTo = (dateMs(plan.competition_date) - utcDayMs(today)) / DAY_MS;
+    return daysTo <= 7 ? 4 : Math.min(daysTo <= 14 ? 3 : 2, weeksIn + 1);
+  }
+  const week = (weeksIn % 4) + 1;
   return macroPhase === "peak" || macroPhase === "specific" ? Math.min(week, 3) : week;
 }
 

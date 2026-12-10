@@ -1178,13 +1178,17 @@ function projectExerciseChoices(days: SlotListing[], custom: CustomExercise[]): 
 
 // The athlete's declared training level (beginner, amateur or pro) and
 // sport, if any.
-export async function getAthleteTrainingProfile(userId: string): Promise<{ experience_level?: string; activity_id?: string }> {
+export async function getAthleteTrainingProfile(userId: string): Promise<{ experience_level?: string; activity_id?: string; sport_role_id?: string; competition_event?: string }> {
   const client = await pool.connect();
   try {
     const declared = await currentDeclaredFields(client, userId);
+    const activity = typeof declared?.activity_id === "string" && declared.activity_id ? declared.activity_id : undefined;
     return {
       experience_level: typeof declared?.experience_level === "string" ? declared.experience_level : undefined,
-      activity_id: typeof declared?.activity_id === "string" && declared.activity_id ? declared.activity_id : undefined
+      activity_id: activity,
+      // Which of the sport's programmes is theirs, as the engine names it.
+      sport_role_id: sportRoleIdFor(activity, typeof declared?.position === "string" ? declared.position : undefined),
+      competition_event: engineCompetitionEvent({ activity_id: activity, competition_event: typeof declared?.competition_event === "string" ? declared.competition_event : undefined })
     };
   }
   finally { client.release(); }

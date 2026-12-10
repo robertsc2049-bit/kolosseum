@@ -106,6 +106,16 @@ test("quick build makes a whole periodised draft from one short form", { timeout
   for (const block of blocks) assert.ok(squatSets(block.weeks[3]) < squatSets(block.weeks[0]), `${block.name}: week 4 is a deload`);
   assert.equal(sessionsOf(blocks[0].weeks[0]).length, 4, "4 days in the volume block");
   assert.equal(sessionsOf(blocks[2].weeks[0]).length, 3, "a peak keeps it to 3 sessions");
+  assert.equal(sessionsOf(blocks[2].weeks[3]).length, 2, "the week of the meet is 2 light sessions");
+
+  // Positions and events with their own programme.
+  const choices = expect(await request(base, "GET", "/templates/quick-build/goals?activity_id=powerlifting", undefined, coach), 200, "events").variants.map((v) => v.variant_id);
+  assert.deepEqual(choices, ["bench_only", "squat_only", "deadlift_only", "push_pull"]);
+  const bench = expect(await build({ ...good, variant: "bench_only" }), 201, "bench only").template;
+  assert.match(bench.template_name, /^Powerlifting \(Bench only\) - /u);
+  for (const session of sessionsOf(bench.template_structure.blocks[0].weeks[0])) assert.match(session.work_items[0].exercise_id, /bench|press/u, "every day opens with the bench");
+  assert.ok(!itemsOf(bench).some((w) => w.exercise_id === "deadlift"));
+  assert.ok(expect(await build({ ...good, variant: "wing" }), 422, "not a powerlifting event").field_errors.variant);
 
   // Rugby in-season: two sessions a week, whatever days are free.
   const inSeason = expect(await build({ activity_id: "rugby_union", experience_level: "pro", days_per_week: 5, weeks: 8, goal: "in_season", equipment: "full_gym" }), 201, "rugby in-season").template;

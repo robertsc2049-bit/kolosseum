@@ -3,7 +3,7 @@
 // unstarted sessions, competition day, easier weeks and coming back after a
 // break (coach review, 2026-12-09). Server helpers mirror
 // set_logging_persistent_http.integration.test.mjs. Direct database access is
-// limited to ageing the athlete's sessions and cleanup.
+// limited to ageing the athlete's sessions and plan, and cleanup.
 
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
@@ -268,6 +268,18 @@ async function athleteWithStarterWeek(base, userIds, activity, level, days, plan
     wasNormalTraining: () => withClient(DATABASE_URL, (client) => client.query(
       `UPDATE sessions SET planned_session = jsonb_set(planned_session, '{exercises}', (SELECT jsonb_agg(e - 'easy_load' ORDER BY n) FROM jsonb_array_elements(planned_session->'exercises') WITH ORDINALITY AS x(e, n)))
        WHERE beta_subject_user_id = $1`, [userId])),
+    // The same for everything they declared: the plan's start and the meet
+    // move back with their sessions, as if n days had gone by.
+    timePasses: (n) => withClient(DATABASE_URL, async (client) => {
+      await client.query("UPDATE sessions SET created_at = created_at - make_interval(days => $2::int) WHERE beta_subject_user_id = $1", [userId, n]);
+      const back = (value) => new Date(Date.parse(value) - n * 86_400_000).toISOString();
+      for (const row of (await client.query("SELECT event_id, event_payload FROM product_account_events WHERE user_id = $1", [userId])).rows) {
+        const payload = JSON.stringify(row.event_payload)
+          .replace(/("effective_at_iso8601":")([^"]+)/gu, (_, key, value) => key + back(value))
+          .replace(/("competition_date":")([^"]+)/gu, (_, key, value) => key + back(value).slice(0, 10));
+        await client.query("UPDATE product_account_events SET event_payload = $2::jsonb, occurred_at = occurred_at - make_interval(days => $3::int) WHERE event_id = $1", [row.event_id, payload, n]);
+      }
+    }),
     daysPass: (n) => withClient(DATABASE_URL, (client) => client.query("UPDATE sessions SET created_at = created_at - make_interval(days => $2::int) WHERE beta_subject_user_id = $1", [userId, n]))
   };
 }
@@ -275,22 +287,24 @@ async function athleteWithStarterWeek(base, userIds, activity, level, days, plan
 const created = (result, label) => { assertStatus(result, 201, label); return result.json; };
 const own = (session) => session.planned_session.own_training;
 
-test("a pro powerlifter 5 days from a meet singles the squat, trains three times, then recovers; an unstarted session doesn't move them on", { timeout: 240000 }, () => withServer(async (athlete) => {
+test("a pro powerlifter 5 days from a meet does two light sessions, then recovers; an unstarted or empty session doesn't move them on", { timeout: 240000 }, () => withServer(async (athlete) => {
   const a = await athlete("powerlifting", "pro", 3, { competition_event: "full_power", competition_date: inDays(5) });
   const first = created(await a.create(), "day 1");
   const squat = training(first.planned_session.exercises).find((e) => e.exercise_id === "back_squat");
-  assert.deepEqual([squat.sets, squat.reps], [3, 1], "heavy singles, not 6 doubles");
+  assert.deepEqual([squat.sets, squat.reps], [2, 1]);
+  assert.ok(squat.intensity.type !== "percent_1rm" || squat.intensity.value <= 80, JSON.stringify(squat.intensity));
   const again = created(await a.create(), "day 1 again, after leaving the first unstarted");
   assert.equal(own(again).day_number, 1);
-  await a.train(again, 100);
-  for (const day of [2, 3]) {
-    const session = created(await a.create(), `day ${day}`);
-    assert.equal(own(session).day_number, day);
-    await a.train(session, 100);
-  }
+  assertStatus(await a.call("POST", `/sessions/${again.session_id}/start`, {}), 200, "started, nothing logged");
+  const real = created(await a.create(), "day 1 again, after an empty session");
+  assert.equal(own(real).day_number, 1);
+  await a.train(real, 100);
+  const second = created(await a.create(), "day 2");
+  assert.equal(own(second).day_number, 2);
+  await a.train(second, 100);
   const next = (await a.call("GET", "/account/onboarding/training-week")).json.next;
   assert.equal(next.recovery, true, "My training says what's next");
-  const fourth = created(await a.create(), "a 4th session that week");
+  const fourth = created(await a.create(), "a 3rd session that week");
   assert.equal(own(fourth).recovery, true);
   const work = training(fourth.planned_session.exercises);
   assert.ok(work.length >= 1 && work.length <= 4 && work.every((e) => e.sets <= 2), JSON.stringify(work.map((e) => [e.exercise_id, e.sets])));
@@ -341,7 +355,7 @@ test("a beginner who opens a session after 5 weeks off but doesn't train still g
   await a.daysPass(35);
   const opened = created(await a.create(), "opened, not started");
   assert.equal(own(opened).reentry.reentry_week, true);
-  assert.deepEqual(training(opened.planned_session.exercises).map((e) => e.sets), training(first.planned_session.exercises).map((e) => Math.max(1, e.sets - 1)), "one set fewer, not a deload as well");
+  assert.deepEqual(training(opened.planned_session.exercises).map((e) => e.sets), training(first.planned_session.exercises).map((e) => Math.max(1, Math.ceil(e.sets * 0.5))), "a deload week's sets, not a set off those as well");
   await a.daysPass(8);
   const later = created(await a.create(), "8 days later");
   assert.equal(own(later).reentry?.reentry_week, true, "43 days since they last trained");
@@ -353,4 +367,40 @@ test("a CrossFit beginner's starter week saves with its AMRAP, and the session r
   const workout = training(created(await a.create(), "day 1").planned_session.exercises).filter((e) => e.group_type === "amrap");
   assert.deepEqual(workout.map((e) => e.exercise_id), ["band_assisted_pull_up", "burpee", "air_squat"]);
   assert.ok(workout.every((e) => e.group_time_cap_seconds > 0));
+}));
+
+test("a prop and a wing get their own starter weeks, and a bench-only lifter no squat or deadlift day", { timeout: 240000 }, () => withServer(async (athlete) => {
+  const week = async (...args) => (await athlete(...args)).starter.map((d) => d.items.map((x) => x.exercise_id));
+  const prop = await week("rugby_union", "pro", 3, { no_fixed_date: true, position: "loosehead_prop" });
+  const wing = await week("rugby_union", "pro", 3, { no_fixed_date: true, position: "wing" });
+  assert.notDeepEqual(prop, wing);
+  const bench = await week("powerlifting", "amateur", 3, { no_fixed_date: true, competition_event: "bench_only" });
+  for (const day of bench) assert.match(day[0], /bench|press/u, day.join(", "));
+  assert.ok(!bench.flat().includes("deadlift"));
+}));
+
+test("a powerlifter who changes an accessory midweek carries on at Day 2; changing the number of days starts again", { timeout: 240000 }, () => withServer(async (athlete) => {
+  const a = await athlete("powerlifting", "amateur", 3, { competition_event: "full_power", no_fixed_date: true });
+  await a.train(created(await a.create(), "day 1"), 100);
+  const days = structuredClone(a.starter);
+  days[2].items.at(-1).sets += 1;
+  assertStatus(await a.call("PUT", "/account/onboarding/training-week", { days }), 200, "edit an accessory");
+  assert.equal(own(created(await a.create(), "next")).day_number, 2);
+  assertStatus(await a.call("PUT", "/account/onboarding/training-week", { days: days.slice(0, 2) }), 200, "two days");
+  assert.equal(own(created(await a.create(), "a new week")).day_number, 1);
+}));
+
+test("a lifter who builds from logged weights and peaked on 180 kg singles starts the next block's sets lighter", { timeout: 240000 }, () => withServer(async (athlete) => {
+  const a = await athlete("powerlifting", "amateur", 1, { competition_event: "full_power", competition_date: inDays(9) });
+  assertStatus(await a.call("PUT", "/account/onboarding/maxes", { preferred_weight_unit: "kg", loading_method: "progression", maxes: [] }), 200, "progression");
+  const squatOf = (session) => training(session.planned_session.exercises).find((e) => e.exercise_id === "back_squat");
+  const peak = created(await a.create(), "peak");
+  assert.equal(squatOf(peak).reps, 1);
+  await a.train(peak, 180);
+  // 9 days to the meet, two weeks easy, then building again.
+  await a.timePasses(26);
+  const squat = squatOf(created(await a.create(), "a building block"));
+  assert.ok(squat.reps >= 4, String(squat.reps));
+  assert.equal(squat.load_guidance.basis, "more_reps");
+  assert.ok(squat.intensity.value >= 130 && squat.intensity.value <= 155, String(squat.intensity.value));
 }));

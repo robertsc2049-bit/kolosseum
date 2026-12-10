@@ -84,20 +84,36 @@ export function effectiveMax(entered: MaxReading, estimate: MaxReading | null | 
   return inUnit > entered.value ? { value: Math.round(inUnit * 10) / 10, unit: entered.unit, date: estimate.date, raised: true } : { ...entered, raised: false };
 }
 
-export type LiftSession = { sets: { reps: number; load: number; unit: "kg" | "lb" }[] };
+// target: the reps that session asked for.
+export type LiftSession = { target?: number; sets: { reps: number; load: number; unit: "kg" | "lb" }[] };
 export type ProgressionPrescription =
   | { basis: "first_time" }
-  | { basis: "progress" | "repeat" | "deload" | "easy"; value: number; unit: "kg" | "lb"; previous: number; increment: number };
+  | { basis: "progress" | "repeat" | "deload" | "easy" | "more_reps"; value: number; unit: "kg" | "lb"; previous: number; increment: number };
 
 const toUnit = (value: number, from: "kg" | "lb", to: "kg" | "lb") => (from === to ? value : to === "kg" ? value / 2.20462 : value * 2.20462);
 const roundTo = (value: number, step: number) => Math.round(value / step) * step;
+const downToStep = (value: number, step: number) => Math.max(step, Math.floor(value / step + 1e-9) * step);
 
-function sessionOutcome(session: LiftSession, target: number, unit: "kg" | "lb"): { top: number; madeEveryRep: boolean } | null {
+function sessionOutcome(session: LiftSession, target: number, unit: "kg" | "lb"): { top: number; madeEveryRep: boolean; forTarget: number } | null {
   const loaded = session.sets.filter((set) => set.load > 0);
   if (loaded.length === 0) return null;
   const top = Math.max(...loaded.map((set) => toUnit(set.load, set.unit, unit)));
   const atTop = loaded.filter((set) => Math.abs(toUnit(set.load, set.unit, unit) - top) < 0.01);
-  return { top, madeEveryRep: atTop.every((set) => set.reps >= target) };
+  // Judged by the reps it asked for, not by today's: singles made in a peak
+  // are not sets of 5 missed.
+  const asked = session.target ?? target;
+  const madeEveryRep = atTop.every((set) => set.reps >= asked);
+  return { top, madeEveryRep, forTarget: forMoreReps(top, madeEveryRep ? Math.min(...atTop.map((set) => set.reps)) : asked, target) };
+}
+
+// More reps is a lighter weight: from 2 reps in reserve last time, to a little
+// easier than that for sets across at the start of a block - the bigger the
+// jump in reps, the easier (up to 4 in reserve). 180 kg for a single is about
+// 145 kg for 5. Fewer reps never raises a weight - that is left to progression.
+function forMoreReps(load: number, from: number, to: number): number {
+  if (!(from > 0) || to <= from) return load;
+  const half = (reps: number) => 2 * (reps - 1) + 4;
+  return load * Math.max(0.4, chartPercent(half(to) + Math.min(4, to - from)) / chartPercent(half(from)));
 }
 
 // How an easier session changes a weight that builds from what was lifted
@@ -126,23 +142,29 @@ function easyLoad(top: number, step: number, unit: "kg" | "lb"): number {
 // effort. The effort target stays the prescription, so the weight moves with
 // them; a fixed % of an old max would hold it still for the whole programme.
 // On an easy day it starts about 10% lighter than last time.
-export type StartingLoad = { value: number; unit: "kg" | "lb"; basis: "last_session" | "max" | "easy" };
-export function startingLoadForEffort(history: LiftSession[], fromMax: { value: number; unit: "kg" | "lb" } | null, unit: "kg" | "lb", ease: Ease = null): StartingLoad | null {
-  const last = history.length ? sessionOutcome(history[0], 0, unit) : null;
-  if (last && ease === "reduce") return { value: easyLoad(last.top, unit === "lb" ? 5 : 2.5, unit), unit, basis: "easy" };
-  if (last) return { value: roundTo(last.top, unit === "lb" ? 5 : 2.5), unit, basis: "last_session" };
+export type StartingLoad = { value: number; unit: "kg" | "lb"; basis: "last_session" | "max" | "easy" | "more_reps" };
+export function startingLoadForEffort(history: LiftSession[], fromMax: { value: number; unit: "kg" | "lb" } | null, unit: "kg" | "lb", ease: Ease = null, reps = 0): StartingLoad | null {
+  const last = history.length ? sessionOutcome(history[0], reps, unit) : null;
+  const step = unit === "lb" ? 5 : 2.5;
+  if (last && ease === "reduce") return { value: easyLoad(last.forTarget, step, unit), unit, basis: "easy" };
+  if (last && last.forTarget < last.top) return { value: downToStep(last.forTarget, step), unit, basis: "more_reps" };
+  if (last) return { value: roundTo(last.top, step), unit, basis: "last_session" };
   return fromMax ? { value: fromMax.value, unit: fromMax.unit, basis: "max" } : null;
 }
 
 // The next weight for a lift from its last two sessions (newest first):
 // every rep made at the top weight - add the increment; short of the reps -
 // the same weight; short at the same weight twice running - 10% off,
-// rounded down to the plate step. An easier session never adds weight.
+// rounded down to the plate step. More reps than last time (a new block) is
+// the weight that matches them, before anything is added. An easier session
+// never adds weight.
 export function progressionPrescription(history: LiftSession[], targetReps: number, increment: number, unit: "kg" | "lb", ease: Ease = null): ProgressionPrescription {
   const last = history[0] ? sessionOutcome(history[0], targetReps, unit) : null;
   if (!last) return { basis: "first_time" };
   const step = increment;
-  if (ease) return { basis: "easy", value: ease === "reduce" ? easyLoad(last.top, step, unit) : roundTo(last.top, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
+  const moreReps = last.forTarget < last.top;
+  if (ease) return { basis: "easy", value: ease === "reduce" ? easyLoad(last.forTarget, step, unit) : moreReps ? downToStep(last.forTarget, step) : roundTo(last.top, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
+  if (moreReps) return { basis: "more_reps", value: downToStep(last.forTarget, step), unit, previous: roundTo(last.top, step / 2), increment };
   if (last.madeEveryRep) return { basis: "progress", value: roundTo(last.top + increment, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
   const before = history[1] ? sessionOutcome(history[1], targetReps, unit) : null;
   if (before && !before.madeEveryRep && Math.abs(before.top - last.top) < 0.01) {

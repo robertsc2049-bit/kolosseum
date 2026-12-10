@@ -432,7 +432,11 @@ export function AthleteSessionExecutionPanel() {
           {injuryModified ? <p className="inline-result" data-tone="warning" data-testid="injury-modified-note">{`Training modified for your ${String(injuryModified.injury ?? "injury")}: follow your physio's plan, and stop anything that hurts.`}</p> : null}
             {reentryNote ? <p className="inline-result" data-tone="warning" data-testid="session-reentry">{reentryNote}</p> : null}
         </div>
-        {deload && !reentryNote ? <span className="badge" title="A lighter week to absorb the last three weeks of training">Deload week</span> : null}
+        {deload && !reentryNote
+          ? cycle?.macro_phase === "peak"
+            ? <span className="badge" title="Light sessions so you are fresh for your competition">Competition week</span>
+            : <span className="badge" title="A lighter week to absorb the last three weeks of training">Deload week</span>
+          : null}
         {reentryNote ? <span className="badge" title="A lighter week to ease back in after a break">Re-entry week</span> : null}
         <span className={`badge ${classification.className}`}>{classification.label}</span>
       </div>

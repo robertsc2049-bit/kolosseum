@@ -11,8 +11,8 @@
 // Kolosseum programmes are for coaches (programme_catalogue_service.ts); this
 // is the self-coached athlete's own builder.
 //
-// The week is an account event (latest wins); saving a changed week starts
-// it again at Day 1, week 1.
+// The week is an account event (latest wins). Changing its exercises keeps the
+// athlete's place in it; a different number of days starts again at Day 1.
 
 import crypto from "node:crypto";
 
@@ -22,9 +22,10 @@ import { getCurrentProgrammeRun } from "./programme_catalogue_service.js";
 import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, exerciseOptionsFor, ownTrainingStampFor, readWeekDose, validateTrainingWeek } from "./athlete_training_week.js";
 import { getAthleteEquipment } from "./athlete_equipment_service.js";
 import { starterWeekDays } from "./kolosseum_starter_template_service.js";
+import { TRAINED_SESSION_SQL } from "./trained_session.js";
 import { trainingCycleForAthlete } from "./training_cycle_service.js";
 
-export { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, ownTrainingProgram, ownTrainingStampFor, todaysSession } from "./athlete_training_week.js";
+export { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, firstWeekBackProgram, ownTrainingProgram, ownTrainingStampFor, todaysSession } from "./athlete_training_week.js";
 
 type Json = Record<string, unknown>;
 const isRecord = (v: unknown): v is Json => !!v && typeof v === "object" && !Array.isArray(v);
@@ -48,13 +49,13 @@ export async function getCurrentTrainingWeek(userId: string): Promise<TrainingWe
   };
 }
 
-// Sessions of this week's days the athlete has started (the next one's
-// index). One created and left unstarted doesn't move them on a day; nor does
+// Sessions of this week's days the athlete has trained (the next one's
+// index). One opened and left empty doesn't move them on a day; nor does
 // a recovery or extra session, which is on top of the week's own order.
 export async function trainingWeekSessionCount(userId: string, weekId: string): Promise<number> {
   const result = await pool.query(
     `SELECT count(*)::integer AS n FROM sessions WHERE beta_subject_user_id = $1 AND planned_session->'own_training'->>'week_id' = $2
-       AND status <> 'created' AND NOT (planned_session->'own_training' ?| array['recovery', 'extra'])`,
+       AND ${TRAINED_SESSION_SQL} AND NOT (planned_session->'own_training' ?| array['recovery', 'extra'])`,
     [userId, weekId]
   );
   return Number(result.rows?.[0]?.n ?? 0);
@@ -71,10 +72,10 @@ export async function getAthleteTrainingWeek(userId: string, utcOffsetMinutes = 
 export async function saveAthleteTrainingWeek(userId: string, input: unknown, utcOffsetMinutes = 0): Promise<Readonly<Json>> {
   const profile = await getAthleteTrainingProfile(userId);
   const valid = validateTrainingWeek(input, profile.activity_id);
-  // The same days keep their place in the week (only the lighter-week choice
-  // changed); different days start again at Day 1, week 1.
+  // Swapping an exercise on Wednesday mustn't bring Monday's squats round
+  // again: the same number of days keeps their place in the week.
   const current = await getCurrentTrainingWeek(userId);
-  const sameDays = !!current && JSON.stringify(current.days) === JSON.stringify(valid.days);
+  const sameDays = !!current && current.days.length === valid.days.length;
   const weekId = sameDays ? current!.week_id : `training_week_${crypto.randomUUID().replace(/-/gu, "")}`;
   const payload = { week_id: weekId, ...valid, schema_version: "athlete_training_week_v1" };
   await pool.query(
@@ -85,7 +86,7 @@ export async function saveAthleteTrainingWeek(userId: string, input: unknown, ut
 }
 
 // A starting point for an athlete's own week (walkthrough 11): what quick
-// build would give each training day for their sport and level, within their
+// build would give each training day for their sport, position or event, and level, within their
 // equipment, limited to exercises they can choose in My training. Nothing is
 // saved - they edit it and press Save as usual.
 export async function starterTrainingWeek(userId: string, daysInput: unknown): Promise<Readonly<Json>> {
@@ -95,7 +96,7 @@ export async function starterTrainingWeek(userId: string, daysInput: unknown): P
   if (!profile.activity_id) throw new TrainingWeekError("training_week_sport_required", 409);
   const options = new Set(exerciseOptionsFor(profile.activity_id).map((option) => option.exercise_id));
   const equipment = await getAthleteEquipment(userId);
-  const built = starterWeekDays(profile.activity_id, profile.experience_level ?? "beginner", days, equipment, MAX_EXERCISES_A_DAY)
+  const built = starterWeekDays(profile.activity_id, profile.experience_level ?? "beginner", days, equipment, MAX_EXERCISES_A_DAY, { sport_role_id: profile.sport_role_id, competition_event: profile.competition_event })
     .map((day) => ({ items: day.items.filter((item) => options.has(item.exercise_id)) }))
     .filter((day) => day.items.length > 0);
   return Object.freeze({ ok: true, days: built });

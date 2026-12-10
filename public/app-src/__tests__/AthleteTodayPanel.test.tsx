@@ -473,7 +473,7 @@ test("back after a break, the card says the next sessions are lighter before the
   installMocks({ state: "session_already_complete", reentry: { gap_days: 12, long_layoff: false }, assignment: { template_name: "Strength block", activity_id: "powerlifting" }, session: { action: "start_next" }, event: null, notes: [] });
   render(<AthleteTodaySessionCard />);
   const note = await screen.findByTestId("today-reentry-note");
-  assert.match(note.textContent ?? "", /first week back after 12 days away, so this week's sessions are lighter: a set fewer and less weight/u);
+  assert.match(note.textContent ?? "", /first week back after 12 days away, so this week's sessions are lighter: fewer sets and less weight/u);
   assert.doesNotMatch(note.textContent ?? "", /since your last session/u);
 });
 

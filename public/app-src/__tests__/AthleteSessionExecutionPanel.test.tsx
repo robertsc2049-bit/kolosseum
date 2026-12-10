@@ -265,7 +265,7 @@ test("back after two weeks away on a Kolosseum programme, the session says it's 
   installMocks({ sessionState: baseSessionState({ programme_run: run }) });
   render(<AthleteSessionExecutionPanel />);
   await waitFor(() => screen.getByTestId("session-reentry"));
-  assert.equal(screen.getByTestId("session-reentry").textContent, "Welcome back - this is your first week back after 14 days away, so this week's sessions are lighter: a set fewer and less weight. Your programme picks up where you left off.");
+  assert.equal(screen.getByTestId("session-reentry").textContent, "Welcome back - this is your first week back after 14 days away, so this week's sessions are lighter: fewer sets and less weight. Your programme picks up where you left off.");
   assert.ok(screen.getByText("Re-entry week"));
   assert.equal(screen.getByTestId("session-cycle").textContent, "Fight camp strength · Session 9 of 15: Camp session A");
   cleanup();
@@ -318,6 +318,13 @@ test("a periodised session shows where it sits in the plan, and flags a deload w
   await waitFor(() => screen.getByTestId("session-cycle"));
   assert.equal(screen.getByTestId("session-cycle").textContent, "In-season · Week 4 of 4 · Session 2 of 2: Upper body strength");
   assert.ok(screen.getByText("Deload week"));
+  cleanup();
+
+  // A lifter's last week before a meet isn't called a deload.
+  installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, macro_phase: "peak", cycle_model: "meet" } }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Competition week"));
+  assert.equal(screen.queryByText("Deload week"), null);
   cleanup();
 
   installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, meso_week: 2, deload: false } }) });

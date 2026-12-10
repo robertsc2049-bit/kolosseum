@@ -188,13 +188,14 @@ const daysAWeek = (week: TrainingWeek, cycle: TrainingCycle) => Math.max(week.da
 function recoveryFrom(week: TrainingWeek, cycle: TrainingCycle): RecoveryChoice | null {
   return chooseRecovery(
     week.days.map((day) => ({ ids: day.items.map((item) => item.exercise_id), prescriptions: day.items.map((item) => ({ group: item.dose?.group })) })),
-    cycle.session_slot > firstRecoverySlot(cycle.macro_phase, daysAWeek(week, cycle)), isFast, patternOf, upperFirst(week)
+    cycle.session_slot > firstRecoverySlot(cycle.macro_phase, daysAWeek(week, cycle), cycle.meso_week), isFast, patternOf, upperFirst(week)
   );
 }
 
 // The athlete's next session of their own week, held to the sessions their
 // plan's phase allows, as the generated programme is (engine templates.ts):
-// two a week in season, in a taper and in the transition, three in a peak;
+// two a week in season, in a taper, in the transition and in the week of a
+// meet, three in the rest of a peak;
 // in season and in a peak one lighter session on top, from the most
 // upper-body day; anything more in the same week is a short recovery session,
 // as is a session beyond their training days. Close to a competition the
@@ -207,9 +208,9 @@ export function ownTrainingStampFor(week: TrainingWeek, trained: number, cycle: 
   // The plan's own deload, taper or transition week is shown as a lighter week.
   const stamp = { ...own, lighter: own.lighter || cycleIsLighter(cycle) };
   const days = daysAWeek(week, cycle);
-  const planned = sessionsPerWeek(cycle.macro_phase, days);
+  const planned = sessionsPerWeek(cycle.macro_phase, days, cycle.meso_week);
   const slot = cycle.session_slot;
-  if (slot >= firstRecoverySlot(cycle.macro_phase, days)) {
+  if (slot >= firstRecoverySlot(cycle.macro_phase, days, cycle.meso_week)) {
     const chosen = recoveryFrom(week, cycle);
     return { ...stamp, ...(chosen ? { day_number: chosen.day + 1 } : {}), recovery: true };
   }
@@ -302,6 +303,17 @@ export function ownTrainingProgram(baseProgram: Json, week: TrainingWeek, stamp:
     exercise_pool: Object.fromEntries(ids.map((id) => [id, ex.get(id)])),
     target_exercise_id: ids[0]
   };
+}
+
+// The first week back after a break: a deload week's sets (cycle is already
+// on its deload week) at an ordinary first week's effort, which
+// programme_reentry.ts then lightens by how long they were away. 3 sets
+// become 2 and 5 become 3. The week of a meet stays as light as it is.
+export function firstWeekBackProgram(baseProgram: Json, week: TrainingWeek, stamp: OwnTrainingStamp, cycle: TrainingCycle, level?: string, activity?: string): Json {
+  const deload = ownTrainingProgram(baseProgram, week, stamp, cycle, level, activity);
+  if (stamp.recovery || cycle.macro_phase === "peak") return deload;
+  const ordinary = ownTrainingProgram(baseProgram, week, stamp, { ...cycle, meso_week: 1 }, level, activity).planned_items as Json[];
+  return { ...deload, planned_items: (deload.planned_items as Json[]).map((item, i) => ({ ...item, intensity: ordinary[i].intensity })) };
 }
 
 // An athlete with no week of their own logs what they train today: the

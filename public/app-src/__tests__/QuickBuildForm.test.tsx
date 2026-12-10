@@ -24,7 +24,7 @@ function installFetch(options: { buildFails?: boolean } = {}) {
     if (path.startsWith("/account/detail")) return jsonResponse({ account: { user_id: "coach_1" }, csrf_token: "csrf-abc" });
     if (path.startsWith("/templates/quick-build/goals")) {
       const sport = new URL(path, "http://x").searchParams.get("activity_id");
-      return jsonResponse({ ok: true, goals: sport === "powerlifting"
+      return jsonResponse({ ok: true, variants: sport === "powerlifting" ? [{ variant_id: "bench_only", label: "Bench only" }] : [], goals: sport === "powerlifting"
         ? [{ goal_id: "build", label: "Get stronger", summary: "Volume then intensity blocks, repeating." }, { goal_id: "peak", label: "Peak for a competition", summary: "Volume, then intensity, then a peak block to finish." }]
         : [{ goal_id: "off_season", label: "Off-season", summary: "Build strength while there are no matches." }] });
     }
@@ -93,4 +93,16 @@ test("a build that fails says so and stays open", async () => {
   });
   await screen.findByText("The programme couldn't be built. Check the choices and try again.");
   screen.getByTestId("quick-build");
+});
+
+test("a bench-only lifter's programme: the event is offered for powerlifting and sent with the build", async () => {
+  const calls = installFetch();
+  render(<QuickBuildForm onCreated={() => undefined} startOpen />);
+  await chooseSport("rugby_union");
+  await screen.findByRole("option", { name: "Off-season" });
+  assert.equal(screen.queryAllByLabelText("Position or event").length, 0, "only where there's a choice");
+  await chooseSport("powerlifting");
+  fireEvent.change(await screen.findByLabelText("Position or event"), { target: { value: "bench_only" } });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Build programme" })); });
+  await waitFor(() => assert.equal(calls.find((c) => c.method === "POST")?.body?.variant, "bench_only"));
 });
