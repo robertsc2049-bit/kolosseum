@@ -188,7 +188,8 @@ function genericFriendlyMessageForStatus(status) {
 }
 
 export async function api(method, path, body) {
-  const headers = {};
+  // The server works out "today" and "this week" on the athlete's own clock.
+  const headers = { "x-kolosseum-utc-offset": String(0 - new Date().getTimezoneOffset()) };
 
   if (body !== undefined) {
     headers["content-type"] =

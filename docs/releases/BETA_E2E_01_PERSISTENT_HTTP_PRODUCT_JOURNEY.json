@@ -64,13 +64,13 @@
     "src/api/beta_product_record_store.ts": "7b66e4c4431ed993bba82de43ee5a353cbe92a0ed08e6429ba34c27f5956e77e",
     "src/api/beta_product_journey_service.ts": "138b3c4eb874928a97540f21dc7e2168a88d6f235a5017d8f59836a16a385047",
     "src/api/block_compile_write_service.ts": "45db532638eb42b45da0cd93669422d3985ec35556afae05a592c4196f24f642",
-    "src/api/blocks.handlers.ts": "d1ba9b6399ec2c6f078b83e5b3854b4bba23490fa250718ed443871971e5eb69",
+    "src/api/blocks.handlers.ts": "082c0fa49455225ea44fa9b080e0e7fad223e1c1bbff0e2772fc56e758017e95",
     "src/api/sessions.handlers.ts": "d3e03aa1f6cb36b48933962753a4117535ebf986705e4c891ae70719f87b7f66",
     "src/api/sessions.routes.ts": "d890db74d7c04539ea791404064356f30814d1df6b80e1e8dd597b8055d259db",
     "src/api/session_state_query_service.ts": "56e7fbba67e80721bd2ad26cc099e8ad485ca5793a2b5da5fc858245567212ec",
     "test/beta_e2e_01_product_record_store.integration.test.mjs": "5a6a7d506c4c692b47d5a8111a9220bc99882fbf2fbae9e68fb7dd54aa9e2edc",
     "test/beta_e2e_01_stored_journey_composition.integration.test.mjs": "cc077b1cd4f9334028ef8fb149ef4baa65eef673938a04ab9332e5626c743df5",
     "test/beta_e2e_01_persistent_http_product_journey_restart.integration.test.mjs": "5d5be50297aeb1f69b79b8fc4096e5cf8e3574fee1f300fe5e8a18221ca882e2",
-    "ci/contracts/test_ci_integration_vertical_slice_cluster_manifest.json": "849fee2c7725d98f6b03fffa4ccf29636c47a3b918688afa05d71df55a48ad35"
+    "ci/contracts/test_ci_integration_vertical_slice_cluster_manifest.json": "586722bde65b89182472af827ca4a0e7c39f880eddbf2227b86274d803f23199"
   }
 }

@@ -220,6 +220,9 @@ test("a powerlifter whose meet is 16 days away starts her coach's six-week prep 
   assert.equal(third.json.planned_session.template_position.template_session_index, 4, "week 5 again");
   assert.equal(third.json.planned_session.template_position.peak_timing.adjustment, "held");
 
+  // She trained them (a session left unstarted is not training).
+  for (const session of [first, second, third]) assertStatus(await request(baseUrl, "POST", `/sessions/${session.json.session_id}/start`, {}, athleteAuth), 200, "start");
+
   // Then ill for 15 days: her first session back on her coach's programme is
   // a lighter re-entry session - a set fewer - never the next one unchanged.
   await pool.query("UPDATE sessions SET created_at = created_at - interval '15 days' WHERE beta_subject_user_id = $1", [athleteUserId]);

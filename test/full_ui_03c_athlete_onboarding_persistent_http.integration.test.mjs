@@ -1015,6 +1015,8 @@ test(
     const first = await compile();
     assertStatus(first, 201, "first session");
     assert.equal(first.json.planned_session.training_cycle?.reentry, undefined, "a first session is not a return");
+    // She trained it: a session opened and left unstarted is not training.
+    assertStatus(await requestJson(server.baseUrl, "POST", `/sessions/${first.json.session_id}/start`, { cookie, csrf, body: {} }), 200, "start the first session");
 
     // She ticked "Adjust for breaks" for herself: off until then, and logged.
     const breakCsrf = (await requestJson(server.baseUrl, "GET", "/account/detail", { cookie })).json.csrf_token;

@@ -13,6 +13,11 @@ function progressionText(guidance: JsonRecord, intensity: JsonRecord | null): st
   const unit = guidance.unit === "lb" ? "lb" : "kg";
   const weight = `${Number(intensity?.value)} ${unit}`;
   if (guidance.basis === "progress") return `${weight} - up ${Number(guidance.increment)} ${unit}: you made every rep last time`;
+  if (guidance.basis === "easy") {
+    return Number(intensity?.value) < Number(guidance.previous)
+      ? `${weight} - lighter than last time: this is an easier session`
+      : `${weight} - same as last time: this is an easier session`;
+  }
   if (guidance.basis === "deload") return `${weight} - 10% lighter after two sessions short of the reps`;
   return `${weight} - same as last time: make every rep and it goes up`;
 }
@@ -388,7 +393,7 @@ export function exerciseDetails(exercise: JsonRecord | null | undefined): string
     // An effort target with a weight to start at (last time's, or from the max).
     const start = exercise?.starting_load && typeof exercise.starting_load === "object" ? exercise.starting_load as JsonRecord : null;
     details.push(start && Number.isFinite(Number(start.value))
-      ? `RPE ${Number(intensity.value)} · start around ${Number(start.value)} ${start.unit === "lb" ? "lb" : "kg"} (${start.basis === "last_session" ? "last time" : "from your max"})`
+      ? `RPE ${Number(intensity.value)} · start around ${Number(start.value)} ${start.unit === "lb" ? "lb" : "kg"} (${start.basis === "easy" ? "lighter than last time" : start.basis === "last_session" ? "last time" : "from your max"})`
       : `RPE ${Number(intensity.value)}`);
   }
   else if (intensity?.type === "borg" && Number.isFinite(Number(intensity.value))) {

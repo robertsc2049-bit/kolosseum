@@ -184,7 +184,8 @@ async function send(
   body: JsonRecord | undefined,
   csrfToken: string
 ): Promise<JsonRecord> {
-  const headers: Record<string, string> = {};
+  // The server works out "today" and "this week" on the athlete's own clock.
+  const headers: Record<string, string> = { "x-kolosseum-utc-offset": String(0 - new Date().getTimezoneOffset()) };
 
   if (body !== undefined) {
     headers["content-type"] = "application/json";

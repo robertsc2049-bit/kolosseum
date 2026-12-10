@@ -417,6 +417,7 @@ export function starterWeekDays(
     ) as unknown as Json;
     const program = isRecord(result.program) ? result.program : null;
     if (result.ok !== true || !program) continue;
+    const lighterRepeat = level !== "beginner" && isRecord(program.training_cycle) && program.training_cycle.lighter_repeat === true;
     const seen = new Set<string>();
     const items = (Array.isArray(program.planned_items) ? program.planned_items.filter(isRecord) : [])
       .filter((item) => {
@@ -428,11 +429,21 @@ export function starterWeekDays(
       .map((item): StarterWeekItem | null => {
         const distance = Number(item.distance_value ?? item.distance_m);
         const duration = Number(item.duration_seconds);
+        const group = item.group_id && item.group_type !== "straight"
+          ? {
+              group_id: item.group_id, group_type: item.group_type,
+              ...(item.group_time_cap_seconds ? { time_cap_seconds: item.group_time_cap_seconds } : {}),
+              ...(item.group_round_seconds ? { round_seconds: item.group_round_seconds } : {}),
+              ...(item.group_total_rounds ? { total_rounds: item.group_total_rounds } : {})
+            }
+          : null;
         const dose = readWeekDose({
           intensity: item.intensity,
           rest_seconds: Math.round(Number(item.rest_seconds ?? 90)),
-          ...(distance > 0 ? { distance_m: Math.round(distance) } : duration > 0 ? { duration_seconds: Math.round(duration) } : {})
-        });
+          ...(distance > 0 ? { distance_m: Math.round(distance) } : duration > 0 ? { duration_seconds: Math.round(duration) } : {}),
+          ...(group ? { group } : {}),
+          ...(lighterRepeat ? { repeat: true } : {})
+        }, String(item.exercise_id));
         if (!dose) return null;
         return { exercise_id: String(item.exercise_id), sets: Math.max(1, Math.round(Number(item.sets ?? 3))), reps: Math.max(1, Math.round(Number(item.reps ?? 8))), dose };
       })

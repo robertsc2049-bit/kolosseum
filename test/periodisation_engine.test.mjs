@@ -270,11 +270,15 @@ test("content: a 3-day week rotates three different sessions, and every day asse
       for (const phase of MACRO_PHASES_BY_MODEL[cycleModelFor(activity)]) {
         const week = weekOf(activity, level, 6, phase);
         const perWeek = week[0].training_cycle.sessions_per_week;
-        // Planned sessions rotate; an extra one is a planned day with its power drills taken out.
+        // Planned sessions rotate; an extra one is a planned day with its power
+        // drills taken out. A recovery session keeps the easy work of any one
+        // day of the sport's full training week.
+        const fullWeek = weekOf(activity, level, 6, MACRO_PHASES_BY_MODEL[cycleModelFor(activity)][1]);
         const planned = week.filter((p) => p.training_cycle.extra_session !== true);
         const distinct = new Set(planned.map((p) => p.planned_exercise_ids.join(","))).size;
         for (const extra of week.filter((p) => p.training_cycle.extra_session === true)) {
-          assert.ok(planned.some((p) => extra.planned_exercise_ids.every((id) => p.planned_exercise_ids.includes(id))), `${activity}/${level}/${phase}: an extra session adds nothing new`);
+          const from = extra.training_cycle.recovery_session === true ? fullWeek : planned;
+          assert.ok(from.some((p) => extra.planned_exercise_ids.every((id) => p.planned_exercise_ids.includes(id))), `${activity}/${level}/${phase}: an extra session adds nothing new`);
         }
         const expected = Math.min(perWeek, ENDURANCE.includes(activity) ? 2 : 3);
         assert.equal(distinct, expected, `${activity}/${level}/${phase}: ${expected} distinct sessions in a 6-day week`);

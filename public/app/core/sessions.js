@@ -258,6 +258,12 @@ async function createSession(options = {}) {
         return;
       }
       if (phase4Token === "match_day_rest") {
+        const match = error?.payload?.details?.details?.match_week ?? {};
+        if (match.competition === true) {
+          showNotice(match.role === "match_day" ? "You compete today, so there's no training session."
+            : "You compete tomorrow and everything in this session is heavy or a lift you compete in - rest today.", "error");
+          return;
+        }
         showNotice("Your match is today or tomorrow and this session is all heavy leg work - rest it, or train on another day.", "error");
         return;
       }

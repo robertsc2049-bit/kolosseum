@@ -217,6 +217,7 @@ function isRecord(value: unknown): value is JsonRecord {
 function matchWeekNote(context: JsonRecord): string {
   const what = String(context.label ?? "match");
   if (context.role === "day_after") return `Day after your ${what === "Match day" ? "match" : what} - a recovery session: fewer sets, easy effort.`;
+  if (context.meet === true && context.role === "day_before") return "The day before you compete - light work only, none of your competition lifts.";
   if (context.role === "match_day") return `${what === "Match day" ? "Match" : what} today - a short primer only, no heavy leg work.`;
   return `Day before your ${what === "Match day" ? "match" : what} - a short primer, no heavy leg work.`;
 }
@@ -375,6 +376,8 @@ export function AthleteSessionExecutionPanel() {
   const ownTraining = isRecord(sessionState.own_training) ? (sessionState.own_training as JsonRecord) : null;
   const cycleSummary = ownTraining?.today === true
     ? "Today's session - your own exercises"
+    : ownTraining?.recovery === true
+    ? "My training · Recovery session - short and easy"
     : ownTraining
     ? `My training · Day ${Number(ownTraining.day_number)} of ${Number(ownTraining.days_total)} · week ${Number(ownTraining.week_number)}${ownTraining.lighter === true ? " (lighter)" : ""}`
     : programmeRun

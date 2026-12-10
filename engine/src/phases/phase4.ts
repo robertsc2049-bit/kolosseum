@@ -124,10 +124,16 @@ export function phase4AssembleProgram(
   if (cycled && selections && typeof selections === "object") {
     const applied = applySelectionsToDay(cycled.day_id ?? "base", cycled.intent, cycled.prescriptions, selections,
       slotContext(activity, level, registry.entries, phase3?.constraints));
-    if (!applied.ok) return { ok: false, failure_token: applied.failure_token, details: applied.details };
-    template = { ...cycled, intent: applied.intent };
-    // The athlete's own exercises and numbered repeats join the session's pool.
-    registryForSession = { ...registry, entries: { ...registry.entries, ...(applied.exercises as Record<string, ExerciseSignature>) } };
+    // A recovery session can come from a day the athlete never had to choose
+    // for (someone on 1 day a week only chooses that day's): it keeps the
+    // programme's own easy exercises.
+    const unchosenRecovery = !applied.ok && applied.failure_token === "exercise_selection_required" && cycled.training_cycle?.recovery_session === true;
+    if (!applied.ok && !unchosenRecovery) return { ok: false, failure_token: applied.failure_token, details: applied.details };
+    if (applied.ok) {
+      template = { ...cycled, intent: applied.intent };
+      // The athlete's own exercises and numbered repeats join the session's pool.
+      registryForSession = { ...registry, entries: { ...registry.entries, ...(applied.exercises as Record<string, ExerciseSignature>) } };
+    }
   }
 
   if (!template) {
@@ -216,7 +222,10 @@ export function canDoWithEquipment(exerciseId: string, available: readonly strin
 export default phase4AssembleProgram;
 
 // Periodisation vocabulary for callers that declare an athlete's training cycle.
-export { ALL_MACRO_PHASES, MACRO_PHASES_BY_MODEL, MAX_SESSIONS_BEYOND_PLAN, applyLevelCeiling, cycleModelFor, isPowerOrEccentricWork, periodisePrescriptions, sessionsPerWeek } from "./phase4/periodisation.js";
+export { ALL_MACRO_PHASES, MACRO_PHASES_BY_MODEL, MAX_SESSIONS_BEYOND_PLAN, applyLevelCeiling, cycleModelFor, firstRecoverySlot, isPowerOrEccentricWork, lightenRepeat, periodisePrescriptions, recoveryDose, sessionsPerWeek } from "./phase4/periodisation.js";
+export { chooseRecovery, withoutLoneSupersets } from "./phase4/templates.js";
+export type { RecoveryChoice } from "./phase4/templates.js";
+export type { Phase4ItemGroup, Phase4ItemPrescription } from "./phase4/types.js";
 export type { CycleModel, TrainingCycle, TrainingCycleOutput } from "./phase4/periodisation.js";
 import { isPowerOrEccentricWork, periodisePrescriptions, type TrainingCycle } from "./phase4/periodisation.js";
 export { CUSTOM_EXERCISE_PREFIX, baseExerciseId, isCustomExerciseId, recommendedExercisesForSlot, repeatOf, slotFitIssue, slotIdsForDay } from "./phase4/exercise_slots.js";

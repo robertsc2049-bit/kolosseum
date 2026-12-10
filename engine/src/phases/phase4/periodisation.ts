@@ -97,6 +97,16 @@ export function sessionsPerWeek(macroPhase: string, daysPerWeek: number): number
   return daysPerWeek;
 }
 
+// The first session of the week that is a recovery session rather than
+// training: after the sessions the phase plans (in season and peak allow one
+// lighter extra on top; taper and transition none), and always past the
+// athlete's own training days.
+export function firstRecoverySlot(macroPhase: string, daysPerWeek: number): number {
+  const perWeek = sessionsPerWeek(macroPhase, daysPerWeek);
+  if (perWeek >= daysPerWeek) return daysPerWeek;
+  return perWeek + (macroPhase === "taper" || macroPhase === "transition" ? 0 : 1);
+}
+
 const PRIMARY_COUNT = 4;
 // A timed group (AMRAP, EMOM, for time, a complex, a circuit) is the workout
 // itself and is never altered. A superset is just two exercises done
@@ -394,7 +404,7 @@ export function recoveryDose(p: Phase4ItemPrescription): Phase4ItemPrescription 
 // is a lighter day, never a second set of top sets: loads come down 10%, to
 // 75% at most, effort comes down a notch, to RPE 7 at most, singles become
 // doubles and each lift loses a set. A pro powerlifter's second squat day in
-// peak week is 2x2 at 75%, not 3x1 at 95% again. Power work is unchanged.
+// peak week is 2x2 at 75%, not 3x1 at 95% again. Power work loses a set (periodisePrescriptions).
 export function lightenRepeat(p: Phase4ItemPrescription, exerciseId: string | undefined): Phase4ItemPrescription {
   if (isTimedGroup(p) || (p.intensity.type !== "percent_1rm" && p.intensity.type !== "rpe")) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
@@ -428,7 +438,10 @@ export function periodisePrescriptions(
     q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i], wholeMeet);
     if (cycle.macro_phase === "specific") q = capSpecificEffort(q);
     q = applyLevelCeiling(q, level);
-    return repeatedDay && level !== "beginner" && powerWork[i] !== true ? lightenRepeat(q, exerciseIds[i]) : q;
+    if (!repeatedDay || level === "beginner") return q;
+    // Jumps, sprints and throws stay fast on the repeat but lose a set: fewer
+    // landings the second time round.
+    return powerWork[i] === true ? (isTimedGroup(q) ? q : { ...q, sets: Math.min(q.sets, Math.max(2, q.sets - 1)) }) : lightenRepeat(q, exerciseIds[i]);
   }));
 }
 

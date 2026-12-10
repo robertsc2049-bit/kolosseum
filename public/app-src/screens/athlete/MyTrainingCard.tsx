@@ -113,7 +113,7 @@ export function MyTrainingCard() {
             <>
               {next ? (
                 <p className="programme-position" data-testid="my-training-next">
-                  {`Next: Day ${Number(next.day_number)} of ${Number(next.days_total)} · week ${Number(next.week_number)}${next.lighter === true ? " (lighter)" : ""}`}
+                  {next.recovery === true ? "Next: a short recovery session - your training for this week is done" : `Next: Day ${Number(next.day_number)} of ${Number(next.days_total)} · week ${Number(next.week_number)}${next.lighter === true ? " (lighter)" : ""}`}
                 </p>
               ) : null}
               <ul className="my-training-days">
@@ -121,7 +121,7 @@ export function MyTrainingCard() {
                   <li key={d}><strong>{`Day ${d + 1}`}</strong>{` ${day.items.map((item) => `${labelOf(item.exercise_id)} ${item.sets}x${doseAmount(item) || item.reps}`).join(" · ")}`}</li>
                 ))}
               </ul>
-              <p className="muted small">{lighter ? "Every 4th week is lighter (a set off everything)." : "No extra lighter weeks."} Effort and sets follow your plan, with a lighter week at the end of each block. Your weights come from how you've chosen to set them.</p>
+              <p className="muted small">{lighter ? "Every 4th week is lighter (a set off everything)." : "No extra lighter weeks."} Effort and sets follow your plan, with a lighter week at the end of each block. In season and close to a competition you train fewer times a week: sessions after that are short recovery ones. Your weights come from how you've chosen to set them.</p>
             </>
           ) : (
             <p className="muted">Choose your training days and the exercises for each - your sessions then follow it in order, week after week, with the weights set the way you've chosen. Until you do, you choose the exercises for each session when you start it.</p>

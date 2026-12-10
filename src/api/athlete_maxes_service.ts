@@ -31,7 +31,7 @@ import {
   defaultLoadingMethod,
   effectiveMax,
   LOADING_METHODS,
-  type LiftSession,
+  type Ease, type LiftSession,
   type LoadingMethod,
   percentForRpe,
   progressionIncrement,
@@ -188,13 +188,19 @@ export async function saveAthleteMaxes(userId: string, input: unknown): Promise<
 }
 
 // Every prescribed set the athlete logged, per lift, per session, newest
-// session first (the latest log of each set).
+// session first (the latest log of each set). Easy sessions (easy_load) don't
+// count while there's a normal one to go by: after a deload the athlete
+// carries on from their last working weight, not from the deload's.
 async function liftHistory(userId: string): Promise<Map<string, LiftSession[]>> {
   const result = await pool.query(
     `
     SELECT DISTINCT ON (re.session_id, re.event->>'exercise_id', re.event->>'set_index')
       re.session_id, s.created_at AS session_created_at, re.event->>'exercise_id' AS exercise_id,
-      (re.event->>'reps')::int AS reps, (re.event->>'load_value')::numeric AS load_value, re.event->>'load_unit' AS load_unit
+      (re.event->>'reps')::int AS reps, (re.event->>'load_value')::numeric AS load_value, re.event->>'load_unit' AS load_unit,
+      EXISTS (
+        SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.planned_session->'exercises') = 'array' THEN s.planned_session->'exercises' ELSE '[]'::jsonb END) planned
+        WHERE planned->>'exercise_id' = re.event->>'exercise_id' AND planned->>'easy_load' = 'true'
+      ) AS easy
     FROM runtime_events re
     JOIN sessions s ON s.session_id = re.session_id
     WHERE s.beta_subject_user_id = $1
@@ -205,16 +211,18 @@ async function liftHistory(userId: string): Promise<Map<string, LiftSession[]>> 
     `,
     [userId]
   );
-  const bySession = new Map<string, { at: number; lift: string; sets: LiftSession["sets"] }>();
+  const bySession = new Map<string, { at: number; lift: string; easy: boolean; sets: LiftSession["sets"] }>();
   for (const row of result.rows ?? []) {
     const lift = baseExerciseId(text(row.exercise_id));
     const key = `${text(row.session_id)}|${lift}`;
-    const entry = bySession.get(key) ?? { at: new Date(row.session_created_at).getTime(), lift, sets: [] };
+    const entry = bySession.get(key) ?? { at: new Date(row.session_created_at).getTime(), lift, easy: row.easy === true, sets: [] };
     entry.sets.push({ reps: Number(row.reps), load: row.load_value === null || row.load_value === undefined ? 0 : Number(row.load_value), unit: row.load_unit === "lb" ? "lb" : "kg" });
     bySession.set(key, entry);
   }
   const history = new Map<string, LiftSession[]>();
+  const worked = new Set([...bySession.values()].filter((entry) => !entry.easy).map((entry) => entry.lift));
   for (const entry of [...bySession.values()].sort((a, b) => b.at - a.at)) {
+    if (entry.easy && worked.has(entry.lift)) continue;
     history.set(entry.lift, [...(history.get(entry.lift) ?? []), { sets: entry.sets }]);
   }
   return history;
@@ -228,8 +236,22 @@ const targetRepsOf = (exercise: Json) => {
 
 // Set every weight-loaded lift in a self-directed session the athlete's way
 // (see the top of this file): from their last session, as % of their max, or
-// as an effort target.
-export async function resolveAthleteSessionLoads(userId: string, exercises: Json[], level?: string): Promise<Json[]> {
+// as an effort target. ease: this session is an easier one (sessionEase), so
+// weights built from the last session come down or hold, never go up.
+// rebuild: it's the first week back after a break, so later sessions build up
+// from what is lifted in it.
+export async function resolveAthleteSessionLoads(userId: string, exercises: Json[], level?: string, ease: Ease = null, rebuild = false): Promise<Json[]> {
+  const easeOf = (exercise: Json): Ease => {
+    const role = isRecord(exercise.match_week) ? exercise.match_week.role : null;
+    if (ease === "reduce" || role === "day_after" || exercise.sport_load_note) return "reduce";
+    return role ? "hold" : ease;
+  };
+  const resolved = await resolveLoads(userId, exercises, level, easeOf);
+  if (rebuild) return resolved;
+  return resolved.map((exercise, i) => (easeOf(exercises[i]) && isRecord(exercise.intensity) && exercise.intensity.type !== "bodyweight" ? { ...exercise, easy_load: true } : exercise));
+}
+
+async function resolveLoads(userId: string, exercises: Json[], level: string | undefined, easeOf: (exercise: Json) => Ease): Promise<Json[]> {
   const loadedLift = (e: Json) => isRecord(e.intensity) && (e.intensity.type === "percent_1rm" || e.intensity.type === "rpe") && !isRecord(e.resolved_load);
   if (!exercises.some(loadedLift)) return exercises;
   const client = await pool.connect();
@@ -277,7 +299,7 @@ export async function resolveAthleteSessionLoads(userId: string, exercises: Json
   const progression = (exercise: Json, lift: string): Json => {
     const reps = targetRepsOf(exercise);
     const increment = progressionIncrement(text(registryEntry(lift)?.movement_pattern_id), unit);
-    const next = progressionPrescription(history.get(lift) ?? [], reps, increment, unit);
+    const next = progressionPrescription(history.get(lift) ?? [], reps, increment, unit, easeOf(exercise));
     if (next.basis === "first_time") return { ...exercise, load_guidance: { type: "progression", basis: "first_time", reps } };
     return {
       ...exercise,
@@ -316,7 +338,7 @@ export async function resolveAthleteSessionLoads(userId: string, exercises: Json
     if (intensity.type === "rpe" && level !== "beginner") {
       const atEffort = fromMax(lift, Math.min(90, percentForRpe(Number(intensity.value), reps)));
       const maxLoad = atEffort ? { value: Number(atEffort.value), unit: (atEffort.unit === "lb" ? "lb" : "kg") as "kg" | "lb" } : null;
-      const start = startingLoadForEffort(history.get(lift) ?? [], maxLoad, unit);
+      const start = startingLoadForEffort(history.get(lift) ?? [], maxLoad, unit, easeOf(exercise));
       return start ? { ...exercise, starting_load: start } : exercise;
     }
     const percent = intensity.type === "percent_1rm"
