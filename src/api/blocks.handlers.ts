@@ -639,7 +639,10 @@ export async function compileBlock(req: Request, res: Response) {
   const own_week = training_week ?? todays?.week ?? null;
   if (own_week && beta_individual_subject_user_id) {
     // Dosed for where the athlete is in their plan, as the generated programme is.
-    const ownCycle = isRecord((canonical_input as any)?.training_cycle) ? (canonical_input as any).training_cycle : null;
+    // The first week back after a break is lightened once, below (a set fewer
+    // and lighter than their week), not deloaded as well: 3 sets become 2, not 1.
+    const planCycle = isRecord((canonical_input as any)?.training_cycle) ? (canonical_input as any).training_cycle as any : null;
+    const ownCycle = planCycle && session_reentry?.reentry_week ? { ...planCycle, meso_week: 1 } : planCycle;
     const ownLevel = typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined;
     const ownActivity = typeof (canonical_input as any)?.activity_id === "string" ? (canonical_input as any).activity_id : undefined;
     // Today's day of it - or, once the week has the training the phase plans,

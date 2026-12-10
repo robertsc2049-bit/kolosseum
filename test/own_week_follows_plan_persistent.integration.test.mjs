@@ -336,10 +336,12 @@ test("a beginner boxer in fight week keeps last week's weights: no more weight i
 test("a beginner who opens a session after 5 weeks off but doesn't train still gets the lighter first week when they do", { timeout: 240000 }, () => withServer(async (athlete) => {
   const a = await athlete("general_strength", "beginner", 1, {});
   assertStatus(await a.call("PUT", "/account/onboarding/break-adjustment", { enabled: true }), 200, "adjust for breaks");
-  await a.train(created(await a.create(), "first session"), 40);
+  const first = created(await a.create(), "first session");
+  await a.train(first, 40);
   await a.daysPass(35);
   const opened = created(await a.create(), "opened, not started");
   assert.equal(own(opened).reentry.reentry_week, true);
+  assert.deepEqual(training(opened.planned_session.exercises).map((e) => e.sets), training(first.planned_session.exercises).map((e) => Math.max(1, e.sets - 1)), "one set fewer, not a deload as well");
   await a.daysPass(8);
   const later = created(await a.create(), "8 days later");
   assert.equal(own(later).reentry?.reentry_week, true, "43 days since they last trained");

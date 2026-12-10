@@ -818,9 +818,9 @@ test(
     });
     assertStatus(eve, 201, "session the day before the meet");
     const ids = eve.json.planned_session.exercises.map((e) => e.exercise_id);
-    for (const legs of ["back_squat", "deadlift"]) assert.ok(!ids.includes(legs), `no ${legs} the day before the meet`);
+    for (const lift of ["back_squat", "deadlift", "bench_press", "paused_bench_press"]) assert.ok(!ids.includes(lift), `no ${lift} the day before the meet`);
     const marked = eve.json.planned_session.exercises.find((e) => e.match_week);
-    assert.deepEqual(marked?.match_week, { role: "day_before", match_date: tomorrow, label: "Competition" });
+    assert.deepEqual(marked?.match_week, { role: "day_before", match_date: tomorrow, label: "Competition", competition: true, meet: true });
   }
 );
 
