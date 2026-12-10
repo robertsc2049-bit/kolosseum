@@ -7,6 +7,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
+import { cycleModelFor } from "@kolosseum/engine/phases/phase4.js";
+
 import { pool } from "../db/pool.js";
 import { applyMatchWeek, matchContextFor, validateMatchWeek, type MatchWeek } from "./match_week.js";
 import { getAthleteTrainingPlan } from "./athlete_onboarding_service.js";
@@ -61,8 +63,10 @@ export type MatchWeekResult =
 
 // Adjust a session about to be created for today's match-week role. A session
 // with nothing left once heavy lower-body work is taken out is refused with a
-// reason (rest, or train another day).
-export async function applyAthleteMatchWeek(userId: string, exercises: Json[], today: Date = new Date()): Promise<MatchWeekResult> {
+// reason (rest, or train another day). A self-directed athlete doesn't train
+// on competition day, or lift their meet lifts the day before; what a coached
+// athlete does then is their coach's call. today: on the athlete's own clock.
+export async function applyAthleteMatchWeek(userId: string, exercises: Json[], selfDirected = false, today: Date = new Date()): Promise<MatchWeekResult> {
   const [declared, plan] = await Promise.all([getMatchWeek(userId), getAthleteTrainingPlan(userId)]);
   // The meet, race or fight the athlete declared in their training plan is a
   // match day too: a primer the day before and on the day, recovery after -
@@ -71,7 +75,10 @@ export async function applyAthleteMatchWeek(userId: string, exercises: Json[], t
   const week: MatchWeek = competition && !declared.fixtures.some((f) => f.date === competition)
     ? { ...declared, fixtures: [...declared.fixtures, { date: competition, label: "Competition" }] }
     : declared;
-  const context = matchContextFor(week, today);
+  const found = matchContextFor(week, today);
+  const context = found && selfDirected && found.match_date === competition
+    ? { ...found, competition: true as const, ...(cycleModelFor(plan?.activity_id ?? "") === "meet" ? { meet: true as const } : {}) }
+    : found;
   if (!context) return { ok: true, exercises, context: null };
   const adjusted = applyMatchWeek(exercises, context, patternOf);
   if (!adjusted.length) return { ok: false, failure_token: "match_day_rest", details: { match_week: context } };

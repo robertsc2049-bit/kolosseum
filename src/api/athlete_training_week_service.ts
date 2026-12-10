@@ -19,11 +19,12 @@ import crypto from "node:crypto";
 import { pool } from "../db/pool.js";
 import { getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
 import { getCurrentProgrammeRun } from "./programme_catalogue_service.js";
-import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, exerciseOptionsFor, ownTrainingStamp, readWeekDose, validateTrainingWeek } from "./athlete_training_week.js";
+import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, exerciseOptionsFor, ownTrainingStampFor, readWeekDose, validateTrainingWeek } from "./athlete_training_week.js";
 import { getAthleteEquipment } from "./athlete_equipment_service.js";
 import { starterWeekDays } from "./kolosseum_starter_template_service.js";
+import { trainingCycleForAthlete } from "./training_cycle_service.js";
 
-export { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, ownTrainingProgram, ownTrainingStamp, todaysSession } from "./athlete_training_week.js";
+export { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, ownTrainingProgram, ownTrainingStampFor, todaysSession } from "./athlete_training_week.js";
 
 type Json = Record<string, unknown>;
 const isRecord = (v: unknown): v is Json => !!v && typeof v === "object" && !Array.isArray(v);
@@ -41,30 +42,33 @@ export async function getCurrentTrainingWeek(userId: string): Promise<TrainingWe
   const p = row.event_payload;
   return {
     week_id: text(p.week_id),
-    days: (p.days as unknown[]).filter(isRecord).map((d) => ({ items: (Array.isArray(d.items) ? d.items : []).filter(isRecord).map((i) => { const dose = readWeekDose(i.dose); return { exercise_id: text(i.exercise_id), sets: Number(i.sets), reps: Number(i.reps), ...(dose ? { dose } : {}) }; }) })),
+    days: (p.days as unknown[]).filter(isRecord).map((d) => ({ items: (Array.isArray(d.items) ? d.items : []).filter(isRecord).map((i) => { const dose = readWeekDose(i.dose, text(i.exercise_id)); return { exercise_id: text(i.exercise_id), sets: Number(i.sets), reps: Number(i.reps), ...(dose ? { dose } : {}) }; }) })),
     lighter_every_fourth: p.lighter_every_fourth === true,
     saved_at: row.occurred_at instanceof Date ? row.occurred_at.toISOString() : text(row.occurred_at)
   };
 }
 
-// Sessions already built from this week (the next one's index).
+// Sessions of this week's days the athlete has started (the next one's
+// index). One created and left unstarted doesn't move them on a day; nor does
+// a recovery or extra session, which is on top of the week's own order.
 export async function trainingWeekSessionCount(userId: string, weekId: string): Promise<number> {
   const result = await pool.query(
-    `SELECT count(*)::integer AS n FROM sessions WHERE beta_subject_user_id = $1 AND planned_session->'own_training'->>'week_id' = $2`,
+    `SELECT count(*)::integer AS n FROM sessions WHERE beta_subject_user_id = $1 AND planned_session->'own_training'->>'week_id' = $2
+       AND status <> 'created' AND NOT (planned_session->'own_training' ?| array['recovery', 'extra'])`,
     [userId, weekId]
   );
   return Number(result.rows?.[0]?.n ?? 0);
 }
 
-export async function getAthleteTrainingWeek(userId: string): Promise<Readonly<Json>> {
+export async function getAthleteTrainingWeek(userId: string, utcOffsetMinutes = 0): Promise<Readonly<Json>> {
   const [profile, week, run] = await Promise.all([getAthleteTrainingProfile(userId), getCurrentTrainingWeek(userId), getCurrentProgrammeRun(userId)]);
-  const next = week ? ownTrainingStamp(week, await trainingWeekSessionCount(userId, week.week_id)) : null;
+  const next = week ? ownTrainingStampFor(week, await trainingWeekSessionCount(userId, week.week_id), await trainingCycleForAthlete(userId, new Date(), utcOffsetMinutes)) : null;
   // Without a week (or a programme still running), Today asks what they're
   // training today instead.
   return Object.freeze({ week, next, programme_in_progress: !!run, exercise_options: exerciseOptionsFor(profile.activity_id) });
 }
 
-export async function saveAthleteTrainingWeek(userId: string, input: unknown): Promise<Readonly<Json>> {
+export async function saveAthleteTrainingWeek(userId: string, input: unknown, utcOffsetMinutes = 0): Promise<Readonly<Json>> {
   const profile = await getAthleteTrainingProfile(userId);
   const valid = validateTrainingWeek(input, profile.activity_id);
   // The same days keep their place in the week (only the lighter-week choice
@@ -77,7 +81,7 @@ export async function saveAthleteTrainingWeek(userId: string, input: unknown): P
     `INSERT INTO product_account_events (event_id, user_id, event_type, event_payload, occurred_at) VALUES ($1, $2, $3, $4::jsonb, now())`,
     [`account_event_${crypto.randomUUID().replace(/-/gu, "")}`, userId, WEEK_EVENT, JSON.stringify(payload)]
   );
-  return getAthleteTrainingWeek(userId);
+  return getAthleteTrainingWeek(userId, utcOffsetMinutes);
 }
 
 // A starting point for an athlete's own week (walkthrough 11): what quick

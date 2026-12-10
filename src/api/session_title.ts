@@ -19,6 +19,7 @@ export function plannedSessionTitle(plannedSession: unknown, programmeName?: unk
   // of it, as the session screen says (walkthrough 11).
   const week = isRecord(planned.own_training) ? planned.own_training : null;
   if (week?.today === true) return "Today's session";
+  if (week?.recovery === true) return "My training · Recovery session";
   const day = Number(week?.day_number);
   const days = Number(week?.days_total);
   if (week && Number.isInteger(day) && day > 0 && Number.isInteger(days) && days > 0) {

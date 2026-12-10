@@ -49,6 +49,7 @@ import { currentInjury } from "./injury_log_service.js";
 import { AthleteEquipmentError, describeAthleteEquipment, saveAthleteEquipment, saveAthleteGyms } from "./athlete_equipment_service.js";
 import { searchGyms } from "./gym_listing_service.js";
 import { CoachingRequestError, listMyCoachingRequests, requestCoaching, withdrawCoachingRequest, withGymCoaches } from "./coaching_request_service.js";
+import { utcOffsetMinutes } from "./local_day.js";
 import { MatchWeekError, getMatchWeek, saveMatchWeek } from "./match_week_service.js";
 import { WeightClassError, getWeightClass, saveWeightClass } from "./weight_class_service.js";
 import { AthleteMaxesError, getAthleteMaxes, saveAthleteMaxes } from "./athlete_maxes_service.js";
@@ -560,7 +561,7 @@ athleteOnboardingRouter.get(
   athleteProgrammeRateLimit,
   asyncHandler(async (request, response) => {
     const { session } = await athleteSession(request);
-    return response.status(200).json(await getAthleteTrainingWeek(session.account_row.user_id));
+    return response.status(200).json(await getAthleteTrainingWeek(session.account_row.user_id, utcOffsetMinutes(request)));
   })
 );
 
@@ -581,7 +582,7 @@ athleteOnboardingRouter.put(
   asyncHandler(async (request, response) => {
     const { token, session } = await athleteSession(request);
     assertMutation(request, token);
-    return response.status(200).json(await saveAthleteTrainingWeek(session.account_row.user_id, request.body));
+    return response.status(200).json(await saveAthleteTrainingWeek(session.account_row.user_id, request.body, utcOffsetMinutes(request)));
   })
 );
 

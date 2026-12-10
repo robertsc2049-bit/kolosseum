@@ -31,9 +31,11 @@ import { listOtherTraining } from "./athlete_training_log_service.js";
 import { getAthleteDeclaredActivityAndPosition } from "./athlete_onboarding_service.js";
 import { autoregulateSession } from "./autoregulation_service.js";
 import { resolveAthleteSessionLoads } from "./athlete_maxes_service.js";
+import { sessionEase } from "./athlete_loading_rules.js";
+import { localClock, utcOffsetMinutes } from "./local_day.js";
 import { lighterForReentry } from "./programme_reentry.js";
 import { type ProgrammeRun, getCurrentProgrammeRun, programmeRunPosition, programmeRunTotalSessions } from "./programme_catalogue_service.js";
-import { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, getCurrentTrainingWeek, ownTrainingProgram, ownTrainingStamp, todaysSession, trainingWeekSessionCount } from "./athlete_training_week_service.js";
+import { type OwnTrainingStamp, type TrainingWeek, TrainingWeekError, cycleIsLighter, getCurrentTrainingWeek, ownTrainingProgram, ownTrainingStampFor, todaysSession, trainingWeekSessionCount } from "./athlete_training_week_service.js";
 import { getAthleteTrainingPlan, getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
 import { getAthleteCustomExerciseNames, getAthleteExerciseSelections, sessionExerciseDisplayNames } from "./athlete_onboarding_service.js";
 import { phase2CanonicaliseAndHash } from "@kolosseum/engine/phases/phase2.js";
@@ -213,6 +215,7 @@ export async function compileBlock(req: Request, res: Response) {
 
   const engine_version = asString(body.engine_version) ?? "EB2-1.0.0";
   const apply_phase5 = body.apply_phase5 === true;
+  const utc_offset = utcOffsetMinutes(req);
   const create_session = asBoolQuery((req.query as any)?.create_session);
 
   const beta_path_requested =
@@ -398,7 +401,7 @@ export async function compileBlock(req: Request, res: Response) {
     }
   }
   if (beta_individual_subject_user_id && isRecord(body.phase1_input)) {
-    const cycle_with_reentry = await trainingCycleForAthlete(beta_individual_subject_user_id);
+    const cycle_with_reentry = await trainingCycleForAthlete(beta_individual_subject_user_id, new Date(), utc_offset);
     // Training days are required (no silent default): an athlete who
     // onboarded before plans existed declares them before their next session.
     if (!cycle_with_reentry) {
@@ -635,18 +638,22 @@ export async function compileBlock(req: Request, res: Response) {
   let own_training_session: OwnTrainingStamp | undefined;
   const own_week = training_week ?? todays?.week ?? null;
   if (own_week && beta_individual_subject_user_id) {
-    own_training_session = todays ? todays.stamp : ownTrainingStamp(own_week, await trainingWeekSessionCount(beta_individual_subject_user_id, own_week.week_id));
     // Dosed for where the athlete is in their plan, as the generated programme is.
     const ownCycle = isRecord((canonical_input as any)?.training_cycle) ? (canonical_input as any).training_cycle : null;
     const ownLevel = typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined;
-    programForSession = ownTrainingProgram(p4.program as unknown as Record<string, unknown>, own_week, own_training_session, ownCycle, ownLevel);
+    const ownActivity = typeof (canonical_input as any)?.activity_id === "string" ? (canonical_input as any).activity_id : undefined;
+    // Today's day of it - or, once the week has the training the phase plans,
+    // a lighter extra or a recovery session.
+    own_training_session = todays ? todays.stamp : ownTrainingStampFor(own_week, await trainingWeekSessionCount(beta_individual_subject_user_id, own_week.week_id), ownCycle);
+    programForSession = ownTrainingProgram(p4.program as unknown as Record<string, unknown>, own_week, own_training_session, ownCycle, ownLevel, ownActivity);
     // The plan's own deload, taper or transition week is shown as a lighter week.
     if (cycleIsLighter(ownCycle)) own_training_session = { ...own_training_session, lighter: true };
     canonical_hash = crypto.createHash("sha256").update(JSON.stringify({
       phase2_canonical_hash: canonical_hash,
       own_training_week_id: own_week.week_id,
       day_number: own_training_session.day_number,
-      week_number: own_training_session.week_number
+      week_number: own_training_session.week_number,
+      ...(own_training_session.recovery ? { recovery: true } : own_training_session.extra ? { extra: true } : {})
     }), "utf8").digest("hex");
   }
 
@@ -791,7 +798,7 @@ export async function compileBlock(req: Request, res: Response) {
   // takes the next session whenever they train, so the fixture list decides
   // what is safe today. Stamped for the coach's review.
   if (create_session && pain_subject_user_id) {
-    const matchWeek = await applyAthleteMatchWeek(pain_subject_user_id, planned_session_from_engine.exercises as any);
+    const matchWeek = await applyAthleteMatchWeek(pain_subject_user_id, planned_session_from_engine.exercises as any, !!beta_individual_subject_user_id, localClock(new Date(), utc_offset));
     if (!matchWeek.ok) {
       throw badRequest("Match day rest", { failure_token: matchWeek.failure_token, details: matchWeek.details });
     }
@@ -807,7 +814,7 @@ export async function compileBlock(req: Request, res: Response) {
   // counts) - stamped for the coach.
   if (create_session && pain_subject_user_id) {
     const entries = await listOtherTraining(pain_subject_user_id, new Date(Date.now() - 31 * 86_400_000).toISOString().slice(0, 10)).catch(() => []);
-    const today = sportLoadToday(entries, new Date().toISOString().slice(0, 10));
+    const today = sportLoadToday(entries, localClock(new Date(), utc_offset).toISOString().slice(0, 10));
     const { exercises, adjustment } = applySportLoad(planned_session_from_engine.exercises as any, today, sportLoadPatternOf);
     if (adjustment) {
       const note = sportLoadNote(adjustment);
@@ -851,12 +858,27 @@ export async function compileBlock(req: Request, res: Response) {
   // maxes (or an RPE target when none is recorded); coach-assigned sessions
   // already carry the coach's resolved loads.
   if (create_session && beta_individual_subject_user_id) {
+    // An easier session (deload, taper, transition, recovery) never asks for
+    // more weight than last time. A programme brings its own lighter weeks,
+    // and an own week's first week back is lightened below.
+    const placed = isRecord((p4.program as any)?.training_cycle) ? (p4.program as any).training_cycle : null;
+    const aboveBeginner = (canonical_input as any)?.experience_level !== "beginner";
+    const backThisWeek = session_reentry?.reentry_week === true;
+    const ease = programme_run_session || !placed || (own_training_session && backThisWeek) ? null : sessionEase({
+      macro_phase: placed.macro_phase,
+      meso_week: placed.meso_week,
+      recovery: own_training_session ? own_training_session.recovery === true : placed.recovery_session === true,
+      lighterRepeat: aboveBeginner && (own_training_session ? own_training_session.extra === true : placed.lighter_repeat === true),
+      lighterWeek: own_training_session?.lighter === true
+    });
     planned_session_from_engine = {
       ...planned_session_from_engine,
       exercises: (await resolveAthleteSessionLoads(
         beta_individual_subject_user_id,
         planned_session_from_engine.exercises as any,
-        typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined
+        typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined,
+        ease,
+        backThisWeek
       )) as any
     };
   }
@@ -868,7 +890,7 @@ export async function compileBlock(req: Request, res: Response) {
   const programmeAdjustsForBreaks = executionStamp?.adjust_for_breaks !== false;
   // The athlete's own week follows their own tick (session_reentry already does).
   if (programme_run_session) {
-    session_reentry = create_session && programmeAdjustsForBreaks && beta_individual_subject_user_id ? await gapReentryForAthlete(beta_individual_subject_user_id) ?? undefined : undefined;
+    session_reentry = create_session && programmeAdjustsForBreaks && beta_individual_subject_user_id ? await gapReentryForAthlete(beta_individual_subject_user_id, new Date(), utc_offset) ?? undefined : undefined;
   }
   if (create_session && (programme_run_session || own_training_session) && session_reentry?.reentry_week) {
     planned_session_from_engine = {
@@ -882,7 +904,7 @@ export async function compileBlock(req: Request, res: Response) {
   // week on their coach's programme, where the coach ticked "Adjust for
   // breaks" on it. Otherwise their sessions come as the coach wrote them.
   if (create_session && programmeAdjustsForBreaks && template_position && !programme_run_session && beta_session_binding?.subject_user_id) {
-    const back = await gapReentryForAthlete(beta_session_binding.subject_user_id);
+    const back = await gapReentryForAthlete(beta_session_binding.subject_user_id, new Date(), utc_offset);
     if (back?.reentry_week) {
       planned_session_from_engine = {
         ...planned_session_from_engine,

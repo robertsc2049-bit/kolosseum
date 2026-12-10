@@ -9,6 +9,9 @@
 //   work a notch lighter.
 // - Day after (MD+1): recovery - half the sets, easy effort, no jumps or
 //   sprints.
+// - The competition in a self-coached athlete's plan: no training on the
+//   day, and before a lifting meet only light trunk and small-muscle work -
+//   never a lift they're about to be judged on.
 // - Other days: unchanged.
 //
 // Match days are the athlete's usual weekly days plus one-off fixtures.
@@ -20,7 +23,14 @@ export type Weekday = (typeof WEEKDAYS)[number];
 export type Fixture = { date: string; label: string };
 export type MatchWeek = { match_days: Weekday[]; fixtures: Fixture[] };
 export type MatchDayRole = "match_day" | "day_before" | "day_after";
-export type MatchContext = { role: MatchDayRole; match_date: string; label: string };
+export type MatchContext = {
+  role: MatchDayRole; match_date: string; label: string;
+  // The date is the competition in a self-coached athlete's plan: no training
+  // on the day. meet: a sport decided by lifting, where the day before has
+  // none of its presses, pulls or grip work either.
+  competition?: true;
+  meet?: true;
+};
 
 const DAY_MS = 86_400_000;
 const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -33,6 +43,8 @@ const LOWER_BODY_STRENGTH: ReadonlySet<string> = new Set([
 const FAST: ReadonlySet<string> = new Set([
   "jump_vertical", "jump_horizontal", "throw_slam", "sprint_acceleration", "sprint_max_velocity", "deceleration", "change_of_direction"
 ]);
+
+const CONTESTED_UPPER = /_(push|pull)$|^(grip|forearm)_/u;
 
 function matchOn(week: MatchWeek, dayMs: number): Fixture | null {
   const date = isoDay(dayMs);
@@ -72,6 +84,7 @@ function lighter(intensity: Json | undefined, percentStep: number, rpeStep: numb
 // each exercise's movement pattern from the registry.
 export function applyMatchWeek(exercises: Json[], context: MatchContext | null, patternOf: (id: string) => string | undefined): Json[] {
   if (!context) return exercises;
+  if (context.competition && context.role === "match_day") return [];
   const out: Json[] = [];
   for (const exercise of exercises) {
     const pattern = patternOf(String(exercise.exercise_id ?? "").replace(/__r[0-9]+$/u, "")) ?? "";
@@ -83,6 +96,7 @@ export function applyMatchWeek(exercises: Json[], context: MatchContext | null, 
       continue;
     }
     if (LOWER_BODY_STRENGTH.has(pattern)) continue;
+    if (context.meet && context.role === "day_before" && (FAST.has(pattern) || CONTESTED_UPPER.test(pattern))) continue;
     if (FAST.has(pattern)) {
       out.push({ ...exercise, sets: Number.isInteger(sets) ? Math.min(sets, 2) : exercise.sets, match_week: context });
       continue;

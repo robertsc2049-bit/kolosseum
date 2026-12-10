@@ -87,7 +87,7 @@ export function effectiveMax(entered: MaxReading, estimate: MaxReading | null | 
 export type LiftSession = { sets: { reps: number; load: number; unit: "kg" | "lb" }[] };
 export type ProgressionPrescription =
   | { basis: "first_time" }
-  | { basis: "progress" | "repeat" | "deload"; value: number; unit: "kg" | "lb"; previous: number; increment: number };
+  | { basis: "progress" | "repeat" | "deload" | "easy"; value: number; unit: "kg" | "lb"; previous: number; increment: number };
 
 const toUnit = (value: number, from: "kg" | "lb", to: "kg" | "lb") => (from === to ? value : to === "kg" ? value / 2.20462 : value * 2.20462);
 const roundTo = (value: number, step: number) => Math.round(value / step) * step;
@@ -100,14 +100,36 @@ function sessionOutcome(session: LiftSession, target: number, unit: "kg" | "lb")
   return { top, madeEveryRep: atTop.every((set) => set.reps >= target) };
 }
 
+// How an easier session changes a weight that builds from what was lifted
+// last: "reduce" takes 10% off (a deload week, the transition, a recovery
+// session, a lighter repeat, the day after a match); "hold" keeps the weight
+// with fewer sets (a taper, a lighter week the athlete asked for, the day
+// before a match). Neither ever adds weight.
+export type Ease = "reduce" | "hold" | null;
+export function sessionEase(session: { macro_phase?: unknown; meso_week?: unknown; recovery?: boolean; lighterRepeat?: boolean; lighterWeek?: boolean }): Ease {
+  if (session.recovery || session.lighterRepeat || session.macro_phase === "transition") return "reduce";
+  if (session.macro_phase === "taper") return "hold";
+  if (session.meso_week === 4) return "reduce";
+  return session.lighterWeek ? "hold" : null;
+}
+
+// 10% off, down to the plate step - but not under an empty bar for someone
+// lifting one.
+function easyLoad(top: number, step: number, unit: "kg" | "lb"): number {
+  const bar = unit === "lb" ? 45 : 20;
+  return Math.max(top >= bar ? bar : Math.min(step, top), Math.floor((top * 0.9) / step + 1e-9) * step);
+}
+
 // Where to start on an exercise the programme set by effort (a row at RPE 8)
 // for an athlete on % of their max: the heaviest weight they used on it last
 // time, or - before they've logged it - the weight their max gives at that
 // effort. The effort target stays the prescription, so the weight moves with
 // them; a fixed % of an old max would hold it still for the whole programme.
-export type StartingLoad = { value: number; unit: "kg" | "lb"; basis: "last_session" | "max" };
-export function startingLoadForEffort(history: LiftSession[], fromMax: { value: number; unit: "kg" | "lb" } | null, unit: "kg" | "lb"): StartingLoad | null {
+// On an easy day it starts about 10% lighter than last time.
+export type StartingLoad = { value: number; unit: "kg" | "lb"; basis: "last_session" | "max" | "easy" };
+export function startingLoadForEffort(history: LiftSession[], fromMax: { value: number; unit: "kg" | "lb" } | null, unit: "kg" | "lb", ease: Ease = null): StartingLoad | null {
   const last = history.length ? sessionOutcome(history[0], 0, unit) : null;
+  if (last && ease === "reduce") return { value: easyLoad(last.top, unit === "lb" ? 5 : 2.5, unit), unit, basis: "easy" };
   if (last) return { value: roundTo(last.top, unit === "lb" ? 5 : 2.5), unit, basis: "last_session" };
   return fromMax ? { value: fromMax.value, unit: fromMax.unit, basis: "max" } : null;
 }
@@ -115,11 +137,12 @@ export function startingLoadForEffort(history: LiftSession[], fromMax: { value: 
 // The next weight for a lift from its last two sessions (newest first):
 // every rep made at the top weight - add the increment; short of the reps -
 // the same weight; short at the same weight twice running - 10% off,
-// rounded down to the plate step.
-export function progressionPrescription(history: LiftSession[], targetReps: number, increment: number, unit: "kg" | "lb"): ProgressionPrescription {
+// rounded down to the plate step. An easier session never adds weight.
+export function progressionPrescription(history: LiftSession[], targetReps: number, increment: number, unit: "kg" | "lb", ease: Ease = null): ProgressionPrescription {
   const last = history[0] ? sessionOutcome(history[0], targetReps, unit) : null;
   if (!last) return { basis: "first_time" };
   const step = increment;
+  if (ease) return { basis: "easy", value: ease === "reduce" ? easyLoad(last.top, step, unit) : roundTo(last.top, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
   if (last.madeEveryRep) return { basis: "progress", value: roundTo(last.top + increment, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
   const before = history[1] ? sessionOutcome(history[1], targetReps, unit) : null;
   if (before && !before.madeEveryRep && Math.abs(before.top - last.top) < 0.01) {

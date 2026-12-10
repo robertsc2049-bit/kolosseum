@@ -7,7 +7,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { type TrainingCycle, applyLevelCeiling, isPowerOrEccentricWork, periodisePrescriptions } from "@kolosseum/engine/phases/phase4.js";
+import { type Phase4ItemGroup, type Phase4ItemPrescription, type RecoveryChoice, type TrainingCycle, applyLevelCeiling, chooseRecovery, firstRecoverySlot, isPowerOrEccentricWork, periodisePrescriptions, recoveryDose, sessionsPerWeek, withoutLoneSupersets } from "@kolosseum/engine/phases/phase4.js";
+import { maxPercentFor } from "../../shared/strength-reference/parentLifts.mjs";
 
 import { exerciseMuscleFields } from "./exercise_muscles.js";
 
@@ -26,17 +27,27 @@ export class TrainingWeekError extends Error {
 
 // The engine's own dose for an exercise in a starter week, as written for a
 // building week (it then follows the athlete's plan like the generated
-// programme does): effort or % of max, rest, and a distance or time for
-// carries, sleds, runs and holds. An exercise the athlete chose has none.
+// programme does): effort, % of max or bodyweight (jumps, sprints, throws,
+// pull-ups), rest, a distance or time for carries, sleds, runs and holds, and
+// the superset or timed workout it belongs to. repeat: the day comes round
+// for the second time that week, so it stays light in every phase. An
+// exercise the athlete chose has none of this.
 export type WeekDose = {
-  intensity: { type: "rpe" | "percent_1rm"; value: number };
+  intensity: { type: "rpe" | "percent_1rm"; value: number } | { type: "bodyweight" };
   rest_seconds: number;
   distance_m?: number;
   duration_seconds?: number;
+  group?: Phase4ItemGroup;
+  repeat?: true;
 };
 export type WeekItem = { exercise_id: string; sets: number; reps: number; dose?: WeekDose };
 export type TrainingWeek = { week_id: string; days: { items: WeekItem[] }[]; lighter_every_fourth: boolean; saved_at: string };
-export type OwnTrainingStamp = { week_id: string; day_number: number; days_total: number; week_number: number; lighter: boolean; today?: true };
+export type OwnTrainingStamp = { week_id: string; day_number: number; days_total: number; week_number: number; lighter: boolean; today?: true;
+  // A short recovery session: the week already has the training its phase plans.
+  recovery?: true;
+  // One lighter session on top of an in-season or peak week's training.
+  extra?: true;
+};
 
 // Exercises an athlete can choose: those the registry allows in training for
 // their sport (any sport's general strength list when none is declared).
@@ -70,23 +81,46 @@ export function exerciseOptionsFor(activityId: string | undefined): ({ exercise_
 
 const posInt = (v: unknown, max: number) => (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= max ? (v as number) : null);
 
+const GROUP_TYPES: ReadonlySet<string> = new Set(["superset", "circuit", "complex", "amrap", "emom", "for_time"]);
+function readGroup(raw: unknown): Phase4ItemGroup | null {
+  if (!isRecord(raw) || !/^[a-z0-9][a-z0-9_]{0,63}$/u.test(text(raw.group_id)) || !GROUP_TYPES.has(text(raw.group_type))) return null;
+  const group: Phase4ItemGroup = { group_id: text(raw.group_id), group_type: raw.group_type as Phase4ItemGroup["group_type"] };
+  for (const [key, max] of [["time_cap_seconds", 7200], ["round_seconds", 3600], ["total_rounds", 100]] as const) {
+    if (raw[key] === undefined) continue;
+    const value = posInt(raw[key], max);
+    if (value === null) return null;
+    group[key] = value;
+  }
+  // A timed workout without its clock isn't one.
+  if ((group.group_type === "amrap" || group.group_type === "for_time") && group.time_cap_seconds === undefined) return null;
+  if (group.group_type === "emom" && (group.round_seconds === undefined || group.total_rounds === undefined)) return null;
+  return group;
+}
+
 // A starter week's dose as saved and read back; anything that isn't one is
-// dropped (the exercise then counts as one the athlete chose).
-export function readWeekDose(raw: unknown): WeekDose | undefined {
+// dropped (the exercise then counts as one the athlete chose). Pulls and
+// partials go past the max of the lift they build (a snatch pull at 105% of
+// the snatch); nothing else goes over 95%.
+export function readWeekDose(raw: unknown, exerciseId: string): WeekDose | undefined {
   if (!isRecord(raw) || !isRecord(raw.intensity)) return undefined;
   const type = raw.intensity.type;
   const value = Number(raw.intensity.value);
-  const intensityOk = (type === "rpe" && value >= 5 && value <= 10) || (type === "percent_1rm" && value >= 40 && value <= 95);
+  const top = maxPercentFor(exerciseId) > 100 ? maxPercentFor(exerciseId) : 95;
+  const intensity: WeekDose["intensity"] | null = type === "bodyweight" ? { type }
+    : (type === "rpe" && value >= 5 && value <= 10) || (type === "percent_1rm" && value >= 40 && value <= top) ? { type, value } : null;
   const rest = Number(raw.rest_seconds);
-  if (!intensityOk || !Number.isInteger(rest) || rest < 0 || rest > 600) return undefined;
+  if (!intensity || !Number.isInteger(rest) || rest < 0 || rest > 600) return undefined;
   const distance = raw.distance_m === undefined ? undefined : posInt(raw.distance_m, 5000);
   const duration = raw.duration_seconds === undefined ? undefined : posInt(raw.duration_seconds, 3600);
-  if (distance === null || duration === null || (distance !== undefined && duration !== undefined)) return undefined;
+  const group = raw.group === undefined ? undefined : readGroup(raw.group);
+  if (distance === null || duration === null || group === null || (distance !== undefined && duration !== undefined)) return undefined;
   return {
-    intensity: { type: type as "rpe" | "percent_1rm", value },
+    intensity,
     rest_seconds: rest,
     ...(distance !== undefined ? { distance_m: distance } : {}),
-    ...(duration !== undefined ? { duration_seconds: duration } : {})
+    ...(duration !== undefined ? { duration_seconds: duration } : {}),
+    ...(group ? { group } : {}),
+    ...(raw.repeat === true ? { repeat: true } : {})
   };
 }
 
@@ -111,8 +145,10 @@ export function validateTrainingWeek(input: unknown, activityId: string | undefi
         else if (seen.has(id)) errors[where] = "This exercise is already in this day.";
         seen.add(id);
         if (!Number.isInteger(sets) || sets < 1 || sets > 30) errors[`${where}_sets`] = "Choose 1 to 30 sets.";
-        if (!Number.isInteger(reps) || reps < 1 || reps > 30) errors[`${where}_reps`] = "Choose 1 to 30 reps.";
-        const dose = readWeekDose(item.dose);
+        const dose = readWeekDose(item.dose, id);
+        // A starter week's skipping is 100 jump-ropes a set.
+        const maxReps = dose ? 100 : 30;
+        if (!Number.isInteger(reps) || reps < 1 || reps > maxReps) errors[`${where}_reps`] = `Choose 1 to ${maxReps} reps.`;
         return { exercise_id: id, sets, reps, ...(dose ? { dose } : {}) };
       })
     };
@@ -135,49 +171,133 @@ export function cycleIsLighter(cycle: TrainingCycle | null | undefined): boolean
   return !!cycle && (cycle.meso_week === 4 || cycle.macro_phase === "taper" || cycle.macro_phase === "transition");
 }
 
+const isFast = (id: string) => registries().exercises.get(id)?.fast_execution === true;
+const patternOf = (id: string) => text(registries().exercises.get(id)?.movement_pattern_id);
+const LOWER_OR_IMPACT = /^(squat|hinge|single_leg_|knee_|hip_extension|carry_|jump_|sprint_|deceleration|change_of_direction)/u;
+
+// The week's days, the most upper-body one first.
+function upperFirst(week: TrainingWeek): number[] {
+  const lower = week.days.map((day) => day.items.filter((item) => LOWER_OR_IMPACT.test(patternOf(item.exercise_id))).length / day.items.length);
+  return week.days.map((_, i) => i).sort((a, b) => lower[a] - lower[b] || a - b);
+}
+
+// The days a week the athlete trains: their saved week's, or their plan's
+// where that is more (a 2-day week gone through twice on a 4-day plan).
+const daysAWeek = (week: TrainingWeek, cycle: TrainingCycle) => Math.max(week.days.length, cycle.days_per_week);
+
+function recoveryFrom(week: TrainingWeek, cycle: TrainingCycle): RecoveryChoice | null {
+  return chooseRecovery(
+    week.days.map((day) => ({ ids: day.items.map((item) => item.exercise_id), prescriptions: day.items.map((item) => ({ group: item.dose?.group })) })),
+    cycle.session_slot > firstRecoverySlot(cycle.macro_phase, daysAWeek(week, cycle)), isFast, patternOf, upperFirst(week)
+  );
+}
+
+// The athlete's next session of their own week, held to the sessions their
+// plan's phase allows, as the generated programme is (engine templates.ts):
+// two a week in season, in a taper and in the transition, three in a peak;
+// in season and in a peak one lighter session on top, from the most
+// upper-body day; anything more in the same week is a short recovery session,
+// as is a session beyond their training days. Close to a competition the
+// sessions that count are the week's first days; otherwise the days carry on
+// in order from the last one trained. trained: their sessions of this week's
+// days so far, not counting extra and recovery ones.
+export function ownTrainingStampFor(week: TrainingWeek, trained: number, cycle: TrainingCycle | null): OwnTrainingStamp {
+  const own = ownTrainingStamp(week, trained);
+  if (!cycle) return own;
+  // The plan's own deload, taper or transition week is shown as a lighter week.
+  const stamp = { ...own, lighter: own.lighter || cycleIsLighter(cycle) };
+  const days = daysAWeek(week, cycle);
+  const planned = sessionsPerWeek(cycle.macro_phase, days);
+  const slot = cycle.session_slot;
+  if (slot >= firstRecoverySlot(cycle.macro_phase, days)) {
+    const chosen = recoveryFrom(week, cycle);
+    return { ...stamp, ...(chosen ? { day_number: chosen.day + 1 } : {}), recovery: true };
+  }
+  if (slot >= planned) return { ...stamp, day_number: upperFirst(week)[0] + 1, extra: true };
+  const firstDays = planned < days && (cycle.macro_phase === "peak" || cycle.macro_phase === "taper");
+  return firstDays ? { ...stamp, day_number: (slot % week.days.length) + 1 } : stamp;
+}
+
+// Supersets and timed workouts as the athlete left them: an exercise swapped
+// in the middle of one takes its place in it, and one whose members no
+// longer sit together is straight sets.
+function groupsOf(items: WeekItem[]): (Phase4ItemGroup | undefined)[] {
+  const own = items.map((item) => item.dose?.group);
+  const filled = own.map((g, i) => g ?? (own[i - 1] && own[i - 1]!.group_id === own[i + 1]?.group_id ? own[i - 1] : undefined));
+  return filled.map((g, i) => {
+    const first = g ? filled.findIndex((x) => x?.group_id === g.group_id) : -1;
+    return g && filled.slice(first, i).every((x) => x?.group_id === g.group_id) ? g : undefined;
+  });
+}
+
+// The second time a starter day comes round in a week stays light whatever
+// the phase adds to it: 75% or RPE 7 at most, never a single.
+function keepRepeatLight(p: Phase4ItemPrescription, item: WeekItem): Phase4ItemPrescription {
+  if (item.dose?.repeat !== true || (p.group && p.group.group_type !== "superset")) return p;
+  if (p.intensity.type === "rpe") return { ...p, intensity: { type: "rpe", value: Math.min(7, p.intensity.value) } };
+  if (p.intensity.type !== "percent_1rm" || maxPercentFor(item.exercise_id) > 100) return p;
+  const perRep = p.distance_m === undefined && p.duration_seconds === undefined;
+  return { ...p, reps: perRep ? Math.max(2, p.reps) : p.reps, intensity: { type: "percent_1rm", value: Math.min(75, p.intensity.value) } };
+}
+
 // Today's session as the engine's planned items. A starter-week exercise
 // keeps the engine's dose; one the athlete chose is an effort target (RPE 8).
 // Both then follow the athlete's plan as the generated programme does -
 // the phase (more volume off-season, heavier and fewer near a peak, half in a
 // taper), the week of the block (easier first week, harder third, deload
-// fourth) and their level's ceiling (beginners at RPE 7 or below, no % of
+// fourth), their sport's meet rules (heavy singles on the competition lifts
+// in a peak) and their level's ceiling (beginners at RPE 7 or below, no % of
 // max). The athlete's own way of setting weights turns that into a weight,
 // a progression or an effort. A lighter week they asked for takes a set off
-// everything, unless the plan already makes the week lighter.
-export function ownTrainingProgram(baseProgram: Json, week: TrainingWeek, stamp: OwnTrainingStamp, cycle: TrainingCycle | null = null, level?: string): Json {
+// everything, unless the plan already makes the week lighter. A session they
+// chose for today only keeps the reps they chose: no meet singles.
+export function ownTrainingProgram(baseProgram: Json, week: TrainingWeek, stamp: OwnTrainingStamp, cycle: TrainingCycle | null = null, level?: string, activity?: string): Json {
   const { exercises: ex } = registries();
-  const day = week.days[stamp.day_number - 1];
-  const sessionId = `${week.week_id}_w${stamp.week_number}_d${stamp.day_number}`;
-  const base = day.items.map((item, i) => ({
+  const recovered = stamp.recovery && cycle ? recoveryFrom(week, cycle) : null;
+  // Nothing in their week is easy (one day of snatch, clean and squat): the
+  // recovery session the generated programme has for their sport.
+  if (stamp.recovery && !recovered && isRecord(baseProgram.training_cycle) && baseProgram.training_cycle.recovery_session === true) return baseProgram;
+  const all = week.days[stamp.day_number - 1].items;
+  const sessionId = `${week.week_id}_w${stamp.week_number}_d${stamp.day_number}${stamp.recovery ? `_recovery${cycle?.session_slot ?? ""}` : stamp.extra ? "_extra" : ""}`;
+  const power = (id: string) => isPowerOrEccentricWork(id, isFast(id));
+  const wanted = all.map((item, i) => (recovered ? recovered.keep[i] : stamp.recovery ? !power(item.exercise_id) : stamp.extra ? !isFast(item.exercise_id) : true));
+  const keep = wanted.some(Boolean) ? wanted : all.map(() => true);
+  const groups = groupsOf(all);
+  const items = all.filter((_, i) => keep[i]);
+  const base = withoutLoneSupersets(all.map((item, i): Phase4ItemPrescription => ({
     sets: item.sets,
     reps: item.reps,
-    intensity: item.dose ? { ...item.dose.intensity } : { type: "rpe" as const, value: 8 },
+    intensity: item.dose ? { ...item.dose.intensity } : { type: "rpe", value: 8 },
     rest_seconds: item.dose ? item.dose.rest_seconds : i === 0 ? 180 : 120,
     ...(item.dose?.distance_m !== undefined ? { distance_m: item.dose.distance_m } : {}),
-    ...(item.dose?.duration_seconds !== undefined ? { duration_seconds: item.dose.duration_seconds } : {})
-  }));
-  const dosed = cycle
-    ? periodisePrescriptions(base, cycle, level, day.items.map((item) => isPowerOrEccentricWork(item.exercise_id, ex.get(item.exercise_id)?.fast_execution === true)))
+    ...(item.dose?.duration_seconds !== undefined ? { duration_seconds: item.dose.duration_seconds } : {}),
+    ...(groups[i] ? { group: { ...groups[i]! } } : {})
+  })).filter((_, i) => keep[i]));
+  const ids = items.map((item) => item.exercise_id);
+  const planned = cycle
+    ? periodisePrescriptions(base, cycle, level, ids.map(power), stamp.today ? undefined : activity, ids, stamp.extra === true)
     : base.map((p) => applyLevelCeiling(p, level));
-  const takeASetOff = stamp.lighter && !cycleIsLighter(cycle);
-  const items = day.items.map((item, i) => {
+  const dosed = planned.map((p, i) => (stamp.recovery ? recoveryDose(p) : keepRepeatLight(p, items[i])));
+  const takeASetOff = stamp.lighter && !stamp.recovery && !cycleIsLighter(cycle);
+  const plannedItems = items.map((item, i) => {
     const p = dosed[i];
+    const timed = p.group !== undefined && p.group.group_type !== "superset";
     return {
       block_id: `${week.week_id}_block`, item_id: `${sessionId}_${i + 1}`, exercise_id: item.exercise_id, session_id: sessionId,
       role: i === 0 ? "primary" : "accessory", coaching_notes: "", segment: "working",
-      group_id: "", group_type: "straight", group_time_cap_seconds: 0, group_round_seconds: 0, group_total_rounds: 0,
+      group_id: p.group?.group_id ?? "", group_type: p.group?.group_type ?? "straight", group_time_cap_seconds: p.group?.time_cap_seconds ?? 0,
+      group_round_seconds: p.group?.round_seconds ?? 0, group_total_rounds: p.group?.total_rounds ?? 0,
       prescription_mode: p.distance_m !== undefined ? "distance" : p.duration_seconds !== undefined ? "duration" : "reps",
-      tempo: "", sets: takeASetOff ? Math.max(1, p.sets - 1) : p.sets, reps: p.reps,
+      tempo: "", sets: takeASetOff && !timed ? Math.max(1, p.sets - 1) : p.sets, reps: p.reps,
       intensity: p.intensity, resolved_load: null, rest_seconds: p.rest_seconds,
       ...(p.distance_m !== undefined ? { distance_value: p.distance_m, distance_unit: "meters" } : {}),
       ...(p.duration_seconds !== undefined ? { duration_seconds: p.duration_seconds } : {})
     };
   });
-  const ids = items.map((i) => i.exercise_id);
   return {
     ...baseProgram,
     program_id: week.week_id,
-    planned_items: items,
+    planned_items: plannedItems,
     planned_exercise_ids: ids,
     exercise_pool: Object.fromEntries(ids.map((id) => [id, ex.get(id)])),
     target_exercise_id: ids[0]
