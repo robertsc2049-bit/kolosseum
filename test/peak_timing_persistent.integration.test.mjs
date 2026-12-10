@@ -220,8 +220,15 @@ test("a powerlifter whose meet is 16 days away starts her coach's six-week prep 
   assert.equal(third.json.planned_session.template_position.template_session_index, 4, "week 5 again");
   assert.equal(third.json.planned_session.template_position.peak_timing.adjustment, "held");
 
-  // She trained them (a session left unstarted is not training).
-  for (const session of [first, second, third]) assertStatus(await request(baseUrl, "POST", `/sessions/${session.json.session_id}/start`, {}, athleteAuth), 200, "start");
+  // She trained them (a session with nothing logged is not training).
+  for (const session of [first, second, third]) {
+    assertStatus(await request(baseUrl, "POST", `/sessions/${session.json.session_id}/start`, {}, athleteAuth), 200, "start");
+    const exercise = session.json.planned_session.exercises.find((e) => e.segment !== "warm_up" && e.segment !== "cool_down");
+    const logged = await request(baseUrl, "POST", `/sessions/${session.json.session_id}/events`, {
+      type: "SET_LOG_REPORT", client_request_id: `log-${session.json.session_id}`, exercise_id: exercise.exercise_id, set_index: 1, reps: exercise.reps ?? 5, load_value: 60, load_unit: "kg"
+    }, athleteAuth);
+    assert.ok(logged.response.ok, logged.text);
+  }
 
   // Then ill for 15 days: her first session back on her coach's programme is
   // a lighter re-entry session - a set fewer - never the next one unchanged.

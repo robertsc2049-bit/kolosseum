@@ -215,6 +215,15 @@ const accessibilityB = Object.freeze({
   screen_reader_optimised: true
 });
 
+// A session counts as trained once something is logged in it.
+async function logOneSet(baseUrl, session, cookie, csrf) {
+  const exercise = session.planned_session.exercises.find((e) => e.segment !== "warm_up" && e.segment !== "cool_down");
+  const logged = await requestJson(baseUrl, "POST", `/sessions/${session.session_id}/events`, { cookie, csrf, body: {
+    type: "SET_LOG_REPORT", client_request_id: crypto.randomUUID(), exercise_id: exercise.exercise_id, set_index: 1, reps: exercise.reps ?? 5, load_value: 60, load_unit: "kg"
+  } });
+  assert.ok(logged.response.ok, logged.text);
+}
+
 test(
   "FULL-UI-03C draft progression confirmation history and fresh-process reconstruction are persistent",
   { timeout: 180000 },
@@ -752,6 +761,7 @@ test(
       sessions.push(created.json);
       // Only a started session moves the week on.
       assertStatus(await requestJson(server.baseUrl, "POST", `/sessions/${created.json.session_id}/start`, { cookie, csrf, body: {} }), 200, `start session ${i + 1}`);
+      await logOneSet(server.baseUrl, created.json, cookie, csrf);
     }
     const cycles = sessions.map((s) => s.planned_session.training_cycle);
     for (const c of cycles) {
@@ -1017,6 +1027,7 @@ test(
     assert.equal(first.json.planned_session.training_cycle?.reentry, undefined, "a first session is not a return");
     // She trained it: a session opened and left unstarted is not training.
     assertStatus(await requestJson(server.baseUrl, "POST", `/sessions/${first.json.session_id}/start`, { cookie, csrf, body: {} }), 200, "start the first session");
+    await logOneSet(server.baseUrl, first.json, cookie, csrf);
 
     // She ticked "Adjust for breaks" for herself: off until then, and logged.
     const breakCsrf = (await requestJson(server.baseUrl, "GET", "/account/detail", { cookie })).json.csrf_token;
