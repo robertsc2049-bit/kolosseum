@@ -6,7 +6,8 @@
 //
 // Applied after the athlete's weights are worked out, so it lightens what they
 // would actually lift:
-// - one set fewer on everything (never below one);
+// - one set fewer on everything (never below one) - except an athlete's own
+//   week, which already has a deload week's sets (firstWeekBackProgram);
 // - a worked-out weight 10% lighter, or 20% after a long layoff (28+ days) -
 //   rounded down to the athlete's plate increment;
 // - % of 1RM 10 (or 20) points lower; effort targets 1 (or 2) RPE easier,
@@ -29,14 +30,14 @@ export function reentryCut(reentry: Reentry): { percent: number; rpe: number } {
 const floorTo = (value: number, step: number) => Number((Math.floor(value / step + 1e-9) * step).toFixed(3));
 const easierRpe = (value: number, by: number) => Math.max(5, value - by);
 
-export function lighterForReentry<T extends Json>(exercises: readonly T[], reentry: Reentry): T[] {
+export function lighterForReentry<T extends Json>(exercises: readonly T[], reentry: Reentry, setsAlreadyCut = false): T[] {
   const cut = reentryCut(reentry);
   return exercises.map((exercise) => {
     const kept = isRecord(exercise.coach_kept) ? exercise.coach_kept : {};
     if (kept.sets === true && kept.load === true) return exercise;
     const out: Json = { ...exercise, reentry_lighter: true };
     const sets = num(exercise.sets);
-    if (kept.sets !== true && sets !== null && Number.isInteger(sets)) out.sets = Math.max(1, sets - 1);
+    if (!setsAlreadyCut && kept.sets !== true && sets !== null && Number.isInteger(sets)) out.sets = Math.max(1, sets - 1);
 
     const intensity = isRecord(exercise.intensity) ? exercise.intensity : null;
     const resolved = isRecord(exercise.resolved_load) ? exercise.resolved_load : null;

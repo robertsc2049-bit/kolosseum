@@ -90,21 +90,28 @@ export const MAX_SESSIONS_BEYOND_PLAN = 6;
 
 // Strength sessions a week the phase supports, whatever the athlete has free:
 // in-season and taper keep strength to maintenance, transition is recovery,
-// and a peak keeps the competition lifts sharp without extra fatigue.
-export function sessionsPerWeek(macroPhase: string, daysPerWeek: number): number {
+// and a peak keeps the competition lifts sharp without extra fatigue. The
+// last week before a meet (a peak's week 4) is two light sessions.
+export function sessionsPerWeek(macroPhase: string, daysPerWeek: number, mesoWeek?: number): number {
+  if (isMeetWeek(macroPhase, mesoWeek)) return Math.min(daysPerWeek, 2);
   if (macroPhase === "in_season" || macroPhase === "taper" || macroPhase === "transition") return Math.min(daysPerWeek, 2);
   if (macroPhase === "peak") return Math.min(daysPerWeek, 3);
   return daysPerWeek;
 }
 
+// A peak's 4th week is the week of the meet itself.
+export function isMeetWeek(macroPhase: string, mesoWeek: number | undefined): boolean {
+  return macroPhase === "peak" && mesoWeek === 4;
+}
+
 // The first session of the week that is a recovery session rather than
 // training: after the sessions the phase plans (in season and peak allow one
-// lighter extra on top; taper and transition none), and always past the
-// athlete's own training days.
-export function firstRecoverySlot(macroPhase: string, daysPerWeek: number): number {
-  const perWeek = sessionsPerWeek(macroPhase, daysPerWeek);
+// lighter extra on top; taper, transition and meet week none), and always
+// past the athlete's own training days.
+export function firstRecoverySlot(macroPhase: string, daysPerWeek: number, mesoWeek?: number): number {
+  const perWeek = sessionsPerWeek(macroPhase, daysPerWeek, mesoWeek);
   if (perWeek >= daysPerWeek) return daysPerWeek;
-  return perWeek + (macroPhase === "taper" || macroPhase === "transition" ? 0 : 1);
+  return perWeek + (macroPhase === "taper" || macroPhase === "transition" || isMeetWeek(macroPhase, mesoWeek) ? 0 : 1);
 }
 
 const PRIMARY_COUNT = 4;
@@ -280,6 +287,28 @@ const isSupplementaryHeavyPull = (activity: string, exerciseId: string | undefin
   activity !== "grip_sport" && i > 0 && !isCompetitionLift(activity, exerciseId, i, wholeMeet) &&
   HEAVY_PULLS.has(String(exerciseId ?? "").replace(/__r[0-9]+$/u, ""));
 
+// The week of the meet: the work is done, so the athlete only keeps the
+// groove and arrives fresh. The competition lifts are two light singles (three
+// for the Olympic lifts), 10% under the peak's and never over 80%; a beginner
+// does easy triples. Everything else is two easy sets. A pro powerlifter two
+// days out squats 2x1 at 80%, not 3x1 at 95%.
+function applyMeetWeek(p: Phase4ItemPrescription, i: number, activity: string, level: string | undefined, powerWork: boolean, exerciseId: string | undefined, wholeMeet: boolean): Phase4ItemPrescription {
+  if (isTimedGroup(p)) return p;
+  const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
+  const contested = isCompetitionLift(activity, exerciseId, i, wholeMeet);
+  q.sets = Math.min(q.sets, contested && powerWork ? 3 : 2);
+  if (!repsLocked(q)) {
+    if (contested && level !== "beginner") q.reps = 1;
+    else if (i < PRIMARY_COUNT) q.reps = Math.min(q.reps, level === "beginner" ? 3 : 5);
+  }
+  if (q.intensity.type === "rpe") q.intensity = { type: "rpe", value: Math.min(q.intensity.value, contested && level !== "beginner" ? 7 : 6) };
+  else if (q.intensity.type === "percent_1rm") {
+    const most = exerciseId && OVER_MAX_LIFTS.has(exerciseId) ? 90 : contested ? 80 : 70;
+    q.intensity = { type: "percent_1rm", value: round1(clamp(q.intensity.value - 10, 40, most)) };
+  }
+  return q;
+}
+
 function applyMeetRules(p: Phase4ItemPrescription, i: number, phase: string, activity: string | undefined, level: string | undefined, powerWork: boolean, exerciseId: string | undefined, wholeMeet = false): Phase4ItemPrescription {
   if (!activity || cycleModelFor(activity) !== "meet" || level === "beginner" || isTimedGroup(p)) return p;
   const q: Phase4ItemPrescription = { ...p, intensity: { ...p.intensity } as PlannedItemIntensity };
@@ -434,6 +463,7 @@ export function periodisePrescriptions(
     if (activity === "crossfit" && isTimedGroup(p)) return applyLevelCeiling(applyConditioning(p, cycle), level);
     const top = percentCeiling(exerciseIds[i]);
     let q = applyPhase(p, i, cycle.macro_phase, powerWork[i] === true, level === "beginner", top, exerciseIds[i]);
+    if (activity && isMeetWeek(cycle.macro_phase, cycle.meso_week)) return applyLevelCeiling(applyMeetWeek(q, i, activity, level, powerWork[i] === true, exerciseIds[i], wholeMeet), level);
     if (meso) q = applyMesoWeek(q, cycle.meso_week, top);
     q = applyMeetRules(q, i, cycle.macro_phase, activity, level, powerWork[i] === true, exerciseIds[i], wholeMeet);
     if (cycle.macro_phase === "specific") q = capSpecificEffort(q);

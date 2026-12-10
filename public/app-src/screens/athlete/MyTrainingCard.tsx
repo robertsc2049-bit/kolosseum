@@ -140,7 +140,7 @@ export function MyTrainingCard() {
           </label>
           <div className="my-training-starter">
             <button className="button secondary" type="button" disabled={busy} onClick={() => void fillStarter()}>Fill in a starter week</button>
-            <p className="muted small">{starterNote ?? "Exercises, sets, reps, distances and times for your sport and level, using your equipment - a starting point you can change."}</p>
+            <p className="muted small">{starterNote ?? "Exercises, sets, reps, distances and times for your sport, position or event, and level, using your equipment - a starting point you can change."}</p>
           </div>
           {days.map((day, d) => (
             <TrainingDayEditor key={d} label={`Day ${d + 1}`} items={day.items} options={options} onChange={(items) => setDays((current) => current.map((x, i) => (i === d ? { items } : x)))} />
@@ -149,7 +149,7 @@ export function MyTrainingCard() {
             <input type="checkbox" checked={lighter} onChange={(event) => setLighter(event.target.checked)} />
             <span>A lighter week every 4th week (a set off everything)</span>
           </label>
-          {week ? <p className="muted small">Changing your days or exercises starts your training again at Day 1.</p> : null}
+          {week ? <p className="muted small">Changing exercises keeps your place in the week. Changing how many days you train starts again at Day 1.</p> : null}
           <div className="button-row">
             <button className="button primary" type="button" disabled={busy} onClick={() => void save()}>{busy ? "Saving…" : "Save my training"}</button>
             <button className="button secondary" type="button" onClick={() => { if (data) apply(data); setError(null); setStarterNote(null); setEditing(false); }}>Cancel</button>

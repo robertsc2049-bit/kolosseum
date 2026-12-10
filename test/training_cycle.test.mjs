@@ -141,3 +141,14 @@ test("layoff: one missed week (10+ days between sessions) is a re-entry week; 9 
   assert.equal(later?.reentry_week, false);
   assert.equal(computeTrainingCycle(rugby, on("2026-10-12"), 0, later).meso_week, 4, "week of 21 Sep is block week 1, so 12 Oct is week 4");
 });
+
+test("a powerlifter's peak counts back from the meet: heaviest 8-14 days out, then the light meet week, whatever week their plan started", () => {
+  for (const plan_started_on of ["2026-08-03", "2026-08-10", "2026-08-17", "2026-08-24"]) {
+    const pl = plan("powerlifting", { competition_date: "2026-12-05", plan_started_on });
+    const week = (iso) => mesoWeekFor(pl, "peak", on(iso));
+    assert.deepEqual([week("2026-11-18"), week("2026-11-21"), week("2026-11-27"), week("2026-11-28"), week("2026-12-03")], [2, 3, 3, 4, 4], plan_started_on);
+  }
+  const late = plan("powerlifting", { competition_date: "2026-12-05", plan_started_on: "2026-11-23" });
+  assert.equal(mesoWeekFor(late, "peak", on("2026-11-25")), 1, "someone who joins 10 days out doesn't start on the heaviest singles");
+  assert.equal(mesoWeekFor(late, "peak", on("2026-11-30")), 4);
+});

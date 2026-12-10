@@ -197,10 +197,11 @@ async function liftHistory(userId: string): Promise<Map<string, LiftSession[]>> 
     SELECT DISTINCT ON (re.session_id, re.event->>'exercise_id', re.event->>'set_index')
       re.session_id, s.created_at AS session_created_at, re.event->>'exercise_id' AS exercise_id,
       (re.event->>'reps')::int AS reps, (re.event->>'load_value')::numeric AS load_value, re.event->>'load_unit' AS load_unit,
-      EXISTS (
-        SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.planned_session->'exercises') = 'array' THEN s.planned_session->'exercises' ELSE '[]'::jsonb END) planned
-        WHERE planned->>'exercise_id' = re.event->>'exercise_id' AND planned->>'easy_load' = 'true'
-      ) AS easy
+      (
+        SELECT jsonb_build_object('easy_load', planned->'easy_load', 'reps', planned->'reps', 'rep_range', planned->'rep_range', 'set_by_set', planned ? 'set_targets')
+        FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.planned_session->'exercises') = 'array' THEN s.planned_session->'exercises' ELSE '[]'::jsonb END) planned
+        WHERE planned->>'exercise_id' = re.event->>'exercise_id' LIMIT 1
+      ) AS planned
     FROM runtime_events re
     JOIN sessions s ON s.session_id = re.session_id
     WHERE s.beta_subject_user_id = $1
@@ -211,11 +212,14 @@ async function liftHistory(userId: string): Promise<Map<string, LiftSession[]>> 
     `,
     [userId]
   );
-  const bySession = new Map<string, { at: number; lift: string; easy: boolean; sets: LiftSession["sets"] }>();
+  const bySession = new Map<string, { at: number; lift: string; easy: boolean; target?: number; sets: LiftSession["sets"] }>();
   for (const row of result.rows ?? []) {
     const lift = baseExerciseId(text(row.exercise_id));
     const key = `${text(row.session_id)}|${lift}`;
-    const entry = bySession.get(key) ?? { at: new Date(row.session_created_at).getTime(), lift, easy: row.easy === true, sets: [] };
+    const planned = isRecord(row.planned) ? row.planned : {};
+    // Set by set, each set asked for its own reps: judged as today's target.
+    const asked = planned.set_by_set === true ? null : plannedRepsOf(planned);
+    const entry = bySession.get(key) ?? { at: new Date(row.session_created_at).getTime(), lift, easy: planned.easy_load === true, ...(asked ? { target: asked } : {}), sets: [] };
     entry.sets.push({ reps: Number(row.reps), load: row.load_value === null || row.load_value === undefined ? 0 : Number(row.load_value), unit: row.load_unit === "lb" ? "lb" : "kg" });
     bySession.set(key, entry);
   }
@@ -223,16 +227,17 @@ async function liftHistory(userId: string): Promise<Map<string, LiftSession[]>> 
   const worked = new Set([...bySession.values()].filter((entry) => !entry.easy).map((entry) => entry.lift));
   for (const entry of [...bySession.values()].sort((a, b) => b.at - a.at)) {
     if (entry.easy && worked.has(entry.lift)) continue;
-    history.set(entry.lift, [...(history.get(entry.lift) ?? []), { sets: entry.sets }]);
+    history.set(entry.lift, [...(history.get(entry.lift) ?? []), { ...(entry.target ? { target: entry.target } : {}), sets: entry.sets }]);
   }
   return history;
 }
 
-const targetRepsOf = (exercise: Json) => {
+function plannedRepsOf(exercise: Json): number | null {
   const range = isRecord(exercise.rep_range) ? exercise.rep_range : null;
   const reps = Number(range?.maximum ?? exercise.reps);
-  return Number.isFinite(reps) && reps > 0 ? reps : 5;
-};
+  return Number.isFinite(reps) && reps > 0 ? reps : null;
+}
+const targetRepsOf = (exercise: Json) => plannedRepsOf(exercise) ?? 5;
 
 // Set every weight-loaded lift in a self-directed session the athlete's way
 // (see the top of this file): from their last session, as % of their max, or
@@ -338,7 +343,7 @@ async function resolveLoads(userId: string, exercises: Json[], level: string | u
     if (intensity.type === "rpe" && level !== "beginner") {
       const atEffort = fromMax(lift, Math.min(90, percentForRpe(Number(intensity.value), reps)));
       const maxLoad = atEffort ? { value: Number(atEffort.value), unit: (atEffort.unit === "lb" ? "lb" : "kg") as "kg" | "lb" } : null;
-      const start = startingLoadForEffort(history.get(lift) ?? [], maxLoad, unit, easeOf(exercise));
+      const start = startingLoadForEffort(history.get(lift) ?? [], maxLoad, unit, easeOf(exercise), reps);
       return start ? { ...exercise, starting_load: start } : exercise;
     }
     const percent = intensity.type === "percent_1rm"

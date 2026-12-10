@@ -16,6 +16,7 @@ import {
   describeProgrammeSlots,
   phase4AssembleProgram
 } from "@kolosseum/engine/phases/phase4.js";
+import { SPORT_ROLE_GROUP_BY_POSITION } from "./athlete_onboarding_service.js";
 import { type WeekDose, readWeekDose } from "./athlete_training_week.js";
 import { saveCoachProgrammeTemplate } from "./beta18_programme_template_service.js";
 import { CONDITIONING_EXERCISE_IDS, type GeneralShape, generalBlockLabel, shapeGeneralSession } from "./general_training_goals.js";
@@ -42,10 +43,27 @@ export class StarterTemplateError extends Error {
 }
 
 type SlotConstraints = { available_equipment?: string[] };
+// Whose programme of the sport: a position or event group with its own (a
+// rugby forward, a thrower) or a powerlifter's event (bench only).
+export type SportVariant = { sport_role_id?: string; competition_event?: string };
+const variantInput = (variant: SportVariant): SportVariant => ({
+  ...(variant.sport_role_id ? { sport_role_id: variant.sport_role_id } : {}),
+  ...(variant.competition_event ? { competition_event: variant.competition_event } : {})
+});
+
+// The position and event groups of a sport that have their own programme.
+const EVENT_LABEL: Record<string, string> = { bench_only: "Bench only", squat_only: "Squat only", deadlift_only: "Deadlift only", push_pull: "Push-pull (bench and deadlift)" };
+function sportVariants(activity: string): { variant_id: string; label: string; variant: SportVariant }[] {
+  if (activity === "powerlifting") return Object.entries(EVENT_LABEL).map(([id, label]) => ({ variant_id: id, label, variant: { competition_event: id } }));
+  return [...new Set(Object.values(SPORT_ROLE_GROUP_BY_POSITION[activity] ?? {}))].map((group) => {
+    const words = group.replaceAll("_", " ");
+    return { variant_id: group, label: words[0].toUpperCase() + words.slice(1), variant: { sport_role_id: `${activity}__${group}` } };
+  });
+}
 
 // One distinct recommended exercise per open slot of each training day.
-function defaultSelections(activity: string, level: string, daysPerWeek: number, constraints: SlotConstraints = {}): Record<string, string> {
-  const days = describeProgrammeSlots({ activity_id: activity, experience_level: level, days_per_week: daysPerWeek, constraints }) ?? [];
+function defaultSelections(activity: string, level: string, daysPerWeek: number, constraints: SlotConstraints = {}, variant: SportVariant = {}): Record<string, string> {
+  const days = describeProgrammeSlots({ activity_id: activity, experience_level: level, days_per_week: daysPerWeek, constraints, ...variantInput(variant) }) ?? [];
   const selections: Record<string, string> = {};
   for (const day of days) {
     const used = new Set(day.items.filter((i) => i.kind === "fixed").map((i) => (i as { exercise_id: string }).exercise_id));
@@ -62,12 +80,12 @@ function defaultSelections(activity: string, level: string, daysPerWeek: number,
 // engine needs every slot chosen, so those get the full-gym pick as a
 // stand-in and the work items for them are taken out afterwards; the
 // movements left out are named ("throw slam") for the coach.
-function selectionsWithinEquipment(activity: string, level: string, daysPerWeek: number, constraints: SlotConstraints) {
-  const selections = defaultSelections(activity, level, daysPerWeek, constraints);
-  const listing = describeProgrammeSlots({ activity_id: activity, experience_level: level, days_per_week: daysPerWeek, constraints }) ?? [];
+function selectionsWithinEquipment(activity: string, level: string, daysPerWeek: number, constraints: SlotConstraints, variant: SportVariant = {}) {
+  const selections = defaultSelections(activity, level, daysPerWeek, constraints, variant);
+  const listing = describeProgrammeSlots({ activity_id: activity, experience_level: level, days_per_week: daysPerWeek, constraints, ...variantInput(variant) }) ?? [];
   const unfilled = listing.flatMap((day) => day.items.filter((item) => item.kind === "slot" && !selections[item.slot_id]).map((item) => (item as { slot_id: string }).slot_id));
   if (!unfilled.length) return { selections, standIns: new Set<string>(), leftOut: [] as string[] };
-  const fullGym = defaultSelections(activity, level, daysPerWeek);
+  const fullGym = defaultSelections(activity, level, daysPerWeek, {}, variant);
   const kept = new Set([...Object.values(selections), ...listing.flatMap((day) => day.items.filter((i) => i.kind === "fixed").map((i) => (i as { exercise_id: string }).exercise_id))]);
   const standIns = new Set<string>();
   for (const slotId of unfilled) {
@@ -252,7 +270,11 @@ const EQUIPMENT: Record<string, string[] | null> = {
 export function quickBuildGoals(activityId: unknown): Json {
   const goals = goalsFor(String(activityId ?? ""));
   if (!goals.length) throw new StarterTemplateError("starter_template_invalid", 422, { activity_id: "Choose a supported sport." });
-  return { ok: true, goals: goals.map(({ goal_id, label, summary }) => ({ goal_id, label, summary })) };
+  return {
+    ok: true,
+    goals: goals.map(({ goal_id, label, summary }) => ({ goal_id, label, summary })),
+    variants: sportVariants(String(activityId ?? "")).map(({ variant_id, label }) => ({ variant_id, label }))
+  };
 }
 
 // Roughly how long a session takes: each set's work plus its rest, and ten
@@ -328,27 +350,31 @@ export async function createQuickBuildProgramme(coachUserId: string, input: unkn
   if (model && !goal) errors.goal = "Choose a goal for this sport.";
   if (minutes !== null && !QUICK_BUILD_SESSION_MINUTES.includes(minutes)) errors.session_minutes = "Choose 45, 60, 75 or 90 minutes, or no limit.";
   if (!(equipmentId in EQUIPMENT)) errors.equipment = "Choose full gym, home gym or bodyweight.";
+  const variantId = String(input.variant ?? "");
+  const chosen = variantId ? sportVariants(activity).find((v) => v.variant_id === variantId) : undefined;
+  if (variantId && !chosen) errors.variant = "Choose a position or event for this sport.";
+  const variant = chosen?.variant ?? {};
   const weights = String(input.weights ?? "percent_1rm");
   if (!QUICK_BUILD_WEIGHTS.includes(weights)) errors.weights = "Choose % of max or RPE.";
   if (Object.keys(errors).length || !model || !goal) throw new StarterTemplateError("starter_template_invalid", 422, errors);
 
   const available = EQUIPMENT[equipmentId];
   const constraints: SlotConstraints = available ? { available_equipment: available } : {};
-  const { selections, standIns, leftOut } = selectionsWithinEquipment(activity, level, days, constraints);
+  const { selections, standIns, leftOut } = selectionsWithinEquipment(activity, level, days, constraints, variant);
   const phases = goal.phases(totalWeeks / 4);
   const blocks = phases.map((phase, blockIndex) => ({
     block_id: "",
     order_index: blockIndex + 1,
     name: `Block ${blockIndex + 1} - ${goal.shape ? generalBlockLabel(goal.shape, blockIndex) : PHASE_LABEL[phase] ?? titleCase(phase)}`,
-    description: `${goal.shape ? generalBlockLabel(goal.shape, blockIndex) : PHASE_LABEL[phase] ?? titleCase(phase)}: weeks 1-3 build, week 4 is a deload.`,
+    description: `${goal.shape ? generalBlockLabel(goal.shape, blockIndex) : PHASE_LABEL[phase] ?? titleCase(phase)}: ${phase === "peak" ? "weeks 1-3 build to the heaviest work, week 4 is the light week of the competition" : "weeks 1-3 build, week 4 is a deload"}.`,
     block_type: PHASE_BLOCK_TYPE[phase] ?? "general",
     week_count: 4,
     weeks: [1, 2, 3, 4].map((week) => ({
       week_id: "",
       order_index: week,
-      sessions: Array.from({ length: sessionsPerWeek(phase, days) }, (_, slot) => {
+      sessions: Array.from({ length: sessionsPerWeek(phase, days, week) }, (_, slot) => {
         const result = phase4AssembleProgram(
-          { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: week, days_per_week: days, session_slot: slot }, exercise_selections: selections },
+          { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: week, days_per_week: days, session_slot: slot }, exercise_selections: selections, ...variantInput(variant) },
           // The picks were already made within the equipment (stand-ins included).
           { constraints: { constraints_version: "1.0.0" } } as never
         ) as unknown as Json;
@@ -378,8 +404,8 @@ export async function createQuickBuildProgramme(coachUserId: string, input: unkn
     coach_user_id: coachUserId,
     template_version: 1,
     // Says how weights are set, so a %-of-max and an RPE build don't share a name.
-    template_name: `${activityName(activity)} - ${goal.label}, ${LEVEL_LABEL[level]}, ${totalWeeks} weeks, ${weights === "rpe" ? "by effort (RPE)" : "% of max"}`,
-    description: `Quick build: ${goal.label.toLowerCase()} for ${activityName(activity)} (${LEVEL_LABEL[level].toLowerCase()}), ${days} day${days === 1 ? "" : "s"} a week, ${equipmentLabel}${minutes ? `, about ${minutes} minutes a session` : ""}, weights by ${weights === "rpe" ? "RPE (no maxes needed)" : "% of max (needs each athlete's maxes)"}. ${phases.length} block${phases.length === 1 ? "" : "s"} of 4 weeks, each ending in a deload.${leftOut.length ? ` Left out - needs equipment that isn't there: ${leftOut.join(", ")}.` : ""} ${METHOD_SOURCES} Change anything before assigning it.`,
+    template_name: `${activityName(activity)}${chosen ? ` (${chosen.label})` : ""} - ${goal.label}, ${LEVEL_LABEL[level]}, ${totalWeeks} weeks, ${weights === "rpe" ? "by effort (RPE)" : "% of max"}`,
+    description: `Quick build: ${goal.label.toLowerCase()} for ${activityName(activity)}${chosen ? `, ${chosen.label.toLowerCase()}` : ""} (${LEVEL_LABEL[level].toLowerCase()}), ${days} day${days === 1 ? "" : "s"} a week, ${equipmentLabel}${minutes ? `, about ${minutes} minutes a session` : ""}, weights by ${weights === "rpe" ? "RPE (no maxes needed)" : "% of max (needs each athlete's maxes)"}. ${phases.length} block${phases.length === 1 ? "" : "s"} of 4 weeks, each ending in a deload.${leftOut.length ? ` Left out - needs equipment that isn't there: ${leftOut.join(", ")}.` : ""} ${METHOD_SOURCES} Change anything before assigning it.`,
     activity_id: activity,
     event_plan: null,
     blocks,
@@ -388,7 +414,8 @@ export async function createQuickBuildProgramme(coachUserId: string, input: unkn
 }
 
 // A self-coached athlete's starter week (My training, walkthrough 11): the
-// exercises quick build would give each training day of the sport, within
+// exercises quick build would give each training day of the sport (the
+// athlete's position or event where it has its own programme), within
 // the athlete's equipment, each with the engine's dose as written for a
 // building week (the phase that leaves it as written, block week 2) - sets,
 // reps, effort or % of max, rest, and the distance or time of carries, sleds,
@@ -402,17 +429,18 @@ export function starterWeekDays(
   level: string,
   daysPerWeek: number,
   availableEquipment: string[] | null,
-  maxPerDay: number
+  maxPerDay: number,
+  variant: SportVariant = {}
 ): { items: StarterWeekItem[] }[] {
   const model = cycleModelFor(activity);
   if (!model || !LEVELS.has(level) || !Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 6) return [];
   const phase = MACRO_PHASES_BY_MODEL[model][1];
   const constraints: SlotConstraints = availableEquipment ? { available_equipment: availableEquipment } : {};
-  const { selections, standIns } = selectionsWithinEquipment(activity, level, daysPerWeek, constraints);
+  const { selections, standIns } = selectionsWithinEquipment(activity, level, daysPerWeek, constraints, variant);
   const days: { items: StarterWeekItem[] }[] = [];
   for (let slot = 0; slot < sessionsPerWeek(phase, daysPerWeek); slot += 1) {
     const result = phase4AssembleProgram(
-      { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: 2, days_per_week: daysPerWeek, session_slot: slot }, exercise_selections: selections },
+      { activity_id: activity, experience_level: level, training_cycle: { macro_phase: phase, meso_week: 2, days_per_week: daysPerWeek, session_slot: slot }, exercise_selections: selections, ...variantInput(variant) },
       { constraints: { constraints_version: "1.0.0" } } as never
     ) as unknown as Json;
     const program = isRecord(result.program) ? result.program : null;

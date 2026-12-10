@@ -18,6 +18,7 @@ function progressionText(guidance: JsonRecord, intensity: JsonRecord | null): st
       ? `${weight} - lighter than last time: this is an easier session`
       : `${weight} - same as last time: this is an easier session`;
   }
+  if (guidance.basis === "more_reps") return `${weight} - lighter than last time because there are more reps`;
   if (guidance.basis === "deload") return `${weight} - 10% lighter after two sessions short of the reps`;
   return `${weight} - same as last time: make every rep and it goes up`;
 }
@@ -234,7 +235,7 @@ export function restLabel(seconds: number | null | undefined): string {
 // that week - before the first session back and after it - so it never says
 // how long ago the last session was.
 export function programmeReentryNote(reentry: JsonRecord): string {
-  return `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so this week's sessions are lighter: a set fewer and less weight. Your programme picks up where you left off.`;
+  return `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so this week's sessions are lighter: fewer sets and less weight. Your programme picks up where you left off.`;
 }
 
 export function exerciseName(exercise: JsonRecord | null | undefined): string {
@@ -393,7 +394,7 @@ export function exerciseDetails(exercise: JsonRecord | null | undefined): string
     // An effort target with a weight to start at (last time's, or from the max).
     const start = exercise?.starting_load && typeof exercise.starting_load === "object" ? exercise.starting_load as JsonRecord : null;
     details.push(start && Number.isFinite(Number(start.value))
-      ? `RPE ${Number(intensity.value)} · start around ${Number(start.value)} ${start.unit === "lb" ? "lb" : "kg"} (${start.basis === "easy" ? "lighter than last time" : start.basis === "last_session" ? "last time" : "from your max"})`
+      ? `RPE ${Number(intensity.value)} · start around ${Number(start.value)} ${start.unit === "lb" ? "lb" : "kg"} (${start.basis === "easy" ? "lighter than last time" : start.basis === "more_reps" ? "lighter than last time for more reps" : start.basis === "last_session" ? "last time" : "from your max"})`
       : `RPE ${Number(intensity.value)}`);
   }
   else if (intensity?.type === "borg" && Number.isFinite(Number(intensity.value))) {

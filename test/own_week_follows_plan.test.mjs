@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { phase4AssembleProgram } from "../dist/engine/src/phases/phase4.js";
 import { progressionPrescription, sessionEase, startingLoadForEffort } from "../dist/src/api/athlete_loading_rules.js";
-import { ownTrainingProgram, ownTrainingStampFor, readWeekDose } from "../dist/src/api/athlete_training_week.js";
+import { firstWeekBackProgram, ownTrainingProgram, ownTrainingStampFor, readWeekDose } from "../dist/src/api/athlete_training_week.js";
 import { localClock, utcOffsetMinutes } from "../dist/src/api/local_day.js";
 import { applyMatchWeek } from "../dist/src/api/match_week.js";
 
@@ -144,4 +144,45 @@ test("Sunday 8pm in New York is still Sunday, not Monday's new training week", (
   const offset = utcOffsetMinutes({ headers: { "x-kolosseum-utc-offset": "-300" } });
   assert.equal(localClock(new Date("2026-12-14T01:00:00Z"), offset).toISOString().slice(0, 10), "2026-12-13");
   for (const bad of [undefined, "", "abc", "9000", "900"]) assert.equal(utcOffsetMinutes({ headers: { "x-kolosseum-utc-offset": bad } }), 0);
+});
+
+test("the week of the meet is light at every level: no heavy singles two days out, two sessions, then recovery", () => {
+  for (const activity of ["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "grip_sport"]) {
+    for (const level of ["beginner", "amateur", "pro"]) {
+      const meet = weekOf(activity, level, 4, "intensification", "peak", 4);
+      assert.deepEqual(meet.map((d) => d.stamp.recovery === true), [false, false, true, true], `${activity} ${level}`);
+      for (const day of meet) for (const items of [day.items, day.base.planned_items]) for (const x of items) {
+        const label = `${activity} ${level} ${x.exercise_id} ${x.sets}x${x.reps} ${JSON.stringify(x.intensity)}`;
+        assert.ok(x.sets <= 3, label);
+        if (x.intensity.type === "percent_1rm") assert.ok(x.intensity.value <= (/_pull$|^snatch_grip_deadlift$/u.test(x.exercise_id) ? 90 : 80), label);
+        if (x.intensity.type === "rpe") assert.ok(x.intensity.value <= 7, label);
+      }
+    }
+  }
+  const squat = weekOf("powerlifting", "pro", 3, "intensification", "peak", 4)[0].items.find((x) => x.exercise_id === "back_squat");
+  assert.deepEqual([squat.sets, squat.reps, squat.intensity.value], [2, 1, 80]);
+});
+
+test("180 kg singles at a meet don't become 5x5 at 180 in the next block", () => {
+  const did = (target, reps, load) => [{ target, sets: Array(3).fill({ reps, load, unit: "kg" }) }];
+  const next = (history, reps, ease) => { const p = progressionPrescription(history, reps, 2.5, "kg", ease); return [p.basis, p.value]; };
+  assert.deepEqual(next(did(1, 1, 180), 5), ["more_reps", 147.5]);
+  assert.deepEqual(next(did(5, 5, 100), 7), ["more_reps", 90]);
+  assert.deepEqual(next(did(5, 5, 100), 3), ["progress", 102.5], "fewer reps goes up one step, not to a heavy triple");
+  assert.deepEqual(next(did(8, 8, 100), 8), ["progress", 102.5]);
+  assert.deepEqual(next(did(1, 5, 100), 5), ["progress", 102.5], "they did 5s already");
+  assert.deepEqual(startingLoadForEffort(did(1, 1, 180), null, "kg", null, 5), { value: 147.5, unit: "kg", basis: "more_reps" });
+  // Two sessions of made triples aren't two sessions short of 5.
+  assert.equal(next([...did(3, 3, 120), ...did(3, 3, 120)], 5)[0], "more_reps");
+});
+
+test("a pro boxer's first week back has a deload week's sets at an easy first week's effort", () => {
+  const week = starter("boxing", "pro", 3, "build");
+  const cycle = { macro_phase: "build", meso_week: 4, days_per_week: 3, session_slot: 0 };
+  const stamp = ownTrainingStampFor(week, 0, cycle);
+  const items = (build, meso_week) => build({}, week, stamp, { ...cycle, meso_week }, "pro", "boxing").planned_items;
+  const back = items(firstWeekBackProgram, 4);
+  assert.deepEqual(back.map((x) => x.sets), items(ownTrainingProgram, 4).map((x) => x.sets));
+  assert.deepEqual(back.map((x) => x.intensity), items(ownTrainingProgram, 1).map((x) => x.intensity));
+  assert.ok(sets(back) < sets(items(ownTrainingProgram, 1)) - back.length / 2, "more than a token cut");
 });
