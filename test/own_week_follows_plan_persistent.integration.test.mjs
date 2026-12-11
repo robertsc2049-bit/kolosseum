@@ -290,6 +290,8 @@ const own = (session) => session.planned_session.own_training;
 test("a pro powerlifter 5 days from a meet does two light sessions, then recovers; an unstarted or empty session doesn't move them on", { timeout: 240000 }, () => withServer(async (athlete) => {
   const a = await athlete("powerlifting", "pro", 3, { competition_event: "full_power", competition_date: inDays(5) });
   const first = created(await a.create(), "day 1");
+  // The session shows the week of the meet, as a generated programme's does.
+  assert.deepEqual([own(first).peak, own(first).meet_week], [true, true]);
   const squat = training(first.planned_session.exercises).find((e) => e.exercise_id === "back_squat");
   assert.deepEqual([squat.sets, squat.reps], [2, 1]);
   assert.ok(squat.intensity.type !== "percent_1rm" || squat.intensity.value <= 80, JSON.stringify(squat.intensity));

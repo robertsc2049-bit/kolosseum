@@ -293,6 +293,16 @@ test("back after 5 weeks away, the session says welcome back and flags a re-entr
   assert.equal(screen.getByTestId("session-reentry").textContent, "Welcome back - this is your first week back after 38 days away, so it's a lighter re-entry week. Your plan then carries on to your competition, with light sessions until it.");
   cleanup();
 
+  // A self-coached athlete's own week carries the peak on its stamp, not a
+  // training_cycle: the same note, not "your programme picks up".
+  const own = { week_id: "training_week_1", day_number: 1, days_total: 3, week_number: 1, lighter: true, peak: true, meet_week: true, reentry: cycle.reentry };
+  installMocks({ sessionState: baseSessionState({ own_training: own }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByTestId("session-reentry"));
+  assert.equal(screen.getByTestId("session-reentry").textContent, "Welcome back - this is your first week back after 38 days away, so it's a lighter re-entry week. Your plan then carries on to your competition, with light sessions until it.");
+  assert.equal(screen.queryByText("Light week before your competition"), null);
+  cleanup();
+
   // The weeks after the return carry the anchor but no note.
   installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, meso_week: 1, deload: false, reentry: { ...cycle.reentry, reentry_week: false } } }) });
   render(<AthleteSessionExecutionPanel />);
@@ -333,6 +343,12 @@ test("a periodised session shows where it sits in the plan, and flags a deload w
   render(<AthleteSessionExecutionPanel />);
   await waitFor(() => screen.getByText("Light week before your competition"));
   assert.equal(screen.queryByText("Deload week"), null);
+  cleanup();
+
+  // Nor is a self-coached lifter's, whose own week carries the meet week.
+  installMocks({ sessionState: baseSessionState({ own_training: { week_id: "training_week_1", day_number: 1, days_total: 3, week_number: 1, lighter: true, peak: true, meet_week: true } }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Light week before your competition"));
   cleanup();
 
   installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, meso_week: 2, deload: false } }) });

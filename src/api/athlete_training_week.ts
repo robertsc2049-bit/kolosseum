@@ -47,6 +47,10 @@ export type OwnTrainingStamp = { week_id: string; day_number: number; days_total
   recovery?: true;
   // One lighter session on top of an in-season or peak week's training.
   extra?: true;
+  // The plan's peak before a meet, and its last, light week: shown on the
+  // session as they are for a generated programme.
+  peak?: true;
+  meet_week?: true;
 };
 
 // Exercises an athlete can choose: those the registry allows in training for
