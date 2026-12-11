@@ -220,4 +220,8 @@ test("swapping Wednesday's row keeps a lifter's place in the week; moving Monday
   assert.equal(daysReordered(before, [day("back_squat", "leg_press"), day("bench_press", "dumbbell_row"), day("deadlift", "pull_up")]), false);
   assert.equal(daysReordered(before, [day("deadlift", "pull_up"), day("bench_press", "barbell_row"), day("back_squat", "leg_press")]), true);
   assert.equal(daysReordered(before, [day("front_squat"), day("incline_bench_press"), day("trap_bar_deadlift")]), false, "all new exercises");
+  // Monday's leg press becomes the pull-up Friday already has: still Monday.
+  assert.equal(daysReordered(before, [day("back_squat", "pull_up"), day("bench_press", "barbell_row"), day("deadlift", "pull_up")]), false, "one swap to another day's exercise");
+  assert.equal(daysReordered([day("back_squat", "bench_press"), day("back_squat", "overhead_press", "chin_up")],
+    [day("back_squat", "overhead_press"), day("back_squat", "overhead_press", "chin_up")]), false, "one of two swapped");
 });

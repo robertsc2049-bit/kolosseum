@@ -305,8 +305,10 @@ export function ownTrainingProgram(baseProgram: Json, week: TrainingWeek, stamp:
   };
 }
 
-// A day now matches another of the old week's days better than its own: the
-// days were moved around, so a place in the old order means nothing.
+// A day now matches another of the old week's days better than its own, and
+// kept under half of its own: the days were moved around, so a place in the
+// old order means nothing. Swapping one of two exercises on a day is an edit,
+// even when the new one is also on another day.
 export function daysReordered(before: readonly { items: readonly { exercise_id: string }[] }[], after: readonly { items: readonly { exercise_id: string }[] }[]): boolean {
   const ids = (day: { items: readonly { exercise_id: string }[] }) => new Set(day.items.map((item) => item.exercise_id));
   const shared = (a: Set<string>, b: Set<string>) => [...a].filter((id) => b.has(id)).length;
@@ -314,7 +316,7 @@ export function daysReordered(before: readonly { items: readonly { exercise_id: 
   return after.some((day, i) => {
     const now = ids(day);
     const own = shared(now, old[i] ?? new Set());
-    return old.some((other, j) => j !== i && shared(now, other) > own);
+    return own * 2 < now.size && old.some((other, j) => j !== i && shared(now, other) > own);
   });
 }
 

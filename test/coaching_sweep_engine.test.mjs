@@ -12,6 +12,8 @@
 // two days of a peak week, no week has three heavy pull days, and a taper
 // week has at most two heavy squat or pull days.
 //
+// The week of a meet (peak week 4) stays at or under 80% and RPE 7.
+//
 // Taper and transition weeks plan two sessions; any other day the athlete
 // trains is a recovery session: at most 4 exercises of 2 easy sets.
 import assert from "node:assert/strict";
@@ -50,8 +52,13 @@ function* sessions() {
   }
 }
 
-function breaches({ level, phase, items }) {
+function breaches({ level, phase, week, items }) {
   const out = [];
+  // The week of a meet: nothing over 80% or RPE 7 but the overload pulls.
+  if (phase === "peak" && week === 4) for (const x of items) {
+    if (OVERLOAD_PULLS.has(base(x.exercise_id))) continue;
+    if ((x.intensity.type === "percent_1rm" && x.intensity.value > 80) || (x.intensity.type === "rpe" && x.intensity.value > 7)) out.push(`${dose(x)}: over 80% or RPE 7 in the week of a meet`);
+  }
   if (items.length === 0) out.push("empty session");
   const seen = new Set();
   for (const x of items) {
@@ -128,7 +135,7 @@ test("every sport, level, position, phase and week passes the coaching rules", (
     const items = result.program.planned_items;
     if (!weeks.has(weekKey)) weeks.set(weekKey, { phase, level, days: [] });
     weeks.get(weekKey).days.push(items);
-    for (const b of breaches({ level, phase, items })) failures.push(`${where} w${week}: ${b}`);
+    for (const b of breaches({ level, phase, week, items })) failures.push(`${where} w${week}: ${b}`);
     for (const b of recoveryBreaches(phase, slot, result.program.training_cycle, items)) failures.push(`${where} w${week}: ${b}`);
     if (twoHeavy(items)) heavyPairs.add(where);
   }
