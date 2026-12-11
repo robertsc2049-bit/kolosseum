@@ -103,6 +103,13 @@ function sessionOutcome(session: LiftSession, target: number, unit: "kg" | "lb")
   // are not sets of 5 missed.
   const asked = session.target ?? target;
   const madeEveryRep = atTop.every((set) => set.reps >= asked);
+  // Set by set (no one target), each set asked for its own reps: a ramp to a
+  // single of 120 kg is not 120 kg for 5s. Every set is converted to today's
+  // reps from the reps it was lifted for, and the heaviest of those counts.
+  if (session.target === undefined) {
+    const forTarget = Math.max(...loaded.map((set) => forMoreReps(toUnit(set.load, set.unit, unit), set.reps, target)));
+    return { top, madeEveryRep, forTarget: Math.min(top, forTarget) };
+  }
   return { top, madeEveryRep, forTarget: forMoreReps(top, madeEveryRep ? Math.min(...atTop.map((set) => set.reps)) : asked, target) };
 }
 

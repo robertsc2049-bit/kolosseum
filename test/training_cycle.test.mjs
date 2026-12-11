@@ -152,3 +152,19 @@ test("a powerlifter's peak counts back from the meet: heaviest 8-14 days out, th
   assert.equal(mesoWeekFor(late, "peak", on("2026-11-25")), 1, "someone who joins 10 days out doesn't start on the heaviest singles");
   assert.equal(mesoWeekFor(late, "peak", on("2026-11-30")), 4);
 });
+
+test("layoff: a powerlifter back from 5 weeks off 9 days before the meet stays at meet-week loads, not 87.5% singles", () => {
+  const pl = plan("powerlifting", { competition_date: "2027-02-03", plan_started_on: "2026-09-07" });
+  const history = ["2026-12-12"];
+  const back = reentryFor(on("2027-01-18"), history);
+  assert.equal(back.long_layoff, true);
+  assert.equal(computeTrainingCycle(pl, on("2027-01-18"), 0, back).meso_week, 4, "re-entry week");
+  const after = computeTrainingCycle(pl, on("2027-01-25"), 0, reentryFor(on("2027-01-25"), [...history, "2027-01-18"]));
+  assert.equal(after.macro_phase, "peak");
+  assert.equal(after.meso_week, 4, "the week after a long layoff in a peak keeps the meet week's light singles");
+  // A short break keeps the peak's first week.
+  const shortPlan = plan("powerlifting", { competition_date: "2027-02-03", plan_started_on: "2026-09-07" });
+  const shortHistory = ["2027-01-05"];
+  const shortAfter = computeTrainingCycle(shortPlan, on("2027-01-25"), 0, reentryFor(on("2027-01-25"), [...shortHistory, "2027-01-18"]));
+  assert.equal(shortAfter.meso_week, 1);
+});

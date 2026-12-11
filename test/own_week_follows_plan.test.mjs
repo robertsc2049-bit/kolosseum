@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { phase4AssembleProgram } from "../dist/engine/src/phases/phase4.js";
 import { progressionPrescription, sessionEase, startingLoadForEffort } from "../dist/src/api/athlete_loading_rules.js";
-import { firstWeekBackProgram, ownTrainingProgram, ownTrainingStampFor, readWeekDose } from "../dist/src/api/athlete_training_week.js";
+import { daysReordered, firstWeekBackProgram, ownTrainingProgram, ownTrainingStampFor, readWeekDose } from "../dist/src/api/athlete_training_week.js";
 import { localClock, utcOffsetMinutes } from "../dist/src/api/local_day.js";
 import { applyMatchWeek } from "../dist/src/api/match_week.js";
 
@@ -185,4 +185,39 @@ test("a pro boxer's first week back has a deload week's sets at an easy first we
   assert.deepEqual(back.map((x) => x.sets), items(ownTrainingProgram, 4).map((x) => x.sets));
   assert.deepEqual(back.map((x) => x.intensity), items(ownTrainingProgram, 1).map((x) => x.intensity));
   assert.ok(sets(back) < sets(items(ownTrainingProgram, 1)) - back.length / 2, "more than a token cut");
+});
+
+test("a lifter's 5/3/1 ramp to a 120 kg single doesn't make the next 5x5 120 kg", () => {
+  // Set by set: no one target, each set its own reps.
+  const ramp = { sets: [{ reps: 5, load: 100, unit: "kg" }, { reps: 3, load: 110, unit: "kg" }, { reps: 1, load: 120, unit: "kg" }] };
+  const next = progressionPrescription([ramp], 5, 2.5, "kg");
+  assert.equal(next.basis, "more_reps");
+  assert.ok(next.value <= 100, `5s from a 5/3/1 ramp: ${next.value} kg`);
+  assert.ok(progressionPrescription([ramp, ramp], 5, 2.5, "kg").value <= 100, "nor after two ramps");
+  assert.ok(startingLoadForEffort([ramp], null, "kg", null, 5).value <= 100);
+  // A ramp of 5s that ended in a heavier 5 still progresses from it.
+  const fives = { sets: [{ reps: 5, load: 100, unit: "kg" }, { reps: 5, load: 110, unit: "kg" }] };
+  assert.deepEqual([progressionPrescription([fives], 5, 2.5, "kg").basis, progressionPrescription([fives], 5, 2.5, "kg").value], ["progress", 112.5]);
+});
+
+test("a HYROX athlete back from 5 weeks off in their taper, or a rugby player in the transition, still gets fewer sets", () => {
+  for (const [activity, phase, build] of [["hyrox", "taper", "build"], ["rugby_union", "transition", "off_season"], ["athletics", "taper", "build"]]) {
+    for (const level of ["beginner", "amateur", "pro"]) {
+      const week = starter(activity, level, 3, build);
+      const cycle = { macro_phase: phase, meso_week: 4, days_per_week: 3, session_slot: 0 };
+      const stamp = ownTrainingStampFor(week, 0, cycle);
+      const back = firstWeekBackProgram({}, week, stamp, cycle, level, activity).planned_items;
+      const ordinary = ownTrainingProgram({}, week, stamp, { ...cycle, meso_week: 1 }, level, activity).planned_items;
+      const counted = (items) => sets(items.filter((x) => x.group_type === "straight" || x.group_type === "superset"));
+      assert.ok(counted(back) < counted(ordinary), `${activity} ${level} ${phase}: ${counted(back)} sets back, ${counted(ordinary)} ordinary`);
+    }
+  }
+});
+
+test("swapping Wednesday's row keeps a lifter's place in the week; moving Monday's squats to Friday starts again at Day 1", () => {
+  const day = (...ids) => ({ items: ids.map((exercise_id) => ({ exercise_id })) });
+  const before = [day("back_squat", "leg_press"), day("bench_press", "barbell_row"), day("deadlift", "pull_up")];
+  assert.equal(daysReordered(before, [day("back_squat", "leg_press"), day("bench_press", "dumbbell_row"), day("deadlift", "pull_up")]), false);
+  assert.equal(daysReordered(before, [day("deadlift", "pull_up"), day("bench_press", "barbell_row"), day("back_squat", "leg_press")]), true);
+  assert.equal(daysReordered(before, [day("front_squat"), day("incline_bench_press"), day("trap_bar_deadlift")]), false, "all new exercises");
 });

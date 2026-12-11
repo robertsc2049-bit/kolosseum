@@ -149,7 +149,7 @@ export function MyTrainingCard() {
             <input type="checkbox" checked={lighter} onChange={(event) => setLighter(event.target.checked)} />
             <span>A lighter week every 4th week (a set off everything)</span>
           </label>
-          {week ? <p className="muted small">Changing exercises keeps your place in the week. Changing how many days you train starts again at Day 1.</p> : null}
+          {week ? <p className="muted small">Changing exercises keeps your place in the week. Changing how many days you train, or moving days around, starts again at Day 1.</p> : null}
           <div className="button-row">
             <button className="button primary" type="button" disabled={busy} onClick={() => void save()}>{busy ? "Saving…" : "Save my training"}</button>
             <button className="button secondary" type="button" onClick={() => { if (data) apply(data); setError(null); setStarterNote(null); setEditing(false); }}>Cancel</button>

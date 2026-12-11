@@ -19,7 +19,7 @@ import crypto from "node:crypto";
 import { pool } from "../db/pool.js";
 import { getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
 import { getCurrentProgrammeRun } from "./programme_catalogue_service.js";
-import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, exerciseOptionsFor, ownTrainingStampFor, readWeekDose, validateTrainingWeek } from "./athlete_training_week.js";
+import { MAX_EXERCISES_A_DAY, type TrainingWeek, TrainingWeekError, daysReordered, exerciseOptionsFor, ownTrainingStampFor, readWeekDose, validateTrainingWeek } from "./athlete_training_week.js";
 import { getAthleteEquipment } from "./athlete_equipment_service.js";
 import { starterWeekDays } from "./kolosseum_starter_template_service.js";
 import { TRAINED_SESSION_SQL } from "./trained_session.js";
@@ -73,9 +73,10 @@ export async function saveAthleteTrainingWeek(userId: string, input: unknown, ut
   const profile = await getAthleteTrainingProfile(userId);
   const valid = validateTrainingWeek(input, profile.activity_id);
   // Swapping an exercise on Wednesday mustn't bring Monday's squats round
-  // again: the same number of days keeps their place in the week.
+  // again: the same number of days keeps their place in the week - unless the
+  // days were reordered, which starts again at Day 1.
   const current = await getCurrentTrainingWeek(userId);
-  const sameDays = !!current && current.days.length === valid.days.length;
+  const sameDays = !!current && current.days.length === valid.days.length && !daysReordered(current.days, valid.days);
   const weekId = sameDays ? current!.week_id : `training_week_${crypto.randomUUID().replace(/-/gu, "")}`;
   const payload = { week_id: weekId, ...valid, schema_version: "athlete_training_week_v1" };
   await pool.query(

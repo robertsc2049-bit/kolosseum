@@ -285,6 +285,14 @@ test("back after 5 weeks away, the session says welcome back and flags a re-entr
   assert.equal(screen.queryByText("Deload week"), null);
   cleanup();
 
+  // In a peak the blocks don't restart: the plan carries on to the meet, light
+  // after a long layoff.
+  installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, macro_phase: "peak" } }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByTestId("session-reentry"));
+  assert.equal(screen.getByTestId("session-reentry").textContent, "Welcome back - this is your first week back after 38 days away, so it's a lighter re-entry week. Your plan then carries on to your competition, with light sessions until it.");
+  cleanup();
+
   // The weeks after the return carry the anchor but no note.
   installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, meso_week: 1, deload: false, reentry: { ...cycle.reentry, reentry_week: false } } }) });
   render(<AthleteSessionExecutionPanel />);
@@ -323,7 +331,7 @@ test("a periodised session shows where it sits in the plan, and flags a deload w
   // A lifter's last week before a meet isn't called a deload.
   installMocks({ sessionState: baseSessionState({ training_cycle: { ...cycle, macro_phase: "peak", cycle_model: "meet" } }) });
   render(<AthleteSessionExecutionPanel />);
-  await waitFor(() => screen.getByText("Competition week"));
+  await waitFor(() => screen.getByText("Light week before your competition"));
   assert.equal(screen.queryByText("Deload week"), null);
   cleanup();
 
