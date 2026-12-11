@@ -383,7 +383,10 @@ export function AthleteSessionExecutionPanel() {
     : programmeRun
     ? [String(programmeRun.title ?? ""), programmePositionLine(programmeRun), `Session ${Number(programmeRun.session_number)}${Number(programmeRun.sessions_total) > 0 ? ` of ${Number(programmeRun.sessions_total)}` : ""}${programmeRun.session_title ? `: ${String(programmeRun.session_title)}` : ""}`].filter(Boolean).join(" · ")
     : trainingCycleSummary(cycle);
-  const deload = cycle?.deload === true;
+  // A self-coached athlete's own week carries the plan's peak and meet week
+  // on its stamp, as the generated programme's cycle does.
+  const peak = cycle?.macro_phase === "peak" || ownTraining?.peak === true;
+  const deload = cycle?.deload === true || ownTraining?.meet_week === true;
   const injuryModified = isRecord(sessionState.injury_modified) ? (sessionState.injury_modified as JsonRecord) : null;
   // Back after a break: a lighter re-entry week, then blocks restart at week 1
   // - or, on a Kolosseum programme, the programme carries on where it left off.
@@ -394,9 +397,9 @@ export function AthleteSessionExecutionPanel() {
     : null;
   const reentry = runReentry ?? (isRecord(cycle?.reentry) ? (cycle?.reentry as JsonRecord) : null);
   const reentryNote = reentry && reentry.reentry_week === true
-    ? runReentry
+    ? runReentry && !(ownTraining?.reentry && peak)
       ? programmeReentryNote(reentry)
-      : cycle?.macro_phase === "peak"
+      : peak
         ? `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so it's a lighter re-entry week. Your plan then carries on to your competition${reentry.long_layoff === true ? ", with light sessions until it" : ""}.`
         : `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so it's a lighter re-entry week. Your training blocks restart from week 1 next week.`
     : null;
@@ -435,7 +438,7 @@ export function AthleteSessionExecutionPanel() {
             {reentryNote ? <p className="inline-result" data-tone="warning" data-testid="session-reentry">{reentryNote}</p> : null}
         </div>
         {deload && !reentryNote
-          ? cycle?.macro_phase === "peak"
+          ? peak
             ? <span className="badge" title="Light sessions until your competition, so you are fresh for it">Light week before your competition</span>
             : <span className="badge" title="A lighter week to absorb the last three weeks of training">Deload week</span>
           : null}

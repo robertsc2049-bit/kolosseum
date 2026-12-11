@@ -649,6 +649,7 @@ export async function compileBlock(req: Request, res: Response) {
     programForSession = buildOwn(p4.program as unknown as Record<string, unknown>, own_week, own_training_session, ownCycle, ownLevel, ownActivity);
     // The plan's own deload, taper or transition week is shown as a lighter week.
     if (cycleIsLighter(ownCycle)) own_training_session = { ...own_training_session, lighter: true };
+    if (ownCycle?.macro_phase === "peak") own_training_session = { ...own_training_session, peak: true, ...(ownCycle.meso_week === 4 ? { meet_week: true as const } : {}) };
     canonical_hash = crypto.createHash("sha256").update(JSON.stringify({
       phase2_canonical_hash: canonical_hash,
       own_training_week_id: own_week.week_id,
