@@ -143,9 +143,14 @@ export function computeTrainingCycle(plan: AthleteTrainingPlan, today: Date, ses
   const macro_phase = reentry?.reentry_week && reentry.long_layoff && !hasFixedDate(plan)
     ? rollingPhase(effective, MACRO_PHASES_BY_MODEL[cycleModelFor(plan.activity_id) ?? "season"], utcDayMs(today) + WEEK_MS)
     : macroPhaseFor(effective, today);
+  // Back from a long layoff (28+ days) with the meet already in sight: the rest
+  // of the peak stays at the meet week's light singles. Five weeks off, then
+  // 3x1 at 87.5% of the old max a week later, is a jump no coach would make.
+  const backFromLongLayoff = !!reentry && !reentry.reentry_week && reentry.long_layoff &&
+    weekIndex(utcDayMs(today)) - weekIndex(dateMs(reentry.returned_on)) <= 2;
   return {
     macro_phase,
-    meso_week: reentry?.reentry_week ? 4 : mesoWeekFor(effective, macro_phase, today),
+    meso_week: reentry?.reentry_week ? 4 : macro_phase === "peak" && backFromLongLayoff ? 4 : mesoWeekFor(effective, macro_phase, today),
     days_per_week: plan.training_days_per_week,
     // A session past the declared days keeps counting (the engine serves it
     // as a recovery session) rather than starting the week again at day 1.

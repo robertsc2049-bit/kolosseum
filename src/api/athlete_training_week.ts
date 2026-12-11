@@ -305,15 +305,38 @@ export function ownTrainingProgram(baseProgram: Json, week: TrainingWeek, stamp:
   };
 }
 
+// A day now matches another of the old week's days better than its own: the
+// days were moved around, so a place in the old order means nothing.
+export function daysReordered(before: readonly { items: readonly { exercise_id: string }[] }[], after: readonly { items: readonly { exercise_id: string }[] }[]): boolean {
+  const ids = (day: { items: readonly { exercise_id: string }[] }) => new Set(day.items.map((item) => item.exercise_id));
+  const shared = (a: Set<string>, b: Set<string>) => [...a].filter((id) => b.has(id)).length;
+  const old = before.map(ids);
+  return after.some((day, i) => {
+    const now = ids(day);
+    const own = shared(now, old[i] ?? new Set());
+    return old.some((other, j) => j !== i && shared(now, other) > own);
+  });
+}
+
 // The first week back after a break: a deload week's sets (cycle is already
 // on its deload week) at an ordinary first week's effort, which
 // programme_reentry.ts then lightens by how long they were away. 3 sets
-// become 2 and 5 become 3. The week of a meet stays as light as it is.
+// become 2 and 5 become 3. The week of a meet stays as light as it is. A
+// taper or transition week has no deload of its own, so its sets are cut the
+// same way here: back from a break in the taper, 24 sets are not 24 sets.
 export function firstWeekBackProgram(baseProgram: Json, week: TrainingWeek, stamp: OwnTrainingStamp, cycle: TrainingCycle, level?: string, activity?: string): Json {
   const deload = ownTrainingProgram(baseProgram, week, stamp, cycle, level, activity);
   if (stamp.recovery || cycle.macro_phase === "peak") return deload;
   const ordinary = ownTrainingProgram(baseProgram, week, stamp, { ...cycle, meso_week: 1 }, level, activity).planned_items as Json[];
-  return { ...deload, planned_items: (deload.planned_items as Json[]).map((item, i) => ({ ...item, intensity: ordinary[i].intensity })) };
+  const noDeload = cycle.macro_phase === "taper" || cycle.macro_phase === "transition";
+  return {
+    ...deload,
+    planned_items: (deload.planned_items as Json[]).map((item, i) => {
+      const timed = item.group_type !== "straight" && item.group_type !== "superset";
+      const sets = Number(item.sets);
+      return { ...item, intensity: ordinary[i].intensity, ...(noDeload && !timed && Number.isInteger(sets) ? { sets: Math.max(1, Math.round(sets * 0.6)) } : {}) };
+    })
+  };
 }
 
 // An athlete with no week of their own logs what they train today: the

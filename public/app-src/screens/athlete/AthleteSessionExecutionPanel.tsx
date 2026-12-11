@@ -396,7 +396,9 @@ export function AthleteSessionExecutionPanel() {
   const reentryNote = reentry && reentry.reentry_week === true
     ? runReentry
       ? programmeReentryNote(reentry)
-      : `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so it's a lighter re-entry week. Your training blocks restart from week 1 next week.`
+      : cycle?.macro_phase === "peak"
+        ? `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so it's a lighter re-entry week. Your plan then carries on to your competition${reentry.long_layoff === true ? ", with light sessions until it" : ""}.`
+        : `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so it's a lighter re-entry week. Your training blocks restart from week 1 next week.`
     : null;
 
   const rows: { exercise: JsonRecord; status: "complete" | "current" | "remaining" | "dropped" }[] = [
@@ -434,7 +436,7 @@ export function AthleteSessionExecutionPanel() {
         </div>
         {deload && !reentryNote
           ? cycle?.macro_phase === "peak"
-            ? <span className="badge" title="Light sessions so you are fresh for your competition">Competition week</span>
+            ? <span className="badge" title="Light sessions until your competition, so you are fresh for it">Light week before your competition</span>
             : <span className="badge" title="A lighter week to absorb the last three weeks of training">Deload week</span>
           : null}
         {reentryNote ? <span className="badge" title="A lighter week to ease back in after a break">Re-entry week</span> : null}
