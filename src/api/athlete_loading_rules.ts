@@ -2,6 +2,7 @@
 // database (see athlete_maxes_service.ts for where they're applied).
 
 import { OVER_MAX_PERCENT, maxPercentFor } from "../../shared/strength-reference/parentLifts.mjs";
+import { epleyE1rm, plausibleSets } from "./training_e1rm.js";
 
 export type LoadingMethod = "progression" | "percent_1rm" | "rpe";
 export const LOADING_METHODS: ReadonlySet<string> = new Set(["progression", "percent_1rm", "rpe"]);
@@ -78,10 +79,16 @@ export function effortWithoutMax(intensity: { type?: unknown; value?: unknown },
 // does exactly this). Never lowered by one bad session - a missed day is for
 // autoregulation, not a smaller max.
 export type MaxReading = { value: number; unit: "kg" | "lb"; date: string };
+// Raised by at most MAX_RAISE at a time without the athlete saying so: a real
+// 10% jump in a block is rare, and a mistyped set must never put tomorrow's
+// weights above what they can lift. A bigger estimate is still shown on
+// Training details for them to use.
+export const MAX_RAISE = 1.1;
 export function effectiveMax(entered: MaxReading, estimate: MaxReading | null | undefined): MaxReading & { raised: boolean } {
   if (!estimate || !(estimate.value > 0) || !estimate.date || estimate.date < entered.date) return { ...entered, raised: false };
   const inUnit = estimate.unit === entered.unit ? estimate.value : entered.unit === "kg" ? estimate.value / 2.20462 : estimate.value * 2.20462;
-  return inUnit > entered.value ? { value: Math.round(inUnit * 10) / 10, unit: entered.unit, date: estimate.date, raised: true } : { ...entered, raised: false };
+  const raised = Math.min(inUnit, entered.value * MAX_RAISE);
+  return raised > entered.value ? { value: Math.round(raised * 10) / 10, unit: entered.unit, date: estimate.date, raised: true } : { ...entered, raised: false };
 }
 
 // target: the reps that session asked for.
@@ -94,8 +101,25 @@ const toUnit = (value: number, from: "kg" | "lb", to: "kg" | "lb") => (from === 
 const roundTo = (value: number, step: number) => Math.round(value / step) * step;
 const downToStep = (value: number, step: number) => Math.max(step, Math.floor(value / step + 1e-9) * step);
 
-function sessionOutcome(session: LiftSession, target: number, unit: "kg" | "lb"): { top: number; madeEveryRep: boolean; forTarget: number } | null {
-  const loaded = session.sets.filter((set) => set.load > 0);
+const setStrength = (set: LiftSession["sets"][number]): number | null => (set.load > 0 && set.reps >= 1 ? epleyE1rm(toUnit(set.load, set.unit, "kg"), set.reps) : null);
+const sessionStrength = (session: LiftSession | undefined): number | null => {
+  const strengths = plausibleSets(session?.sets ?? [], setStrength).map(setStrength).filter((value): value is number => value !== null);
+  return strengths.length ? Math.max(...strengths) : null;
+};
+
+// Sessions whose every loaded set was a typo say nothing about the lift: the
+// one before them stands in.
+function withoutTypoSessions(history: LiftSession[]): LiftSession[] {
+  return history.filter((session, i) => {
+    const loaded = session.sets.filter((set) => set.load > 0);
+    return loaded.length === 0 || plausibleSets(loaded, setStrength, sessionStrength(history[i + 1])).length > 0;
+  });
+}
+
+function sessionOutcome(session: LiftSession, target: number, unit: "kg" | "lb", previous: LiftSession | undefined = undefined): { top: number; madeEveryRep: boolean; forTarget: number } | null {
+  // A mistyped set (200 kg for 100) is left out: the next weight builds from
+  // what was really lifted.
+  const loaded = plausibleSets(session.sets.filter((set) => set.load > 0), setStrength, sessionStrength(previous));
   if (loaded.length === 0) return null;
   const top = Math.max(...loaded.map((set) => toUnit(set.load, set.unit, unit)));
   const atTop = loaded.filter((set) => Math.abs(toUnit(set.load, set.unit, unit) - top) < 0.01);
@@ -150,8 +174,9 @@ function easyLoad(top: number, step: number, unit: "kg" | "lb"): number {
 // them; a fixed % of an old max would hold it still for the whole programme.
 // On an easy day it starts about 10% lighter than last time.
 export type StartingLoad = { value: number; unit: "kg" | "lb"; basis: "last_session" | "max" | "easy" | "more_reps" };
-export function startingLoadForEffort(history: LiftSession[], fromMax: { value: number; unit: "kg" | "lb" } | null, unit: "kg" | "lb", ease: Ease = null, reps = 0): StartingLoad | null {
-  const last = history.length ? sessionOutcome(history[0], reps, unit) : null;
+export function startingLoadForEffort(logged: LiftSession[], fromMax: { value: number; unit: "kg" | "lb" } | null, unit: "kg" | "lb", ease: Ease = null, reps = 0): StartingLoad | null {
+  const history = withoutTypoSessions(logged);
+  const last = history.length ? sessionOutcome(history[0], reps, unit, history[1]) : null;
   const step = unit === "lb" ? 5 : 2.5;
   if (last && ease === "reduce") return { value: easyLoad(last.forTarget, step, unit), unit, basis: "easy" };
   if (last && last.forTarget < last.top) return { value: downToStep(last.forTarget, step), unit, basis: "more_reps" };
@@ -165,15 +190,16 @@ export function startingLoadForEffort(history: LiftSession[], fromMax: { value: 
 // rounded down to the plate step. More reps than last time (a new block) is
 // the weight that matches them, before anything is added. An easier session
 // never adds weight.
-export function progressionPrescription(history: LiftSession[], targetReps: number, increment: number, unit: "kg" | "lb", ease: Ease = null): ProgressionPrescription {
-  const last = history[0] ? sessionOutcome(history[0], targetReps, unit) : null;
+export function progressionPrescription(logged: LiftSession[], targetReps: number, increment: number, unit: "kg" | "lb", ease: Ease = null): ProgressionPrescription {
+  const history = withoutTypoSessions(logged);
+  const last = history[0] ? sessionOutcome(history[0], targetReps, unit, history[1]) : null;
   if (!last) return { basis: "first_time" };
   const step = increment;
   const moreReps = last.forTarget < last.top;
   if (ease) return { basis: "easy", value: ease === "reduce" ? easyLoad(last.forTarget, step, unit) : moreReps ? downToStep(last.forTarget, step) : roundTo(last.top, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
   if (moreReps) return { basis: "more_reps", value: downToStep(last.forTarget, step), unit, previous: roundTo(last.top, step / 2), increment };
   if (last.madeEveryRep) return { basis: "progress", value: roundTo(last.top + increment, step / 2), unit, previous: roundTo(last.top, step / 2), increment };
-  const before = history[1] ? sessionOutcome(history[1], targetReps, unit) : null;
+  const before = history[1] ? sessionOutcome(history[1], targetReps, unit, history[2]) : null;
   if (before && !before.madeEveryRep && Math.abs(before.top - last.top) < 0.01) {
     return { basis: "deload", value: Math.floor((last.top * 0.9) / step + 1e-9) * step, unit, previous: roundTo(last.top, step / 2), increment };
   }

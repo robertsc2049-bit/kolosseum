@@ -1664,3 +1664,28 @@ test("S-V0-14 source contract: return-decision gate token remains stable", async
     "await-return-decision mapping must keep the v0 failure token stable"
   );
 });
+
+test("appendRuntimeEventMutation: an extra set or extra exercise has the same limits as a prescribed set (no 1e300 kg, no billion reps)", async () => {
+  const absurd = [
+    { type: "EXTRA_SET_REPORT", exercise_id: "back_squat", reps: 1, load_value: 1e300, load_unit: "kg" },
+    { type: "EXTRA_SET_REPORT", exercise_id: "back_squat", reps: 3, load_value: -99999, load_unit: "kg" },
+    { type: "EXTRA_SET_REPORT", exercise_id: "back_squat", reps: 1000000000, load_value: 100, load_unit: "kg" },
+    { type: "EXTRA_EXERCISE_REPORT", exercise_id: "front_squat", reps: 3, load_value: 50000, load_unit: "kg" },
+    { type: "EXTRA_EXERCISE_REPORT", exercise_id: "front_squat", reps: 101, load_value: 100, load_unit: "kg" }
+  ];
+  for (const event of absurd) {
+    resetState();
+    currentSessionRow = {
+      session_id: "s_extra_absurd",
+      status: "completed",
+      planned_session: { exercises: [{ exercise_id: "back_squat", source: "program" }], notes: [] },
+      session_state_summary: { started: true, runtime: { remaining_ids: [], completed_ids: ["back_squat"], dropped_ids: [], return_decision_required: false, return_decision_options: [] } }
+    };
+    let err;
+    try { await appendRuntimeEventMutation("s_extra_absurd", event); } catch (e) { err = e; }
+    assert.ok(err, `${event.type} ${event.load_value} x ${event.reps} is refused`);
+    assert.equal(err.status ?? err.statusCode, 400);
+    assert.match(err.meta?.failure_token ?? "", /invalid_shape$/u);
+    assert.equal(insertedEvents.length, 0);
+  }
+});

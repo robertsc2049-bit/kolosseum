@@ -79,3 +79,13 @@ test("training e1RM: a planned lighter week doesn't bring the estimate down; the
   assert.ok(squat.delta > 0);
   assert.deepEqual(squat.series.map((p) => p.e1rm), [128.3, 137.1, 137.1]);
 });
+
+test("a mistyped set (200 kg for 100) is left out of the estimated max", () => {
+  const squat = (date, load, reps = 5) => ({ exercise_id: "back_squat", reps, load_value: load, load_unit: "kg", date });
+  const [among] = computeTrainingE1rmTrends([squat("2026-12-01", 100), squat("2026-12-13", 200), squat("2026-12-13", 100), squat("2026-12-13", 100)], "kg", 30, patternOf);
+  assert.equal(among.latest_e1rm, 116.7);
+  const [alone] = computeTrainingE1rmTrends([squat("2026-12-01", 100), squat("2026-12-13", 1000)], "kg", 30, patternOf);
+  assert.equal(alone.current_e1rm, 116.7, "a day whose only set was mistyped says nothing");
+  const [real] = computeTrainingE1rmTrends([squat("2026-12-01", 100), squat("2026-12-13", 110)], "kg", 30, patternOf);
+  assert.equal(real.latest_e1rm, 128.3, "a real 10% better day counts");
+});
