@@ -130,3 +130,63 @@ test("compile, blocks, reviews and assignments need the named athlete or coach s
     notGate(await call(baseUrl, "POST", route, { cookie: coach.cookie, csrf: coach.csrf, body: change }), `${route} as the coach`);
   }
 });
+
+test("a coach's programme library needs that coach signed in: no one else can list, plant, complete or archive it", { timeout: 60000 }, async (t) => {
+  const server = await listen();
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  t.after(async () => { await new Promise((resolve) => server.close(resolve)); });
+  const coach = await register(baseUrl, "coach");
+  const other = await register(baseUrl, "coach");
+  const list = `/templates?coach_user_id=${encodeURIComponent(coach.userId)}`;
+  assert.equal((await call(baseUrl, "GET", list)).status, 401, "no sign-in");
+  assert.equal((await call(baseUrl, "GET", list, { cookie: other.cookie })).status, 403, "another coach");
+  assert.equal((await call(baseUrl, "GET", list, { cookie: coach.cookie })).status, 200, "the coach");
+  assert.equal((await call(baseUrl, "GET", `/Templates/?coach_user_id=${encodeURIComponent(coach.userId)}`, { cookie: other.cookie })).status, 403, "any spelling");
+  const named = { coach_user_id: coach.userId };
+  for (const route of ["/templates", "/templates/tpl_x/complete", "/templates/tpl_x/activate", "/templates/tpl_x/archive", "/templates/tpl_x/duplicate", "/templates/tpl_x/bind-event", "/templates/tpl_x/ARCHIVE/"]) {
+    assert.equal((await call(baseUrl, "POST", route, { body: named })).status, 401, `${route} without sign-in`);
+    assert.equal((await call(baseUrl, "POST", route, { cookie: other.cookie, csrf: other.csrf, body: named })).status, 403, `${route} naming another coach`);
+    assert.equal((await call(baseUrl, "POST", route, { cookie: coach.cookie, body: named })).status, 403, `${route} without CSRF`);
+  }
+  assert.equal((await call(baseUrl, "GET", `/templates/tpl_x/event-binding?coach_user_id=${encodeURIComponent(coach.userId)}`, { cookie: other.cookie })).status, 403);
+  assert.equal((await call(baseUrl, "GET", "/templates/exercises")).status, 200, "the exercise list stays open");
+});
+
+test("an athlete who ended coaching or blocked the coach isn't invited (or notified) again", { timeout: 60000 }, async (t) => {
+  const server = await listen();
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  t.after(async () => { await new Promise((resolve) => server.close(resolve)); });
+  const coach = await register(baseUrl, "coach");
+  const invite = (email) => call(baseUrl, "POST", "/coach-workspace/relationship-invitations", { cookie: coach.cookie, csrf: coach.csrf, body: { athlete_email: email } });
+  const emailOf = async (who) => (await call(baseUrl, "GET", "/account/detail", { cookie: who.cookie })).json.account.email;
+  const pending = async (who) => (await call(baseUrl, "GET", "/coach-workspace/relationship-invitations", { cookie: who.cookie })).json.invitations;
+  const invitations = async (athleteUserId) => (await pool.query(
+    `SELECT count(*)::int AS n FROM beta_product_records WHERE record_type = 'beta17_coach_relationship' AND subject_user_id = $1 AND record_payload->>'relationship_state' = 'invited'`, [athleteUserId])).rows[0].n;
+
+  // Inviting twice is one invitation (one notification).
+  const leaver = await register(baseUrl, "athlete");
+  const leaverEmail = await emailOf(leaver);
+  assert.equal((await invite(leaverEmail)).status, 201);
+  assert.equal((await invite(leaverEmail)).status, 201);
+  assert.equal(await invitations(leaver.userId), 1, "a second invite writes nothing new");
+  const [{ relationship_id: relationshipId }] = await pending(leaver);
+  assert.equal((await call(baseUrl, "POST", `/coach-workspace/relationship-invitations/${relationshipId}/accept`, { cookie: leaver.cookie, csrf: leaver.csrf, body: {} })).status, 201);
+
+  // She ends it: no invitation for 30 days.
+  assert.equal((await call(baseUrl, "POST", `/coach-workspace/relationships/${relationshipId}/end`, { cookie: leaver.cookie, csrf: leaver.csrf, body: {} })).status, 200);
+  const again = await invite(leaverEmail);
+  assert.equal(again.status, 409, again.text);
+  assert.equal(again.json.error, "relationship_invitation_athlete_said_no_recently");
+
+  // He blocked the coach: he looks like no account at all.
+  const blocker = await register(baseUrl, "athlete");
+  const blockerEmail = await emailOf(blocker);
+  assert.equal((await invite(blockerEmail)).status, 201);
+  const [{ relationship_id: blockerRelationship }] = await pending(blocker);
+  assert.equal((await call(baseUrl, "POST", `/coach-workspace/relationship-invitations/${blockerRelationship}/decline`, { cookie: blocker.cookie, csrf: blocker.csrf, body: {} })).status, 201);
+  await pool.query("INSERT INTO product_user_blocks (blocker_user_id, blocked_user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING", [blocker.userId, coach.userId]);
+  const blocked = await invite(blockerEmail);
+  assert.equal(blocked.status, 404, blocked.text);
+  assert.equal(blocked.json.error, "relationship_invitation_athlete_not_found");
+  await pool.query("DELETE FROM product_user_blocks WHERE blocker_user_id = $1", [blocker.userId]);
+});

@@ -213,9 +213,13 @@ coachWorkspaceRouter.get(
   asyncHandler(getCoachAthleteDetail)
 );
 
-// FULL-UI-24 lawful, non-opaque-ID coach-athlete invitation.
+// FULL-UI-24 lawful, non-opaque-ID coach-athlete invitation. A coach is told
+// when an email has no athlete account (so they can send their share link),
+// so invitations are limited: 30 an hour is a squad, not a scan of emails.
+const invitationRateLimit = rateLimit({ keyGenerator: accountRateLimitKey, windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
 coachWorkspaceRouter.post(
   "/relationship-invitations",
+  invitationRateLimit,
   asyncHandler(createCoachRelationshipInvitationHandler)
 );
 coachWorkspaceRouter.get(
