@@ -66,6 +66,7 @@ export const FRIENDLY_ERROR_MESSAGES: Record<string, string> = {
   relationship_invitation_athlete_not_found: "No athlete account exists with that email yet. Send them your share link instead - they sign up and ask you to coach them - or ask them to sign up first, then invite them.",
   relationship_invitation_coach_not_active: "This coach account is not active.",
   relationship_invitation_relationship_already_accepted: "You're already connected with this athlete.",
+  relationship_invitation_athlete_said_no_recently: "This athlete declined or ended coaching with you in the last 30 days, so they can't be invited again yet.",
   coach_note_text_required: "Enter a note before recording it.",
   coach_access_denied: "This coach account is not active.",
   template_name_invalid: "Enter a programme name.",

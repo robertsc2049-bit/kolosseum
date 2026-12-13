@@ -9,6 +9,7 @@
 import crypto from "node:crypto";
 
 import { pool } from "../db/pool.js";
+import { recipientsWhoBlocked } from "./message_safety_service.js";
 import { coachGymsForAthletes } from "./coach_gym_service.js";
 import { publicCoachPackages } from "./service_package_service.js";
 import { athleteMembershipWith } from "./package_membership_service.js";
@@ -203,6 +204,21 @@ function writeRelationshipTransition(
   return persistBetaProductRecord(result.body.relationship);
 }
 
+export const REINVITE_AFTER_DAYS = 30;
+
+async function athleteEndedRecently(relationshipId: string): Promise<boolean> {
+  if (!relationshipId) return false;
+  const result = await pool.query(
+    `SELECT 1 FROM beta_product_records
+     WHERE record_type = 'beta17_relationship_athlete_ended'
+       AND record_payload->>'relationship_id' = $1
+       AND effective_at > now() - make_interval(days => $2::int)
+     LIMIT 1`,
+    [relationshipId, REINVITE_AFTER_DAYS]
+  );
+  return (result.rowCount ?? 0) > 0;
+}
+
 // Coach action: invite an athlete by their own email address. The coach
 // never sees or types the athlete's internal user_id.
 export async function createRelationshipInvitationByEmail(
@@ -223,10 +239,29 @@ export async function createRelationshipInvitationByEmail(
     throw new RelationshipInvitationError("relationship_self_not_allowed", 409);
   }
 
+  // An athlete who blocked this coach looks like no account at all: the coach
+  // learns nothing, and the athlete gets no invitation.
+  if ((await recipientsWhoBlocked(coachUserIdClean, [athlete.user_id])).has(athlete.user_id)) {
+    throw new RelationshipInvitationError("athlete_not_found", 404);
+  }
+
   const existing = await latestRelationshipRecord(coachUserIdClean, athlete.user_id);
 
   if (existing && existing.relationship_state === "accepted") {
     throw new RelationshipInvitationError("relationship_already_accepted", 409);
+  }
+  // Already invited: the same invitation stands, without a second
+  // notification to the athlete.
+  if (existing && existing.relationship_state === "invited") {
+    return existing;
+  }
+  // The athlete said no, or ended it: no new invitation (and no new push) for
+  // REINVITE_AFTER_DAYS. A coach who ended it themselves can invite again.
+  if (existing && (existing.relationship_state === "declined" || (existing.relationship_state === "revoked" && await athleteEndedRecently(cleanString(existing.relationship_id))))) {
+    const at = Date.parse(cleanString(existing.updated_at_iso8601));
+    if (Number.isFinite(at) && Date.now() - at < REINVITE_AFTER_DAYS * 86_400_000) {
+      throw new RelationshipInvitationError("athlete_said_no_recently", 409);
+    }
   }
 
   const timestamp = new Date().toISOString();

@@ -103,3 +103,23 @@ export const coachIdentityGate = asyncHandler(async (request: Request, _response
   if (source.coach_user_id !== callerUserId) denied("coach_identity_mismatch");
   return next();
 });
+
+// /templates: the coach's programme library. These routes name their coach in
+// the request (coach_user_id in the query for a read, the body for a change)
+// and the services trusted it, so anyone - signed in or not - could list,
+// plant, complete or archive another coach's programmes. The coach named must
+// be the one signed in. The newer routes (starter, quick build, grants,
+// catalogue, adapt) take the coach from the session already.
+const TEMPLATE_IDENTITY_PATH = /^\/(?:[^/]+\/(?:complete|activate|archive|duplicate|bind-event|event-binding))?$/iu;
+
+export const templateIdentityGate = asyncHandler(async (request: Request, _response: Response, next: NextFunction) => {
+  if (!TEMPLATE_IDENTITY_PATH.test(gatePath(request))) return next();
+  if (harnessWithoutCookie(request)) return next();
+  const read = request.method === "GET" || request.method === "HEAD";
+  const callerUserId = await signedInUserId(request, !read);
+  const source: JsonRecord = read
+    ? (isRecord(request.query) ? (request.query as JsonRecord) : {})
+    : (isRecord(request.body) ? request.body : {});
+  if (source.coach_user_id !== callerUserId) denied("coach_identity_mismatch");
+  return next();
+});

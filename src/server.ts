@@ -9,7 +9,7 @@ import path from "node:path";
 
 import { sessionsRouter } from "./api/sessions.routes.js";
 import { sessionsAccessGate } from "./api/sessions_access_gate.js";
-import { accessGateRateLimit, blocksAccessGate, coachIdentityGate } from "./api/coach_and_blocks_access_gate.js";
+import { accessGateRateLimit, blocksAccessGate, coachIdentityGate, templateIdentityGate } from "./api/coach_and_blocks_access_gate.js";
 import { beta17CoachNoteWriteRouter } from "./api/beta17_coach_note_write.routes.js";
 import { blocksRouter } from "./api/blocks.routes.js";
 import { templatesRouter } from "./api/templates.routes.js";
@@ -223,6 +223,8 @@ app.use("/progress-insights", progressInsightsRouter);
 app.use("/pain-flags", painFlagsRouter);
 app.use("/stand-down", standDownRouter);
 app.use("/attendance-events", attendanceEventRouter);
+// The coach a programme-library request names must be the signed-in coach.
+app.use("/templates", accessGateRateLimit, templateIdentityGate);
 app.use("/templates", templatesRouter);
 // The coach named in a review or assignment request must be the signed-in coach.
 app.use("/coach-workspace", accessGateRateLimit, coachIdentityGate);
