@@ -59,6 +59,28 @@ export function setE1rmKg(set: LoggedSet): number | null {
   return epleyE1rm(loadKg, set.reps);
 }
 
+// A set whose estimated max is far above the rest of what the athlete lifted
+// is a typo (200 kg typed for 100), not strength, and must never raise a max
+// or a next weight. Compared with the other sets of the same lift that day -
+// or, with none, the day before - with room for a real top single before
+// lighter back-off work (a single at 100% then 5s at 67% is 1.28x).
+export const IMPLAUSIBLE_SET_RATIO = 1.4;
+const median = (values: number[]): number => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+};
+export function plausibleSets<T>(sets: readonly T[], strengthOf: (set: T) => number | null, previous: number | null = null): T[] {
+  const strengths = sets.map(strengthOf);
+  return sets.filter((_, i) => {
+    const own = strengths[i];
+    if (own === null || !(own > 0)) return true;
+    const others = strengths.filter((other, j) => j !== i && other !== null && other > 0) as number[];
+    const reference = others.length ? median(others) : previous;
+    return reference === null || !(reference > 0) || own <= reference * IMPLAUSIBLE_SET_RATIO;
+  });
+}
+
 // Per exercise: the best estimate over windowDays, against the best of the
 // windowDays before. A planned lighter week isn't a weaker athlete, so one
 // day's lighter sets never bring the estimate down on their own.
@@ -69,17 +91,29 @@ export function computeTrainingE1rmTrends(
   windowDays: number,
   patternOf: (exerciseId: string) => string | undefined
 ): JsonRecord[] {
-  const byExercise = new Map<string, Map<string, number>>();
+  const estimates = new Map<string, Map<string, number[]>>();
   for (const logged of sets) {
     // A repeat of an exercise in a session ("back_squat__r2") is that exercise.
     const set = { ...logged, exercise_id: logged.exercise_id.replace(/__r[0-9]+$/, "") };
     if (!isE1rmExercise(set.exercise_id, patternOf)) continue;
     const est = setE1rmKg(set);
     if (est === null) continue;
-    const days = byExercise.get(set.exercise_id) ?? new Map();
-    const best = days.get(set.date);
-    if (best === undefined || est > best) days.set(set.date, est);
-    byExercise.set(set.exercise_id, days);
+    const days = estimates.get(set.exercise_id) ?? new Map<string, number[]>();
+    days.set(set.date, [...(days.get(set.date) ?? []), est]);
+    estimates.set(set.exercise_id, days);
+  }
+  // Each day's best plausible set, oldest first (a typo'd set is left out).
+  const byExercise = new Map<string, Map<string, number>>();
+  for (const [exerciseId, days] of estimates) {
+    const best = new Map<string, number>();
+    let previous: number | null = null;
+    for (const date of [...days.keys()].sort()) {
+      const kept = plausibleSets(days.get(date) as number[], (est) => est, previous);
+      if (!kept.length) continue;
+      previous = Math.max(...kept);
+      best.set(date, previous);
+    }
+    if (best.size) byExercise.set(exerciseId, best);
   }
 
   const trends: JsonRecord[] = [];

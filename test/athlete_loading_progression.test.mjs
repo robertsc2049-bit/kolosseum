@@ -115,3 +115,21 @@ test("a lifter who reps out above her entered max trains from the new number; on
   assert.equal(effectiveMax(entered, { value: 330, unit: "lb", date: "2026-09-20" }).value, 149.7, "converted to her unit");
   assert.deepEqual(effectiveMax(entered, null), { ...entered, raised: false });
 });
+
+test("a lifter who typed 200 for 100 on one set is not given 202.5 kg next time", () => {
+  const set = (load, reps = 5) => ({ load, reps, unit: "kg" });
+  const next = (history) => progressionPrescription(history, 5, 2.5, "kg");
+  assert.equal(next([{ target: 5, sets: [set(200), set(100), set(100), set(100), set(100)] }]).value, 102.5, "one mistyped set among 100s");
+  assert.equal(next([{ target: 5, sets: [set(1000), set(100), set(100)] }]).value, 102.5, "1000 for 100");
+  assert.equal(next([{ target: 5, sets: [set(200)] }, { target: 5, sets: [set(100), set(100)] }]).value, 102.5, "a session whose only set was mistyped: the one before stands");
+  assert.equal(next([{ target: 5, sets: [set(102.5), set(102.5)] }, { target: 5, sets: [set(100)] }]).value, 105, "honest progress still progresses");
+  // A real top single before lighter back-off sets is not a typo.
+  assert.equal(next([{ sets: [set(140, 1), set(100), set(100), set(100)] }]).previous, 140);
+});
+
+test("one mistyped set never raises a max by more than 10% without the athlete saying so", () => {
+  const { effectiveMax } = service;
+  const entered = { value: 140, unit: "kg", date: "2026-12-01" };
+  assert.deepEqual(effectiveMax(entered, { value: 233.3, unit: "kg", date: "2026-12-13" }), { value: 154, unit: "kg", date: "2026-12-13", raised: true }, "65% of it is 100 kg, not 152.5");
+  assert.equal(effectiveMax(entered, { value: 1e300, unit: "kg", date: "2026-12-13" }).value, 154);
+});

@@ -762,8 +762,8 @@ function ensureExtraSetReportShapeValid(event: unknown, summary: any): void {
   }
 
   const reps = obj.reps;
-  if (!Number.isInteger(reps) || (reps as number) < 1) {
-    throw badRequest("Runtime event rejected (extra set report reps must be a positive whole number)", {
+  if (!Number.isInteger(reps) || (reps as number) < 1 || (reps as number) > SET_LOG_MAX_REPS) {
+    throw badRequest(`Runtime event rejected (extra set report reps must be a whole number from 1 to ${SET_LOG_MAX_REPS})`, {
       failure_token: "phase6_runtime_extra_set_report_invalid_shape",
       cause: "PHASE6_RUNTIME_EXTRA_SET_REPORT_INVALID_SHAPE: reps"
     });
@@ -780,8 +780,10 @@ function ensureExtraSetReportShapeValid(event: unknown, summary: any): void {
 
   if (hasLoadValue) {
     const loadValue = obj.load_value;
-    if (typeof loadValue !== "number" || !Number.isFinite(loadValue) || loadValue === 0) {
-      throw badRequest("Runtime event rejected (extra set report load_value must be a non-zero finite number)", {
+    // The same limits as a prescribed set: 1e300 kg or a billion reps would
+    // otherwise reach history, estimated maxes and the coach's Analysis.
+    if (typeof loadValue !== "number" || !Number.isFinite(loadValue) || loadValue === 0 || Math.abs(loadValue) > 1000) {
+      throw badRequest("Runtime event rejected (extra set report load_value must be a non-zero number no larger than 1000)", {
         failure_token: "phase6_runtime_extra_set_report_invalid_shape",
         cause: "PHASE6_RUNTIME_EXTRA_SET_REPORT_INVALID_SHAPE: load_value"
       });
@@ -835,8 +837,8 @@ function ensureExtraExerciseReportShapeValid(event: unknown, planned: PlannedSes
   }
 
   const reps = obj.reps;
-  if (!Number.isInteger(reps) || (reps as number) < 1) {
-    throw badRequest("Runtime event rejected (extra exercise report reps must be a positive whole number)", {
+  if (!Number.isInteger(reps) || (reps as number) < 1 || (reps as number) > SET_LOG_MAX_REPS) {
+    throw badRequest(`Runtime event rejected (extra exercise report reps must be a whole number from 1 to ${SET_LOG_MAX_REPS})`, {
       failure_token: "phase6_runtime_extra_exercise_report_invalid_shape",
       cause: "PHASE6_RUNTIME_EXTRA_EXERCISE_REPORT_INVALID_SHAPE: reps"
     });
@@ -853,8 +855,10 @@ function ensureExtraExerciseReportShapeValid(event: unknown, planned: PlannedSes
 
   if (hasLoadValue) {
     const loadValue = obj.load_value;
-    if (typeof loadValue !== "number" || !Number.isFinite(loadValue) || loadValue === 0) {
-      throw badRequest("Runtime event rejected (extra exercise report load_value must be a non-zero finite number)", {
+    // The same limits as a prescribed set: 1e300 kg or a billion reps would
+    // otherwise reach history, estimated maxes and the coach's Analysis.
+    if (typeof loadValue !== "number" || !Number.isFinite(loadValue) || loadValue === 0 || Math.abs(loadValue) > 1000) {
+      throw badRequest("Runtime event rejected (extra exercise report load_value must be a non-zero number no larger than 1000)", {
         failure_token: "phase6_runtime_extra_exercise_report_invalid_shape",
         cause: "PHASE6_RUNTIME_EXTRA_EXERCISE_REPORT_INVALID_SHAPE: load_value"
       });
