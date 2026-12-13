@@ -221,9 +221,13 @@ async function athleteEndedRecently(relationshipId: string): Promise<boolean> {
 
 // Coach action: invite an athlete by their own email address. The coach
 // never sees or types the athlete's internal user_id.
+// athleteAsked: the athlete asked this coach to coach them (a coaching
+// request), so the wait after they said no doesn't apply - that wait stops a
+// coach chasing someone, not an athlete coming back after a mistaken no.
 export async function createRelationshipInvitationByEmail(
   coachUserId: string,
-  athleteEmailInput: unknown
+  athleteEmailInput: unknown,
+  options: Readonly<{ athleteAsked?: boolean }> = {}
 ): Promise<Readonly<JsonRecord>> {
   const coachUserIdClean = cleanString(coachUserId);
   if (!coachUserIdClean) {
@@ -257,7 +261,7 @@ export async function createRelationshipInvitationByEmail(
   }
   // The athlete said no, or ended it: no new invitation (and no new push) for
   // REINVITE_AFTER_DAYS. A coach who ended it themselves can invite again.
-  if (existing && (existing.relationship_state === "declined" || (existing.relationship_state === "revoked" && await athleteEndedRecently(cleanString(existing.relationship_id))))) {
+  if (!options.athleteAsked && existing && (existing.relationship_state === "declined" || (existing.relationship_state === "revoked" && await athleteEndedRecently(cleanString(existing.relationship_id))))) {
     const at = Date.parse(cleanString(existing.updated_at_iso8601));
     if (Number.isFinite(at) && Date.now() - at < REINVITE_AFTER_DAYS * 86_400_000) {
       throw new RelationshipInvitationError("athlete_said_no_recently", 409);

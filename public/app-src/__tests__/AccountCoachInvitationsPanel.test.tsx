@@ -32,9 +32,11 @@ function baseInvitation(overrides: Record<string, unknown> = {}) {
 
 function installMocks(options: { invitations?: Record<string, unknown>[]; acceptFails?: boolean; declineFails?: boolean }) {
   const { invitations = [baseInvitation()], acceptFails = false, declineFails = false } = options;
+  const calls: string[] = [];
 
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const path = String(input);
+    calls.push(path);
     const method = init?.method ?? "GET";
 
     if (path.startsWith("/account/detail")) {
@@ -53,6 +55,7 @@ function installMocks(options: { invitations?: Record<string, unknown>[]; accept
     }
     return jsonResponse({ error: `unhandled_${path}` }, false, 404);
   }) as typeof fetch;
+  return calls;
 }
 
 test.afterEach(() => {
@@ -102,19 +105,50 @@ test("accepting an invitation calls the accept route and clears the panel", asyn
   assert.equal(screen.queryByText("Jordan Coach"), null);
 });
 
-test("declining an invitation calls the decline route and clears the panel", async () => {
+test("declining asks first, then calls the decline route and clears the panel", async () => {
   seedRole("athlete");
   installMocks({});
   render(<AccountCoachInvitationsPanel />);
   await screen.findByText("Jordan Coach");
 
-  installMocks({ invitations: [] });
-  await act(async () => {
-    fireEvent.click(screen.getByText("Decline"));
-  });
+  const asked: string[] = [];
+  const originalConfirm = window.confirm;
+  window.confirm = (message?: string) => { asked.push(String(message)); return true; };
+  try {
+    installMocks({ invitations: [] });
+    await act(async () => {
+      fireEvent.click(screen.getByText("Decline"));
+    });
+  } finally {
+    window.confirm = originalConfirm;
+  }
 
+  assert.equal(asked.length, 1);
+  assert.match(asked[0], /Jordan Coach/u);
+  assert.match(asked[0], /30 days/u);
   await new Promise((resolve) => setTimeout(resolve, 10));
   assert.equal(screen.queryByText("Jordan Coach"), null);
+});
+
+test("a Decline tapped by mistake can be cancelled: nothing is sent", async () => {
+  seedRole("athlete");
+  const calls = installMocks({});
+  render(<AccountCoachInvitationsPanel />);
+  await screen.findByText("Jordan Coach");
+
+  const originalConfirm = window.confirm;
+  window.confirm = () => false;
+  try {
+    await act(async () => {
+      fireEvent.click(screen.getByText("Decline"));
+    });
+  } finally {
+    window.confirm = originalConfirm;
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.ok(!calls.some((path: string) => path.includes("/decline")), "no decline sent");
+  assert.ok(screen.getByText("Jordan Coach"));
 });
 
 test("shows a factual error when accepting fails, and keeps the invitation visible", async () => {

@@ -190,3 +190,30 @@ test("an athlete who ended coaching or blocked the coach isn't invited (or notif
   assert.equal(blocked.json.error, "relationship_invitation_athlete_not_found");
   await pool.query("DELETE FROM product_user_blocks WHERE blocker_user_id = $1", [blocker.userId]);
 });
+
+test("an athlete who declined by mistake can ask the coach, and the coach can take them on straight away", { timeout: 60000 }, async (t) => {
+  const server = await listen();
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  t.after(async () => { await new Promise((resolve) => server.close(resolve)); });
+  const coach = await register(baseUrl, "coach");
+  const athlete = await register(baseUrl, "athlete");
+  const email = (await call(baseUrl, "GET", "/account/detail", { cookie: athlete.cookie })).json.account.email;
+  const invite = () => call(baseUrl, "POST", "/coach-workspace/relationship-invitations", { cookie: coach.cookie, csrf: coach.csrf, body: { athlete_email: email } });
+  const pending = async () => (await call(baseUrl, "GET", "/coach-workspace/relationship-invitations", { cookie: athlete.cookie })).json.invitations;
+
+  assert.equal((await invite()).status, 201);
+  const [{ relationship_id: relationshipId }] = await pending();
+  assert.equal((await call(baseUrl, "POST", `/coach-workspace/relationship-invitations/${relationshipId}/decline`, { cookie: athlete.cookie, csrf: athlete.csrf, body: {} })).status, 201);
+  assert.equal((await invite()).status, 409, "the coach can't chase them");
+
+  // She meant to accept: she asks from the coach's share link.
+  const link = await call(baseUrl, "PUT", "/coach-branding/share-link", { cookie: coach.cookie, csrf: coach.csrf, body: { enabled: true, slug: `undo-${crypto.randomUUID().slice(0, 8)}` } });
+  assert.equal(link.status, 200, link.text);
+  const asked = await call(baseUrl, "POST", "/account/onboarding/coaching-requests", { cookie: athlete.cookie, csrf: athlete.csrf, body: { coach_link: link.json.share_link.slug } });
+  assert.equal(asked.status, 201, asked.text);
+  const decided = await call(baseUrl, "POST", `/coach-workspace/coaching-requests/${asked.json.request_id}/decision`, { cookie: coach.cookie, csrf: coach.csrf, body: { decision: "invite" } });
+  assert.equal(decided.status, 200, decided.text);
+  const [again] = await pending();
+  assert.ok(again, "she has the invitation again");
+  assert.equal((await call(baseUrl, "POST", `/coach-workspace/relationship-invitations/${again.relationship_id}/accept`, { cookie: athlete.cookie, csrf: athlete.csrf, body: {} })).status, 201);
+});
