@@ -399,13 +399,13 @@ test("a lifter who builds from logged weights and peaked on 180 kg singles start
   const peak = created(await a.create(), "peak");
   assert.equal(squatOf(peak).reps, 1);
   await a.train(peak, 180);
-  // 9 days to the meet, two weeks easy, then building again.
-  await a.timePasses(26);
-  const building = created(await a.create(), "a building block");
-  const squat = squatOf(building);
+  // 9 days to the meet, the meet week, two weeks easy, then building again:
+  // the Wednesday of the first building week, whatever day this runs.
+  const meet = Date.parse(`${inDays(9)}T00:00:00Z`);
+  const meetWeek = meet - ((new Date(meet).getUTCDay() + 6) % 7) * 86_400_000;
+  await a.timePasses(Math.round((meetWeek + 23 * 86_400_000 - Date.parse(`${inDays(0)}T00:00:00Z`)) / 86_400_000));
+  const squat = squatOf(created(await a.create(), "a building block"));
   assert.ok(squat.reps >= 4, String(squat.reps));
-  // Which week of the new block 26 days lands in depends on the weekday the
-  // test runs: a lighter week starts it easy, any other from 5s below 180.
-  assert.equal(squat.load_guidance.basis, building.planned_session.own_training?.lighter === true ? "easy" : "more_reps");
+  assert.equal(squat.load_guidance.basis, "more_reps");
   assert.ok(squat.intensity.value >= 130 && squat.intensity.value <= 155, String(squat.intensity.value));
 }));

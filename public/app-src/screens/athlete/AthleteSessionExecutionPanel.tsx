@@ -214,6 +214,19 @@ function isRecord(value: unknown): value is JsonRecord {
 }
 
 // How today's match week shaped this exercise.
+function peakTimingLine(timing: JsonRecord): string | null {
+  const weeks = Number(timing.weeks);
+  if (!(weeks > 0)) return null;
+  const date = new Date(`${String(timing.competition_date ?? "")}T00:00:00Z`);
+  const on = Number.isNaN(date.getTime()) ? "" : ` on ${date.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}`;
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  return timing.adjustment === "skipped"
+    ? `Your programme skipped ${plural(weeks, "build week")} so its taper lands in the week of your competition${on}.`
+    : timing.adjustment === "held"
+      ? `Your programme repeats its last build week until the taper starts for your competition${on}: ${plural(weeks, "week")} to go.`
+      : null;
+}
+
 function matchWeekNote(context: JsonRecord): string {
   const what = String(context.label ?? "match");
   if (context.role === "day_after") return `Day after your ${what === "Match day" ? "match" : what} - a recovery session: fewer sets, easy effort.`;
@@ -404,6 +417,11 @@ export function AthleteSessionExecutionPanel() {
         : `Welcome back - this is your first week back after ${Number(reentry.gap_days)} days away, so it's a lighter re-entry week. Your training blocks restart from week 1 next week.`
     : null;
 
+  // Weeks a programme skipped or repeated so its taper lands in the
+  // competition week - the coach's review says so too.
+  const peakTiming = isRecord(sessionState.peak_timing) ? (sessionState.peak_timing as JsonRecord) : null;
+  const peakTimingNote = peakTiming ? peakTimingLine(peakTiming) : null;
+
   const rows: { exercise: JsonRecord; status: "complete" | "current" | "remaining" | "dropped" }[] = [
     ...counts.completed.map((row) => ({ exercise: row, status: "complete" as const })),
     ...counts.remaining.map((row, index) => ({
@@ -436,6 +454,7 @@ export function AthleteSessionExecutionPanel() {
           ) : null}
           {injuryModified ? <p className="inline-result" data-tone="warning" data-testid="injury-modified-note">{`Training modified for your ${String(injuryModified.injury ?? "injury")}: follow your physio's plan, and stop anything that hurts.`}</p> : null}
             {reentryNote ? <p className="inline-result" data-tone="warning" data-testid="session-reentry">{reentryNote}</p> : null}
+          {peakTimingNote ? <p className="inline-result" data-testid="session-peak-timing">{peakTimingNote}</p> : null}
         </div>
         {deload && !reentryNote
           ? peak
