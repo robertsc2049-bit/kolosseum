@@ -78,10 +78,10 @@ test("authenticatedAthlete derives identity only from the resolved session cooki
   assert.match(handlers, /session\.account_row\.actor_type !== "athlete"/u);
 });
 
-test("the coach's email lookup only ever resolves an active athlete account, never any other actor type or account state", () => {
+test("the coach's email lookup only ever resolves an active athlete account - an athlete, or a coach who also trains as one - never any other actor type or account state", () => {
   const lookupQuery = invitationService.match(/async function findActiveAthleteByEmail[\s\S]*?\n\}/u);
   assert.ok(lookupQuery, "expected findActiveAthleteByEmail");
-  assert.match(lookupQuery[0], /actor_type = 'athlete'\s*\n\s*AND account_state = 'active'/u);
+  assert.match(lookupQuery[0], /\(actor_type = 'athlete' OR additional_role = 'athlete'\)\s*\n\s*AND account_state = 'active'/u);
   // The function returns only user_id and display_name - never password
   // fields, email history, or any other account beyond the single matched row.
   assert.match(lookupQuery[0], /SELECT user_id, display_name/u);

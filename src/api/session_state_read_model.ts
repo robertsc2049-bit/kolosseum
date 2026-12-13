@@ -562,6 +562,13 @@ export function projectSessionStatePayload(
       (planned.template_position as any).reentry.reentry_week === true
       ? { coach_programme_reentry: (planned.template_position as any).reentry }
       : {}),
+    // A programme (a coach's or a Kolosseum one) that skipped or repeated
+    // weeks to time its taper to the athlete's competition (peak_timing.ts):
+    // the coach's review says so, and so does the athlete's session.
+    ...(planned?.template_position && typeof planned.template_position === "object" &&
+      (planned.template_position as any).peak_timing && typeof (planned.template_position as any).peak_timing === "object"
+      ? { peak_timing: (planned.template_position as any).peak_timing }
+      : {}),
     // Exercises left out because an open pain flag is still sore.
     ...(Array.isArray(planned?.pain_left_out) && planned.pain_left_out.length
       ? { pain_left_out: planned.pain_left_out }
