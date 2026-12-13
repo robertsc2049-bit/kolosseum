@@ -207,6 +207,9 @@ test("a powerlifter whose meet is 16 days away starts her coach's six-week prep 
   assertStatus(first, 201, "first session");
   assert.equal(first.json.planned_session.template_position.template_session_index, 3, "week 4 of 6: weeks 1-3 dropped");
   assert.deepEqual(first.json.planned_session.template_position.peak_timing, { adjustment: "skipped", weeks: 3, competition_date: meet });
+  // Her session screen is told, as her coach's review is.
+  const firstState = await request(baseUrl, "GET", `/sessions/${first.json.session_id}/state`, undefined, athleteAuth);
+  assert.deepEqual(firstState.json.peak_timing, { adjustment: "skipped", weeks: 3, competition_date: meet });
 
 
   const second = await compile();

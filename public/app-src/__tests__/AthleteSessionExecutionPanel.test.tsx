@@ -311,6 +311,27 @@ test("back after 5 weeks away, the session says welcome back and flags a re-entr
   cleanup();
 });
 
+test("a lifter whose programme skipped or repeated weeks for her meet is told on the session, as her coach is", async () => {
+  seedActiveSession("session_1");
+  installMocks({ sessionState: baseSessionState({ peak_timing: { adjustment: "skipped", weeks: 3, competition_date: "2026-10-24" } }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByTestId("session-peak-timing"));
+  assert.equal(screen.getByTestId("session-peak-timing").textContent, "Your programme skipped 3 build weeks so its taper lands in the week of your competition on 24 Oct.");
+  cleanup();
+
+  installMocks({ sessionState: baseSessionState({ peak_timing: { adjustment: "held", weeks: 1, competition_date: "2026-10-24" } }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByTestId("session-peak-timing"));
+  assert.equal(screen.getByTestId("session-peak-timing").textContent, "Your programme repeats its last build week until the taper starts for your competition on 24 Oct: 1 week to go.");
+  cleanup();
+
+  installMocks({});
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Start session"));
+  assert.equal(screen.queryByTestId("session-peak-timing"), null);
+  cleanup();
+});
+
 test("a substitute for missing equipment says so, and an exercise with nothing to swap to is flagged", async () => {
   seedActiveSession("session_1");
   const press = baseExercise({ exercise_id: "overhead_press", display_name: "Overhead press", equipment_swap: { from_exercise_id: "strongman_log_press", from_display_name: "Strongman log press", missing: ["Strongman log"] } });
