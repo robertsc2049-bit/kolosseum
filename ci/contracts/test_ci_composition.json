@@ -477,6 +477,10 @@
       "value": "node test/backup_health.test.mjs"
     },
     {
+      "kind": "command",
+      "value": "node test/security_headers.test.mjs"
+    },
+    {
       "kind": "npm_command",
       "value": "test:react"
     },
