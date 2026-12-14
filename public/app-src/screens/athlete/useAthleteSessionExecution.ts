@@ -805,7 +805,8 @@ export function useAthleteSessionExecution() {
     if (!state.addExercisePanelOpen || state.addExerciseSelectedId || state.exerciseCatalog.length === 0) return;
     const planned = new Set(["completed_exercises", "remaining_exercises", "dropped_exercises"].flatMap((key) => (Array.isArray(state.sessionState?.[key]) ? (state.sessionState![key] as JsonRecord[]) : []).map((row) => String(row.exercise_id ?? row.item_id ?? ""))));
     const first = state.exerciseCatalog.find((exercise) => !planned.has(String(exercise.exercise_id)));
-    if (first) setState((current) => ({ ...current, addExerciseSelectedId: String(first.exercise_id) }));
+    // Never over an exercise the athlete picked while this was on its way.
+    if (first) setState((current) => (current.addExerciseSelectedId ? current : { ...current, addExerciseSelectedId: String(first.exercise_id) }));
   }, [state.addExercisePanelOpen, state.addExerciseSelectedId, state.exerciseCatalog, state.sessionState]);
 
   const openAddExercisePanel = useCallback((defaultExerciseId: string) => {
