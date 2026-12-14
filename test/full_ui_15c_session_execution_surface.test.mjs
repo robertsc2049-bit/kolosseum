@@ -94,8 +94,13 @@ test("substitution uses the existing v1 substitution contract and a closed regis
   }
 
   assert.match(hook, /const checkSubstitution = useCallback/u);
-  assert.match(hook, /const applySubstitution = useCallback/u);
-  assert.match(hook, /substituted_exercise_id: output\.target_exercise_id/u);
+  // A chosen swap is logged set by set as the substitute (substitute_for
+  // naming the planned exercise), then marked done with the swap.
+  assert.match(hook, /const chooseSubstitute = useCallback/u);
+  assert.match(hook, /substituteId = String\(output\.target_exercise_id/u);
+  assert.match(hook, /event\.substitute_for = swap\.exerciseId/u);
+  assert.match(hook, /substituted_exercise_id: swap\.substituteId/u);
+  assert.match(writeService, /"substitute_for", "substitution_edge_id"/u);
   assert.match(client, /export async function requestSessionSubstitution/u);
 });
 
@@ -165,10 +170,9 @@ test("rest timer counts down prescribed rest with a completion cue, entirely cli
 
   assert.match(hook, /const restSeconds = Number\(exercise\?\.rest_seconds\);/u);
 
-  // Started before COMPLETE_STEP, and before the COMPLETE_EXERCISE branch of
-  // applySubstitution - never on skip, and never gated on a backend event.
-  assert.match(hook, /maybeStartRestTimer\(state\.sessionState\);\s*\n\s*return runMutation\(async \(sessionId, csrfToken\) => \{\s*\n\s*await postAthleteSessionEvent\(sessionId, \{ type: "COMPLETE_STEP" \}/u);
-  assert.match(hook, /if \(eventType === "COMPLETE_EXERCISE"\) maybeStartRestTimer\(state\.sessionState\);/u);
+  // Started before completing the exercise (as planned, or as a swap) -
+  // never on skip, and never gated on a backend event.
+  assert.match(hook, /const completeStep = useCallback\(async \(\) => \{\s*\n\s*maybeStartRestTimer\(state\.sessionState\);[\s\S]{0,500}type: "COMPLETE_EXERCISE"[\s\S]{0,200}type: "COMPLETE_STEP"/u);
 
   assert.match(panel, /onClick=\{\(\) => session\.stopRestTimer\(\)\}/u);
 

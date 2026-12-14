@@ -203,7 +203,8 @@ export function SetLogger({ exercise, setLogs, busy, logSet }: {
   const guidance = exercise.load_guidance && typeof exercise.load_guidance === "object" ? (exercise.load_guidance as JsonRecord) : null;
   const intensityType = exercise.intensity && typeof exercise.intensity === "object" ? String((exercise.intensity as JsonRecord).type ?? "") : "";
   const buildsFromLogged = guidance?.type === "progression";
-  const weightNeeded = buildsFromLogged || intensityType === "percent_1rm" || intensityType === "load";
+  // A swap for a loaded lift (weight_needed) is a loaded lift too.
+  const weightNeeded = buildsFromLogged || intensityType === "percent_1rm" || intensityType === "load" || exercise.weight_needed === true;
   // With no weight written for a set, the last weight logged in this
   // exercise carries over - "Log set 2" straight after set 1 at 60 kg is
   // 60 kg, not bodyweight (walkthrough 11).

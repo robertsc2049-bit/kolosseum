@@ -668,7 +668,11 @@ const EXTRA_SET_LOAD_UNITS = new Set(["kg", "lb"]);
 // reps achieved (0 records a failed set) and, for loaded work, the load (a
 // negative load is band/machine assistance, as for extra sets). Logging the
 // same set again replaces the earlier entry, so a mistyped set can be fixed.
-const SET_LOG_REPORT_ALLOWED_KEYS = new Set(["type", "exercise_id", "set_index", "reps", "load_value", "load_unit", "velocity_mps", "missed_part", "client_request_id"]);
+// A swapped exercise (the athlete hasn't the kit for the planned one) is
+// logged as what was actually done: exercise_id is the substitute, and
+// substitute_for/substitution_edge_id name the planned exercise and the
+// registry swap - so the substitute's weights never count as the planned lift's.
+const SET_LOG_REPORT_ALLOWED_KEYS = new Set(["type", "exercise_id", "set_index", "reps", "load_value", "load_unit", "velocity_mps", "missed_part", "substitute_for", "substitution_edge_id", "client_request_id"]);
 // A missed clean & jerk: was it the clean or the jerk.
 const CLEAN_AND_JERK = /^clean_and_jerk(__r[0-9]+)?$/u;
 const SET_LOG_MAX_SET_INDEX = 30;
@@ -721,7 +725,14 @@ function ensureSetLogReportShapeValid(event: unknown, planned: PlannedSession, s
     if (typeof velocity !== "number" || !Number.isFinite(velocity) || velocity < 0.05 || velocity > 3) invalid("velocity_mps", "set log velocity_mps must be a number from 0.05 to 3");
   }
 
-  // Only a prescribed exercise of this session that has not been skipped.
+  const substituteFor = typeof obj.substitute_for === "string" ? obj.substitute_for.trim() : "";
+  const edgeId = typeof obj.substitution_edge_id === "string" ? obj.substitution_edge_id.trim() : "";
+  if ((obj.substitute_for !== undefined || obj.substitution_edge_id !== undefined) && (!substituteFor || !edgeId)) {
+    invalid("substitute_for", "set log substitute_for and substitution_edge_id must both be present");
+  }
+
+  // Only a prescribed exercise of this session that has not been skipped
+  // (or a swap for one).
   const plannedIds = new Set<string>();
   for (const ex of Array.isArray(planned?.exercises) ? planned.exercises : []) {
     const id = typeof (ex as any)?.exercise_id === "string" ? (ex as any).exercise_id : "";
@@ -729,7 +740,9 @@ function ensureSetLogReportShapeValid(event: unknown, planned: PlannedSession, s
   }
   const trace = readSummaryTrace(summary);
   const dropped = new Set<string>(uniqStable(trace?.dropped_ids));
-  if (!plannedIds.has(exerciseId) || dropped.has(exerciseId)) {
+  const slot = substituteFor || exerciseId;
+  // A substitute already in this session would mix its own sets with the swap's.
+  if (!plannedIds.has(slot) || dropped.has(slot) || (substituteFor && plannedIds.has(exerciseId))) {
     throw badRequest("Runtime event rejected (set log exercise_id is not a prescribed, unskipped exercise in this session)", {
       failure_token: "phase6_runtime_set_log_report_unknown_exercise",
       cause: `PHASE6_RUNTIME_SET_LOG_REPORT_UNKNOWN_EXERCISE: ${exerciseId}`
@@ -1082,6 +1095,22 @@ function isGroupCompletionEventType(t: string | null): boolean {
 
 async function ensureSubstitutionTagValid(event: unknown, client: any, block_id: string): Promise<void> {
   const t = rawEventType(event);
+  if (t === "SET_LOG_REPORT") {
+    // A swap's set: the planned exercise -> the substitute must be a
+    // declared registry swap (the shape check made sure both are present).
+    const log = event as Record<string, unknown>;
+    if (typeof log.substitute_for !== "string") return;
+    const activityId = await loadBlockActivityId(client, block_id);
+    const from = String(log.substitute_for).trim();
+    const to = String(log.exercise_id ?? "").trim();
+    if (!findSubstitutionRegistryEdge(String(log.substitution_edge_id ?? "").trim(), from, to, activityId)) {
+      throw conflict("Runtime event rejected (substitution not declared by the substitution registry)", {
+        failure_token: "phase6_runtime_substitution_tag_unlawful",
+        cause: `PHASE6_RUNTIME_SUBSTITUTION_TAG_UNLAWFUL: ${from}->${to}`
+      });
+    }
+    return;
+  }
   if (!isExerciseProgressEventType(t)) return;
 
   const obj = event as Record<string, unknown>;

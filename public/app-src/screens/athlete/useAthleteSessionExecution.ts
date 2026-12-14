@@ -146,6 +146,10 @@ export type AthleteSessionExecutionState = {
   substitutionUnavailableEquipment: string[];
   substitutionResult: SubstitutionResultState;
   substitutionChecking: boolean;
+  // Swaps the athlete chose this session (planned exercise id -> swap) and
+  // hasn't logged a set of yet; once a set is logged the server's set logs
+  // say so (see activeSwap).
+  chosenSwaps: Record<string, ExerciseSwap>;
   // The kit the exercise in progress uses, and whether a swap exists for it.
   substitutionOptions: { exerciseId: string; status: "loading" | "loaded" | "error"; equipment: { equipment_id: string; label: string }[]; hasSubstitutes: boolean; mainLift?: boolean } | null;
   videoUploading: boolean;
@@ -197,6 +201,7 @@ const initialState: AthleteSessionExecutionState = {
   substitutionUnavailableEquipment: [],
   substitutionResult: null,
   substitutionChecking: false,
+  chosenSwaps: {},
   substitutionOptions: null,
   videoUploading: false,
   videoError: null,
@@ -214,6 +219,30 @@ const initialState: AthleteSessionExecutionState = {
   groupForTimeHitTimeCap: false,
   groupScaled: false
 };
+
+// A swap: the athlete hasn't the kit for the planned exercise, so does the
+// registry's substitute in its place and logs the substitute's own sets.
+export type ExerciseSwap = Readonly<{ exerciseId: string; substituteId: string; edgeId: string; name: string }>;
+
+const swapName = (id: string) => {
+  const words = id.replace(/__r[0-9]+$/u, "").replaceAll("_", " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+// The swap in progress for the current exercise: one just chosen, or one
+// whose sets are already logged (on the server, or saved on this phone).
+export function activeSwap(sessionState: JsonRecord | null, chosen: Record<string, ExerciseSwap>, sessionId: string | null): ExerciseSwap | null {
+  const id = currentExerciseId(sessionState);
+  if (!id) return null;
+  if (chosen[id]) return chosen[id];
+  const logs = (sessionState?.set_logs ?? {}) as Record<string, unknown>;
+  for (const [substituteId, list] of Object.entries(logs)) {
+    const log = (Array.isArray(list) ? list as JsonRecord[] : []).find((entry) => entry.substitute_for === id && typeof entry.substitution_edge_id === "string");
+    if (log) return { exerciseId: id, substituteId, edgeId: String(log.substitution_edge_id), name: swapName(substituteId) };
+  }
+  const queued = sessionId ? pendingSessionEvents(sessionId).map((item) => item.event).find((event) => event.type === "SET_LOG_REPORT" && event.substitute_for === id && typeof event.substitution_edge_id === "string") : undefined;
+  return queued ? { exerciseId: id, substituteId: String(queued.exercise_id), edgeId: String(queued.substitution_edge_id), name: swapName(String(queued.exercise_id)) } : null;
+}
 
 export function currentStepExercise(sessionState: JsonRecord | null): JsonRecord | null {
   const step = sessionState?.current_step as JsonRecord | undefined;
@@ -274,6 +303,7 @@ export function useAthleteSessionExecution() {
         sessionId,
         sessionState,
         effortRatings: current.sessionId === sessionId ? current.effortRatings : {},
+        chosenSwaps: current.sessionId === sessionId ? current.chosenSwaps : {},
         actionPanel: null,
         skipReasonCode: "equipment_unavailable",
         rpeValue: 8,
@@ -470,13 +500,17 @@ export function useAthleteSessionExecution() {
 
   const completeStep = useCallback(async () => {
     maybeStartRestTimer(state.sessionState);
+    // Done as a swap: the exercise is marked done with the swap it was done as.
+    const swap = activeSwap(state.sessionState, state.chosenSwaps, readActiveSessionId());
     const ok = await runMutation(async (sessionId, csrfToken) => {
-      await postAthleteSessionEvent(sessionId, { type: "COMPLETE_STEP" }, csrfToken);
+      await postAthleteSessionEvent(sessionId, swap
+        ? { type: "COMPLETE_EXERCISE", exercise_id: swap.exerciseId, substituted_exercise_id: swap.substituteId, substitution_edge_id: swap.edgeId }
+        : { type: "COMPLETE_STEP" }, csrfToken);
     }, true);
     // Didn't move on (no connection): no rest countdown for a step not done.
     if (!ok) stopRestTimer();
     return ok;
-  }, [runMutation, maybeStartRestTimer, stopRestTimer, state.sessionState]);
+  }, [runMutation, maybeStartRestTimer, stopRestTimer, state.sessionState, state.chosenSwaps]);
 
   const openActionPanel = useCallback((panel: ActionPanelKind) => {
     const exerciseId = currentExerciseId(state.sessionState);
@@ -734,6 +768,12 @@ export function useAthleteSessionExecution() {
   const logSet = useCallback(async (exerciseId: string, setIndex: number, reps: number, load: { value: number; unit: "kg" | "lb" } | null, velocity: number | null = null, missedPart: "clean" | "jerk" | null = null) => {
     if (!exerciseId || !Number.isInteger(setIndex) || setIndex < 1 || !Number.isInteger(reps) || reps < 0) return null;
     const event: JsonRecord = { type: "SET_LOG_REPORT", exercise_id: exerciseId, set_index: setIndex, reps };
+    // A swap's set: logged as the substitute, naming the exercise it replaces.
+    const swap = activeSwap(state.sessionState, state.chosenSwaps, readActiveSessionId());
+    if (swap && swap.substituteId === exerciseId) {
+      event.substitute_for = swap.exerciseId;
+      event.substitution_edge_id = swap.edgeId;
+    }
     if (load) {
       event.load_value = load.value;
       event.load_unit = load.unit;
@@ -753,11 +793,12 @@ export function useAthleteSessionExecution() {
     const exercise = currentStepExercise(state.sessionState);
     const earlierLogs = (state.sessionState?.set_logs as JsonRecord | undefined)?.[exerciseId];
     const alreadyLogged = Array.isArray(earlierLogs) && earlierLogs.some((entry) => Number((entry as JsonRecord).set_index) === setIndex);
-    if (ok && !alreadyLogged && String(exercise?.exercise_id ?? exercise?.item_id ?? "") === exerciseId && setIndex < Number(exercise?.sets)) {
+    const forCurrent = String(exercise?.exercise_id ?? exercise?.item_id ?? "") === exerciseId || swap?.substituteId === exerciseId;
+    if (ok && !alreadyLogged && forCurrent && setIndex < Number(exercise?.sets)) {
       maybeStartRestTimer(state.sessionState);
     }
     return ok ? isPr : null;
-  }, [runMutation, maybeStartRestTimer, state.sessionState]);
+  }, [runMutation, maybeStartRestTimer, state.sessionState, state.chosenSwaps]);
 
   // Once the list arrives, the first exercise that isn't already in the session.
   useEffect(() => {
@@ -866,28 +907,37 @@ export function useAthleteSessionExecution() {
     }
   }, [state.sessionState, state.substitutionUnavailableEquipment]);
 
-  const applySubstitution = useCallback(async (eventType: "COMPLETE_EXERCISE" | "SKIP_EXERCISE") => {
+  // "Use this instead": the athlete then logs the substitute's own sets and
+  // marks the exercise done as usual - nothing is recorded until a set is.
+  const chooseSubstitute = useCallback(() => {
     const result = state.substitutionResult;
     const exerciseId = currentExerciseId(state.sessionState);
-    if (!result || result.exerciseId !== exerciseId) return false;
+    if (!result || !exerciseId || result.exerciseId !== exerciseId) return false;
     const outcome = result.outcome as JsonRecord;
     const output = (outcome?.result as JsonRecord | undefined)?.substitution_output as JsonRecord | undefined;
     if (outcome?.ok !== true || (outcome.result as JsonRecord | undefined)?.substitution_status !== "substitution_applied" || !output) {
       return false;
     }
+    const substituteId = String(output.target_exercise_id ?? "");
+    const edgeId = String(output.substitution_edge_id ?? "");
+    if (!substituteId || !edgeId) return false;
+    const name = typeof outcome.substitute_display_name === "string" && outcome.substitute_display_name ? outcome.substitute_display_name : swapName(substituteId);
+    setState((current) => ({
+      ...current,
+      actionPanel: null,
+      substitutionResult: null,
+      chosenSwaps: { ...current.chosenSwaps, [exerciseId]: { exerciseId, substituteId, edgeId, name } }
+    }));
+    return true;
+  }, [state.sessionState, state.substitutionResult]);
 
-    setState((current) => ({ ...current, actionPanel: null, substitutionResult: null }));
-    if (eventType === "COMPLETE_EXERCISE") maybeStartRestTimer(state.sessionState);
-
-    return runMutation(async (sessionId, csrfToken) => {
-      await postAthleteSessionEvent(sessionId, {
-        type: eventType,
-        exercise_id: exerciseId,
-        substituted_exercise_id: output.target_exercise_id,
-        substitution_edge_id: output.substitution_edge_id
-      }, csrfToken);
-    }, true);
-  }, [runMutation, state.sessionState, state.substitutionResult, maybeStartRestTimer]);
+  // Back to the planned exercise (before any of the swap's sets are logged).
+  const cancelSubstitute = useCallback((exerciseId: string) => {
+    setState((current) => {
+      const { [exerciseId]: _dropped, ...rest } = current.chosenSwaps;
+      return { ...current, chosenSwaps: rest };
+    });
+  }, []);
 
   const uploadVideo = useCallback(async (file: File | undefined, caption: string) => {
     const exerciseId = currentExerciseId(state.sessionState);
@@ -1024,7 +1074,8 @@ export function useAthleteSessionExecution() {
     confirmAddExercise,
     toggleSubstitutionEquipment,
     checkSubstitution,
-    applySubstitution,
+    chooseSubstitute,
+    cancelSubstitute,
     uploadVideo,
     splitSession,
     finishNow,

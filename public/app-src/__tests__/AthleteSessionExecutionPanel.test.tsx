@@ -784,14 +784,14 @@ test("adding a brand-new exercise not on the prescribed plan posts EXTRA_EXERCIS
   await waitFor(() => screen.getByText("Tricep pushdown added."));
 });
 
-test("substitution check offers a lawful substitute which can be completed", async () => {
+test("a squat swapped for a front squat because the rack is taken: the athlete logs the front squat's own sets, then marks it done as the swap", async () => {
   seedActiveSession("session_1");
-  let lastEventBody: unknown = null;
+  const posted: Record<string, unknown>[] = [];
   let substitutionBody: { unavailable_equipment_ids?: string[] } | undefined;
   installMocks({
-    sessionState: baseSessionState({ started: true }),
+    sessionState: baseSessionState({ started: true, current_step: { type: "EXERCISE", exercise: baseExercise({ resolved_load: { value: 140, unit: "kg" }, intensity: { type: "percent_1rm", value: 80 } }) } }),
     onEvent: (path, method, body) => {
-      if (path.endsWith("/events") && method === "POST") lastEventBody = body;
+      if (path.endsWith("/events") && method === "POST") posted.push(body as Record<string, unknown>);
       if (path.endsWith("/substitution-request")) substitutionBody = body as { unavailable_equipment_ids?: string[] };
     }
   });
@@ -810,15 +810,82 @@ test("substitution check offers a lawful substitute which can be completed", asy
     fireEvent.click(screen.getByText("Find a swap"));
   });
 
-  await waitFor(() => screen.getByText("Front squat"));
+  await waitFor(() => screen.getByText("Use Front squat instead"));
   assert.deepEqual(substitutionBody?.unavailable_equipment_ids, ["squat_rack"]);
+  assert.equal(screen.queryByText("Complete with substitute"), null, "a swap isn't marked done before its sets are logged");
 
   await act(async () => {
-    fireEvent.click(screen.getByText("Complete with substitute"));
+    fireEvent.click(screen.getByText("Use Front squat instead"));
   });
+  assert.equal(posted.length, 0, "choosing a swap records nothing yet");
+  assert.equal(document.querySelector(".exercise-focus h3")?.textContent, "Front squat");
+  assert.ok(screen.getByText("In place of Back squat. This is a different exercise, so pick a weight for it."));
+  assert.equal((screen.getByLabelText("Set 1 load (kg)") as HTMLInputElement).value, "", "the back squat's 140 kg isn't offered for the front squat");
+  assert.equal((screen.getByLabelText("Set 1 load (kg)") as HTMLInputElement).placeholder, "kg", "a weight is asked for, not bodyweight");
+  assert.ok(screen.getByText("Enter the weight you lift - it carries over to your next sets."));
+  assert.equal(screen.queryByText("Swap exercise"), null);
 
-  await waitFor(() => assert.equal((lastEventBody as { type?: string } | null)?.type, "COMPLETE_EXERCISE"));
-  assert.equal((lastEventBody as { substituted_exercise_id?: string } | null)?.substituted_exercise_id, "front_squat");
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText("Set 1 load (kg)"), { target: { value: "100" } });
+  });
+  await act(async () => {
+    fireEvent.click(screen.getByText("Log set 1"));
+  });
+  await waitFor(() => assert.equal(posted.length, 1));
+  const { client_request_id: _id, ...logged } = posted[0];
+  assert.deepEqual(logged, { type: "SET_LOG_REPORT", exercise_id: "front_squat", set_index: 1, reps: 5, load_value: 100, load_unit: "kg", substitute_for: "back_squat", substitution_edge_id: "edge_1" });
+
+  await act(async () => {
+    fireEvent.click(screen.getByText("Mark exercise complete"));
+  });
+  await act(async () => {
+    fireEvent.click(screen.getByText("Mark done anyway"));
+  });
+  await waitFor(() => assert.equal(posted.length, 2));
+  const { client_request_id: _completeId, ...completed } = posted[1];
+  assert.deepEqual(completed, { type: "COMPLETE_EXERCISE", exercise_id: "back_squat", substituted_exercise_id: "front_squat", substitution_edge_id: "edge_1" });
+});
+
+test("an athlete who picks a swap by mistake goes back to the planned exercise before logging a set", async () => {
+  seedActiveSession("session_1");
+  const posted: unknown[] = [];
+  installMocks({ sessionState: baseSessionState({ started: true }), onEvent: (path, method, body) => { if (path.endsWith("/events") && method === "POST") posted.push(body); } });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Mark exercise complete"));
+  fireEvent.click(screen.getByText("Swap exercise"));
+  await waitFor(() => screen.getByText("Squat rack"));
+  await act(async () => { fireEvent.click(screen.getByLabelText(/Squat rack/u)); });
+  await act(async () => { fireEvent.click(screen.getByText("Find a swap")); });
+  await waitFor(() => screen.getByText("Use Front squat instead"));
+  await act(async () => { fireEvent.click(screen.getByText("Use Front squat instead")); });
+  await act(async () => { fireEvent.click(screen.getByText("Do Back squat after all")); });
+  assert.equal(document.querySelector(".exercise-focus h3")?.textContent, "Back squat");
+  assert.equal(screen.queryByTestId("swap-note"), null);
+  assert.equal(posted.length, 0);
+});
+
+test("a swap with sets already logged is still shown as the swap after the page reloads", async () => {
+  seedActiveSession("session_1");
+  installMocks({ sessionState: baseSessionState({ started: true, set_logs: { front_squat: [{ set_index: 1, reps: 5, load_value: 100, load_unit: "kg", substitute_for: "back_squat", substitution_edge_id: "edge_1", is_pr: false }] } }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByTestId("swap-note"));
+  assert.equal(document.querySelector(".exercise-focus h3")?.textContent, "Front squat");
+  assert.ok(screen.getByText("Sets logged: 1 of 4"));
+  assert.equal(screen.queryByText("Do Back squat after all"), null, "no going back once the swap's sets are logged");
+});
+
+test("a substitute that's already in today's session can't stand in for another exercise", async () => {
+  seedActiveSession("session_1");
+  const squat = baseExercise();
+  installMocks({ sessionState: baseSessionState({ started: true, remaining_exercises: [squat, baseExercise({ exercise_id: "front_squat", display_name: "Front squat" })] }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Mark exercise complete"));
+  fireEvent.click(screen.getByText("Swap exercise"));
+  await waitFor(() => screen.getByText("Squat rack"));
+  await act(async () => { fireEvent.click(screen.getByLabelText(/Squat rack/u)); });
+  await act(async () => { fireEvent.click(screen.getByText("Find a swap")); });
+  await waitFor(() => screen.getByText("Front squat is already in this session, so it can't stand in for this one too. Skip this exercise, or ask your coach what to do instead."));
+  assert.equal(screen.queryByText("Use Front squat instead"), null);
 });
 
 test("an exercise with no swap set up says so straight away, instead of asking about kit", async () => {

@@ -43,3 +43,9 @@ test("powerlifter marks back squat done with 0 of 2 sets logged: coach sees sets
   assert.deepEqual(reviewSignals(timed, [done("plank"), done("sled_push")], "completed").flags, []);
   assert.deepEqual(reviewSignals(planned, [{ type: "SKIP_EXERCISE", exercise_id: "back_squat" }, done("back_squat")], "partial").flags, ["Skipped: Back squat"]);
 });
+
+test("squat swapped for front squat with every set logged: not flagged as sets not logged", () => {
+  const swap = (set_index, reps) => ({ type: "SET_LOG_REPORT", exercise_id: "front_squat", set_index, reps, load_value: 80, substitute_for: "back_squat", substitution_edge_id: "edge_1" });
+  const events = [swap(1, 5), swap(2, 4), { type: "COMPLETE_EXERCISE", exercise_id: "back_squat", substituted_exercise_id: "front_squat", substitution_edge_id: "edge_1" }, set("row", 1, 6), set("row", 2, 7)];
+  assert.deepEqual(reviewSignals(planned, events, "completed"), { summary: "4 of 4 sets", flags: ["Reps missed: Back squat"] });
+});

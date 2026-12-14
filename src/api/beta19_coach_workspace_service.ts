@@ -1504,6 +1504,7 @@ export async function loadCoachAthleteDetail(
               'load_value', (re.event->>'load_value')::numeric,
               'load_unit', re.event->>'load_unit',
               'is_pr', (re.event->>'is_pr')::boolean,
+              'substitute_for', re.event->>'substitute_for',
               'seq', re.seq
             )
           ) FILTER (

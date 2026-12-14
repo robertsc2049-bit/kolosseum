@@ -527,7 +527,12 @@ export async function buildAthleteHistoryDetailResult(input: unknown): Promise<B
     }
 
     if (type === "SET_LOG_REPORT" && typeof event.exercise_id === "string" && Number.isInteger(event.set_index) && Number.isInteger(event.reps)) {
-      const bySet = setLogs.get(event.exercise_id) ?? new Map<number, JsonRecord>();
+      // A swap's sets show under the planned exercise they replaced.
+      const slot = typeof event.substitute_for === "string" && event.substitute_for ? event.substitute_for : event.exercise_id;
+      if (slot !== event.exercise_id && typeof event.substitution_edge_id === "string" && !substitutions.has(slot)) {
+        substitutions.set(slot, { substituted_exercise_id: event.exercise_id, substitution_edge_id: event.substitution_edge_id });
+      }
+      const bySet = setLogs.get(slot) ?? new Map<number, JsonRecord>();
       bySet.set(event.set_index as number, {
         set_index: event.set_index as number,
         reps: event.reps as number,
@@ -537,7 +542,7 @@ export async function buildAthleteHistoryDetailResult(input: unknown): Promise<B
         seq,
         created_at
       });
-      setLogs.set(event.exercise_id, bySet);
+      setLogs.set(slot, bySet);
     }
 
     if (type === "EXTRA_EXERCISE_REPORT" && typeof event.exercise_id === "string" && Number.isInteger(event.reps)) {

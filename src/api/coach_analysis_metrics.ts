@@ -41,6 +41,8 @@ export type AnalysisEvent = Readonly<{
   velocity?: number;
   // A missed clean & jerk: "clean" or "jerk".
   missed_part?: string;
+  // A swap's set: the planned exercise it was done in place of.
+  substitute_for?: string;
   pain_area?: string | null;
   reason_code?: string;
 }>;
@@ -666,11 +668,15 @@ export function analyseAthlete(input: AnalysisInput): Json {
       }
       else {
         const mine = logs.filter((log) => log.exercise_id === planned.exercise_id);
-        t.sets_logged += Math.min(mine.length, planned.sets_max ?? planned.sets);
+        // Sets of a swap done in its place: done, and their reps count - but
+        // their weights are another exercise's, so not against this plan.
+        const swapped = logs.filter((log) => log.substitute_for === planned.exercise_id);
+        const logged = [...mine, ...swapped];
+        t.sets_logged += Math.min(logged.length, planned.sets_max ?? planned.sets);
         for (const log of mine) if (finite(log.velocity) && finite(log.load_kg) && log.load_kg > 0) velocitySets.push({ session_id: session.session_id, date: sessionDay(session), exercise_id: baseExercise(planned.exercise_id), load_kg: log.load_kg, velocity: log.velocity, set_index: log.set_index ?? 0 });
-        let missed = Math.max(0, planned.sets - mine.length);
+        let missed = Math.max(0, planned.sets - logged.length);
         if (planned.reps_target !== null) {
-          for (const log of mine) {
+          for (const log of logged) {
             t.reps_checked += 1;
             if (finite(log.reps) && log.reps >= Number(targetRepsFor(planned, log.set_index))) t.reps_hit += 1;
             else missed += 1;
@@ -1017,7 +1023,8 @@ export function analyseAthlete(input: AnalysisInput): Json {
           if (completedIds.has(planned.exercise_id) && !skippedIds.has(planned.exercise_id)) doneSets += planned.sets;
           continue;
         }
-        const mineLogs = logs.filter((log) => log.exercise_id === planned.exercise_id);
+        // A swap done in its place is work done in this slot.
+        const mineLogs = logs.filter((log) => log.exercise_id === planned.exercise_id || log.substitute_for === planned.exercise_id);
         doneSets += Math.min(mineLogs.length, planned.sets_max ?? planned.sets);
         if (weighted) doneTonnage += mineLogs.reduce((sum, log) => sum + (finite(log.load_kg) && finite(log.reps) ? log.load_kg * log.reps : 0), 0);
       }

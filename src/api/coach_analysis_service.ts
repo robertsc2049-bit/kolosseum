@@ -129,6 +129,7 @@ function analysisEvent(raw: unknown, at: string): AnalysisEvent | null {
     ...(num(raw.cr10_value) !== null ? { cr10: num(raw.cr10_value)! } : {}),
     ...(num(raw.velocity_mps) !== null ? { velocity: num(raw.velocity_mps)! } : {}),
     ...(raw.missed_part === "clean" || raw.missed_part === "jerk" ? { missed_part: raw.missed_part } : {}),
+    ...(text(raw.substitute_for) ? { substitute_for: text(raw.substitute_for) } : {}),
     ...(type === "PAIN_REPORT" ? { pain_area: text(raw.pain_area) || null } : {}),
     ...(text(raw.reason_code) ? { reason_code: text(raw.reason_code) } : {})
   };
