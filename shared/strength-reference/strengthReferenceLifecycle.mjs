@@ -3,7 +3,7 @@
 // immutable replacement validation and resolved-load source reconstruction.
 // The module is limited to declared facts and deterministic reconstruction.
 
-import { OVER_MAX_PERCENT } from "./parentLifts.mjs";
+import { OVER_MAX_PERCENT, liftAndParents } from "./parentLifts.mjs";
 
 const SOURCE_TYPES =
   new Set([
@@ -933,19 +933,70 @@ export function compareProgrammeStrengthRequirements(
       )
     );
 
-  const missing =
-    required.filter(
-      (exerciseId) =>
-        !currentByExercise.has(
+  // A variation with no max of its own loads from its main lift (paused
+  // bench from the bench press, parentLifts.mjs), as the server does when it
+  // works out the weights. So it's covered by either, and what's missing is
+  // asked for as the main lift: a coach records a bench max, not one for
+  // each bench variation.
+  // Sessions key a repeated exercise as <id>__rN; its max is the exercise's.
+  const baseExerciseId =
+    (exerciseId) =>
+      exerciseId.replace(
+        /__r[0-9]+$/u,
+        ""
+      );
+
+  const coveringId =
+    (exerciseId) =>
+      liftAndParents(
+        baseExerciseId(
           exerciseId
         )
-    );
+      ).find(
+        (liftId) =>
+          currentByExercise.has(
+            liftId
+          )
+      );
+
+  const liftToRecord =
+    (exerciseId) => {
+      const own =
+        baseExerciseId(
+          exerciseId
+        );
+
+      return liftAndParents(
+        own
+      ).find(
+        (liftId) =>
+          liftId !== own
+      ) ?? own;
+    };
+
+  const missing =
+    [
+      ...new Set(
+        required
+          .filter(
+            (exerciseId) =>
+              !coveringId(
+                exerciseId
+              )
+          )
+          .map(
+            liftToRecord
+          )
+      )
+    ].sort();
 
   const available =
     required.filter(
       (exerciseId) =>
-        currentByExercise.has(
-          exerciseId
+        Boolean(
+          coveringId(
+            exerciseId
+          )
         )
     );
 
@@ -965,7 +1016,9 @@ export function compareProgrammeStrengthRequirements(
         available.map(
           (exerciseId) =>
             currentByExercise.get(
-              exerciseId
+              coveringId(
+                exerciseId
+              )
             )
         )
       )

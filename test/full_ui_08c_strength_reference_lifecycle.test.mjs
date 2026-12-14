@@ -322,6 +322,29 @@ test("FULL-UI-08C reports selected-programme missing references", () => {
   );
 });
 
+test("a coach records the bench max, not one for each bench variation", () => {
+  // A quick-built powerlifting week: paused bench, Spoto press and close-grip
+  // bench all load from the bench press (parentLifts.mjs), as the server
+  // works them out; a front squat has its own strength curve and needs its
+  // own max; a repeated squat (back_squat__r2) is the back squat.
+  const workItems = ["back_squat", "back_squat__r2", "paused_back_squat", "paused_bench_press", "spoto_press", "close_grip_bench_press", "deadlift", "front_squat"]
+    .map((exercise_id) => ({ exercise_id, loading_reference: { type: "percent_1rm" } }));
+  const template = { template_structure: { blocks: [{ weeks: [{ days: [{ sessions: [{ work_items: workItems }] }] }] }] } };
+  const record = (exercise_id, value) => ({ ...squatTested, benchmark_id: `reference_${exercise_id}`, exercise_id, value });
+
+  const none = compareProgrammeStrengthRequirements(template, [], "2026-07-20", "kg");
+  assert.deepEqual(none.missing, ["back_squat", "bench_press", "deadlift", "front_squat"]);
+
+  const bigThree = compareProgrammeStrengthRequirements(template, [record("back_squat", 180), record("bench_press", 120), record("deadlift", 220)], "2026-07-20", "kg");
+  assert.deepEqual(bigThree.missing, ["front_squat"]);
+  assert.equal(bigThree.complete, false);
+  assert.equal(bigThree.available.length, 7);
+  assert.equal(bigThree.effective_sources[bigThree.available.indexOf("spoto_press")].exercise_id, "bench_press");
+
+  const all = compareProgrammeStrengthRequirements(template, [record("back_squat", 180), record("bench_press", 120), record("deadlift", 220), record("front_squat", 140)], "2026-07-20", "kg");
+  assert.equal(all.complete, true);
+});
+
 test("FULL-UI-08C exposes the exact source used for a resolved load", () => {
   const resolved =
     resolveStrengthReferenceLoad(
