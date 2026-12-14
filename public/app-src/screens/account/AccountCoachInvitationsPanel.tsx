@@ -12,6 +12,12 @@ import { useAccountCoachInvitations } from "./useAccountCoachInvitations";
 // AccountBrandingPanel.tsx's useRole() gate. The underlying route 403s
 // for a coach session, so the role check must come before ever rendering
 // the hook's own error state, not just before rendering the data.
+// Declining stops this coach inviting again for 30 days, so it's checked
+// first; the athlete can still ask them later from their share link or gym.
+export function confirmDecline(invitation: JsonRecord): boolean {
+  return window.confirm(`Decline ${coachLabel(invitation)}'s invitation? They won't be able to invite you again for 30 days. You can still ask them to coach you yourself.`);
+}
+
 export function AccountCoachInvitationsPanel() {
   const isAthlete = useRole() === "athlete";
   const { loading, error, invitations, actingId, actionError, accept, decline } = useAccountCoachInvitations();
@@ -37,7 +43,7 @@ export function AccountCoachInvitationsPanel() {
                 <p className="muted small">{String(invitation.coach_email ?? "")}</p>
               </div>
               <div className="inline-controls">
-                <button type="button" className="button secondary" disabled={busy} onClick={() => decline(relationshipId)}>Decline</button>
+                <button type="button" className="button secondary" disabled={busy} onClick={() => { if (confirmDecline(invitation)) decline(relationshipId); }}>Decline</button>
                 <button type="button" className="button primary" disabled={busy} onClick={() => accept(relationshipId)}>Accept</button>
               </div>
             </article>
@@ -67,7 +73,7 @@ export function TodayCoachInvitations() {
               <p className="muted small">Accept and they can assign your programme.</p>
             </div>
             <div className="inline-controls">
-              <button type="button" className="button secondary" disabled={busy} onClick={() => decline(relationshipId)}>Decline</button>
+              <button type="button" className="button secondary" disabled={busy} onClick={() => { if (confirmDecline(invitation)) decline(relationshipId); }}>Decline</button>
               <button type="button" className="button primary" disabled={busy} onClick={() => accept(relationshipId)}>Accept</button>
             </div>
           </article>

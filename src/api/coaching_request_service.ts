@@ -160,7 +160,7 @@ export async function decideCoachingRequest(coachUserId: string, requestId: stri
     [requestId, coachUserId]
   );
   if (!row.rows.length) throw new CoachingRequestError("coaching_request_not_found", 404);
-  if (decision === "invite") await createRelationshipInvitationByEmail(coachUserId, text(row.rows[0].email_canonical));
+  if (decision === "invite") await createRelationshipInvitationByEmail(coachUserId, text(row.rows[0].email_canonical), { athleteAsked: true });
   await pool.query(
     `UPDATE product_coaching_requests SET request_status = $3, decided_at = now() WHERE request_id = $1 AND coach_user_id = $2`,
     [requestId, coachUserId, decision === "invite" ? "invited" : "dismissed"]
