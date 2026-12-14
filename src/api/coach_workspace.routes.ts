@@ -205,6 +205,7 @@ coachWorkspaceRouter.post(
 
 coachWorkspaceRouter.post(
   "/event-compile-preview",
+  rateLimit({ keyGenerator: accountRateLimitKey, windowMs: 15 * 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false }),
   asyncHandler(previewEventProgrammeCalendar)
 );
 
