@@ -164,29 +164,6 @@ productNotificationRouter.post(
   })
 );
 
-// ProductAccountError is not an ApiError, so without this router-scoped
-// handler it would otherwise reach the generic error mapper, which
-// mistakes its string `code` field for a Postgres error code and returns a
-// misleading 500 instead of the correct 401/423.
-productNotificationRouter.use(
-  (
-    error: unknown,
-    _request: Request,
-    response: Response,
-    next: NextFunction
-  ) => {
-    if (!(error instanceof ProductAccountError)) {
-      next(error);
-      return;
-    }
-
-    response.status(error.status).json({
-      error: error.code,
-      account_state: error.account_state ?? null
-    });
-  }
-);
-
 // --- Web Push: notifications on this phone (product_push_service.ts) -------
 
 // A phone turns notifications on or off a handful of times at most.
@@ -243,4 +220,29 @@ productNotificationRouter.post(
     }
     return response.status(200).json({ ok: true });
   })
+);
+
+// Last in the file, so it covers every route above (the push routes were
+// once added below it, and a signed-out call to them answered 500).
+// ProductAccountError is not an ApiError, so without this router-scoped
+// handler it would otherwise reach the generic error mapper, which
+// mistakes its string `code` field for a Postgres error code and returns a
+// misleading 500 instead of the correct 401/423.
+productNotificationRouter.use(
+  (
+    error: unknown,
+    _request: Request,
+    response: Response,
+    next: NextFunction
+  ) => {
+    if (!(error instanceof ProductAccountError)) {
+      next(error);
+      return;
+    }
+
+    response.status(error.status).json({
+      error: error.code,
+      account_state: error.account_state ?? null
+    });
+  }
 );

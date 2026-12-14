@@ -391,6 +391,8 @@ export async function previewEventProgrammeCalendar(
   res: Response
 ) {
   try {
+    // Only a coach builds an event programme; nobody else needs the compiler.
+    await authenticatedCoach(req, true);
     const compile = compileEventProgrammeCalendar(req.body);
 
     return res.status(200).json({

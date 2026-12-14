@@ -129,6 +129,13 @@ async function activeAndInvitedCoachMemberships(
   return Object.freeze(memberships);
 }
 
+// Only a coach who accepted the invitation shares their athletes with the
+// org. Anyone can register an org and invite any coach's email, so an
+// invited coach is listed with no athletes (and no counts) until they accept.
+function joinedCoachIds(memberships: readonly CoachMembership[]): string[] {
+  return memberships.filter((membership) => membership.membership_status === "active").map((membership) => membership.coach_user_id);
+}
+
 function isRelationshipExpired(relationshipState: string, expiresAtIso8601: string): boolean {
   return (
     relationshipState === "invited" &&
@@ -207,7 +214,7 @@ async function aggregateCountsForOrg(
   const memberships = await activeAndInvitedCoachMemberships(client, org.org_id);
   const relationships = await latestRelationshipsForCoaches(
     client,
-    memberships.map((membership) => membership.coach_user_id)
+    joinedCoachIds(memberships)
   );
 
   const coaches = memberships.map((membership) => {
@@ -251,7 +258,7 @@ async function fullRosterForOrg(
   const memberships = await activeAndInvitedCoachMemberships(client, org.org_id);
   const relationships = await latestRelationshipsForCoaches(
     client,
-    memberships.map((membership) => membership.coach_user_id)
+    joinedCoachIds(memberships)
   );
 
   const coaches = await Promise.all(
