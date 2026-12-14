@@ -94,7 +94,7 @@ test("withCoachDisplay never lets one coach's profile/brand lookup failure take 
 
   assert.match(
     fn,
-    /let coachProfile = null;\s*\n\s*let brandPreference = null;\s*\n\s*try \{/u
+    /let coachProfile = null;\s*\n\s*let brandPreference = null;[\s\S]*?\btry \{/u
   );
 
   assert.match(

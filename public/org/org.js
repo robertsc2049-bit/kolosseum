@@ -2641,6 +2641,8 @@ async function createOrganisation(event) {
     el("orgCreateError").hidden = false;
     el("orgCreateError").textContent = error.message === "org_roster_org_name_required"
       ? "Enter an organisation name."
+      : error.message === "org_roster_org_name_too_long"
+        ? "Use a name of up to 120 characters."
       : error.message === "org_roster_activity_required" || error.message === "org_roster_activity_invalid"
         ? "Choose the organisation's sport."
         : "Could not create the organisation.";

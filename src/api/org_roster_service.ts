@@ -248,6 +248,10 @@ export async function createOrganisation(
   if (!cleanOrgName) {
     throw new OrgRosterError("org_roster_org_name_required", 400);
   }
+  // Shown to every coach invited and on the public gym listing.
+  if (cleanOrgName.length > 120) {
+    throw new OrgRosterError("org_roster_org_name_too_long", 400);
+  }
   const activityId = cleanRequiredActivityId(activityIdInput);
   const visibilityMode = cleanVisibilityMode(visibilityModeInput);
 
