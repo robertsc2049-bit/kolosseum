@@ -56,6 +56,7 @@ import { initialiseErrorReporting } from "./v1ErrorReportingInitialisation.mjs";
 
 import { VERSION } from "./version.js";
 import { trustProxySetting } from "./trust_proxy.js";
+import { securityHeaders } from "./security_headers.js";
 
 export const app = express();
 
@@ -65,6 +66,11 @@ app.use(recordServerErrors);
 
 // See src/trust_proxy.ts.
 app.set("trust proxy", trustProxySetting(process.env.KOLOSSEUM_TRUST_PROXY));
+
+// Don't announce the framework; send browser security headers everywhere
+// (src/security_headers.ts).
+app.disable("x-powered-by");
+app.use(securityHeaders);
 
 // S-V1-O-02: local, factual error-reporting initialisation only (no provider
 // SDK, no network transport - see src/v1ErrorReportingInitialisation.mjs).
