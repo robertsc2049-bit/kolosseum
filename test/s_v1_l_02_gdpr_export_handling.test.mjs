@@ -111,6 +111,26 @@ test("S-V1-L-02 allowed path exports own user data only", () => {
   assert.match(result.export_payload_hash, /^[a-f0-9]{64}$/);
 });
 
+// Walkthrough of 14 Dec: a message report's date, read from the database as
+// a Date, exported as {}.
+test("S-V1-L-02 a database timestamp exports as its date, and a shared coach note as its text", () => {
+  const base = validRequest();
+  const result = createGdprExportHandling({
+    ...base,
+    data_sources: {
+      ...base.data_sources,
+      message_safety: [{ user_id: "user_001", record: "report_made", reason: "spam", created_at: new Date("2026-12-14T09:30:00.000Z"), decided_at: null }],
+      coach_notes_shared_with_me: [{ user_id: "user_001", note_id: "note_1", note_text: "Brace before you unrack.", created_at_iso8601: "2026-12-13T18:00:00.000Z" }]
+    }
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.subject_data.message_safety[0].created_at, "2026-12-14T09:30:00.000Z");
+  assert.equal(result.subject_data.message_safety[0].decided_at, null);
+  assert.equal(result.subject_data.coach_notes_shared_with_me[0].note_text, "Brace before you unrack.");
+  assert.match(serializeGdprExportHandling({ ...base, data_sources: { ...base.data_sources, message_safety: [{ user_id: "user_001", created_at: new Date("2026-12-14T09:30:00.000Z") }] } }), /"created_at":"2026-12-14T09:30:00.000Z"/u);
+});
+
 test("S-V1-L-02 permission test blocks another target user", () => {
   const result = createGdprExportHandling(validRequest({
     target_user_id: "user_002"

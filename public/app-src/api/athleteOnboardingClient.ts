@@ -29,6 +29,16 @@ export function trainOnMyOwn(csrfToken: string): Promise<JsonRecord> {
   return request("POST", "/account/onboarding/train-on-my-own", {}, csrfToken);
 }
 
+// Fired after the athlete saves their week, weights or kit, so the setup
+// guide's ticks follow at once (walkthrough of 14 Dec: it stayed at 0 of 3
+// until a reload).
+export const TRAINING_SETUP_CHANGED_EVENT = "kolosseum:training-setup-changed";
+
+function setupChanged(result: JsonRecord): JsonRecord {
+  globalThis.document?.dispatchEvent?.(new CustomEvent(TRAINING_SETUP_CHANGED_EVENT));
+  return result;
+}
+
 // Fired when "who sets your sessions" changes, so always-mounted panels
 // (My training, the setup guide) reload rather than wait for a sign-in.
 export const TRAINING_SCOPE_CHANGED_EVENT = "kolosseum:training-scope-changed";
@@ -116,7 +126,7 @@ export function loadAthleteEquipment(): Promise<JsonRecord> {
 }
 
 export function saveAthleteEquipment(input: { full_gym: true } | { available_equipment: string[] }, csrfToken: string): Promise<JsonRecord> {
-  return request("PUT", "/account/onboarding/equipment", input, csrfToken);
+  return request("PUT", "/account/onboarding/equipment", input, csrfToken).then(setupChanged);
 }
 
 // Ask a coach a gym has confirmed to coach them.
@@ -171,7 +181,7 @@ export function loadAthleteMaxes(): Promise<JsonRecord> {
 }
 
 export function saveAthleteMaxes(input: { preferred_weight_unit: "kg" | "lb"; maxes: JsonRecord[]; loading_method?: "progression" | "percent_1rm" | "rpe" }, csrfToken: string): Promise<JsonRecord> {
-  return request("PUT", "/account/onboarding/maxes", input, csrfToken);
+  return request("PUT", "/account/onboarding/maxes", input, csrfToken).then(setupChanged);
 }
 
 // Kolosseum programmes that suit the athlete, and the one they're running.
@@ -189,7 +199,7 @@ export function loadTrainingWeek(): Promise<JsonRecord> {
   return request("GET", "/account/onboarding/training-week");
 }
 export function saveTrainingWeek(input: { days: { items: { exercise_id: string; sets: number; reps: number; dose?: Record<string, unknown> }[] }[]; lighter_every_fourth: boolean }, csrfToken: string): Promise<JsonRecord> {
-  return request("PUT", "/account/onboarding/training-week", input, csrfToken);
+  return request("PUT", "/account/onboarding/training-week", input, csrfToken).then(setupChanged);
 }
 
 // The athlete's whole current programme, block by block (read-only).

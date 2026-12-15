@@ -119,12 +119,12 @@ function ProgressBar({ stage }: { stage: string }) {
 function DeclarationFacts({ fields, promptPosition = false, onChoosePosition }: { fields: JsonRecord; promptPosition?: boolean; onChoosePosition?: () => void }) {
   return (
     <div className="declaration-grid">
-      <div className="declaration-fact"><span>Activity</span><strong>{sportLabel(String(fields.activity_id ?? ""))}</strong></div>
-      <div className="declaration-fact"><span>Training level</span><strong>{fields.experience_level ? label(fields.experience_level) : "Not declared"}</strong></div>
+      <div className="declaration-fact"><span>Sport</span><strong>{sportLabel(String(fields.activity_id ?? ""))}</strong></div>
+      <div className="declaration-fact"><span>Training level</span><strong>{fields.experience_level ? label(fields.experience_level) : "Not set"}</strong></div>
       {fields.activity_id === POWERLIFTING ? (
         <div className="declaration-fact"><span>Competition event</span><strong>{competitionEventLabel(fields.competition_event)}</strong></div>
       ) : null}
-      <div className="declaration-fact"><span>Training days per week</span><strong>{fields.training_days_per_week ? String(fields.training_days_per_week) : "Not declared"}</strong></div>
+      <div className="declaration-fact"><span>Training days per week</span><strong>{fields.training_days_per_week ? String(fields.training_days_per_week) : "Not set"}</strong></div>
       <div className="declaration-fact"><span>Season or competition</span><strong>{planDatesLabel(fields)}</strong></div>
       {(POSITION_OPTIONS_BY_ACTIVITY[String(fields.activity_id ?? "")] ?? []).length > 1 ? (
         <div className="declaration-fact"><span>Position</span><strong>{positionLabel(fields.activity_id, fields.position)}</strong></div>
@@ -137,7 +137,7 @@ function DeclarationFacts({ fields, promptPosition = false, onChoosePosition }: 
       ) : null}
       <div className="declaration-fact"><span>Who sets your sessions</span><strong>{fields.execution_scope === "coach_managed" ? "My coach sets them" : fields.execution_scope === "individual" ? "I train myself" : label(fields.execution_scope)}</strong></div>
       <div className="declaration-fact"><span>Terms of use</span><strong>{fields.product_acknowledged ? "Accepted" : "Not accepted"}</strong></div>
-      <div className="declaration-fact"><span>Jurisdiction<InfoTooltip label="About jurisdiction">The legal jurisdiction you selected yourself when you set up your account - it isn't inferred from your location.</InfoTooltip></span><strong>{label(fields.jurisdiction_code)}</strong></div>
+      <div className="declaration-fact"><span>Where you live<InfoTooltip label="About where you live">The part of the UK you chose when you set up your account - it isn't worked out from your location.</InfoTooltip></span><strong>{label(fields.jurisdiction_code)}</strong></div>
       <div className="declaration-fact"><span>Accessibility</span><strong>{accessibilityLabel(fields.accessibility_preferences)}</strong></div>
       <div className="declaration-fact"><span>Amount of instruction</span><strong>{label(fields.instruction_density)}</strong></div>
       <div className="declaration-fact"><span>Training focus</span><strong>{trainingFocusLabel(fields.training_focus)}</strong></div>
@@ -157,9 +157,9 @@ const FIELD_LABELS: Record<string, string> = {
   competition_date: "Competition date",
   no_fixed_date: "No fixed date",
   execution_scope: "How you'll train",
-  product_acknowledged: "Beta acknowledgement",
+  product_acknowledged: "About this beta",
   jurisdiction_code: "Where you live",
-  jurisdiction_acknowledged: "Where you live acknowledgement",
+  jurisdiction_acknowledged: "Confirm where you live",
   accessibility_preferences: "Display preferences",
   instruction_density: "Instruction",
   training_focus: "Training focus"
@@ -201,7 +201,7 @@ const COMPETITION_EVENT_OPTIONS: [string, string, string][] = [
   ["not_competing", "Not competing", "You train the squat, bench press and deadlift but don't compete (yet)."]
 ];
 function competitionEventLabel(event: unknown): string {
-  return COMPETITION_EVENT_OPTIONS.find(([value]) => value === event)?.[1] ?? "Not declared";
+  return COMPETITION_EVENT_OPTIONS.find(([value]) => value === event)?.[1] ?? "Not set";
 }
 
 function StageFields({ stage, draft, onChange, onChoosePosition }: { stage: string; draft: JsonRecord; onChange: (fields: JsonRecord) => void; onChoosePosition?: () => void }) {
@@ -260,7 +260,7 @@ function StageFields({ stage, draft, onChange, onChoosePosition }: { stage: stri
       <>
         <p>Choose where you live. Kolosseum is only for people in the UK during the beta.</p>
         <label className="field">
-          <span>Jurisdiction</span>
+          <span>Where you live</span>
           <select value={draft.jurisdiction_code === "other" ? "" : String(draft.jurisdiction_code ?? "")} onChange={(event) => onChange({ ...draft, jurisdiction_code: event.target.value })}>
             <option value="">Choose</option>
             <option value="england_wales">England and Wales</option>
@@ -270,7 +270,7 @@ function StageFields({ stage, draft, onChange, onChoosePosition }: { stage: stri
         </label>
         <label className="onboarding-choice">
           <input type="checkbox" checked={draft.jurisdiction_acknowledged === true} onChange={(event) => onChange({ ...draft, jurisdiction_acknowledged: event.target.checked })} />
-          <span>I acknowledge the selected jurisdiction.</span>
+          <span>I confirm this is where I live.</span>
         </label>
       </>
     );
@@ -400,7 +400,7 @@ function DraftView({ api }: { api: OnboardingApi }) {
         <div className="onboarding-actions">
           <button className="button secondary" type="button" disabled={index === 0 || busy} onClick={() => move(-1, localDraft)}>Back</button>
           <button className="button primary" type="submit" disabled={busy}>
-            {currentStage === "review" ? "Confirm declaration" : "Save and continue"}
+            {currentStage === "review" ? "Confirm and start" : "Save and continue"}
           </button>
         </div>
       </form>
@@ -440,7 +440,7 @@ function PreferenceEditor({ api, fields }: { api: OnboardingApi; fields: JsonRec
   return (
     <form className="onboarding-card" onSubmit={handleSubmit}>
       <h3>Edit preferences</h3>
-      <p>Only training level, competition event, training plan, accessibility, instruction-density, training-focus and position preferences can be changed after confirmation. Saving creates a new declaration and preserves the old one.</p>
+      <p>You can change your training level, competition event, training plan, accessibility, how much explanation you get, training focus and position here. Your earlier answers are kept below.</p>
       <label className="field">
         <span>Training level</span>
         <select value={level} onChange={(event) => setLevel(event.target.value)}>
@@ -478,12 +478,12 @@ function PreferenceEditor({ api, fields }: { api: OnboardingApi; fields: JsonRec
 }
 
 function HistoricalDeclarations({ items }: { items: JsonRecord[] }) {
-  if (!items.length) return <p className="muted">No superseded declarations are recorded.</p>;
+  if (!items.length) return <p className="muted">No earlier versions yet.</p>;
   return (
     <div className="declaration-history">
       {items.map((item) => (
         <article className="onboarding-card" data-declaration-status="superseded" key={String(item.declaration_id)}>
-          <strong>Superseded declaration</strong>
+          <strong>Earlier version</strong>
           <span> · {formatDate(item.effective_at_iso8601)}</span>
           <DeclarationFacts fields={(item.fields as JsonRecord) ?? {}} />
         </article>
@@ -566,11 +566,11 @@ function ActivityChangeCard({ api, currentActivityId }: { api: OnboardingApi; cu
 
   return (
     <article className="onboarding-card">
-      <h3>{hasDeclaredActivity ? "Change activity" : "Declare activity"}</h3>
+      <h3>{hasDeclaredActivity ? "Change sport" : "Choose your sport"}</h3>
       <p>
         {hasDeclaredActivity
           ? "Priorities change - you can move to a different activity at any time."
-          : "You haven't declared an activity yet - do so whenever you're ready."}
+          : "You haven't chosen a sport yet - do so whenever you're ready."}
       </p>
       {activityChangeError ? <p className="muted small error">{activityChangeError}</p> : null}
       <ActivityCategoryFilter
@@ -595,7 +595,7 @@ function ActivityChangeCard({ api, currentActivityId }: { api: OnboardingApi; cu
           disabled={activityChangeBusy || !selected || selected === currentActivityId}
           onClick={() => changeActivity(selected, hasDeclaredActivity ? applyAt : "immediately").catch(() => {})}
         >
-          {activityChangeBusy ? "Changing…" : hasDeclaredActivity ? "Change activity" : "Declare activity"}
+          {activityChangeBusy ? "Changing…" : hasDeclaredActivity ? "Change sport" : "Choose your sport"}
         </button>
       </div>
     </article>
@@ -738,7 +738,7 @@ function CompletedView({ api }: { api: OnboardingApi }) {
       <PositionChangeCard api={api} />
       <article className="onboarding-card">
         <h3>Earlier versions</h3>
-        <p>Superseded declarations can't be changed.</p>
+        <p>Earlier versions of your answers can't be changed.</p>
         <HistoricalDeclarations items={history} />
       </article>
     </>

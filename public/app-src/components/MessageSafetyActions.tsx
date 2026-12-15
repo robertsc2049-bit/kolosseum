@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import { REPORT_REASONS, blockUser, reportMessage } from "../api/messageSafetyClient";
+import { BLOCKS_CHANGED_EVENT, REPORT_REASONS, blockUser, loadBlocks, reportMessage } from "../api/messageSafetyClient";
 import { type JsonRecord } from "../api/transport";
 
 // Under a message you received: report it to Kolosseum, or block the person
@@ -14,6 +14,30 @@ export function MessageSafetyActions({ message, received }: { message: JsonRecor
   const [done, setDone] = useState<string | null>(null);
   const [blocked, setBlocked] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const senderUserId = String(message.sender_user_id ?? "");
+
+  // Unblocked under Account, Blocked people: drop the "Blocked." note here
+  // too (walkthrough of 14 Dec: it stayed until a reload).
+  useEffect(() => {
+    if (!blocked) return undefined;
+    let cancelled = false;
+    const recheck = () => {
+      loadBlocks()
+        .then((result) => {
+          const list = Array.isArray(result.blocks) ? (result.blocks as JsonRecord[]) : [];
+          if (!cancelled && !list.some((entry) => String(entry.user_id) === senderUserId)) {
+            setBlocked(false);
+            setDone(null);
+          }
+        })
+        .catch(() => {});
+    };
+    document.addEventListener(BLOCKS_CHANGED_EVENT, recheck);
+    return () => {
+      cancelled = true;
+      document.removeEventListener(BLOCKS_CHANGED_EVENT, recheck);
+    };
+  }, [blocked, senderUserId]);
 
   if (!received || message.removed === true) return null;
   const messageId = String(message.message_id ?? "");

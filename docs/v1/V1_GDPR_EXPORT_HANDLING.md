@@ -59,6 +59,7 @@ Allowed data categories:
 - session_records.
 - runtime_events.
 - coach_notes_authored.
+- coach_notes_shared_with_me (notes a coach made visible to the athlete).
 - legal_document_acknowledgements.
 - billing_records.
 - progress_photos.

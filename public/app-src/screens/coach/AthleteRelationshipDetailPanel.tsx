@@ -4,7 +4,7 @@ import { type JsonRecord } from "../../api/transport";
 import { ActivityCategoryFilter } from "../../components/ActivityCategoryFilter";
 import { PositionSelect } from "../../components/PositionSelect";
 import { TRAINING_FOCUS_OPTIONS } from "../../components/TrainingFocusCheckboxes";
-import { formatDate, titleCase } from "../../utils/format";
+import { formatDate, relationshipStateLabel, titleCase } from "../../utils/format";
 import { useAthleteRelationshipDetail } from "./useAthleteRelationshipDetail";
 
 // Read-only for the coach - training_focus has no coach-initiated change
@@ -26,22 +26,17 @@ function requestOpenProfile(athleteUserId: string) {
 
 // Matches legacy's exact fact order, with the derived "Effective state"
 // spliced in after the second (stored) entry.
-const FACTS_BEFORE_EFFECTIVE: Array<[string, keyof JsonRecord]> = [
-  ["Stored state", "relationship_state"]
-];
+// Plain dates only: the stored state and scope were internal labels
+// (walkthrough of 14 Dec). A date that never happened is left out.
 const FACTS_AFTER_EFFECTIVE: Array<[string, keyof JsonRecord]> = [
-  ["Scope", "relationship_scope"],
-  ["Created", "created_at_iso8601"],
-  ["Accepted", "accepted_at_iso8601"],
-  ["Updated", "updated_at_iso8601"],
-  ["Expires", "expires_at_iso8601"],
-  ["Revoked", "revoked_at_iso8601"]
+  ["Invited", "created_at_iso8601"],
+  ["Coaching started", "accepted_at_iso8601"],
+  ["Invite expires", "expires_at_iso8601"],
+  ["Ended", "revoked_at_iso8601"]
 ];
 
-function factValue(label: string, raw: unknown): string {
-  return label.includes("ID") || label === "Scope" || label.toLowerCase().includes("state")
-    ? String(raw ?? "Not recorded")
-    : formatDate(raw);
+function factValue(_label: string, raw: unknown): string {
+  return formatDate(raw);
 }
 
 function FactRow({ label, value }: { label: string; value: string }) {
@@ -192,7 +187,7 @@ export function AthleteRelationshipDetailPanel() {
           <p className="eyebrow">Relationship audit</p>
           <h3>{loading ? "Loading…" : displayName}</h3>
           {!loading && !notFound ? (
-            <p className="muted">{titleCase(effectiveState)} · {titleCase(activityId)}</p>
+            <p className="muted">{relationshipStateLabel(effectiveState)} · {titleCase(activityId)}</p>
           ) : null}
         </div>
 
@@ -204,13 +199,12 @@ export function AthleteRelationshipDetailPanel() {
       {!loading && !notFound ? (
         <>
           <dl className="relationship-audit-grid">
-            {FACTS_BEFORE_EFFECTIVE.map(([label, key]) => (
-              <FactRow key={label} label={label} value={factValue(label, relationship[key])} />
-            ))}
-            <FactRow label="Effective state" value={titleCase(effectiveState)} />
-            {FACTS_AFTER_EFFECTIVE.map(([label, key]) => (
-              <FactRow key={label} label={label} value={factValue(label, relationship[key])} />
-            ))}
+            <FactRow label="Status" value={relationshipStateLabel(effectiveState)} />
+            {FACTS_AFTER_EFFECTIVE
+              .filter(([label, key]) => relationship[key] && !(label === "Invite expires" && effectiveState !== "invited"))
+              .map(([label, key]) => (
+                <FactRow key={label} label={label} value={factValue(label, relationship[key])} />
+              ))}
           </dl>
 
           <p className="muted small">

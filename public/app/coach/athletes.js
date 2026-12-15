@@ -745,11 +745,20 @@ async function refreshAthleteDetail(
 async function openAthleteProfile(athleteUserId) {
   await loadTemplateExercises();
 
-  const athlete =
+  const findAthlete = () =>
     state.coachAthletes.find(
       (entry) =>
         entry.userId === athleteUserId
     );
+
+  // Opened from the address on a reload, before the roster has loaded:
+  // load it rather than drop the coach back on the athlete list
+  // (walkthrough of 14 Dec).
+  let athlete = findAthlete();
+  if (!athlete) {
+    await refreshCoachAthletes({ quiet: true }).catch(() => []);
+    athlete = findAthlete();
+  }
 
   if (!athlete) {
     throw new Error(

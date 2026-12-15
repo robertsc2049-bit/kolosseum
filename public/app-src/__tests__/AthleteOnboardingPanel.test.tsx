@@ -118,7 +118,7 @@ test("shows the incomplete-onboarding status and stage 1 of 9 on first load, wit
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Set up your account");
   assert.ok(screen.getByText("Stage 1 of 9"));
-  assert.ok(screen.getByText("Activity declaration"));
+  assert.ok(screen.getByText("Sport"));
   assert.equal((screen.getByText("Back") as HTMLButtonElement).disabled, true);
 });
 
@@ -176,7 +176,7 @@ test("a stale sign-in-required error from before registration clears itself once
 test("advancing a stage saves the draft and moves forward, showing a saved-draft status", async () => {
   installMocks({});
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Activity declaration");
+  await screen.findByText("Sport");
 
   fireEvent.click(screen.getByLabelText("Powerlifting"));
   await act(async () => {
@@ -202,7 +202,7 @@ test("sport is required - there's no 'Not yet' choice, and the chosen sport is s
     }
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Activity declaration");
+  await screen.findByText("Sport");
 
   assert.equal(screen.queryByLabelText("Not yet"), null, "no way to skip the sport");
   assert.equal(screen.queryByText("Your sport (optional)"), null);
@@ -343,7 +343,7 @@ test("a powerlifter without an event is prompted, and can set and later change i
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Your setup now");
   assert.ok(screen.getByText(/Choose your competition event in Edit preferences/));
-  assert.match(screen.getByText("Competition event").closest(".declaration-fact")?.textContent ?? "", /Not declared/);
+  assert.match(screen.getByText("Competition event").closest(".declaration-fact")?.textContent ?? "", /Not set/);
 
   await act(async () => {
     fireEvent.click(screen.getByText("Edit preferences"));
@@ -410,7 +410,7 @@ test("continuing past the accessibility stage without touching any checkbox save
   });
 
   await screen.findByText("Draft saved");
-  assert.ok(screen.getByText("Instruction-density preference"));
+  assert.ok(screen.getByText("How much explanation"));
   assert.deepEqual(savedFields?.accessibility_preferences, {
     reduced_motion: false, high_contrast: false, larger_text: false, screen_reader_optimised: false
   });
@@ -424,7 +424,7 @@ test("where you live offers the UK only, and an earlier draft's Other has to be 
     })
   });
   render(<AthleteOnboardingPanel />);
-  const select = (await screen.findByLabelText("Jurisdiction")) as HTMLSelectElement;
+  const select = (await screen.findByLabelText("Where you live")) as HTMLSelectElement;
   assert.deepEqual([...select.options].map((option) => option.textContent), ["Choose", "England and Wales", "Scotland", "Northern Ireland"]);
   assert.equal(select.value, "");
   assert.ok(screen.getByText(/only for people in the UK/u));
@@ -436,7 +436,7 @@ test("a validation failure shows field errors and does not advance the stage", a
     onDraftSave: () => ({ fail: true, fieldErrors: { activity_id: "Choose your sport to continue." } })
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Activity declaration");
+  await screen.findByText("Sport");
 
   await act(async () => {
     fireEvent.click(screen.getByText("Save and continue"));
@@ -446,7 +446,7 @@ test("a validation failure shows field errors and does not advance the stage", a
   assert.ok(screen.getByText("Sport:"), "the field is named as the athlete knows it, not by its key");
   assert.equal(screen.queryByText("Activity Id:"), null);
   assert.equal(screen.getAllByText("Check your answers").length, 2);
-  assert.ok(screen.getByText("Activity declaration"));
+  assert.ok(screen.getByText("Sport"));
 });
 
 test("reaching the review stage shows all declared facts, and confirming shows the completed declaration", async () => {
@@ -463,7 +463,7 @@ test("reaching the review stage shows all declared facts, and confirming shows t
     onConfirm: () => completedState(fields)
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Review and confirmation");
+  await screen.findByText("Check your answers");
 
   assert.ok(screen.getByText("Powerlifting"));
   assert.ok(screen.getByText("I train myself"));
@@ -473,10 +473,10 @@ test("reaching the review stage shows all declared facts, and confirming shows t
   assert.ok(screen.getByText("Detailed"));
   // Powerlifting has no positions, so there's no Position row to fill in.
   assert.equal(screen.queryByText("Position"), null);
-  assert.ok(screen.getByLabelText("About jurisdiction"));
+  assert.ok(screen.getByLabelText("About where you live"));
 
   await act(async () => {
-    fireEvent.click(screen.getByText("Confirm declaration"));
+    fireEvent.click(screen.getByText("Confirm and start"));
   });
 
   await screen.findByText("Setup complete");
@@ -497,10 +497,10 @@ test("declared accessibility preferences are actually applied to the page immedi
     onConfirm: () => completedState(fields)
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Review and confirmation");
+  await screen.findByText("Check your answers");
 
   await act(async () => {
-    fireEvent.click(screen.getByText("Confirm declaration"));
+    fireEvent.click(screen.getByText("Confirm and start"));
   });
 
   await screen.findByText("Setup complete");
@@ -518,10 +518,10 @@ test("sets the reload-required flag after confirmation", async () => {
     onConfirm: () => completedState(fields)
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Review and confirmation");
+  await screen.findByText("Check your answers");
 
   await act(async () => {
-    fireEvent.click(screen.getByText("Confirm declaration"));
+    fireEvent.click(screen.getByText("Confirm and start"));
   });
 
   await screen.findByText("Setup complete");
@@ -542,7 +542,7 @@ test("the completed view shows historical (superseded) declarations, never their
   const { container } = render(<AthleteOnboardingPanel />);
   await screen.findByText("Earlier versions");
 
-  assert.ok(screen.getByText("Superseded declaration"));
+  assert.ok(screen.getByText("Earlier version"));
   assert.ok(container.querySelector(".declaration-history")?.textContent?.includes("General training (no sport)"));
   assert.equal(screen.queryByText(/decl_old/u), null, "the raw internal declaration id must never be shown");
 });
@@ -629,11 +629,11 @@ test("the completed view offers a change-activity control, and submitting it pos
     }
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Change activity", { selector: "h3" });
+  await screen.findByText("Change sport", { selector: "h3" });
 
   fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "crossfit" } });
   await act(async () => {
-    fireEvent.click(screen.getByText("Change activity", { selector: "button" }));
+    fireEvent.click(screen.getByText("Change sport", { selector: "button" }));
   });
 
   await waitFor(() => assert.ok(lastBody));
@@ -652,11 +652,11 @@ test("changing activity so it applies immediately sets the reload-required flag,
     onActivityChange: () => ({ request_state: "applied" })
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Change activity", { selector: "h3" });
+  await screen.findByText("Change sport", { selector: "h3" });
 
   fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "crossfit" } });
   await act(async () => {
-    fireEvent.click(screen.getByText("Change activity", { selector: "button" }));
+    fireEvent.click(screen.getByText("Change sport", { selector: "button" }));
   });
 
   await waitFor(() => assert.equal(sessionStorage.getItem("kolosseum.athlete_onboarding.reload_required"), "1"));
@@ -668,11 +668,11 @@ test("a queued (deferred) activity change does NOT set the reload-required flag 
     onActivityChange: () => ({ request_state: "queued", request_id: "req_9", new_activity_id: "crossfit" })
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Change activity", { selector: "h3" });
+  await screen.findByText("Change sport", { selector: "h3" });
 
   fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "crossfit" } });
   await act(async () => {
-    fireEvent.click(screen.getByText("Change activity", { selector: "button" }));
+    fireEvent.click(screen.getByText("Change sport", { selector: "button" }));
   });
 
   await screen.findByText(/pending/iu);
@@ -689,16 +689,16 @@ test("an athlete who completed onboarding without declaring an activity sees 'De
     }
   });
   render(<AthleteOnboardingPanel />);
-  await screen.findByText("Declare activity", { selector: "h3" });
+  await screen.findByText("Choose your sport", { selector: "h3" });
 
-  assert.equal(screen.queryByText("Change activity", { selector: "h3" }), null);
-  assert.ok(screen.getByText("You haven't declared an activity yet - do so whenever you're ready."));
+  assert.equal(screen.queryByText("Change sport", { selector: "h3" }), null);
+  assert.ok(screen.getByText("You haven't chosen a sport yet - do so whenever you're ready."));
 
   const sportSelect = screen.getByLabelText("Activity") as HTMLSelectElement;
   assert.equal(sportSelect.value, "");
   assert.ok(screen.getByText("Choose"));
 
-  const declareButton = screen.getByText("Declare activity", { selector: "button" }) as HTMLButtonElement;
+  const declareButton = screen.getByText("Choose your sport", { selector: "button" }) as HTMLButtonElement;
   assert.equal(declareButton.disabled, true);
 
   fireEvent.change(sportSelect, { target: { value: "crossfit" } });

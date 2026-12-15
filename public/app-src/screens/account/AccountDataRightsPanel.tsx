@@ -8,10 +8,10 @@ import { useAccountDataRights } from "./useAccountDataRights";
 // rendering. Shared (not role-gated) - both athlete and coach accounts can
 // export or request deletion of their own data.
 const RETENTION_REASON_LABELS: Record<string, string> = {
-  audit_integrity_review_required: "Audit records",
-  engine_truth_immutability_boundary: "Training history",
+  audit_integrity_review_required: "Logged sessions",
+  engine_truth_immutability_boundary: "Session changes",
   billing_retention_review_required: "Billing records",
-  legal_retention_review_required: "Terms and consent records"
+  legal_retention_review_required: "Terms and consent"
 };
 
 function retentionReasonLabel(reason: unknown): string {
@@ -44,17 +44,24 @@ function ExportRecordCard({ entry, onDownload }: { entry: JsonRecord; onDownload
   );
 }
 
+// Plain words for the request's progress - the stored reason code and
+// queue status were shown as-is (walkthrough of 14 Dec).
+function deletionStatusLabel(status: unknown): string {
+  if (status === "completed") return "Deleted";
+  if (status === "queued_for_review") return "Waiting for review";
+  return "In progress";
+}
+
 function DeletionRecordCard({ entry }: { entry: JsonRecord }) {
   const retainedCount = Number((entry.retention_boundary as JsonRecord | undefined)?.retained_record_count ?? 0);
   return (
     <article className="record-card">
       <div>
         <h3>Deletion requested {formatDate(entry.requested_at_iso8601)}</h3>
-        <p>{titleCase(entry.reason_code)}</p>
+        <p>{retainedCount > 0 ? `${retainedCount} records will be kept without your name or email.` : "Nothing will be kept."}</p>
       </div>
       <div className="record-meta">
-        <span className="badge active">{titleCase(entry.queue_status)}</span>
-        <span className="badge neutral">{retainedCount} retained</span>
+        <span className={`badge ${entry.queue_status === "completed" ? "complete" : "active"}`}>{deletionStatusLabel(entry.queue_status)}</span>
       </div>
     </article>
   );
@@ -92,7 +99,7 @@ export function AccountDataRightsPanel() {
       <div>
         <p className="eyebrow">Data rights</p>
         <h3>Export and deletion</h3>
-        <p className="muted">Request a complete copy of your personal data, or request deletion. Some records are retained for audit, legal or billing reasons before any deletion decision is made - see the notice below.</p>
+        <p className="muted">Request a complete copy of your personal data, or request deletion. If you ask for deletion, a few records are kept without your name or email - see what they are before you confirm.</p>
       </div>
 
       {loading ? (
@@ -125,7 +132,7 @@ export function AccountDataRightsPanel() {
       <div className="data-rights-section">
         <div className="data-rights-section-heading">
           <h4>Deletion request</h4>
-          <button className="button secondary" type="button" onClick={() => reviewDeletion()}>Review deletion consequences</button>
+          <button className="button secondary" type="button" onClick={() => reviewDeletion()}>See what deletion removes</button>
         </div>
 
         {deletionReviewOpen && deletionRetentionPreview ? (
@@ -133,7 +140,7 @@ export function AccountDataRightsPanel() {
             <p className="muted">{deletionRetentionPreview.factual_notice}</p>
             <div className="record-list compact-record-list">
               {deletionRetentionPreview.retention_notices.length === 0 ? (
-                <div className="empty-state compact-empty"><p>No records are retained; nothing blocks a deletion request.</p></div>
+                <div className="empty-state compact-empty"><p>Nothing would be kept.</p></div>
               ) : (
                 deletionRetentionPreview.retention_notices.map((notice, index) => (
                   <div className="record-card" key={`${String(notice.retention_reason)}-${index}`}>

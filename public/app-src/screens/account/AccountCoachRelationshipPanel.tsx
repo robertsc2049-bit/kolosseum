@@ -7,7 +7,7 @@ import { type JsonRecord } from "../../api/transport";
 import { revealSection } from "../../components/GuideChecklist";
 import { PackageList } from "../../components/PackageList";
 import { coachLabel } from "../../utils/coachName";
-import { formatAttachmentSize, formatDate, titleCase } from "../../utils/format";
+import { formatAttachmentSize, formatDate, relationshipStateLabel } from "../../utils/format";
 import { paidLabel, paymentLine, periodLine, usageLines } from "../../utils/packages";
 import { useRole } from "../../utils/role";
 import { useAccountCoachRelationship } from "./useAccountCoachRelationship";
@@ -212,7 +212,7 @@ export function AccountCoachRelationshipPanel() {
               <article className="record-row" key={String(entry.relationship_id ?? index)}>
                 <div>
                   <strong>{coachLabel(entry)}</strong>
-                  <p className="muted small">{titleCase(entry.relationship_state)}</p>
+                  <p className="muted small">{relationshipStateLabel(entry.relationship_state)}</p>
                 </div>
               </article>
             ))}

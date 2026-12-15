@@ -38,6 +38,7 @@ export const GDPR_EXPORT_ALLOWED_DATA_CATEGORIES = Object.freeze([
   "session_records",
   "runtime_events",
   "coach_notes_authored",
+  "coach_notes_shared_with_me",
   "legal_document_acknowledgements",
   "billing_records",
   "progress_photos",
@@ -138,6 +139,12 @@ function isPlainObject(value) {
 }
 
 function stableValue(value) {
+  // A database timestamp arrives as a Date, which would otherwise export as
+  // {} (walkthrough of 14 Dec: a message report's date came out empty).
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  }
+
   if (Array.isArray(value)) {
     return value.map((item) => stableValue(item));
   }

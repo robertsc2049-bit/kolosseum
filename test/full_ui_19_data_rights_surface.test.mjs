@@ -205,7 +205,7 @@ test("actor access: data rights functions are scoped to the caller's own account
 test("every new interactive data-rights control is a real focusable button/form, not a div handler (keyboard reachability)", () => {
   assert.match(html, /id="account-data-rights-root"/u);
 
-  for (const label of ["Request data export", "Review deletion consequences", "Retry"]) {
+  for (const label of ["Request data export", "See what deletion removes", "Retry"]) {
     const re = new RegExp(`<button[\\s\\S]*?type="button"[\\s\\S]*?>${label}</button>`, "u");
     assert.match(panel, re, `${label} must be a real <button type="button">`);
   }

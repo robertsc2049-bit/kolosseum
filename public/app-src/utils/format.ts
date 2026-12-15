@@ -23,6 +23,17 @@ function progressionText(guidance: JsonRecord, intensity: JsonRecord | null): st
   return `${weight} - same as last time: make every rep and it goes up`;
 }
 
+// A coaching relationship's state in plain words. "revoked" is how either
+// side ending the coaching is stored; people call that "Ended" (walkthrough
+// of 14 Dec).
+export function relationshipStateLabel(value: unknown): string {
+  const state = String(value ?? "").toLowerCase();
+  if (state === "revoked") return "Ended";
+  if (state === "invited") return "Pending";
+  if (state === "expired") return "Invite expired";
+  return titleCase(state || "unknown");
+}
+
 export function titleCase(value: unknown): string {
   return String(value ?? "")
     .replaceAll("_", " ")
