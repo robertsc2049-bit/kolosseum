@@ -45,13 +45,15 @@ export async function loadSessionStateRow(client: any, session_id: string) {
 }
 
 // What the athlete has logged on each prescribed set (latest entry per
-// exercise and set), keyed by exercise_id; empty when nothing is logged.
+// exercise and set), keyed by exercise_id - a swap's sets under the
+// substitute's id; empty when nothing is logged.
 export async function loadSessionSetLogs(client: any, session_id: string): Promise<Record<string, unknown[]>> {
   const logs = await client.query(
     `SELECT DISTINCT ON (event->>'exercise_id', (event->>'set_index')::int)
        event->>'exercise_id' AS exercise_id, (event->>'set_index')::int AS set_index,
        (event->>'reps')::int AS reps, (event->>'load_value')::numeric AS load_value,
-       event->>'load_unit' AS load_unit, (event->>'is_pr')::boolean AS is_pr, (event->>'velocity_mps')::numeric AS velocity_mps, event->>'missed_part' AS missed_part
+       event->>'load_unit' AS load_unit, (event->>'is_pr')::boolean AS is_pr, (event->>'velocity_mps')::numeric AS velocity_mps, event->>'missed_part' AS missed_part,
+       event->>'substitute_for' AS substitute_for, event->>'substitution_edge_id' AS substitution_edge_id
      FROM runtime_events
      WHERE session_id = $1 AND event->>'type' = 'SET_LOG_REPORT'
      ORDER BY event->>'exercise_id', (event->>'set_index')::int, seq DESC`,
@@ -66,6 +68,8 @@ export async function loadSessionSetLogs(client: any, session_id: string): Promi
       load_unit: row.load_unit ?? null,
       ...(row.velocity_mps === null || row.velocity_mps === undefined ? {} : { velocity_mps: Number(row.velocity_mps) }),
       ...(row.missed_part ? { missed_part: row.missed_part } : {}),
+      // A swap's set: the planned exercise it was done in place of.
+      ...(row.substitute_for ? { substitute_for: row.substitute_for, substitution_edge_id: row.substitution_edge_id } : {}),
       is_pr: row.is_pr === true
     });
   }

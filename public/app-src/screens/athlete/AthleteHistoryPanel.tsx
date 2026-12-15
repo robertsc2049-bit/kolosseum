@@ -313,6 +313,7 @@ export function AthleteHistoryPanel() {
                       {exercise.rpe_reported ? <small>RPE reported: {String(exercise.rpe_reported)}</small> : null}
                       {exercise.borg_reported ? <small>Borg reported: {String(exercise.borg_reported)}</small> : null}
                       {exercise.cr10_reported !== null && exercise.cr10_reported !== undefined ? <small>CR10 reported: {String(exercise.cr10_reported)}</small> : null}
+                      {substitution ? <small>{`Swapped for ${sentenceCase(String(substitution.substituted_exercise_id).replace(/__r[0-9]+$/u, ""))}`}</small> : null}
                       {(Array.isArray(exercise.set_logs) ? (exercise.set_logs as JsonRecord[]) : []).map((log, _i, logs) => (
                         <small key={`set-${String(log.set_index)}`}>
                           Set {String(log.set_index)}: {String(log.reps)} reps
@@ -327,7 +328,6 @@ export function AthleteHistoryPanel() {
                           {extraSet === topPersonalRecord([...(Array.isArray(exercise.set_logs) ? (exercise.set_logs as JsonRecord[]) : []), ...extraSets]) ? <> <span className="badge active">PR</span></> : null}
                         </small>
                       ))}
-                      {substitution ? <small>Substituted with {String(substitution.substituted_exercise_id)}</small> : null}
                     </div>
                   );
                 })}

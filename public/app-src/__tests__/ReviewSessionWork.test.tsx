@@ -43,3 +43,31 @@ test("an older record without per-exercise detail still says a skip or pain happ
   assert.ok(screen.getByText("Pain was reported during this session."));
   assert.ok(screen.getByText("Skipped: equipment unavailable"));
 });
+
+test("a trap-bar deadlift done as a swap shows its sets under the planned exercise, not as no sets logged", () => {
+  const swapNames = new Map([...names, ["romanian_deadlift", "Romanian deadlift"]]);
+  render(<ReviewSessionWork athleteName="Alex Rowe" exerciseNames={swapNames} work={{ status: "ready", session: {
+    exercise_ids: ["trap_bar_deadlift"],
+    set_logs: [
+      { exercise_id: "romanian_deadlift", set_index: 1, reps: 8, load_value: 90, load_unit: "kg", substitute_for: "trap_bar_deadlift", seq: 1 },
+      { exercise_id: "romanian_deadlift", set_index: 2, reps: 8, load_value: 90, load_unit: "kg", substitute_for: "trap_bar_deadlift", seq: 2 }
+    ],
+    substitutions: [{ exercise_id: "trap_bar_deadlift", substituted_exercise_id: "romanian_deadlift" }]
+  } }} />);
+  const row = screen.getByText("Trap-bar deadlift").closest("li") as HTMLElement;
+  assert.match(row.textContent ?? "", /Swapped for Romanian deadlift/u);
+  assert.match(row.textContent ?? "", /Set 1.*Set 2/u);
+  assert.doesNotMatch(row.textContent ?? "", /No sets logged/u);
+  assert.equal(screen.getAllByRole("listitem").filter((item) => item.classList.contains("review-work-exercise")).length, 1, "the swap isn't listed again as an extra exercise");
+});
+
+test("a swap still in progress (sets logged, not yet marked done) shows on the planned exercise", () => {
+  const swapNames = new Map([...names, ["romanian_deadlift", "Romanian deadlift"]]);
+  render(<ReviewSessionWork athleteName="Alex Rowe" exerciseNames={swapNames} work={{ status: "ready", session: {
+    exercise_ids: ["trap_bar_deadlift"],
+    set_logs: [{ exercise_id: "romanian_deadlift", set_index: 1, reps: 8, load_value: 90, load_unit: "kg", substitute_for: "trap_bar_deadlift", seq: 1 }]
+  } }} />);
+  const row = screen.getByText("Trap-bar deadlift").closest("li") as HTMLElement;
+  assert.match(row.textContent ?? "", /Swapped for Romanian deadlift/u);
+  assert.match(row.textContent ?? "", /Set 1/u);
+});

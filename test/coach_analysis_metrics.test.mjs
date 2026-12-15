@@ -249,3 +249,20 @@ test("once a week, 12 days without training is their normal gap; 14 is a finding
   assert.equal(findings(once("2026-10-05")).some((f) => f.id === "no_training"), false);
   assert.equal(findings(once("2026-10-03")).find((f) => f.id === "no_training").text, "No training logged for 14 days.");
 });
+
+test("a lifter with no bench free does floor press in place of paused bench: the sets count as done, but the floor press weights aren't held against the bench's 80 kg", () => {
+  const day = "2026-11-17";
+  const swapSet = (i, reps) => ({ type: "SET_LOG_REPORT", at: at(day, 8, i), exercise_id: "floor_press", set_index: i, reps, load_kg: 60, substitute_for: "paused_bench_press" });
+  const session = {
+    session_id: "swap_1", status: "completed", created_at: at(day, 7, 0),
+    planned: [{ exercise_id: "paused_bench_press", segment: "working", sets: 3, reps_target: 5, load_kg: 80, role: "secondary" }],
+    events: [{ type: "START_SESSION", at: at(day, 8, 0) }, swapSet(1, 5), swapSet(2, 5), swapSet(3, 4),
+      { type: "COMPLETE_EXERCISE", at: at(day, 8, 20), exercise_id: "paused_bench_press" }]
+  };
+  const a = analyseAthlete({ today: "2026-11-22", weeks: 1, closed: false, sessions: [session], readiness: [], checkins: [], planned_days_per_week: 3, exercise_name: (id) => id, is_strength_lift: () => true });
+  const week = a.execution.rows.at(-1);
+  assert.equal(week.sets_logged_pct, 100, "3 of 3 sets done, as floor press");
+  assert.equal(week.reps_hit_pct, 67, "the last set was a rep short of 5");
+  assert.equal(week.load_vs_plan_pct, null, "60 kg floor press isn't 25% under an 80 kg paused bench");
+  assert.deepEqual(a.execution.most_missed.map((row) => [row.exercise_id, row.missed_pct]), [["paused_bench_press", 33]], "one short set, not 100% missed");
+});

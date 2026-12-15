@@ -13,7 +13,7 @@ import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupT
 import { trainingCycleSummary } from "../../utils/trainingPlan";
 import { programmePositionLine } from "./AthleteProgrammeCard";
 import { SetLogger, setsToLog } from "./SetLogger";
-import { currentExerciseId, currentStepExercise, useAthleteSessionExecution } from "./useAthleteSessionExecution";
+import { activeSwap, currentExerciseId, currentStepExercise, type ExerciseSwap, useAthleteSessionExecution } from "./useAthleteSessionExecution";
 import { SessionEffortCard } from "./SessionEffortCard";
 
 // DEV NOTE: FULL-UI-15C session execution - ported from app.js's
@@ -293,6 +293,28 @@ function EffortRatingNote({ ratings }: { ratings: JsonRecord }) {
   return <p className="muted small" role="status" data-testid="effort-rating-note">{`Your rating: ${said.join(", ")}. Rate it again to change it.`}</p>;
 }
 
+// A swap is a different exercise: the planned sets, reps, rest and effort
+// target carry over, but not its weight (or a % of a max), which was for
+// the planned lift - the athlete picks a weight for the substitute.
+const EFFORT_INTENSITY = new Set(["rpe", "rir", "borg", "cr10", "bodyweight"]);
+function swapExercise(planned: JsonRecord, swap: ExerciseSwap): JsonRecord {
+  const out: JsonRecord = { exercise_id: swap.substituteId, display_name: swap.name };
+  for (const key of ["sets", "set_range", "reps", "rep_range", "rest_seconds", "tempo", "segment", "duration_seconds", "duration_range", "distance_value", "distance_range", "distance_unit"]) {
+    if (planned[key] !== undefined) out[key] = planned[key];
+  }
+  const effort = (intensity: unknown) => (isRecord(intensity) && EFFORT_INTENSITY.has(String(intensity.type)) ? { intensity } : {});
+  Object.assign(out, effort(planned.intensity));
+  // A swap for a loaded lift asks for the weight lifted, not bodyweight.
+  const plannedIntensity = isRecord(planned.intensity) ? String(planned.intensity.type ?? "") : "";
+  if ((isRecord(planned.load_guidance) && planned.load_guidance.type === "progression") || plannedIntensity === "percent_1rm" || plannedIntensity === "load" || isRecord(planned.resolved_load)) {
+    out.weight_needed = true;
+  }
+  if (Array.isArray(planned.set_targets)) {
+    out.set_targets = (planned.set_targets as JsonRecord[]).map((target) => ({ set_index: target.set_index, reps: target.reps, ...(target.amrap === true ? { amrap: true } : {}), ...effort(target.intensity) }));
+  }
+  return out;
+}
+
 export function AthleteSessionExecutionPanel() {
   const session = useAthleteSessionExecution();
   const [painArea, setPainArea] = useState("");
@@ -373,8 +395,12 @@ export function AthleteSessionExecutionPanel() {
   const classification = sessionClassification(sessionState);
   const activity = titleCase("training");
   const currentId = currentExerciseId(sessionState);
-  const currentSetLogs = withPendingSetLogs(String(session.sessionId ?? ""), currentId, Array.isArray((sessionState.set_logs as JsonRecord | undefined)?.[currentId]) ? ((sessionState.set_logs as JsonRecord)[currentId] as JsonRecord[]) : []);
-  const exercise = currentStepExercise(sessionState);
+  // Swapped for what the athlete has the kit for: its own sets are logged.
+  const swap = activeSwap(sessionState, session.chosenSwaps, session.sessionId ? String(session.sessionId) : null);
+  const loggingId = swap ? swap.substituteId : currentId;
+  const currentSetLogs = withPendingSetLogs(String(session.sessionId ?? ""), loggingId ?? "", Array.isArray((sessionState.set_logs as JsonRecord | undefined)?.[loggingId ?? ""]) ? ((sessionState.set_logs as JsonRecord)[loggingId ?? ""] as JsonRecord[]) : []);
+  const plannedExercise = currentStepExercise(sessionState);
+  const exercise = swap && plannedExercise ? swapExercise(plannedExercise, swap) : plannedExercise;
   const setsPlanned = setsToLog(exercise);
   const setsLogged = new Set(currentSetLogs.map((log) => Number(log.set_index)).filter((index) => Number.isInteger(index) && index >= 1 && index <= setsPlanned)).size;
   const step = sessionState.current_step as JsonRecord | undefined;
@@ -437,6 +463,11 @@ export function AthleteSessionExecutionPanel() {
   const prescribedExerciseIds = new Set(
     rows.map(({ exercise: row }) => String(row?.exercise_id ?? row?.item_id ?? ""))
   );
+  const substitutionOutput = isRecord((session.substitutionResult?.outcome?.result as JsonRecord | undefined)?.substitution_output)
+    ? ((session.substitutionResult?.outcome?.result as JsonRecord).substitution_output as JsonRecord)
+    : null;
+  const substituteId = String(substitutionOutput?.target_exercise_id ?? "");
+  const substituteName = String(session.substitutionResult?.outcome?.substitute_display_name ?? substituteId);
   const addableExercises = session.exerciseCatalog.filter(
     (option) => !prescribedExerciseIds.has(String(option.exercise_id))
   );
@@ -498,6 +529,14 @@ export function AthleteSessionExecutionPanel() {
             ) : (
               <div className="exercise-focus">
                 <h3>{exerciseName(exercise)}</h3>
+                {swap ? (
+                  <div className="inline-result swap-note" data-tone="warning" data-testid="swap-note">
+                    <p>{`In place of ${exerciseName(plannedExercise)}. This is a different exercise, so pick a weight for it.`}</p>
+                    {currentSetLogs.length === 0 ? (
+                      <button className="text-button" type="button" onClick={() => session.cancelSubstitute(swap.exerciseId)}>{`Do ${exerciseName(plannedExercise)} after all`}</button>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div className="exercise-detail-row">
                   {String(exercise?.segment ?? "working") !== "working" ? (
                     <span className="badge neutral">{titleCase(exercise?.segment)}</span>
@@ -549,8 +588,8 @@ export function AthleteSessionExecutionPanel() {
                 {String(exercise?.race_standard ?? "").trim() ? (
                   <p className="muted exercise-race-standard" data-testid="race-standard">{String(exercise?.race_standard).trim()}</p>
                 ) : null}
-                {currentId ? (
-                  <ExerciseHowto exerciseId={currentId} howto={session.howto} onOpen={session.loadHowto} />
+                {loggingId ? (
+                  <ExerciseHowto exerciseId={loggingId} howto={session.howto} onOpen={session.loadHowto} />
                 ) : null}
                 <PlateWarmupCalculator exercise={exercise} />
                 {started && exercise && currentId ? (
@@ -588,7 +627,7 @@ export function AthleteSessionExecutionPanel() {
                 <>
                   <div className="session-quick">
                     <button id="reportPainButton" className="button secondary" type="button" onClick={() => session.openActionPanel("pain")}>Report pain</button>
-                    <button id="requestSubstitutionButton" className="button secondary" type="button" onClick={() => session.openActionPanel("substitution")}>Swap exercise</button>
+                    {swap ? null : <button id="requestSubstitutionButton" className="button secondary" type="button" onClick={() => session.openActionPanel("substitution")}>Swap exercise</button>}
                     <button id="skipExerciseButton" className="button secondary" type="button" onClick={() => session.openActionPanel("skip")}>Skip exercise</button>
                   </div>
                   <details className="session-more">
@@ -750,11 +789,14 @@ export function AthleteSessionExecutionPanel() {
                     <div className="substitution-result">
                       {session.substitutionResult.outcome?.ok === true && (session.substitutionResult.outcome.result as JsonRecord | undefined)?.substitution_status === "substitution_applied" ? (
                         <>
-                          <p><strong>Do this instead:</strong> {String(session.substitutionResult.outcome.substitute_display_name ?? ((session.substitutionResult.outcome.result as JsonRecord).substitution_output as JsonRecord).target_exercise_id)}</p>
-                          <div className="button-row">
-                            <button className="button primary" type="button" disabled={session.busy} onClick={() => session.applySubstitution("COMPLETE_EXERCISE")}>Complete with substitute</button>
-                            <button className="button secondary" type="button" disabled={session.busy} onClick={() => session.applySubstitution("SKIP_EXERCISE")}>Skip with substitute</button>
-                          </div>
+                          <p><strong>Do this instead:</strong> {substituteName}</p>
+                          {prescribedExerciseIds.has(substituteId) ? (
+                            <p className="muted">{`${substituteName} is already in this session, so it can't stand in for this one too. Skip this exercise, or ask your coach what to do instead.`}</p>
+                          ) : (
+                            <div className="button-row">
+                              <button id="useSubstituteButton" className="button primary" type="button" disabled={session.busy} onClick={() => session.chooseSubstitute()}>{`Use ${substituteName} instead`}</button>
+                            </div>
+                          )}
                         </>
                       ) : session.substitutionResult.outcome?.ok === true ? (
                         <p>Nothing you ticked is needed for this exercise, so there's nothing to swap.</p>

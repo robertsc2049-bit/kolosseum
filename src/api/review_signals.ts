@@ -31,7 +31,8 @@ export function reviewSignals(plannedSession: unknown, events: readonly unknown[
   for (const event of list) {
     const type = text(event.type);
     const id = text(event.exercise_id);
-    if (type === "SET_LOG_REPORT" && id && num(event.set_index) !== null) sets.set(`${id}|${num(event.set_index)}`, event);
+    // A swap's set counts toward the planned exercise it replaced.
+    if (type === "SET_LOG_REPORT" && id && num(event.set_index) !== null) sets.set(`${text(event.substitute_for) || id}|${num(event.set_index)}`, event);
     else if (SCALE[type] && id) ratings.set(`${type}|${id}`, event);
     else if (type === "SKIP_EXERCISE" && id) skipped.add(id);
     else if (type === "COMPLETE_EXERCISE" && id) completed.add(id);

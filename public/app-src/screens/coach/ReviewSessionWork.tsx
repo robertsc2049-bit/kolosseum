@@ -86,11 +86,17 @@ export function ReviewSessionWork({ athleteName, work, exerciseNames }: {
     ...list(session.borg_reports).map((entry) => [String(entry.exercise_id), `Borg ${formatNumber(entry.borg_value)}`]),
     ...list(session.cr10_reports).map((entry) => [String(entry.exercise_id), `CR10 ${formatNumber(entry.cr10_value)}`])
   ];
-  const swaps = new Map(list(session.substitutions).map((entry) => [String(entry.exercise_id), String(entry.substituted_exercise_id)]));
+  // A swap: the planned exercise -> what was done instead (from the swap's
+  // sets too, for an exercise not yet marked done).
+  const swaps = new Map([
+    ...setLogs.filter((log) => typeof log.substitute_for === "string" && log.substitute_for).map((log) => [String(log.substitute_for), String(log.exercise_id)] as [string, string]),
+    ...list(session.substitutions).map((entry) => [String(entry.exercise_id), String(entry.substituted_exercise_id)] as [string, string])
+  ]);
+  const swappedIn = new Set(swaps.values());
   const planned = (Array.isArray(session.exercise_ids) ? (session.exercise_ids as unknown[]) : []).map(String);
-  // Sets logged against an exercise that isn't in the plan (e.g. a swap's
-  // substitute) still show, after the planned ones.
-  const order = [...planned, ...setLogs.map((log) => String(log.exercise_id)).filter((id) => !planned.includes(id))]
+  // Sets logged against an exercise that isn't in the plan still show, after
+  // the planned ones; a swap's sets show under the exercise it replaced.
+  const order = [...planned, ...setLogs.map((log) => String(log.exercise_id)).filter((id) => !planned.includes(id) && !swappedIn.has(id))]
     .filter((id, index, all) => all.indexOf(id) === index);
   const added = list(session.extra_exercise_reports);
   const skipped = (Array.isArray(session.skip_reasons) ? (session.skip_reasons as unknown[]) : []).map(String);
@@ -108,11 +114,13 @@ export function ReviewSessionWork({ athleteName, work, exerciseNames }: {
       {order.length === 0 ? <p className="muted small">No exercises are recorded for this session.</p> : null}
       <ol className="review-work-list">
         {order.map((exerciseId) => {
-          const sets = latestSets(setLogs.filter((log) => String(log.exercise_id) === exerciseId));
+          const swappedFor = swaps.get(exerciseId);
+          const sets = latestSets(setLogs.filter((log) => String(log.exercise_id) === exerciseId && !log.substitute_for));
+          const swapSets = swappedFor ? latestSets(setLogs.filter((log) => String(log.exercise_id) === swappedFor && String(log.substitute_for ?? "") === exerciseId)) : [];
           const extras = extraSets.filter((entry) => String(entry.exercise_id) === exerciseId);
           const record = topPersonalRecord([...sets, ...extras]);
+          const swapRecord = topPersonalRecord(swapSets);
           const effort = ratings.filter(([id]) => id === exerciseId).map(([, text]) => text);
-          const swappedFor = swaps.get(exerciseId);
           return (
             <li className="review-work-exercise" key={exerciseId}>
               <div className="review-work-head">
@@ -126,10 +134,17 @@ export function ReviewSessionWork({ athleteName, work, exerciseNames }: {
               {skipsById.has(exerciseId) ? (
                 <p className="muted small">{`Skipped - ${skipReasonText(skipsById.get(exerciseId) ?? "")}`}</p>
               ) : null}
-              {sets.length === 0 && extras.length === 0 ? (
+              {sets.length === 0 && extras.length === 0 && swapSets.length === 0 ? (
                 <p className="muted small">No sets logged</p>
               ) : (
                 <ul className="review-work-sets">
+                  {swapSets.map((log) => (
+                    <li key={`swap-${String(log.set_index)}`}>
+                      <span>{`Set ${String(log.set_index)}`}</span>
+                      <strong>{setDose(log)}</strong>
+                      {log === swapRecord ? <span className="badge complete">PR</span> : null}
+                    </li>
+                  ))}
                   {sets.map((log) => (
                     <li key={`set-${String(log.set_index)}`}>
                       <span>{`Set ${String(log.set_index)}`}</span>

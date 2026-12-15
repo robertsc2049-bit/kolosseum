@@ -1220,3 +1220,105 @@ test(
     }
   }
 );
+
+test(
+  "set logging: a lifter without the kit for an exercise swaps it, logs the substitute's own sets, and history shows them on the exercise she replaced",
+  { timeout: 180000 },
+  async (testContext) => {
+    const root = repoRoot();
+    const databaseUrl = process.env.DATABASE_URL;
+    assert.ok(typeof databaseUrl === "string" && databaseUrl.trim().length > 0, "requires DATABASE_URL");
+    const environment = { ...process.env, DATABASE_URL: databaseUrl, NODE_ENV: "test" };
+    delete environment.SMOKE_NO_DB;
+
+    const nonce = crypto.randomUUID().replaceAll("-", "");
+    let userId = "";
+    const server = await startServer(root, environment);
+    testContext.after(async () => {
+      await stopServer(server);
+      await cleanup(databaseUrl, userId);
+    });
+
+    const registration = await requestJson(server.baseUrl, "POST", "/account/register", {
+      body: {
+        actor_type: "athlete", display_name: "Swap Powerlifter", email: `set-logging-swap-${nonce}@example.test`,
+        password: "Onboarding-proof-2026", activity_id: "powerlifting", accepted_terms: true, accepted_consent: true,
+        accepted_terms_version: "terms_v1", date_of_birth: "1990-01-15", accepted_consent_version: "consent_v1"
+      }
+    });
+    assertStatus(registration, 201, "register powerlifter");
+    userId = registration.json?.account?.user_id ?? "";
+    const cookie = sessionCookie(registration, "register powerlifter");
+    const csrf = registration.json?.csrf_token;
+    const fields = {
+      activity_id: "powerlifting", experience_level: "amateur", competition_event: "full_power",
+      training_days_per_week: 4, no_fixed_date: true, execution_scope: "individual", product_acknowledged: true,
+      jurisdiction_code: "england_wales", jurisdiction_acknowledged: true,
+      accessibility_preferences: { reduced_motion: false, high_contrast: false, larger_text: false, screen_reader_optimised: false },
+      instruction_density: "standard"
+    };
+    assertStatus(await requestJson(server.baseUrl, "PATCH", "/account/onboarding/draft", { cookie, csrf, body: { current_stage: "review", fields } }), 200, "draft");
+    assertStatus(await requestJson(server.baseUrl, "POST", "/account/onboarding/confirm", { cookie, csrf, body: { review_confirmed: true } }), 200, "confirm");
+    await chooseAllExercises(server.baseUrl, cookie, csrf);
+    const detail = await requestJson(server.baseUrl, "GET", "/account/detail", { cookie });
+    const bootstrap = detail.json.bootstrap;
+    const created = await requestJson(server.baseUrl, "POST", "/blocks/compile?create_session=true&beta_path=true", {
+      cookie, csrf,
+      body: {
+        phase1_input: bootstrap.declaration_record.engine_phase1_input,
+        beta_path_context: { auth_record: bootstrap.auth_record, acknowledgement_record: bootstrap.acknowledgement_record, declaration_record: bootstrap.declaration_record }
+      }
+    });
+    assertStatus(created, 201, "create session");
+    const sid = created.json.session_id;
+    const plannedIds = new Set(created.json.planned_session.exercises.map((e) => e.exercise_id));
+    assertStatus(await requestJson(server.baseUrl, "POST", `/sessions/${sid}/start`, { cookie, csrf, body: {} }), 200, "start");
+
+    // The first exercise in the session with a registry swap to something
+    // not already in it, found as the screen finds it: its kit, all taken.
+    let swap = null;
+    for (const exercise of training(created.json.planned_session.exercises)) {
+      const options = await requestJson(server.baseUrl, "GET", `/sessions/${sid}/substitution-options?exercise_id=${encodeURIComponent(exercise.exercise_id)}`, { cookie });
+      if (options.json?.has_substitutes !== true) continue;
+      const found = await requestJson(server.baseUrl, "POST", `/sessions/${sid}/substitution-request`, { cookie, csrf, body: { exercise_id: exercise.exercise_id, unavailable_equipment_ids: options.json.equipment.map((e) => e.equipment_id) } });
+      const output = found.json?.result?.substitution_output;
+      if (found.json?.result?.substitution_status === "substitution_applied" && output && !plannedIds.has(output.target_exercise_id)) {
+        swap = { from: exercise.exercise_id, to: output.target_exercise_id, edge: output.substitution_edge_id };
+        break;
+      }
+    }
+    assert.ok(swap, "a squat-day session has an exercise with a swap");
+
+    const event = (body) => requestJson(server.baseUrl, "POST", `/sessions/${sid}/events`, { cookie, csrf, body: { client_request_id: crypto.randomUUID(), ...body } });
+    const swapSet = (set_index, reps, extra = {}) => event({ type: "SET_LOG_REPORT", exercise_id: swap.to, set_index, reps, load_value: 60, load_unit: "kg", substitute_for: swap.from, substitution_edge_id: swap.edge, ...extra });
+    assertStatus(await swapSet(1, 8), 201, "set 1 of the substitute");
+    assertStatus(await swapSet(2, 7), 201, "set 2 of the substitute");
+
+    const refusals = [
+      [{ type: "SET_LOG_REPORT", exercise_id: swap.to, set_index: 1, reps: 8 }, 400, "phase6_runtime_set_log_report_unknown_exercise", "the substitute with no swap named is not in this session"],
+      [{ type: "SET_LOG_REPORT", exercise_id: swap.to, set_index: 1, reps: 8, substitute_for: swap.from }, 400, "phase6_runtime_set_log_report_invalid_shape", "a swap without its registry edge"],
+      [{ type: "SET_LOG_REPORT", exercise_id: swap.to, set_index: 1, reps: 8, substitute_for: "snatch", substitution_edge_id: swap.edge }, 400, "phase6_runtime_set_log_report_unknown_exercise", "standing in for an exercise not in this session"],
+      [{ type: "SET_LOG_REPORT", exercise_id: "snatch", set_index: 1, reps: 1, substitute_for: swap.from, substitution_edge_id: swap.edge }, 409, "phase6_runtime_substitution_tag_unlawful", "a substitute the registry doesn't list for it"]
+    ];
+    for (const [bad, status, token, label] of refusals) {
+      const refused = await event(bad);
+      assertStatus(refused, status, `refuse ${label}`);
+      assert.equal(refused.json?.details?.failure_token, token, label);
+    }
+
+    const state = await requestJson(server.baseUrl, "GET", `/sessions/${sid}/state`, { cookie });
+    assert.deepEqual(state.json.set_logs[swap.to].map((x) => [x.set_index, x.reps, x.substitute_for, x.substitution_edge_id]),
+      [[1, 8, swap.from, swap.edge], [2, 7, swap.from, swap.edge]], "the swap's sets, under the substitute, naming what they replace");
+    assert.equal(state.json.set_logs[swap.from], undefined, "nothing logged as the planned exercise");
+
+    assertStatus(await event({ type: "COMPLETE_EXERCISE", exercise_id: swap.from, substituted_exercise_id: swap.to, substitution_edge_id: swap.edge }), 201, "marked done as the swap");
+
+    const history = await requestJson(server.baseUrl, "POST", "/sessions/beta-athlete-history-detail", { cookie, csrf, body: { athlete_user_id: userId, session_id: sid } });
+    assertStatus(history, 200, "history detail");
+    const rows = history.json.session?.exercises ?? history.json.exercises ?? history.json.detail?.exercises ?? [];
+    const replaced = rows.find((x) => x.exercise_id === swap.from);
+    assert.equal(replaced.recorded_state, "completed");
+    assert.equal(replaced.substitution?.substituted_exercise_id, swap.to);
+    assert.deepEqual(replaced.set_logs.map((x) => [x.set_index, x.reps, x.load_value]), [[1, 8, 60], [2, 7, 60]], "the substitute's sets show on the exercise it replaced");
+  }
+);
