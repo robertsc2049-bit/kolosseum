@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 
 import { loadAthleteRelationshipsMine } from "../../api/accountRelationshipsClient";
-import { loadAthleteEquipment, loadAthleteMaxes, loadAthleteOnboardingState, loadTrainingWeek } from "../../api/athleteOnboardingClient";
+import { loadAthleteEquipment, loadAthleteMaxes, loadAthleteOnboardingState, loadTrainingWeek, TRAINING_SCOPE_CHANGED_EVENT } from "../../api/athleteOnboardingClient";
 import { loadAthleteHistoryList } from "../../api/athleteHistoryClient";
 import { loadAccountDetail } from "../../api/client";
 import { type JsonRecord } from "../../api/transport";
@@ -75,7 +75,7 @@ export function AthleteFirstStepsGuide() {
 
   useEffect(() => {
     refresh();
-    const events = [ENTRY_AUTH_SUCCEEDED_EVENT, "kolosseum:account-role-known"];
+    const events = [ENTRY_AUTH_SUCCEEDED_EVENT, "kolosseum:account-role-known", TRAINING_SCOPE_CHANGED_EVENT];
     for (const name of events) document.addEventListener(name, refresh);
     window.addEventListener("hashchange", refresh);
     return () => {

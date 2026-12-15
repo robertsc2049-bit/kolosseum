@@ -16,7 +16,7 @@ import {
   templateAdjustsForBreaks,
   materialiseNextCoachTemplateProgram
 } from "./beta18_programme_template_service.js";
-import { getAthleteTrainingPlan } from "./athlete_onboarding_service.js";
+import { athleteTrainsOnOwn, getAthleteTrainingPlan } from "./athlete_onboarding_service.js";
 import { getCurrentTrainingWeek } from "./athlete_training_week_service.js";
 import { gapReentryForAthlete } from "./training_cycle_service.js";
 import {
@@ -315,7 +315,7 @@ export async function loadAthleteTodayView(
 
   const assignment = await loadCurrentAssignment(athleteUserId);
 
-  if (!assignment) {
+  const unassigned = async (extra: JsonRecord = {}) => {
     const selfDirectedSession = await latestOpenSelfDirectedSession(athleteUserId);
 
     return baseResponse("no_current_assignment", athleteUserId, {
@@ -324,9 +324,12 @@ export async function loadAthleteTodayView(
       own_week: Boolean(await getCurrentTrainingWeek(athleteUserId).catch(() => null)),
       session: selfDirectedSession
         ? deepFreeze({ action: "continue", session_id: selfDirectedSession.session_id })
-        : null
+        : null,
+      ...extra
     });
-  }
+  };
+
+  if (!assignment) return unassigned();
 
   const coachUserId = cleanString(assignment.assigned_by_coach_id);
   const assignmentId = cleanString(assignment.assignment_id);
@@ -338,6 +341,12 @@ export async function loadAthleteTodayView(
     !context ||
     cleanString(context.relationship.relationship_state) !== "accepted"
   ) {
+    // Their coach's programme ended with the coaching. Once they've chosen
+    // to train on their own, it no longer stands in the way of their own
+    // sessions (walkthrough of 14 Dec: Today only said "contact your coach").
+    if (await athleteTrainsOnOwn(athleteUserId).catch(() => false)) {
+      return unassigned({ coaching_ended: true });
+    }
     return baseResponse("relationship_ended", athleteUserId, {
       coach_user_id: coachUserId || null
     });

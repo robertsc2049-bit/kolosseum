@@ -24,6 +24,15 @@ export function updateAthleteOnboardingPreferences(input: JsonRecord, csrfToken:
   return request("PATCH", "/account/onboarding/preferences", input, csrfToken);
 }
 
+// After coaching ends: carry on training without a coach.
+export function trainOnMyOwn(csrfToken: string): Promise<JsonRecord> {
+  return request("POST", "/account/onboarding/train-on-my-own", {}, csrfToken);
+}
+
+// Fired when "who sets your sessions" changes, so always-mounted panels
+// (My training, the setup guide) reload rather than wait for a sign-in.
+export const TRAINING_SCOPE_CHANGED_EVENT = "kolosseum:training-scope-changed";
+
 export function loadActivityChangeState(): Promise<JsonRecord> {
   return request("GET", "/account/onboarding/activity-change");
 }
