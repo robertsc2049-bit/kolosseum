@@ -105,6 +105,8 @@ export type ReadinessFact = Readonly<{ date: string; sleep: number; soreness: nu
 export type ExternalLoad = Readonly<{ id: string; date: string; duration_min?: number | null; total_distance_m?: number | null; hsr_m?: number | null; sprint_m?: number | null; player_load?: number | null; avg_hr?: number | null; max_hr?: number | null }>;
 export type CheckinFact = Readonly<{ week_start: string; energy: number | null; motivation: number | null; sleep: number | null }>;
 
+export type OpenPainFlag = Readonly<{ flag_key: string; area: string | null; exercises: readonly string[]; first_reported_at: string; last_reported_at: string; still_sore?: boolean }>;
+
 export type AnalysisInput = Readonly<{
   today: string; // YYYY-MM-DD
   weeks: number;
@@ -135,6 +137,10 @@ export type AnalysisInput = Readonly<{
   external_load?: readonly ExternalLoad[];
   // The injury log (injury_log_service.ts): every injury still standing.
   injuries?: readonly InjuryRecord[];
+  // Pain flags still open today (pain_flag_service.ts): reported, not yet
+  // answered pain-free or cleared by the coach. Only for a window that runs
+  // to today - a report on an ended period leaves it out.
+  open_pain?: readonly OpenPainFlag[];
   // The programme's weeks still to come (athlete_my_programme_service plannedWeeksAhead).
   planned_ahead?: readonly PlannedWeek[];
   // For meet attempts: their sport and competition date.
@@ -1111,7 +1117,7 @@ export function analyseAthlete(input: AnalysisInput): Json {
     execution: { rows: executionRows, most_missed: mostMissed, effort_creep: [...effortCreep.filter((row) => Number(row.effort_change) >= 1), ...effortCreep.filter((row) => Number(row.effort_change) < 1)].slice(0, 5), effort_targets: effortTargetRows, intensity },
     adherence: { rows: adherenceRows, planned_days_per_week: expected, by_weekday: byWeekday, most_skipped: mostSkipped },
     readiness: { rows: readinessRows, days: readinessDays.filter((entry) => inWindow(entry.date) && inRange(entry.date)), checkins: checkinRows },
-    pain: { rows: painRows, areas: painAreas, weeks_with_pain_on_load_spike: painOnSpikes },
+    pain: { rows: painRows, areas: painAreas, weeks_with_pain_on_load_spike: painOnSpikes, open: (input.open_pain ?? []).map((flag) => ({ ...flag, exercises: [...flag.exercises] })) },
     velocity: { lifts: velocity },
     clean_jerk_misses: (() => {
       const misses = sessions.filter((session) => done(session) && inWindow(sessionDay(session))).flatMap((session) => setLogs(session)).filter((log) => log.missed_part === "clean" || log.missed_part === "jerk");
@@ -1224,6 +1230,15 @@ const lastValue = <T,>(rows: readonly T[], pick: (row: T) => number | null | und
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// "14 Dec".
+const shortDate = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };
+const PAIN_AREA_LABELS: Record<string, string> = { lumbar_low: "Lower back" };
+function painAreaLabel(area: string): string {
+  if (PAIN_AREA_LABELS[area]) return PAIN_AREA_LABELS[area];
+  const name = area.replaceAll("_", " ");
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
 // "this week", "last week" or "the week of 28 Sep".
 export function weekLabel(week: string, currentWeek: string): string {
   if (currentWeek && week === currentWeek) return "this week";
@@ -1391,11 +1406,19 @@ export function findings(analysis: Json): Finding[] {
     out.push({ id: `bodyweight_${lift.exercise_id}`, section: "strength", level: "good", text: `${lift.name} best set up from ${lift.first} to ${lift.latest} reps.` });
   }
 
-  // Pain.
+  // Pain. An open flag first: one report the coach hasn't cleared is enough
+  // to look at, before it has a chance to recur.
+  for (const flag of ((a.pain.open ?? []) as Json[])) {
+    const area = flag.area ? String(flag.area) : "";
+    const exercises = (flag.exercises ?? []) as string[];
+    const where = area ? `${painAreaLabel(area)} pain${exercises.length ? ` (${exercises.slice(0, 2).join(", ")})` : ""}` : `Pain on ${exercises.slice(0, 2).join(", ") || "an exercise"}`;
+    const since = shortDate(String(flag.first_reported_at));
+    const sore = flag.still_sore === true ? " They said it is still sore." : "";
+    out.push({ id: `pain_open_${String(flag.flag_key).replace(/[^a-z0-9_]+/giu, "_")}`, section: "pain", level: "alert", text: `${where} reported ${since} and not cleared yet.${sore}` });
+  }
   const recurring = (a.pain.areas as Json[]).filter((area) => Number(area.weeks) >= 2);
   for (const area of recurring.slice(0, 2)) {
-    const name = String(area.area).replace("_", " ");
-    const label = name.charAt(0).toUpperCase() + name.slice(1);
+    const label = painAreaLabel(String(area.area));
     const onSpike = Number(area.first_week_acute_chronic) > 1.3 ? `, first in ${weekLabel(String(area.first_week), currentWeek)} when load was ${area.first_week_acute_chronic}x normal` : "";
     out.push({ id: `pain_${area.area}`, section: "pain", level: "alert", text: `${label} pain reported in ${area.weeks} different weeks${(area.exercises as string[]).length ? ` (${(area.exercises as string[]).slice(0, 2).join(", ")})` : ""}${onSpike}.` });
   }

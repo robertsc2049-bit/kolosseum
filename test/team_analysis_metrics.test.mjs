@@ -84,10 +84,23 @@ test("a gym owner's per-coach view: averages only, withheld under 3 athletes, ne
 
 test("a teammate's row for someone who isn't their coach: pain is a flag, never the area", () => {
   const row = withoutPainDetail(squad[0]);
-  assert.deepEqual(row.pain, { recurring: true });
+  assert.deepEqual(row.pain, { recurring: true, open: false });
   assert.equal(JSON.stringify(row).includes("knee"), false);
   assert.equal(row.findings[0].text, "Recurring pain reported - the detail is with their coach.");
-  assert.deepEqual(withoutPainDetail(squad[4]).pain, { recurring: false });
+  assert.deepEqual(withoutPainDetail(squad[4]).pain, { recurring: false, open: false });
+});
+
+test("a knee reported once and not cleared yet: a flag for the team, still without the area", () => {
+  const winger = { ...player("Wing", "wing", "coach_2"), pain: { recurring_areas: [], open: 1 }, findings: [{ id: "pain_open_area_knee", section: "pain", level: "alert", text: "Knee pain (Back squat) reported 14 Dec and not cleared yet." }] };
+  const row = withoutPainDetail(winger);
+  assert.deepEqual(row.pain, { recurring: false, open: true });
+  assert.equal(JSON.stringify(row).includes("Knee"), false);
+  assert.equal(row.findings[0].text, "Pain reported and not cleared yet - the detail is with their coach.");
+  const summary = summariseGroup([...squad.slice(0, 7), winger]);
+  assert.equal(summary.pain.athletes_with_open_pain, 1);
+  const group = groupFindings(summary);
+  assert.ok(group.some((finding) => finding.id === "group_pain_open" && finding.level === "alert" && finding.text === "1 athlete has pain reported and not cleared yet."), JSON.stringify(group));
+  assert.equal(summariseGroup([...squad.slice(0, 7), winger], { includePain: false }).pain, undefined);
 });
 
 test("squad testing: everyone's CMJ side by side, ranked, against the squad and their position", async () => {

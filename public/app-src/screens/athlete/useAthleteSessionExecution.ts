@@ -135,6 +135,8 @@ export type AthleteSessionExecutionState = {
   extraSetLoadUnit: "kg" | "lb";
   extraSetJustLoggedExerciseId: string | null;
   extraSetJustLoggedIsPr: boolean;
+  // The exercise the athlete just reported pain on, for the confirmation.
+  painReportedExerciseId: string | null;
   exerciseCatalog: JsonRecord[];
   addExercisePanelOpen: boolean;
   addExerciseSelectedId: string;
@@ -190,6 +192,7 @@ const initialState: AthleteSessionExecutionState = {
   extraSetLoadUnit: "kg",
   extraSetJustLoggedExerciseId: null,
   extraSetJustLoggedIsPr: false,
+  painReportedExerciseId: null,
   exerciseCatalog: [],
   addExercisePanelOpen: false,
   addExerciseSelectedId: "",
@@ -559,10 +562,13 @@ export function useAthleteSessionExecution() {
     const exerciseId = currentExerciseId(state.sessionState);
     if (!exerciseId) return false;
     // Skipping straight after reporting pain is usually because of it.
-    setState((current) => ({ ...current, actionPanel: null, skipReasonCode: "pain_or_discomfort" }));
-    return runMutation(async (sessionId, csrfToken) => {
+    setState((current) => ({ ...current, actionPanel: null, skipReasonCode: "pain_or_discomfort", painReportedExerciseId: null }));
+    const saved = await runMutation(async (sessionId, csrfToken) => {
       return postOrQueue(sessionId, { type: "PAIN_REPORT", exercise_id: exerciseId, pain_reported: true, ...(painArea ? { pain_area: painArea } : {}) }, csrfToken);
     }, true);
+    // Walkthrough of 14 Dec: the panel closed with no sign it was recorded.
+    if (saved) setState((current) => ({ ...current, painReportedExerciseId: exerciseId }));
+    return saved;
   }, [runMutation, state.sessionState]);
 
   // One tap on the rating row under the sets.

@@ -5647,6 +5647,7 @@ summary:focus-visible { outline: 3px solid var(--k-focus); outline-offset: 2px; 
 .effort-chip[aria-pressed="true"] { border-color: var(--k-accent); background: var(--k-accent); color: var(--k-on-accent); }
 .session-actions { display: block; }
 .session-quick { display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin-top: var(--k-space-5); }
+.pain-report-confirmation { margin-top: var(--k-space-3); font-size: 0.9rem; }
 .session-quick .button { flex: 1 1 8rem; }
 .session-more { margin-top: var(--k-space-2); }
 .session-more > summary { min-height: 44px; display: list-item; padding: 11px 0; line-height: 22px; font-weight: 700; cursor: pointer; }
