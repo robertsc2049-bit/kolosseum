@@ -175,7 +175,7 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 5,
+                  "reps": 8,
                   "intensity": {
                     "type": "rpe",
                     "value": 6
@@ -303,7 +303,7 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 5,
+                  "reps": 8,
                   "intensity": {
                     "type": "rpe",
                     "value": 6
@@ -761,7 +761,7 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 3,
+                      "reps": 6,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
@@ -3012,7 +3012,7 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 5,
+                      "reps": 8,
                       "intensity": {
                         "type": "rpe",
                         "value": 6
