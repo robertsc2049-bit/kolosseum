@@ -64,7 +64,10 @@ export function summariseGroup(rows: readonly Json[], options: { includePain?: b
       modified: injuryRows.filter((entry) => (entry.current as Json | null)?.status === "modified").length,
       ...injuryRates(injuryRows.reduce((sum, entry) => sum + Number(entry.in_window ?? 0), 0), injuryRows.reduce((sum, entry) => sum + Number(entry.days_lost_window ?? 0), 0), injuryRows.reduce((sum, entry) => sum + Number(entry.exposure_hours ?? 0), 0))
     } } : {}),
-    ...(includePain ? { pain: { athletes_with_recurring_pain: trained.filter((row) => (((row.pain as Json | undefined)?.recurring_areas ?? []) as unknown[]).length > 0).length } } : {}),
+    ...(includePain ? { pain: {
+      athletes_with_recurring_pain: trained.filter((row) => (((row.pain as Json | undefined)?.recurring_areas ?? []) as unknown[]).length > 0).length,
+      athletes_with_open_pain: rows.filter((row) => Number((row.pain as Json | undefined)?.open ?? 0) > 0).length
+    } } : {}),
     lifts: { counted: lifts.length, rising: liftCount("rising"), steady: liftCount("steady"), plateau: liftCount("plateau"), falling: liftCount("falling") },
     weekly: weeks.map((week, index) => ({
       week_start: week,
@@ -105,6 +108,10 @@ export function groupFindings(summary: Json, noun = "the team"): GroupFinding[] 
   const zCounted = Number(readiness.counted ?? 0);
   if (zCounted >= 2 && Number(readiness.low) >= 2 && Number(readiness.low) / zCounted >= 0.25) {
     out.push({ id: "group_readiness", section: "readiness", level: Number(readiness.low) / zCounted >= 0.4 ? "alert" : "watch", text: `${plural(Number(readiness.low), "athlete")} of ${zCounted} ${Number(readiness.low) === 1 ? "is" : "are"} well below their normal readiness.`, evidence: "Self-reported wellbeing has tracked changes in training load more consistently than commonly used objective measures (Saw 2016)." });
+  }
+  if (pain && Number(pain.athletes_with_open_pain) > 0) {
+    const n = Number(pain.athletes_with_open_pain);
+    out.push({ id: "group_pain_open", section: "pain", level: "alert", text: `${plural(n, "athlete")} ${n === 1 ? "has" : "have"} pain reported and not cleared yet.`, evidence: "Each athlete's own coach has the detail. Kolosseum records pain reports and does not diagnose." });
   }
   if (pain && Number(pain.athletes_with_recurring_pain) > 0) {
     const n = Number(pain.athletes_with_recurring_pain);
@@ -210,15 +217,16 @@ export function medicalLeadView(row: Json): Json {
 
 export function withoutPainDetail(row: Json): Json {
   const areas = (((row.pain as Json | undefined)?.recurring_areas ?? []) as unknown[]).length;
+  const open = Number((row.pain as Json | undefined)?.open ?? 0);
   const findings = ((row.findings ?? []) as Json[]).filter((finding) => !String(finding.id).startsWith("pain_") && !String(finding.id).startsWith("injury_"));
   const availability = row.availability as Json | undefined;
   const { injuries: _injuries, ...rest } = row;
   return {
     ...rest,
     ...(availability ? { availability: { status: availability.status } } : {}),
-    pain: { recurring: areas > 0 },
-    findings: areas > 0
-      ? [{ id: "pain_reported", section: "pain", level: "alert", text: "Recurring pain reported - the detail is with their coach.", evidence: "Their coach has the detail." }, ...findings]
+    pain: { recurring: areas > 0, open: open > 0 },
+    findings: areas > 0 || open > 0
+      ? [{ id: "pain_reported", section: "pain", level: "alert", text: areas > 0 ? "Recurring pain reported - the detail is with their coach." : "Pain reported and not cleared yet - the detail is with their coach.", evidence: "Their coach has the detail." }, ...findings]
       : findings
   };
 }

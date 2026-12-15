@@ -630,6 +630,9 @@ export function AthleteSessionExecutionPanel() {
                     {swap ? null : <button id="requestSubstitutionButton" className="button secondary" type="button" onClick={() => session.openActionPanel("substitution")}>Swap exercise</button>}
                     <button id="skipExerciseButton" className="button secondary" type="button" onClick={() => session.openActionPanel("skip")}>Skip exercise</button>
                   </div>
+                  {session.painReportedExerciseId && session.painReportedExerciseId === currentExerciseId(session.sessionState) && !session.actionPanel ? (
+                    <p className="pain-report-confirmation" role="status" data-testid="pain-report-confirmation">Pain recorded. If your coach set this session, they have been told. Before your next session that loads it, you will be asked how it is.</p>
+                  ) : null}
                   <details className="session-more">
                     <summary>More</summary>
                     <div className="session-more-list">

@@ -606,6 +606,10 @@ test("reporting pain posts a pain_reported flag with no free text", async () => 
 
   await waitFor(() => assert.equal((lastEventBody as { type?: string } | null)?.type, "PAIN_REPORT"));
   assert.equal((lastEventBody as { pain_reported?: boolean } | null)?.pain_reported, true);
+  // Walkthrough of 14 Dec: the panel used to close with no sign it was saved.
+  const confirmation = await waitFor(() => screen.getByTestId("pain-report-confirmation"));
+  assert.equal(confirmation.textContent, "Pain recorded. If your coach set this session, they have been told. Before your next session that loads it, you will be asked how it is.");
+  assert.equal(confirmation.getAttribute("role"), "status");
 });
 
 test("a pain report can say where it hurts, so it carries forward to every exercise loading that area", async () => {

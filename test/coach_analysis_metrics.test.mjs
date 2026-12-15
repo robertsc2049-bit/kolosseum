@@ -137,6 +137,26 @@ test("the powerlifter: squat rising, bench stuck and feeling harder, knee pain r
   assert.ok(attentionScore(list) >= 9);
 });
 
+// Walkthrough of 14 Dec: one knee report, not cleared, and Analysis said "No flags".
+test("a knee reported once and not cleared is an alert straight away, not only once it recurs", () => {
+  const base = { today: "2026-12-15", weeks: 4, sessions: [], readiness: [], checkins: [], planned_days_per_week: 3, exercise_name: (id) => id, is_strength_lift: () => false };
+  const open = [
+    { flag_key: "area:knee", area: "knee", exercises: ["Back squat"], first_reported_at: "2026-12-14T18:20:00Z", last_reported_at: "2026-12-14T18:20:00Z", still_sore: true },
+    { flag_key: "exercise:lunge", area: null, exercises: ["Walking lunge"], first_reported_at: "2026-12-10T08:00:00Z", last_reported_at: "2026-12-10T08:00:00Z" },
+    { flag_key: "area:lumbar_low", area: "lumbar_low", exercises: [], first_reported_at: "2026-12-01T08:00:00Z", last_reported_at: "2026-12-01T08:00:00Z" }
+  ];
+  const list = findings(analyseAthlete({ ...base, open_pain: open }));
+  const pain = list.filter((finding) => finding.id.startsWith("pain_open_"));
+  assert.deepEqual(pain.map((finding) => [finding.id, finding.level, finding.text]), [
+    ["pain_open_area_knee", "alert", "Knee pain (Back squat) reported 14 Dec and not cleared yet. They said it is still sore."],
+    ["pain_open_exercise_lunge", "alert", "Pain on Walking lunge reported 10 Dec and not cleared yet."],
+    ["pain_open_area_lumbar_low", "alert", "Lower back pain reported 1 Dec and not cleared yet."]
+  ]);
+  assert.match(pain[0].evidence, /does not diagnose/u);
+  // Nothing open: no pain finding at all.
+  assert.equal(findings(analyseAthlete(base)).some((finding) => finding.section === "pain"), false);
+});
+
 test("a quiet, on-plan athlete gets good news and a low attention score", () => {
   const today = "2026-10-17";
   const sessions = weekStarts(today, 6).slice(0, 5).map((week, w) => ({

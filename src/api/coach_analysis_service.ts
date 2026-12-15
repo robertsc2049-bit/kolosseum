@@ -10,7 +10,7 @@ import path from "node:path";
 import { pool } from "../db/pool.js";
 import {
   analyseAthlete, attentionScore, findings, weekStart, addDays,
-  type AnalysisEvent, type AnalysisPlannedExercise, type AnalysisSession, type CheckinFact, type ReadinessFact
+  type AnalysisEvent, type AnalysisPlannedExercise, type AnalysisSession, type CheckinFact, type OpenPainFlag, type ReadinessFact
 } from "./coach_analysis_metrics.js";
 import { listConnectedCoachAthletes, requireCoachAthleteAccess } from "./beta19_coach_workspace_service.js";
 import { listWeeklyCheckinsForCoach } from "./weekly_checkin_service.js";
@@ -18,6 +18,7 @@ import { getAthleteCustomExerciseNames, getAthleteExperienceLevel, getAthleteTra
 import { isE1rmExercise } from "./training_e1rm.js";
 import { blockMarkers, listOtherTraining, loadExternalLoad, loadSessionReports, planMarkers } from "./athlete_training_log_service.js";
 import { loadInjuries } from "./injury_log_service.js";
+import { getAthletePainFlags } from "./pain_flag_service.js";
 import { isBodyweightLift } from "./bodyweight_lifts.js";
 import { MUSCLE_GROUPS, exerciseMuscleFields } from "./exercise_muscles.js";
 import { latestBodyweightKg } from "./body_metrics_service.js";
@@ -225,13 +226,16 @@ export async function analyseAthleteWindow(athleteUserId: string, checkinCoachUs
     listOtherTraining(athleteUserId, since).catch(() => []),
     programmeHistory(athleteUserId).catch(() => [])
   ]);
-  const [tests, profile, externalLoad, injuries, plannedAhead, experienceLevel] = await Promise.all([
+  const current = !options.closed && !options.to;
+  const [tests, profile, externalLoad, injuries, plannedAhead, experienceLevel, painFlags] = await Promise.all([
     loadTestResults(athleteUserId).catch(() => []),
     loadProfileHistory(coachUserId, athleteUserId).catch(() => ({ maxes: [], bodyweight_kg: null })),
     loadExternalLoad(athleteUserId, since).catch(() => []),
     loadInjuries(athleteUserId).catch(() => []),
     options.closed || options.to ? Promise.resolve([]) : plannedWeeksAhead(athleteUserId).catch(() => []),
-    getAthleteExperienceLevel(athleteUserId).catch(() => undefined)
+    getAthleteExperienceLevel(athleteUserId).catch(() => undefined),
+    // Open pain is today's state, so only a window that runs to today has it.
+    current ? getAthletePainFlags(athleteUserId).catch(() => ({ flags: [] })) : Promise.resolve({ flags: [] })
   ]);
   const ids = [...new Set(sessions.flatMap((session) => [...session.planned.map((p) => p.exercise_id), ...session.events.map((e) => e.exercise_id ?? "")]).filter(Boolean).map((id) => id.replace(/__r[0-9]+$/u, "")))];
   const names = sessionExerciseDisplayNames(ids, custom);
@@ -253,6 +257,7 @@ export async function analyseAthleteWindow(athleteUserId: string, checkinCoachUs
     tests,
     external_load: externalLoad,
     injuries,
+    open_pain: openPainFlags(painFlags.flags),
     planned_ahead: plannedAhead,
     activity_id: text(plan?.activity_id) || null,
     competition_date: text(plan?.competition_date) || null,
@@ -277,6 +282,18 @@ export async function analyseAthleteWindow(athleteUserId: string, checkinCoachUs
   };
 }
 
+// The shape Analysis takes for open pain flags (getAthletePainFlags).
+function openPainFlags(flags: unknown): OpenPainFlag[] {
+  return (Array.isArray(flags) ? flags : []).filter((flag): flag is Json => Boolean(flag) && typeof flag === "object").map((flag) => ({
+    flag_key: text(flag.flag_key),
+    area: text(flag.area) || null,
+    exercises: ((Array.isArray(flag.reported_exercises) ? flag.reported_exercises : []) as Json[]).map((exercise) => text(exercise.display_name) || text(exercise.exercise_id)).filter(Boolean),
+    first_reported_at: text(flag.first_reported_at),
+    last_reported_at: text(flag.last_reported_at),
+    still_sore: (flag.latest_check_in as Json | null | undefined)?.status === "still_sore"
+  })).filter((flag) => flag.flag_key);
+}
+
 // One athlete's row for a roster: their findings and headline numbers, and
 // the weekly series a team view averages.
 export function rosterRowFor(athleteUserId: string, name: string, result: Json): Json {
@@ -289,6 +306,7 @@ export function rosterRowFor(athleteUserId: string, name: string, result: Json):
   const adherenceRows = complete(analysis.adherence.rows as Json[]);
   const lifts = analysis.strength.lifts as Json[];
   const painAreas = (analysis.pain.areas as Json[]).filter((area) => Number(area.weeks) >= 2);
+  const openPain = ((analysis.pain as Json).open ?? []) as Json[];
   const sessions = (analysis.load as Json).sessions as Json[];
   return {
     athlete_user_id: athleteUserId,
@@ -303,7 +321,7 @@ export function rosterRowFor(athleteUserId: string, name: string, result: Json):
     strength: lifts.filter((lift) => lift.main !== false).slice(0, 3).map((lift) => ({ name: lift.name, status: lift.status, change_pct: lift.change_pct, latest: lift.latest, relative_to_bodyweight: lift.relative_to_bodyweight ?? null })),
     tests_latest: Object.fromEntries((((analysis.testing ?? {}) as Json).tests as Json[] | undefined ?? []).map((test) => [String(test.test_id), test.latest])),
     execution: { reps_hit_pct: latest(complete(analysis.execution.rows as Json[]), "reps_hit_pct") },
-    pain: { recurring_areas: painAreas.map((area) => area.area) },
+    pain: { recurring_areas: painAreas.map((area) => area.area), open: openPain.length },
     // Injuries (the athlete's own coach and a head coach only - withoutPainDetail drops it).
     injuries: (() => {
       const injuries = (analysis.injuries ?? {}) as Json;
