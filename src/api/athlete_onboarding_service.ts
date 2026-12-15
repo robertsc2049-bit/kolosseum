@@ -19,6 +19,7 @@ import {
   parseAccessibilityPreferences
 } from "./accessibility_preferences_service.js";
 import { exerciseMuscleFields } from "./exercise_muscles.js";
+import { listRelationshipsForAthlete } from "./relationship_invitation_service.js";
 
 type Json = Record<string, unknown>;
 type QueryClient = Pick<PoolClient, "query">;
@@ -926,7 +927,7 @@ export async function updateAthleteOnboardingPreferences(userId: string, input: 
 export async function amendAthleteDeclaration(
   client: QueryClient,
   userId: string,
-  changes: Partial<Pick<Fields, "activity_id" | "instruction_density" | "accessibility_preferences" | "position">>,
+  changes: Partial<Pick<Fields, "activity_id" | "instruction_density" | "accessibility_preferences" | "position" | "execution_scope">>,
   declarationSource: string
 ): Promise<Readonly<Json>> {
   const existing = state(await events(client, userId));
@@ -979,6 +980,46 @@ export async function amendAthleteDeclaration(
   }
   await append(client, userId, DECLARATION_EVENT, { ...core, record_sha256: hash(core) }, at);
   return state(await events(client, userId));
+}
+
+// After coaching ends (or while still waiting for a coach), the athlete can
+// carry on training on their own: their sessions then follow the week they
+// build in My training. Only "who sets your sessions" changes - the engine
+// side is individual either way. Refused while a coach still has them, so a
+// coach's programme is never sidestepped.
+export async function trainOnMyOwn(userId: string): Promise<Readonly<Json>> {
+  const relationships = await listRelationshipsForAthlete(userId);
+  if (relationships.some((relationship) => text(relationship.relationship_state) === "accepted")) {
+    throw new AthleteOnboardingError("athlete_onboarding_coach_still_active", 409);
+  }
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await account(client, userId, true);
+    const existing = state(await events(client, userId));
+    const current = record(existing.current_effective_declaration) ? existing.current_effective_declaration : null;
+    if (!current || !record(current.fields)) {
+      throw new AthleteOnboardingError("athlete_onboarding_completion_required", 409);
+    }
+    if (current.fields.execution_scope === "individual") {
+      await client.query("COMMIT");
+      return existing;
+    }
+    const next = await amendAthleteDeclaration(client, userId, { execution_scope: "individual" }, "athlete_chose_to_train_on_own");
+    await client.query("COMMIT");
+    return next;
+  }
+  catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  }
+  finally { client.release(); }
+}
+
+// Whether the athlete trains on their own ("I train myself").
+export async function athleteTrainsOnOwn(userId: string): Promise<boolean> {
+  const current = (await getAthleteOnboardingState(userId)).current_effective_declaration;
+  return record(current) && record(current.fields) && current.fields.execution_scope === "individual";
 }
 
 // position and training_focus are deliberately never projected into the

@@ -9,6 +9,7 @@ import {
   requestActivityChange,
   respondToActivityChangeProposal,
   saveAthleteOnboardingDraft,
+  TRAINING_SCOPE_CHANGED_EVENT,
   updateAthleteOnboardingPreferences
 } from "../../api/athleteOnboardingClient";
 import { ApiRequestError, type JsonRecord } from "../../api/transport";
@@ -156,8 +157,10 @@ export function useAthleteOnboarding() {
     // completing later needs to trigger a real refetch, since nothing else
     // ever tells this hook that auth state just changed.
     document.addEventListener(ENTRY_AUTH_SUCCEEDED_EVENT, refresh);
+    document.addEventListener(TRAINING_SCOPE_CHANGED_EVENT, refresh);
     return () => {
       document.removeEventListener(ENTRY_AUTH_SUCCEEDED_EVENT, refresh);
+      document.removeEventListener(TRAINING_SCOPE_CHANGED_EVENT, refresh);
     };
   }, [refresh]);
 

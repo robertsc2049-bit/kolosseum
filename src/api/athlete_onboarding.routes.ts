@@ -23,7 +23,8 @@ import {
   getAthleteProgrammeExercises,
   saveAthleteProgrammeExercises,
   saveAthleteOnboardingDraft,
-  updateAthleteOnboardingPreferences
+  updateAthleteOnboardingPreferences,
+  trainOnMyOwn
 } from "./athlete_onboarding_service.js";
 import {
   AthleteActivityChangeError,
@@ -178,6 +179,16 @@ athleteOnboardingRouter.patch(
       request.body
     );
     return response.status(200).json(state);
+  })
+);
+
+// After coaching ends: carry on training without a coach.
+athleteOnboardingRouter.post(
+  "/train-on-my-own",
+  asyncHandler(async (request, response) => {
+    const { token, session } = await athleteSession(request);
+    assertMutation(request, token);
+    return response.status(200).json(await trainOnMyOwn(session.account_row.user_id));
   })
 );
 

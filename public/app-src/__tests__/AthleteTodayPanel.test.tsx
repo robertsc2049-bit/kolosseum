@@ -61,7 +61,7 @@ test("shows the unavailable empty state and a working retry when the fetch fails
 test("shows the correct copy and badge for every declared message state", async () => {
   const cases: Array<[string, string, string]> = [
     ["no_current_assignment", "No active programme", "No programme"],
-    ["relationship_ended", "Coaching relationship ended", "Relationship ended"],
+    ["relationship_ended", "Your coaching has ended", "Coaching ended"],
     ["missing_strength_reference", "Waiting on a strength reference", "Reference needed"],
     ["programme_complete", "Programme complete", "Complete"],
     ["no_session", "No session is open", "No session"],
@@ -76,6 +76,51 @@ test("shows the correct copy and badge for every declared message state", async 
     assert.equal(badge?.textContent, badgeLabel);
     unmount();
   }
+});
+
+// Walkthrough of 14 Dec: after coaching ended, Today only said "contact your
+// coach" - no way to keep training.
+test("after coaching ends the athlete can choose to train on their own, and My training reloads", async () => {
+  installMocks({ state: "relationship_ended", coach_user_id: "coach_1", assignment: null, session: null, event: null, notes: [] });
+  const base = globalThis.fetch;
+  const posted: string[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const path = String(input);
+    if (path === "/account/onboarding/train-on-my-own" && init?.method === "POST") {
+      posted.push(path);
+      return jsonResponse({ current_effective_declaration: { fields: { execution_scope: "individual" } } });
+    }
+    return base(input, init);
+  }) as typeof fetch;
+  let scopeChanged = 0;
+  const onScope = () => { scopeChanged += 1; };
+  document.addEventListener("kolosseum:training-scope-changed", onScope);
+  try {
+    render(<AthleteTodaySessionCard />);
+    await waitFor(() => screen.getByRole("heading", { name: "Your coaching has ended" }));
+    assert.match(screen.getByText(/Your coach no longer sets your sessions/u).textContent ?? "", /keep training on your own/u);
+    assert.equal(screen.queryByText(/Contact your coach/u), null);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Train on my own" })); });
+    await waitFor(() => assert.deepEqual(posted, ["/account/onboarding/train-on-my-own"]));
+    await waitFor(() => assert.equal(scopeChanged, 1));
+  }
+  finally {
+    document.removeEventListener("kolosseum:training-scope-changed", onScope);
+  }
+});
+
+test("while a coach still has them, the switch is refused in plain words", async () => {
+  installMocks({ state: "relationship_ended", coach_user_id: "coach_1", assignment: null, session: null, event: null, notes: [] });
+  const base = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input) === "/account/onboarding/train-on-my-own") return jsonResponse({ ok: false, error: "athlete_onboarding_coach_still_active" }, false, 409);
+    return base(input, init);
+  }) as typeof fetch;
+  render(<AthleteTodaySessionCard />);
+  await waitFor(() => screen.getByRole("button", { name: "Train on my own" }));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Train on my own" })); });
+  const alert = await waitFor(() => screen.getByRole("alert"));
+  assert.equal(alert.textContent, "You still have a coach, so they set your sessions. End the coaching on your profile first.");
 });
 
 test("a coached athlete with today's session open is not offered a second session", async () => {

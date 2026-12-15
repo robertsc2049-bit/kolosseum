@@ -2,7 +2,8 @@ import { tryAgain } from "../../utils/friendlyError";
 import React, { useEffect, useState } from "react";
 
 import { loadAthleteRelationshipsMine } from "../../api/accountRelationshipsClient";
-import { loadAthleteOnboardingState, loadTrainingWeek } from "../../api/athleteOnboardingClient";
+import { loadAthleteOnboardingState, loadTrainingWeek, trainOnMyOwn, TRAINING_SCOPE_CHANGED_EVENT } from "../../api/athleteOnboardingClient";
+import { loadAccountDetail } from "../../api/client";
 import { type JsonRecord } from "../../api/transport";
 import { InfoTooltip } from "../../components/InfoTooltip";
 import { InstallAppPrompt } from "../../components/InstallAppPrompt";
@@ -31,9 +32,9 @@ const MESSAGE_STATE_COPY: Record<string, { icon: string; heading: string; body: 
   },
   relationship_ended: {
     icon: "C",
-    heading: "Coaching relationship ended",
-    body: "Your coaching relationship for this programme is no longer active. Contact your coach to reconnect.",
-    badgeLabel: "Relationship ended",
+    heading: "Your coaching has ended",
+    body: "Your coach no longer sets your sessions, so their programme has stopped. You can keep training on your own: build your week in My training and your sessions follow it. If a new coach invites you, the invitation shows here.",
+    badgeLabel: "Coaching ended",
     badgeClass: "partial"
   },
   missing_strength_reference: {
@@ -130,6 +131,38 @@ const isRecord = (value: unknown): value is JsonRecord => value !== null && type
 
 function openTrainingSetup() {
   (document.getElementById("athleteOnboardingNav") as HTMLElement | null)?.click();
+}
+
+// After coaching ends, or while still waiting for a coach: switch to
+// training on their own, then open My training to build their week.
+function TrainOnMyOwnButton({ label }: { label: string }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function choose() {
+    setBusy(true);
+    setError(null);
+    try {
+      const account = await loadAccountDetail();
+      await trainOnMyOwn(typeof account.csrf_token === "string" ? account.csrf_token : "");
+      document.dispatchEvent(new CustomEvent("kolosseum:data-changed"));
+      document.dispatchEvent(new CustomEvent(TRAINING_SCOPE_CHANGED_EVENT));
+      document.dispatchEvent(new CustomEvent("kolosseum:today-changed"));
+      openTrainingSetup();
+    }
+    catch (caught) {
+      const code = (caught as { code?: string } | null)?.code ?? (caught instanceof Error ? caught.message : "");
+      setError(String(code).includes("coach_still_active") ? "You still have a coach, so they set your sessions. End the coaching on your profile first." : tryAgain("That didn't save."));
+    }
+    finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <>
+      <button className="button primary" type="button" disabled={busy} onClick={() => void choose()}>{label}</button>
+      {error ? <p className="field-error" role="alert">{error}</p> : null}
+    </>
+  );
 }
 
 function todaySessionLabel(session: JsonRecord | null): string {
@@ -366,6 +399,13 @@ export function AthleteTodaySessionCard() {
             ? <button className="button primary" type="button" onClick={continueToSession}>Continue session</button>
             : selfCoached ? <button className="button secondary" type="button" onClick={openTrainingSetup}>My training</button> : null}
           {waitingForCoach && !inProgress ? <TodayCoachInvitations /> : null}
+          {stateKey === "relationship_ended" ? (
+            <>
+              <TrainOnMyOwnButton label="Train on my own" />
+              <TodayCoachInvitations />
+            </>
+          ) : null}
+          {waitingForCoach && !inProgress ? <TrainOnMyOwnButton label="Train on my own for now" /> : null}
         </div>
       ) : null}
 
