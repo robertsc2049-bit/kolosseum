@@ -29,8 +29,6 @@ function progressionText(guidance: JsonRecord, intensity: JsonRecord | null): st
 export function relationshipStateLabel(value: unknown): string {
   const state = String(value ?? "").toLowerCase();
   if (state === "revoked") return "Ended";
-  if (state === "invited") return "Pending";
-  if (state === "expired") return "Invite expired";
   return titleCase(state || "unknown");
 }
 
