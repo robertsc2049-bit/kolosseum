@@ -64,7 +64,7 @@ A choice graded P must be changed to a supported alternative, or explicitly mark
 |---|---|---|---|---|
 | Bench press | 11 sports, all levels | Competition lift (powerlifting). For other sports, the push-up studies below show it is interchangeable with a loaded push-up. | Sport rule / B | Defensible |
 | Push-up, dumbbell bench press | Beginners in several sports | Calatayud et al. 2015, *J Strength Cond Res*: bench press and band-loaded push-up at matched muscle activity gave similar strength gains. [PubMed 24983847](https://pubmed.ncbi.nlm.nih.gov/24983847/). Kikuchi and Nakazato 2017: low-load push-up and bench press gave similar size and strength gains. [PubMed 29541130](https://pubmed.ncbi.nlm.nih.gov/29541130/). The dumbbell bench press has no head-to-head study. | B (push-up) / P (dumbbell bench) | Push-up defensible. Dumbbell bench press is practice only. |
-| Paused bench, Spoto press, close-grip bench | Amateur and pro powerlifting (and, before #1468, beginners) | The IPF competition bench requires a pause on the chest, so the paused bench is specificity-justified at every level. No training studies found for the Spoto or close-grip variants. | Sport rule (paused) / P (Spoto, close-grip) | See the open decisions below. |
+| Paused bench, Spoto press, close-grip bench | Amateur and pro powerlifting. Beginners get the plain bench press as the coach's call (open decision 1) | The IPF competition bench requires a pause on the chest, so the paused bench is specificity-justified at every level. No training studies found for the Spoto or close-grip variants. | Sport rule (paused) / P (Spoto, close-grip) | See the open decisions below. |
 | Overhead press, dumbbell overhead press | 4 and 3 sports | No studies found in this pass. | Unverified | Next pass |
 
 ### Pulls
@@ -95,12 +95,12 @@ Atlas stones, log and axle press, yoke, farmer's carry, sled push and drag, wall
 
 ## Open decisions
 
-1. **The beginner powerlifting changes in #1468 are not evidence-based.** They replaced the paused bench, paused squat, Spoto press, close-grip bench and front squat with the bench press, leg press, goblet squat and dumbbell bench press.
-   - The paused bench is the competition bench (IPF rules require a pause), so it is specificity-justified even for beginners.
-   - The front squat has better support (C) than the goblet squat (P).
-   - The leg press is supported for general strength, not as practice for the competition squat.
+1. **Decided 2026-12-16: the beginner powerlifting plans from #1468 stay, as the coach's call.** They replaced the paused bench, paused squat, Spoto press, close-grip bench and front squat with the bench press, leg press, goblet squat and dumbbell bench press. These swaps rest on coaching practice (P), not studies:
+   - the paused bench is the competition bench (IPF rules require a pause), so it is specificity-justified even for beginners;
+   - the front squat has better support (C) than the goblet squat (P);
+   - the leg press is supported for general strength, not as practice for the competition squat.
 
-   Options: put the paused bench back as the beginner's main bench and the front squat back on the deadlift day, or keep #1468 and mark it as the coach's call.
+   A coach who wants a beginner to practise the paused competition bench or the front squat can swap them in.
 2. **Goblet squats for beginners (11 sports).** Practice only. Keep them as the coach's call, or move beginners to the front squat (C).
 3. **Band-assisted pull-ups for beginners (28 sports).** Practice only. Keep them, or use the lat pulldown (C).
 4. **Unverified in this pass:** rows, overhead presses, medicine-ball throws, and the full texts of every source above.
