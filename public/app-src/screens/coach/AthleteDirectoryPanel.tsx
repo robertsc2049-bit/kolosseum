@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 
 import { LoadFailed } from "../../components/LoadFailed";
 import { type JsonRecord } from "../../api/transport";
-import { titleCase } from "../../utils/format";
+import { relationshipStateLabel } from "../../utils/format";
 import { useAthleteDirectory } from "./useAthleteDirectory";
 import { openShareLink, revealSection } from "../../components/GuideChecklist";
 
@@ -74,7 +74,7 @@ const COUNT_LABELS: Array<[string, EffectiveState]> = [
   ["Accepted", "accepted"],
   ["Pending", "invited"],
   ["Expired", "expired"],
-  ["Revoked", "revoked"],
+  ["Ended", "revoked"],
   ["Declined", "declined"]
 ];
 
@@ -142,7 +142,7 @@ export function AthleteDirectoryPanel() {
             <option value="accepted">Accepted</option>
             <option value="invited">Pending</option>
             <option value="expired">Expired</option>
-            <option value="revoked">Revoked</option>
+            <option value="revoked">Ended</option>
             <option value="declined">Declined</option>
           </select>
         </label>
@@ -182,7 +182,7 @@ export function AthleteDirectoryPanel() {
                 </div>
 
                 <div className="record-meta athlete-record-meta">
-                  <span className={effectiveState === "accepted" ? "relationship-state" : `badge ${relationshipBadgeClass(effectiveState)}`}>{titleCase(effectiveState)}</span>
+                  <span className={effectiveState === "accepted" ? "relationship-state" : `badge ${relationshipBadgeClass(effectiveState)}`}>{relationshipStateLabel(effectiveState)}</span>
 
                   {onPackage?.payment_claimed ? <span className="badge active">Says they've paid</span> : onPackage?.payment_due ? <span className="badge partial">Payment due</span> : null}
 

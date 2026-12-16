@@ -149,3 +149,20 @@ test("every sport, level, position, phase and week passes the coaching rules", (
   assert.deepEqual(added, [], `new sessions with two heavy squats or pulls; fix them, or add them to ${ACCEPTED_PATH} if a coach would plan it`);
   assert.deepEqual(gone, [], `these no longer have two heavy squats or pulls; remove them from ${ACCEPTED_PATH}`);
 });
+
+// Walkthrough of 14 Dec: a beginner powerlifter's week opened with paused
+// bench, a paused squat, Spoto press and close-grip bench. A beginner learns
+// the plain lifts first, whatever their event.
+test("a beginner powerlifter's plans use plain lifts, not variations for experienced lifters", () => {
+  const ADVANCED = /^(paused_|spoto_press$|pin_|close_grip_bench_press$|deficit_deadlift$|block_pull$|board_press$)/u;
+  const pl = PROGRAMS.find((entry) => entry.activity_id === "powerlifting");
+  const plans = [["full power", pl], ...Object.entries(pl.event_variants ?? {})];
+  for (const [event, plan] of plans) {
+    const beginner = plan.level_variants?.beginner;
+    assert.ok(beginner, `${event} has a beginner plan`);
+    const ids = [...(beginner.exercise_eligibility ?? []), ...(beginner.microcycle ?? []).flatMap((day) => day.exercise_eligibility)];
+    assert.deepEqual(ids.filter((id) => ADVANCED.test(id)), [], `${event}: beginner plan uses only plain lifts`);
+  }
+  // Amateurs keep their competition-specific variations.
+  assert.ok(JSON.stringify([pl.exercise_eligibility, pl.microcycle]).includes("paused_bench_press"));
+});

@@ -44974,8 +44974,8 @@
                   "focus": "squat_day",
                   "exercise_eligibility": [
                     "back_squat",
-                    "paused_bench_press",
-                    "paused_back_squat",
+                    "bench_press",
+                    "leg_press",
                     "barbell_row",
                     "cable_crunch"
                   ],
@@ -45002,7 +45002,7 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 5,
+                      "reps": 8,
                       "intensity": {
                         "type": "rpe",
                         "value": 6
@@ -45033,8 +45033,8 @@
                   "day_id": "bench",
                   "focus": "bench_day",
                   "exercise_eligibility": [
-                    "paused_bench_press",
-                    "close_grip_bench_press",
+                    "bench_press",
+                    "dumbbell_bench_press",
                     "romanian_deadlift",
                     "chest_supported_row",
                     "cable_triceps_pressdown",
@@ -45103,8 +45103,8 @@
                   "focus": "deadlift_day",
                   "exercise_eligibility": [
                     "deadlift",
-                    "spoto_press",
-                    "front_squat",
+                    "bench_press",
+                    "goblet_squat",
                     "band_assisted_pull_up",
                     "back_extension"
                   ],
@@ -45130,7 +45130,7 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 5,
+                      "reps": 8,
                       "intensity": {
                         "type": "rpe",
                         "value": 6
@@ -45569,8 +45569,8 @@
                       "day_id": "heavy",
                       "focus": "heavy_bench",
                       "exercise_eligibility": [
-                        "paused_bench_press",
-                        "pin_press",
+                        "bench_press",
+                        "dumbbell_bench_press",
                         "barbell_row",
                         "overhead_cable_triceps_extension",
                         "face_pull"
@@ -45588,7 +45588,7 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 3,
+                          "reps": 6,
                           "intensity": {
                             "type": "rpe",
                             "value": 7
@@ -45628,8 +45628,8 @@
                       "day_id": "volume",
                       "focus": "volume_bench",
                       "exercise_eligibility": [
-                        "spoto_press",
-                        "close_grip_bench_press",
+                        "bench_press",
+                        "dumbbell_bench_press",
                         "chest_supported_row",
                         "dumbbell_lateral_raise",
                         "cable_triceps_pressdown"
@@ -45686,7 +45686,7 @@
                       "day_id": "support",
                       "focus": "legs_and_upper_back",
                       "exercise_eligibility": [
-                        "paused_bench_press",
+                        "bench_press",
                         "back_squat",
                         "romanian_deadlift",
                         "band_assisted_pull_up",
@@ -46354,7 +46354,7 @@
                       "focus": "heavy_pull",
                       "exercise_eligibility": [
                         "deadlift",
-                        "paused_deadlift",
+                        "romanian_deadlift",
                         "barbell_row",
                         "barbell_static_hold",
                         "back_extension"
@@ -46413,7 +46413,7 @@
                       "day_id": "variation",
                       "focus": "pull_variation_and_squat",
                       "exercise_eligibility": [
-                        "deficit_deadlift",
+                        "romanian_deadlift",
                         "back_squat",
                         "band_assisted_pull_up",
                         "reverse_hyper"
@@ -47084,9 +47084,9 @@
                       "day_id": "bench_heavy",
                       "focus": "heavy_bench",
                       "exercise_eligibility": [
-                        "paused_bench_press",
-                        "paused_deadlift",
-                        "close_grip_bench_press",
+                        "bench_press",
+                        "romanian_deadlift",
+                        "dumbbell_bench_press",
                         "barbell_row",
                         "cable_triceps_pressdown"
                       ],
@@ -47144,7 +47144,7 @@
                       "focus": "heavy_deadlift",
                       "exercise_eligibility": [
                         "deadlift",
-                        "spoto_press",
+                        "bench_press",
                         "back_squat",
                         "band_assisted_pull_up",
                         "back_extension"
@@ -47822,7 +47822,7 @@
                       "focus": "heavy_squat",
                       "exercise_eligibility": [
                         "back_squat",
-                        "paused_back_squat",
+                        "leg_press",
                         "barbell_row",
                         "cable_crunch"
                       ],
@@ -47839,7 +47839,7 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 5,
+                          "reps": 8,
                           "intensity": {
                             "type": "rpe",
                             "value": 6
@@ -47870,7 +47870,7 @@
                       "day_id": "variation",
                       "focus": "squat_variation_and_hinge",
                       "exercise_eligibility": [
-                        "pin_squat",
+                        "back_squat",
                         "romanian_deadlift",
                         "bench_press",
                         "back_extension"

@@ -67,5 +67,5 @@ export function planDatesLabel(fields: Record<string, unknown>): string {
   if (fields.no_fixed_date === true) return "No fixed date";
   if (fields.season_start_date && fields.season_end_date) return `Season ${fields.season_start_date} to ${fields.season_end_date}`;
   if (fields.competition_date) return `Next competition ${fields.competition_date}`;
-  return "Not declared";
+  return "Not set";
 }

@@ -125,3 +125,21 @@ test("a block made under a message shows up in Blocked people on the same page s
   await screen.findByTestId("blocked-people");
   assert.ok(screen.getByText("Coach Grim"));
 });
+
+// Walkthrough of 14 Dec: after unblocking under Account, the message still
+// said "Blocked." until a reload.
+test("unblocking under Account clears the Blocked note under the message straight away", async () => {
+  installMocks();
+  render(<><MessageSafetyActions message={received} received /><BlockedPeoplePanel /></>);
+  fireEvent.click(screen.getByText("Block"));
+  await act(async () => {
+    fireEvent.click(screen.getAllByText("Block").at(-1) as HTMLElement);
+  });
+  await screen.findByText(/You can unblock them under Account, Blocked people/);
+  await screen.findByTestId("blocked-people");
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: /Unblock/u }));
+  });
+  await waitFor(() => assert.equal(screen.queryByText(/You can unblock them under Account, Blocked people/), null));
+  assert.ok(screen.getByText("Report"), "Report and Block are offered again");
+});

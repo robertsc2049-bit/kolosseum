@@ -297,7 +297,7 @@ test(
       // counts, even if some are legitimately empty.
       for (const category of [
         "account", "phase1_declarations", "relationships", "programme_assignments",
-        "session_records", "runtime_events", "coach_notes_authored",
+        "session_records", "runtime_events", "coach_notes_authored", "coach_notes_shared_with_me",
         "legal_document_acknowledgements", "billing_records",
         "progress_photos", "body_metrics", "habit_definitions", "habit_completions",
         "device_connections", "device_metric_entries", "athlete_goals",

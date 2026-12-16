@@ -34,15 +34,16 @@ export const STAGES = [
 export type OnboardingStage = typeof STAGES[number];
 
 export const STAGE_TITLES: Record<OnboardingStage, string> = {
-  activity: "Activity declaration",
+  // Plain headings (walkthrough of 14 Dec: these read as legal jargon).
+  activity: "Sport",
   experience_level: "Training level",
   training_plan: "Training plan",
   execution_scope: "Do you have a coach?",
-  product_acknowledgement: "Beta/product acknowledgement",
-  jurisdiction: "Jurisdiction acknowledgement",
+  product_acknowledgement: "About this beta",
+  jurisdiction: "Where you live",
   accessibility: "Accessibility preferences",
-  instruction_density: "Instruction-density preference",
-  review: "Review and confirmation"
+  instruction_density: "How much explanation",
+  review: "Check your answers"
 };
 
 const RELOAD_KEY = "kolosseum.athlete_onboarding.reload_required";

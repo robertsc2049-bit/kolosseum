@@ -112,7 +112,9 @@ test("one failing read does not hide the other's successfully-loaded data", asyn
   installMocks({ exportStatusFails: true, deletionRequests: [{ deletion_request_id: "d1", reason_code: "user_requested_erasure", queue_status: "queued_for_review", requested_at_iso8601: "2026-08-20T10:00:00.000Z", retention_boundary: { retained_record_count: 3 } }] });
   render(<AccountDataRightsPanel />);
 
-  await waitFor(() => screen.getByText("3 retained"));
+  await waitFor(() => screen.getByText("3 records will be kept without your name or email."));
+  screen.getByText("Waiting for review");
+  assert.equal(screen.queryByText(/User Requested Erasure|Queued For Review/u), null, "no internal labels");
   assert.equal(screen.queryByText("Data rights status could not be loaded."), null);
 });
 
@@ -133,7 +135,7 @@ test("reviewing deletion shows the retention preview and retained record counts"
   render(<AccountDataRightsPanel />);
   await waitFor(() => screen.getByText("No export requested yet."));
 
-  fireEvent.click(screen.getByText("Review deletion consequences"));
+  fireEvent.click(screen.getByText("See what deletion removes"));
 
   await waitFor(() => screen.getByText("Some records are retained for billing reasons."));
   assert.ok(screen.getByText("2 records"));
@@ -144,7 +146,7 @@ test("confirming deletion requires typing DELETE and shows the confirmation resu
   render(<AccountDataRightsPanel />);
   await waitFor(() => screen.getByText("No export requested yet."));
 
-  fireEvent.click(screen.getByText("Review deletion consequences"));
+  fireEvent.click(screen.getByText("See what deletion removes"));
   await waitFor(() => screen.getByPlaceholderText("Type DELETE"));
 
   fireEvent.change(screen.getByPlaceholderText("Type DELETE"), { target: { value: "DELETE" } });
@@ -158,7 +160,7 @@ test("shows an error result when the server rejects the deletion confirmation", 
   render(<AccountDataRightsPanel />);
   await waitFor(() => screen.getByText("No export requested yet."));
 
-  fireEvent.click(screen.getByText("Review deletion consequences"));
+  fireEvent.click(screen.getByText("See what deletion removes"));
   await waitFor(() => screen.getByPlaceholderText("Type DELETE"));
 
   fireEvent.change(screen.getByPlaceholderText("Type DELETE"), { target: { value: "not delete" } });
@@ -172,7 +174,7 @@ test("a replayed deletion confirmation shows already-requested wording", async (
   render(<AccountDataRightsPanel />);
   await waitFor(() => screen.getByText("No export requested yet."));
 
-  fireEvent.click(screen.getByText("Review deletion consequences"));
+  fireEvent.click(screen.getByText("See what deletion removes"));
   await waitFor(() => screen.getByPlaceholderText("Type DELETE"));
   fireEvent.change(screen.getByPlaceholderText("Type DELETE"), { target: { value: "DELETE" } });
   fireEvent.click(screen.getByText("Request deletion"));
@@ -185,7 +187,7 @@ test("the deletion client_request_id survives a failed submit and clears only on
   render(<AccountDataRightsPanel />);
   await waitFor(() => screen.getByText("No export requested yet."));
 
-  fireEvent.click(screen.getByText("Review deletion consequences"));
+  fireEvent.click(screen.getByText("See what deletion removes"));
   await waitFor(() => screen.getByPlaceholderText("Type DELETE"));
   fireEvent.change(screen.getByPlaceholderText("Type DELETE"), { target: { value: "not delete" } });
   fireEvent.click(screen.getByText("Request deletion"));
@@ -201,13 +203,14 @@ test("the deletion client_request_id survives a failed submit and clears only on
   assert.equal(window.localStorage.getItem(CLIENT_REQUEST_ID_KEY), null);
 });
 
-test("a reason code and retention notice containing markup render as inert text, never as HTML", async () => {
+test("a stored reason code is never shown, so markup in it never renders as HTML", async () => {
   installMocks({
     deletionRequests: [{ deletion_request_id: "d1", reason_code: "<img src=x onerror=\"window.pwned=true\">", queue_status: "queued_for_review", requested_at_iso8601: "2026-08-20T10:00:00.000Z", retention_boundary: {} }]
   });
   render(<AccountDataRightsPanel />);
 
-  await waitFor(() => screen.getByText(/img src=x/iu));
+  await waitFor(() => screen.getByText("Nothing will be kept."));
+  assert.equal(screen.queryByText(/img src=x/iu), null);
   assert.equal((globalThis as Record<string, unknown>).pwned, undefined);
   assert.equal(document.querySelectorAll(".record-card img").length, 0);
 });

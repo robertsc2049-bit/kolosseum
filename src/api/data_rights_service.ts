@@ -113,7 +113,7 @@ async function loadBetaProductRecordsByType(
 async function loadCoachNotesAuthored(userId: string): Promise<JsonRecord[]> {
   const result = await pool.query(
     `SELECT note_id, coach_user_id, athlete_user_id, relationship_id, session_id,
-            artefact_id, exercise_id, visibility, created_at
+            artefact_id, exercise_id, note_text, visibility, created_at
      FROM product_coach_notes
      WHERE coach_user_id = $1
      ORDER BY created_at ASC`,
@@ -128,7 +128,31 @@ async function loadCoachNotesAuthored(userId: string): Promise<JsonRecord[]> {
     session_id: row.session_id,
     artefact_id: row.artefact_id,
     exercise_id: row.exercise_id,
+    note_text: row.note_text,
     visibility: row.visibility,
+    created_at_iso8601: isoString(row.created_at)
+  }));
+}
+
+// Notes a coach chose to show the athlete are part of the athlete's data too
+// (walkthrough of 14 Dec: their export left them out). Private notes stay
+// the coach's own.
+async function loadCoachNotesSharedWithMe(userId: string): Promise<JsonRecord[]> {
+  const result = await pool.query(
+    `SELECT note_id, coach_user_id, athlete_user_id, session_id, exercise_id, note_text, created_at
+     FROM product_coach_notes
+     WHERE athlete_user_id = $1 AND visibility = 'athlete_visible'
+     ORDER BY created_at ASC`,
+    [userId]
+  );
+
+  return result.rows.map((row) => ({
+    note_id: row.note_id,
+    coach_user_id: row.coach_user_id,
+    athlete_user_id: row.athlete_user_id,
+    session_id: row.session_id,
+    exercise_id: row.exercise_id,
+    note_text: row.note_text,
     created_at_iso8601: isoString(row.created_at)
   }));
 }
@@ -351,6 +375,7 @@ async function assembleDataSources(userId: string): Promise<{ dataSources: JsonR
     sessions,
     runtimeEvents,
     coachNotes,
+    coachNotesSharedWithMe,
     commercialRecords,
     progressPhotos,
     bodyMetrics,
@@ -386,6 +411,7 @@ async function assembleDataSources(userId: string): Promise<{ dataSources: JsonR
     loadEnrichedAthleteSessions(userId),
     loadRuntimeEventRecords(userId),
     loadCoachNotesAuthored(userId),
+    loadCoachNotesSharedWithMe(userId),
     loadCommercialRecords(userId),
     loadBetaProductRecordsByType(userId, "beta_progress_photo"),
     loadBetaProductRecordsByType(userId, "body_metric_entry"),
@@ -437,6 +463,7 @@ async function assembleDataSources(userId: string): Promise<{ dataSources: JsonR
     session_records: sessions.map((r) => tagOwnedRecord(r as unknown as JsonRecord, userId)),
     runtime_events: runtimeEvents.map((r) => tagOwnedRecord(r, userId)),
     coach_notes_authored: coachNotes.map((r) => tagOwnedRecord(r, userId)),
+    coach_notes_shared_with_me: coachNotesSharedWithMe.map((r) => tagOwnedRecord(r, userId)),
     legal_document_acknowledgements: acknowledgements.map((r) => tagOwnedRecord(r, userId)),
     billing_records: commercialRecords.map((r) => tagOwnedRecord(r, userId)),
     progress_photos: progressPhotos.map((r) => tagOwnedRecord(r, userId)),
@@ -695,11 +722,15 @@ async function buildRetentionRecords(userId: string): Promise<JsonRecord[]> {
   return retentionRecords;
 }
 
+// What erasure keeps (gdpr_erasure_service.ts), in plain words: these
+// records stay, but with nothing left that identifies the person
+// (walkthrough of 14 Dec: the old copy said training history "can't be
+// deleted outright").
 const RETENTION_REASON_COPY: Record<string, string> = {
-  audit_integrity_review_required: "Session and training records are kept for audit integrity review before any deletion decision.",
-  engine_truth_immutability_boundary: "Your session activity is kept as a permanent record and can't be deleted outright; it can only be reviewed for retention.",
-  billing_retention_review_required: "Billing records are kept pending legal and financial retention review.",
-  legal_retention_review_required: "Terms and consent acknowledgement records are kept pending legal retention review."
+  audit_integrity_review_required: "The sessions you logged are kept, but no longer linked to your name or email.",
+  engine_truth_immutability_boundary: "The record of what changed in each session (sets logged, swaps, skips) is kept the same way, with nothing that identifies you.",
+  billing_retention_review_required: "Billing records are kept for tax and accounting, without your name or email.",
+  legal_retention_review_required: "A record that you accepted the terms and privacy notice is kept, without your name or email."
 };
 
 function buildRetentionCopy(retainedRecords: JsonRecord[]): JsonRecord {
@@ -717,8 +748,8 @@ function buildRetentionCopy(retainedRecords: JsonRecord[]): JsonRecord {
       copy: RETENTION_REASON_COPY[reason] ?? "This record category is kept pending retention review."
     })),
     factual_notice:
-      "Account profile, relationship and assignment records not listed above can be queued for deletion review. " +
-      "Session, runtime, billing and legal-acknowledgement records above are retained pending review and are not deleted immediately."
+      "We review each request and then delete your profile, sign-in, messages, notes, photos, coaching links and everything else that is yours. " +
+      "The records below are kept, but with nothing that identifies you."
   };
 }
 

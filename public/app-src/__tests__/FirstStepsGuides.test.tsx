@@ -109,6 +109,23 @@ test("a self-training athlete is led from their week to their first session", as
   screen.getByRole("button", { name: "Set my weights" });
 });
 
+// Walkthrough of 14 Dec: the guide stayed at 0 of 3 until a reload.
+test("saving the week ticks the athlete guide straight away", async () => {
+  const data = athleteData();
+  installFetch("athlete", data);
+  render(<AthleteFirstStepsGuide />);
+  await screen.findByText("0 of 3 done");
+  data["/account/onboarding/training-week"] = { week: { week_id: "w1" } };
+  const { saveTrainingWeek } = await import("../api/athleteOnboardingClient");
+  const base = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (init?.method === "PUT") return jsonResponse({ week: { week_id: "w1" } });
+    return base(input, init);
+  }) as typeof fetch;
+  await act(async () => { await saveTrainingWeek({ days: [], lighter_every_fourth: false }, "csrf"); });
+  await screen.findByText("1 of 3 done");
+});
+
 test("the athlete guide goes after the first session, and never shows for an athlete with a coach", async () => {
   installFetch("athlete", athleteData({
     "/account/onboarding/training-week": { week: { week_id: "w1" } },
