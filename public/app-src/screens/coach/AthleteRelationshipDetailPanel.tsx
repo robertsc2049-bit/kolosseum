@@ -173,10 +173,12 @@ export function AthleteRelationshipDetailPanel() {
   const accepted = effectiveState === "accepted";
   const invited = effectiveState === "invited" || effectiveState === "expired";
   const action = accepted ? "revoke" : "cancel";
-  const verb = accepted ? "revoke this accepted relationship" : "cancel this invitation";
+  const question = accepted
+    ? `End coaching ${displayName}? They'll train on their own from now on. Their sessions and notes are kept.`
+    : `Cancel the invitation to ${displayName}?`;
 
   function handleTransitionClick() {
-    if (!window.confirm(`Confirm that you want to ${verb}. Historical records will be preserved.`)) return;
+    if (!window.confirm(question)) return;
     transition(action).catch(() => {});
   }
 
@@ -184,17 +186,17 @@ export function AthleteRelationshipDetailPanel() {
     <article className="panel athlete-relationship-detail-panel">
       <div className="panel-header">
         <div>
-          <p className="eyebrow">Relationship audit</p>
+          <p className="eyebrow">Coaching history</p>
           <h3>{loading ? "Loading…" : displayName}</h3>
           {!loading && !notFound ? (
             <p className="muted">{relationshipStateLabel(effectiveState)} · {titleCase(activityId)}</p>
           ) : null}
         </div>
 
-        <button className="button secondary" type="button" onClick={close}>Close audit</button>
+        <button className="button secondary" type="button" onClick={close}>Close</button>
       </div>
 
-      {notFound ? <p role="status" className="muted small error">The relationship record could not be found.</p> : null}
+      {notFound ? <p role="status" className="muted small error">This coaching record could not be found.</p> : null}
 
       {!loading && !notFound ? (
         <>
@@ -231,7 +233,7 @@ export function AthleteRelationshipDetailPanel() {
                 disabled={transitioning}
                 onClick={handleTransitionClick}
               >
-                {accepted ? "Revoke relationship" : "Cancel invitation"}
+                {accepted ? "End coaching" : "Cancel invitation"}
               </button>
             ) : null}
           </div>

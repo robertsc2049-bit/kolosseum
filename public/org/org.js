@@ -2842,8 +2842,8 @@ async function confirmAccountDeletion(event) {
     el("orgAccountDeletionReview").hidden = true;
     el("orgAccountDeletionResult").hidden = false;
     el("orgAccountDeletionResult").textContent = result.replayed
-      ? `Deletion already requested: ${result.deletion_request_id}`
-      : `Deletion requested: ${result.deletion_request_id}`;
+      ? "You've already asked for deletion. We'll review it and then delete your account."
+      : "Deletion requested. We'll review it and then delete your account.";
     await refreshAccountDataRights();
   }
   catch (error) {

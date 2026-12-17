@@ -103,7 +103,7 @@ test("opening for an accepted athlete shows the audit facts and both action butt
   assert.equal(screen.queryByText("athlete_1"), null, "the raw internal athlete id must never be shown");
   assert.equal(screen.queryByText("rel_1"), null, "the raw internal relationship id must never be shown");
   assert.ok(screen.getByText("Open training profile"));
-  assert.ok(screen.getByText("Revoke relationship"));
+  assert.ok(screen.getByText("End coaching"));
 });
 
 test("opening for a pending-invitation athlete shows Cancel invitation but not Open training profile", async () => {
@@ -134,7 +134,7 @@ test("opening for a declined-invitation athlete shows the correct effective stat
 
   assert.ok(screen.getByText("Declined · Powerlifting"));
   assert.equal(screen.queryByText("Open training profile"), null);
-  assert.equal(screen.queryByText("Revoke relationship"), null);
+  assert.equal(screen.queryByText("End coaching"), null);
   assert.equal(screen.queryByText("Cancel invitation"), null);
 });
 
@@ -163,7 +163,7 @@ test("an unknown athlete shows a factual not-found notice", async () => {
   render(<AthleteRelationshipDetailPanel />);
 
   await openAudit();
-  await screen.findByText("The relationship record could not be found.");
+  await screen.findByText("This coaching record could not be found.");
 });
 
 test("Open training profile dispatches the open-profile-request bridge event", async () => {
@@ -192,7 +192,7 @@ test("revoking asks for confirmation, then posts the revoke record and dispatche
   await screen.findByText("Jordan Athlete");
 
   await act(async () => {
-    fireEvent.click(screen.getByText("Revoke relationship"));
+    fireEvent.click(screen.getByText("End coaching"));
   });
 
   assert.equal(mutated, true);
@@ -213,7 +213,7 @@ test("declining the confirmation does not submit a transition", async () => {
   await openAudit();
   await screen.findByText("Jordan Athlete");
 
-  fireEvent.click(screen.getByText("Revoke relationship"));
+  fireEvent.click(screen.getByText("End coaching"));
 
   assert.equal(calls.some((entry) => entry.path === "/sessions/beta-coach-relationship"), false);
   assert.ok(screen.getByText("Jordan Athlete"));
@@ -228,20 +228,20 @@ test("a failed transition shows a factual error and keeps the panel open", async
   await screen.findByText("Jordan Athlete");
 
   await act(async () => {
-    fireEvent.click(screen.getByText("Revoke relationship"));
+    fireEvent.click(screen.getByText("End coaching"));
   });
 
-  await screen.findByText("The relationship could not be revoked.");
+  await screen.findByText("Coaching could not be ended.");
   assert.ok(screen.getByText("Jordan Athlete"));
 });
 
-test("Close audit hides the panel", async () => {
+test("Close hides the panel", async () => {
   installMocks();
   render(<AthleteRelationshipDetailPanel />);
   await openAudit();
   await screen.findByText("Jordan Athlete");
 
-  fireEvent.click(screen.getByText("Close audit"));
+  fireEvent.click(screen.getByText("Close"));
   assert.equal(screen.queryByText("Jordan Athlete"), null);
 });
 

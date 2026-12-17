@@ -152,7 +152,7 @@ test("confirming deletion requires typing DELETE and shows the confirmation resu
   fireEvent.change(screen.getByPlaceholderText("Type DELETE"), { target: { value: "DELETE" } });
   fireEvent.click(screen.getByText("Request deletion"));
 
-  await waitFor(() => screen.getByText("Deletion requested: deletion_req_1"));
+  await waitFor(() => screen.getByText("Deletion requested. We'll review it and then delete your account."));
 });
 
 test("shows an error result when the server rejects the deletion confirmation", async () => {
@@ -179,7 +179,7 @@ test("a replayed deletion confirmation shows already-requested wording", async (
   fireEvent.change(screen.getByPlaceholderText("Type DELETE"), { target: { value: "DELETE" } });
   fireEvent.click(screen.getByText("Request deletion"));
 
-  await waitFor(() => screen.getByText("Deletion already requested: deletion_req_1"));
+  await waitFor(() => screen.getByText("You've already asked for deletion. We'll review it and then delete your account."));
 });
 
 test("the deletion client_request_id survives a failed submit and clears only once a request is recorded", async () => {
@@ -198,7 +198,7 @@ test("the deletion client_request_id survives a failed submit and clears only on
 
   installMocks({ deletionConfirmReplayed: false });
   fireEvent.click(screen.getByText("Request deletion"));
-  await waitFor(() => screen.getByText("Deletion requested: deletion_req_1"));
+  await waitFor(() => screen.getByText("Deletion requested. We'll review it and then delete your account."));
 
   assert.equal(window.localStorage.getItem(CLIENT_REQUEST_ID_KEY), null);
 });

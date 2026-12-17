@@ -749,7 +749,7 @@ function buildRetentionCopy(retainedRecords: JsonRecord[]): JsonRecord {
     })),
     factual_notice:
       "We review each request and then delete your profile, sign-in, messages, notes, photos, coaching links and everything else that is yours. " +
-      "The records below are kept, but with nothing that identifies you."
+      (retainedRecords.length > 0 ? "The records below are kept, but with nothing that identifies you." : "Nothing is kept.")
   };
 }
 

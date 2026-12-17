@@ -154,11 +154,23 @@ function ReviewPanel({ profile, termsAccepted, accessibilityPreferences, busy, o
   );
 }
 
+// Setup steps in plain words, not the stored event names.
+const SETUP_STEP_LABELS: Record<string, string> = {
+  coach_onboarding_profile_saved: "Profile saved",
+  coach_terms_accepted: "Coach terms accepted",
+  coach_accessibility_preferences_saved: "Display settings saved",
+  coach_onboarding_completed: "Setup finished"
+};
+
+function setupStepLabel(eventType: unknown): string {
+  return SETUP_STEP_LABELS[String(eventType ?? "")] ?? humanise(eventType);
+}
+
 function HistoryList({ items }: { items: JsonRecord[] }) {
   if (!items.length) {
     return (
       <div className="empty-state compact-empty">
-        <p>No coach onboarding records.</p>
+        <p>Nothing saved yet.</p>
       </div>
     );
   }
@@ -166,7 +178,7 @@ function HistoryList({ items }: { items: JsonRecord[] }) {
     <>
       {items.map((record, index) => (
         <article key={index}>
-          <strong>{humanise(record.event_type)}</strong>
+          <strong>{setupStepLabel(record.event_type)}</strong>
           <p className="muted">{formatDate(record.occurred_at_iso8601)}</p>
         </article>
       ))}

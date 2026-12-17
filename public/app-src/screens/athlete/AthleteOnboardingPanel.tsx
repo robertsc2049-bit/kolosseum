@@ -279,7 +279,7 @@ function StageFields({ stage, draft, onChange, onChoosePosition }: { stage: stri
   if (stage === "accessibility") {
     return (
       <>
-        <p>Presentation preferences remain editable after confirmation.</p>
+        <p>You can change these later.</p>
         <AccessibilityCheckboxes
           value={accessibilityOf(draft.accessibility_preferences)}
           onChange={(next) => onChange({ ...draft, accessibility_preferences: next })}
@@ -348,7 +348,7 @@ function StageFields({ stage, draft, onChange, onChoosePosition }: { stage: stri
   return (
     <>
       <DeclarationFacts fields={draft} promptPosition onChoosePosition={onChoosePosition} />
-      <p className="onboarding-boundary">Confirmation does not infer ability, safety, readiness, suitability, risk or medical clearance.</p>
+      <p className="onboarding-boundary">Confirming your answers doesn't mean anyone has checked your fitness, safety or medical clearance.</p>
     </>
   );
 }
@@ -711,7 +711,7 @@ function CompletedView({ api }: { api: OnboardingApi }) {
                 <h3>Your setup now</h3>
         <p>Version {String(current.declaration_version)} · effective {formatDate(current.effective_at_iso8601)}</p>
         <DeclarationFacts fields={fields} promptPosition />
-        <p className="onboarding-boundary">This does not indicate ability, safety, readiness, suitability, risk or medical clearance.</p>
+        <p className="onboarding-boundary">This doesn't mean anyone has checked your fitness, safety or medical clearance.</p>
         <div className="onboarding-actions">
           <button className="button primary" type="button" onClick={openWorkspace}>Open training workspace</button>
           <button className="button secondary" type="button" onClick={startEditing}>Edit preferences</button>

@@ -25,8 +25,8 @@ import { TodayCoachInvitations } from "../account/AccountCoachInvitationsPanel";
 const MESSAGE_STATE_COPY: Record<string, { icon: string; heading: string; body: string; badgeLabel: string; badgeClass: string }> = {
   no_current_assignment: {
     icon: "P",
-    heading: "No active programme",
-    body: "You don't have a coach-assigned programme right now. Ask your coach to assign one, or start a self-directed session below.",
+    heading: "No programme yet",
+    body: "Your coach hasn't assigned you a programme yet. Ask them to assign one - your sessions show here once they do.",
     badgeLabel: "No programme",
     badgeClass: "neutral"
   },
@@ -398,7 +398,7 @@ export function AthleteTodaySessionCard() {
           {inProgress
             ? <button className="button primary" type="button" onClick={continueToSession}>Continue session</button>
             : selfCoached ? <button className="button secondary" type="button" onClick={openTrainingSetup}>My training</button> : null}
-          {waitingForCoach && !inProgress ? <TodayCoachInvitations /> : null}
+          {(waitingForCoach || selfCoached) && !inProgress ? <TodayCoachInvitations /> : null}
           {stateKey === "relationship_ended" ? (
             <>
               <TrainOnMyOwnButton label="Train on my own" />

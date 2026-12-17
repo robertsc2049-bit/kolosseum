@@ -139,9 +139,7 @@ export function AccountDataRightsPanel() {
           <div className="data-deletion-review">
             <p className="muted">{deletionRetentionPreview.factual_notice}</p>
             <div className="record-list compact-record-list">
-              {deletionRetentionPreview.retention_notices.length === 0 ? (
-                <div className="empty-state compact-empty"><p>Nothing would be kept.</p></div>
-              ) : (
+              {deletionRetentionPreview.retention_notices.length === 0 ? null : (
                 deletionRetentionPreview.retention_notices.map((notice, index) => (
                   <div className="record-card" key={`${String(notice.retention_reason)}-${index}`}>
                     <div>
@@ -157,6 +155,7 @@ export function AccountDataRightsPanel() {
             <form className="closure-controls" onSubmit={handleConfirmSubmit}>
               <input
                 autoComplete="off"
+                aria-label="Type DELETE to confirm"
                 placeholder="Type DELETE"
                 required
                 value={confirmation}

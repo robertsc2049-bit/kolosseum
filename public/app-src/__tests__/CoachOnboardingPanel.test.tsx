@@ -167,7 +167,7 @@ test("saving the profile moves to the terms stage and shows a confirmation and h
 
   await screen.findByText("Coach profile saved.", undefined, SETTLE_TIMEOUT);
   assert.ok(screen.getByText("Explicit acceptance"));
-  assert.ok(screen.getByText("Coach Onboarding Profile Saved"));
+  assert.ok(screen.getByText("Profile saved"));
 });
 
 test("accepting terms sends the current terms version and moves to the review stage", async () => {
@@ -363,5 +363,5 @@ test("a validation failure on saving the profile shows a mapped error and does n
 test("the history list shows a factual empty state when there are no records", async () => {
   installMocks({ initialState: baseState({ history: [] }) });
   render(<CoachOnboardingPanel />);
-  await screen.findByText("No coach onboarding records.", undefined, SETTLE_TIMEOUT);
+  await screen.findByText("Nothing saved yet.", undefined, SETTLE_TIMEOUT);
 });
