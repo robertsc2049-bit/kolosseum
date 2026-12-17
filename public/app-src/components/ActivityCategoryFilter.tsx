@@ -58,7 +58,12 @@ export function sportOptionsForCategory(categoryId: string) {
   const ids = categoryId ? CATEGORY_ACTIVITY_IDS[categoryId] : undefined;
   const sports = ids && ids.length ? V1_ACTIVITIES.filter((activity) => ids.includes(activity.activity_id)) : V1_ACTIVITIES;
   const noSport = V1_ACTIVITIES.filter((activity) => activity.activity_id === NO_SPORT);
-  return [...noSport, ...sports.filter((activity) => activity.activity_id !== NO_SPORT)];
+  // The rest A-Z, so a coach can find a sport in a list of 30-odd.
+  const rest = sports
+    .filter((activity) => activity.activity_id !== NO_SPORT)
+    .slice()
+    .sort((a, b) => a.display_label.localeCompare(b.display_label, "en-GB"));
+  return [...noSport, ...rest];
 }
 
 export function ActivityCategoryFilter({

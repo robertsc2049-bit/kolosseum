@@ -325,7 +325,7 @@ test("FULL-UI-03C UI distinguishes all required product states", () => {
     "Earlier version",
     "Not available right now",
     "You can change your training level, competition event, training plan, accessibility, how much explanation you get, training focus and position here",
-    "does not infer ability, safety, readiness, suitability"
+    "doesn't mean anyone has checked your fitness, safety or medical clearance"
   ]) {
     assert.match(panel, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), "u"));
   }

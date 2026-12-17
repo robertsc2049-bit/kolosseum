@@ -152,8 +152,8 @@ export function useAccountDataRights() {
         ...current,
         submitting: false,
         deletionResultText: result.replayed
-          ? `Deletion already requested: ${String(result.deletion_request_id)}`
-          : `Deletion requested: ${String(result.deletion_request_id)}`
+          ? "You've already asked for deletion. We'll review it and then delete your account."
+          : "Deletion requested. We'll review it and then delete your account."
       }));
       await refresh();
       return true;

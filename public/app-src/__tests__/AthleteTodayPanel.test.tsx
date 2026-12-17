@@ -60,7 +60,7 @@ test("shows the unavailable empty state and a working retry when the fetch fails
 
 test("shows the correct copy and badge for every declared message state", async () => {
   const cases: Array<[string, string, string]> = [
-    ["no_current_assignment", "No active programme", "No programme"],
+    ["no_current_assignment", "No programme yet", "No programme"],
     ["relationship_ended", "Your coaching has ended", "Coaching ended"],
     ["missing_strength_reference", "Waiting on a strength reference", "Reference needed"],
     ["programme_complete", "Programme complete", "Complete"],
@@ -359,15 +359,15 @@ test("a coach session (the card is always mounted) never requests the athlete-on
 test("a coached athlete still waiting for a programme is told to ask their coach", async () => {
   installMocks({ state: "no_current_assignment", assignment: null, session: null, event: null, notes: [] }, undefined, undefined, [{ relationship_state: "accepted", coach_display_name: "Sam Carter" }]);
   render(<AthleteTodaySessionCard />);
-  await waitFor(() => screen.getByRole("heading", { name: "No active programme" }));
-  assert.match(document.body.textContent ?? "", /Ask your coach to assign one/u);
+  await waitFor(() => screen.getByRole("heading", { name: "No programme yet" }));
+  assert.match(document.body.textContent ?? "", /Ask them to assign one/u);
   assert.equal(screen.queryByRole("button", { name: "My training" }), null);
 });
 
 test("refetches when kolosseum:today-changed fires", async () => {
   installMocks({ state: "no_current_assignment", assignment: null, session: null, event: null, notes: [] });
   render(<AthleteTodaySessionCard />);
-  await waitFor(() => screen.getByText("No active programme"));
+  await waitFor(() => screen.getByText("No programme yet"));
 
   installMocks({ state: "no_session", assignment: null, session: null, event: null, notes: [] });
 
@@ -381,7 +381,7 @@ test("refetches when kolosseum:today-changed fires", async () => {
 test("refetches once a same-tab sign-in completes", async () => {
   installMocks({ state: "no_current_assignment", assignment: null, session: null, event: null, notes: [] });
   render(<AthleteTodaySessionCard />);
-  await waitFor(() => screen.getByText("No active programme"));
+  await waitFor(() => screen.getByText("No programme yet"));
 
   installMocks({ state: "no_session", assignment: null, session: null, event: null, notes: [] });
 
@@ -471,6 +471,23 @@ test("an athlete waiting for a coach can accept the coach's invitation right on 
   await waitFor(() => screen.getByText("Casey Coach invited you to train with them"));
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Accept" })); });
   await waitFor(() => assert.equal(accepted, "rel_1"));
+});
+
+test("a self-coached athlete a coach invites sees the invitation on Today too, where the notification lands (live walk 17 Dec)", async () => {
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const path = String(input);
+    if (path === "/coach-workspace/relationships/mine") return jsonResponse({ ok: true, relationships: [] });
+    if (path === "/coach-workspace/relationship-invitations" && (init?.method ?? "GET") === "GET") {
+      return jsonResponse({ ok: true, invitations: [{ relationship_id: "rel_1", coach_user_id: "coach_1", coach_display_name: "Casey Coach", coach_email: "casey@example.test" }] });
+    }
+    if (path === "/account/onboarding/") return jsonResponse({ current_effective_declaration: { fields: { execution_scope: "individual" } } });
+    if (path.startsWith("/account/detail")) return jsonResponse({ account: { user_id: ATHLETE_USER_ID }, csrf_token: "csrf" });
+    if (path.startsWith("/sessions/beta-athlete-today")) return jsonResponse({ ok: true, state: "no_current_assignment", own_week: true, assignment: null, session: null, event: null, notes: [] });
+    return jsonResponse({ error: `unhandled_request_${path}` }, false, 404);
+  }) as typeof fetch;
+  render(<AthleteTodaySessionCard />);
+  await waitFor(() => screen.getByText("Casey Coach invited you to train with them"));
+  assert.ok(screen.getByRole("button", { name: "Accept" }));
 });
 
 test("a self-coached session that's started but not finished is continued, never started again on top (walkthrough 11)", async () => {

@@ -196,7 +196,7 @@ export function useAthleteRelationshipDetail() {
       setState((current) => ({
         ...current,
         transitioning: false,
-        transitionError: action === "revoke" ? "The relationship could not be revoked." : "The invitation could not be cancelled."
+        transitionError: action === "revoke" ? "Coaching could not be ended." : "The invitation could not be cancelled."
       }));
       return false;
     }

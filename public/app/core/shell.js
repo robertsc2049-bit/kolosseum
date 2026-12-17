@@ -186,10 +186,13 @@ window.addEventListener("online", () => showConnection(true));
 window.addEventListener("offline", () => showConnection(false));
 
 for (const button of document.querySelectorAll("[data-view]")) {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (event) => {
     // The Athletes menu item always means the roster: an athlete profile left
-    // open earlier takes over the page now, so close it first.
-    if (button.dataset.view === "athletes" && state.selectedCoachAthleteId) coachPart()?.closeAthleteProfile();
+    // open earlier takes over the page now, so close it first. Only for a
+    // real tap - restoring the address on a reload clicks this item too, and
+    // closed the profile it had just opened about half the time (live walk
+    // 17 Dec). Going to the bare roster address closes it via close-place.
+    if (event.isTrusted && button.dataset.view === "athletes" && state.selectedCoachAthleteId) coachPart()?.closeAthleteProfile();
     setView(button.dataset.view);
   });
 }

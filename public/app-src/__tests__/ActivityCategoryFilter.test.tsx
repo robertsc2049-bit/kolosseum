@@ -39,7 +39,8 @@ test("with no category chosen, the sport select shows every locked activity, not
   render(<Harness />);
   const sportSelect = screen.getByLabelText("Activity") as HTMLSelectElement;
   const optionValues = Array.from(sportSelect.options).map((option) => option.value);
-  assert.deepEqual(optionValues, ["general_strength", ...V1_ACTIVITY_IDS.filter((id: string) => id !== "general_strength")]);
+  assert.equal(optionValues[0], "general_strength");
+  assert.deepEqual([...optionValues].sort(), [...V1_ACTIVITY_IDS].sort());
 });
 
 test("picking a category narrows the sport select to exactly that category's grouping", async () => {
@@ -130,5 +131,12 @@ test("not training for a sport comes first in every category", () => {
     assert.equal(options[0].activity_id, "general_strength", categoryId || "all");
     assert.equal(options[0].display_label, "General training (no sport)");
     assert.equal(options.filter((activity) => activity.activity_id === "general_strength").length, 1);
+  }
+});
+
+test("after no sport, every category lists its sports A-Z (live walk 17 Dec)", () => {
+  for (const categoryId of ["", ...CATEGORIES.map((category) => category.id)]) {
+    const labels = sportOptionsForCategory(categoryId).slice(1).map((activity) => activity.display_label);
+    assert.deepEqual(labels, [...labels].sort((a, b) => a.localeCompare(b, "en-GB")), categoryId || "all");
   }
 });
