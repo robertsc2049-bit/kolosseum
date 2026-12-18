@@ -1,5 +1,5 @@
 {
-  "canonical_copy_registry_sha256": "0a8949050b4c12299a32f598db37039d585ac3a3a5ae21a94dbffa884574d828",
+  "canonical_copy_registry_sha256": "57671f9576198c38d953099841197cd622b0e6598ce4e19cf1ba243e1d066f6f",
   "copy_schema_sha256": "d79a449d8ddcd3e32a64141567df5cf756f945511f618f4a8c1de2ae6685f450",
   "coverage_policy": "every_explicit_active_source_record",
   "evidence_version": "1.0.0",
@@ -110,8 +110,8 @@
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/program/program.registry.json",
-      "source_file_sha256": "d866623a245e81ebe5c10e88453368c1a617c3e9860189d2e33e1a3cc1ff798c",
-      "source_git_blob_sha": "c05f9eaa6c7a63740f1a889c66b2d8ef9932c734",
+      "source_file_sha256": "661f82dbf00334149a7622568f74ffdfc13035574fe40a4670a6b1c82962849b",
+      "source_git_blob_sha": "6c5147445c277a8b3ab2b3bedf2fe5d5e9506382",
       "source_record_count": 32,
       "source_registry_id": "sport_program_template_registry_5f"
     },
