@@ -23162,26 +23162,26 @@
           "rom": "full",
           "stability": "stable",
           "equipment_tier": "TIER_4",
-          "difficulty_tier": "advanced",
+          "difficulty_tier": "intermediate",
           "joint_stress_tags": [
             "knee"
           ],
           "tempo_capability": "paused_and_tempo",
-          "instruction_short_text": "Nordic curl: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
+          "instruction_short_text": "Nordic curl: Kneeling with your ankles held down, lower your body forward slowly as far as you can control, then catch yourself with your hands.",
           "instruction_detail_text": [
-            "Set up the bodyweight, glute_ham_bench securely and establish the prescribed starting position before the first repetition.",
-            "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
-            "Reset nordic curl deliberately between repetitions so range, alignment and load position remain repeatable."
+            "Kneel on a pad with your ankles anchored under a bench, a strap or a partner's hands, body straight from knees to head.",
+            "Lower yourself forward as slowly as you can, hips straight, only as far as you can still control the lowering.",
+            "Catch yourself with your hands, push lightly off the floor to come back up, and reset before the next rep."
           ],
           "coaching_cues": [
-            "Control the working joint",
-            "Keep the rest of the body still",
-            "Use a deliberate return"
+            "Keep the hips straight",
+            "Lower slowly, only as far as you control",
+            "Catch with the hands and push back up"
           ],
           "common_faults": [
-            "Using momentum",
-            "Shortening the range without intent",
-            "Shifting position to move more load"
+            "Bending at the hips to make it easier",
+            "Dropping fast once the lowering gets hard",
+            "Going further than you can control too soon"
           ],
           "fast_execution": false,
           "equipment_requirements": [
