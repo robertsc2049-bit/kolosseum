@@ -398,7 +398,9 @@ test("Phase4: team sports include each sport's own injury-resilience work", () =
   for (const a of ["football_soccer", "rugby_union", "rugby_league", "rugby_sevens", "american_football", "field_hockey", "netball"]) {
     assert.ok(ids(a).includes("nordic_curl"), `${a}: hamstring (Nordic) work`);
   }
-  for (const a of ["football_soccer", "ice_hockey"]) assert.ok(ids(a).includes("cable_hip_adduction"), `${a}: adductor work`);
+  // Football trains the Copenhagen plank, the exercise its groin trial used (docs/coaching/EXERCISE_EVIDENCE_REGISTER.md).
+  assert.ok(ids("football_soccer").includes("copenhagen_plank"), "football_soccer: adductor (Copenhagen) work");
+  assert.ok(ids("ice_hockey").includes("cable_hip_adduction"), "ice_hockey: adductor work");
   for (const a of ["netball", "basketball", "volleyball"]) assert.ok(ids(a).includes("drop_to_stick"), `${a}: landing mechanics`);
   for (const a of ["volleyball", "cricket", "tennis"]) assert.ok(ids(a).includes("cable_external_rotation"), `${a}: shoulder care`);
   for (const a of ["cricket", "tennis"]) assert.ok(ids(a).some((x) => /rotational/.test(x)), `${a}: rotational power`);
