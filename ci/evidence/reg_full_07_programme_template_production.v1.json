@@ -28,7 +28,7 @@
     },
     "substitution": {
       "path": "registries/substitution/substitution.registry.json",
-      "sha256": "46b324fd43d33af14d0cf26e5c760d8606c28ca78718f44b348ad6e611cdd683"
+      "sha256": "9319483548ff55ba4cbacf7f657a79547faa3a0959dcd910b69a1d1a3e23100f"
     },
     "legacyProgram": {
       "path": "registries/program/program.registry.json",
