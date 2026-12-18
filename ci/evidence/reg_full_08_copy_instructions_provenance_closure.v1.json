@@ -1,5 +1,5 @@
 {
-  "canonical_copy_registry_sha256": "57671f9576198c38d953099841197cd622b0e6598ce4e19cf1ba243e1d066f6f",
+  "canonical_copy_registry_sha256": "c1784b5fdd5a348cf23a52df55f75de62a24d5122812c62401a6cfa575bece48",
   "copy_schema_sha256": "d79a449d8ddcd3e32a64141567df5cf756f945511f618f4a8c1de2ae6685f450",
   "coverage_policy": "every_explicit_active_source_record",
   "evidence_version": "1.0.0",
@@ -62,8 +62,8 @@
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/exercise/exercise.registry.json",
-      "source_file_sha256": "1457f50676163f5ba042d26d7d8b18f13343a5a24707dacb50425356623296cf",
-      "source_git_blob_sha": "e66ad8997278c83e5b42442074431111b51cccee",
+      "source_file_sha256": "34540be4f70f9f74d85be8e6ca947a2ea8620ac7a451a6b76dbb76e19ff7a140",
+      "source_git_blob_sha": "c1de28e385c372611d505795638e455b1edcdc6a",
       "source_record_count": 556,
       "source_registry_id": "exercise_registry_3a"
     },

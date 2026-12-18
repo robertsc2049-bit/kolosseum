@@ -10,7 +10,7 @@
     },
     {
       "path": "registries/exercise/exercise.registry.json",
-      "sha256": "1457f50676163f5ba042d26d7d8b18f13343a5a24707dacb50425356623296cf"
+      "sha256": "34540be4f70f9f74d85be8e6ca947a2ea8620ac7a451a6b76dbb76e19ff7a140"
     },
     {
       "path": "registries/exercise/exercise_substitution_graph.json",
