@@ -105,7 +105,7 @@ export const MICROCYCLES = {
 
   // --- Field and court sports ---
   football_soccer: [
-    ["a", "speed_and_lower_body_power", ["ten_metre_acceleration 5x10m @bw r120", "flying_twenty_sprint 3x20m @bw r180", "trap_bar_deadlift 3x4 @78% r180", "nordic_curl 3x4 @bw r90", "cable_hip_adduction 3x10 @rpe7 r60", "single_leg_calf_raise 3x12 @rpe8 r60"]],
+    ["a", "speed_and_lower_body_power", ["ten_metre_acceleration 5x10m @bw r120", "flying_twenty_sprint 3x20m @bw r180", "trap_bar_deadlift 3x4 @78% r180", "nordic_curl 3x4 @bw r90", "copenhagen_plank 3x20s @rpe7 r60", "single_leg_calf_raise 3x12 @rpe8 r60"]],
     ["b", "upper_body_and_trunk", ["chin_up 3x6 @rpe8 r120", "dumbbell_bench_press 3x8 @rpe7 r90", "single_arm_dumbbell_row 3x8 @rpe8 r90", "pallof_press 3x10 @rpe7 r60", "dead_bug 3x8 @rpe7 r60", "side_plank 3x30s @rpe7 r60"]],
     ["c", "kicking_and_change_of_direction", ["countermovement_jump 3x5 @bw r90", "ten_metre_deceleration 4x3 @bw r90", "bulgarian_split_squat 3x6 @rpe8 r90", "single_leg_rdl 3x6 @rpe7 r90", "cable_hip_flexion 3x10 @rpe7 r60", "lateral_lunge 3x8 @rpe7 r90"]]
   ],

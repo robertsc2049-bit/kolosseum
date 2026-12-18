@@ -47,12 +47,13 @@ const RUGBY = {
 
 // Football and field hockey goalkeepers: short lateral explosive dives and
 // reactive jumps, not repeated sprints; shoulder care for landing and throwing.
-const GOALKEEPER = (power) => ({
+// adductor: football keeps the Copenhagen plank its groin trial used.
+const GOALKEEPER = (power, adductor = "cable_hip_adduction 3x10 @rpe7 r60") => ({
   session: [power, "trap_bar_deadlift 4x4 @78% r180", "lateral_lunge 3x8 @rpe7 r90",
     "dumbbell_bench_press 3x6 @rpe8 r120", "cable_external_rotation 3x12 @rpe7 r60", "pallof_press 3x10 @rpe7 r60"],
   week: [
     ["a", "lateral_power", [power, "trap_bar_deadlift 4x4 @78% r180", "lateral_lunge 3x8 @rpe7 r90",
-      "nordic_curl 3x4 @bw r90", "cable_hip_adduction 3x10 @rpe7 r60", "pallof_press 3x10 @rpe7 r60"]],
+      "nordic_curl 3x4 @bw r90", adductor, "pallof_press 3x10 @rpe7 r60"]],
     ["b", "upper_body_and_shoulder", ["dumbbell_bench_press 4x6 @rpe8 r120", "chin_up 4x6 @rpe8 r120", "medicine_ball_chest_pass 3x5 @bw r60",
       "half_kneeling_dumbbell_angled_press 3x8 @rpe7 r90", "cable_external_rotation 3x12 @rpe7 r60", "dead_bug 3x8 @rpe7 r60"]],
     ["c", "reactive_and_landing", ["countermovement_jump 4x3 @bw r90", "lateral_deceleration 4x3 @bw r90", "split_squat 3x6 @rpe8 r90",
@@ -106,7 +107,7 @@ export const ROLE_MICROCYCLES = {
       ]
     }
   },
-  football_soccer: { goalkeeper: GOALKEEPER("lateral_bound 4x4 @bw r90") },
+  football_soccer: { goalkeeper: GOALKEEPER("lateral_bound 4x4 @bw r90", "copenhagen_plank 3x20s @rpe7 r60") },
   field_hockey: { goalkeeper: GOALKEEPER("lateral_bound 4x4 @bw r90") },
   // Goaltenders: the butterfly loads the hips and adductors at end range, with
   // explosive lateral pushes; bilateral heavy squatting matters less.

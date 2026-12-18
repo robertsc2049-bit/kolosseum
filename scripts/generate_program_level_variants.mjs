@@ -26,7 +26,9 @@ const REACTIVE_REGRESSION = "drop_to_stick";
 // Beginner swaps a coach would make regardless of the tier label, each with the
 // dose that suits the regression (isolation and assisted work need more reps).
 const BEGINNER_SWAPS = {
-  nordic_curl: ["band_leg_curl", P(2, 12, rpe(7), 60)],
+  // Beginners keep the Nordic curl at low volume: low-volume Nordic programmes
+  // work as well as high-volume ones (docs/coaching/EXERCISE_EVIDENCE_REGISTER.md).
+  nordic_curl: ["nordic_curl", P(2, 3, bw, 90)],
   chin_up: ["band_assisted_pull_up", null],
   pull_up: ["band_assisted_pull_up", null],
   // Every max-velocity sprint is an advanced drill; beginners build speed with
