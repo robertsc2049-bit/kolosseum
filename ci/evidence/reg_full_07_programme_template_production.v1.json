@@ -12,7 +12,7 @@
     },
     "exercise": {
       "path": "registries/exercise/exercise.registry.json",
-      "sha256": "1457f50676163f5ba042d26d7d8b18f13343a5a24707dacb50425356623296cf"
+      "sha256": "34540be4f70f9f74d85be8e6ca947a2ea8620ac7a451a6b76dbb76e19ff7a140"
     },
     "equipment": {
       "path": "registries/equipment/equipment.registry.json",
@@ -28,11 +28,11 @@
     },
     "substitution": {
       "path": "registries/substitution/substitution.registry.json",
-      "sha256": "46b324fd43d33af14d0cf26e5c760d8606c28ca78718f44b348ad6e611cdd683"
+      "sha256": "9319483548ff55ba4cbacf7f657a79547faa3a0959dcd910b69a1d1a3e23100f"
     },
     "legacyProgram": {
       "path": "registries/program/program.registry.json",
-      "sha256": "d866623a245e81ebe5c10e88453368c1a617c3e9860189d2e33e1a3cc1ff798c"
+      "sha256": "661f82dbf00334149a7622568f74ffdfc13035574fe40a4670a6b1c82962849b"
     },
     "legacyWarmup": {
       "path": "registries/exercise/exercise_warmup_mapping.registry.json",

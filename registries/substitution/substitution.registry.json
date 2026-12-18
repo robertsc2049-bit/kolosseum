@@ -73991,7 +73991,7 @@
         "rugby_league"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
-      "deterministic_ordering_key": "nordic_curl|00|98|02|01|suspension_leg_curl",
+      "deterministic_ordering_key": "nordic_curl|00|98|02|00|suspension_leg_curl",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "nordic_curl__to__band_leg_curl": {
@@ -74032,7 +74032,7 @@
         "rugby_league"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
-      "deterministic_ordering_key": "nordic_curl|00|98|02|02|band_leg_curl",
+      "deterministic_ordering_key": "nordic_curl|00|98|02|01|band_leg_curl",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "nordic_curl__to__stability_ball_leg_curl": {
@@ -74073,7 +74073,7 @@
         "rugby_league"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
-      "deterministic_ordering_key": "nordic_curl|00|98|02|02|stability_ball_leg_curl",
+      "deterministic_ordering_key": "nordic_curl|00|98|02|01|stability_ball_leg_curl",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "nordic_curl__to__lying_leg_curl": {
@@ -74114,7 +74114,7 @@
         "rugby_league"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
-      "deterministic_ordering_key": "nordic_curl|01|98|01|02|lying_leg_curl",
+      "deterministic_ordering_key": "nordic_curl|01|98|01|01|lying_leg_curl",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "nordic_curl__to__seated_leg_curl": {
@@ -74155,7 +74155,7 @@
         "rugby_league"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
-      "deterministic_ordering_key": "nordic_curl|01|98|01|02|seated_leg_curl",
+      "deterministic_ordering_key": "nordic_curl|01|98|01|01|seated_leg_curl",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "nordic_curl__to__standing_leg_curl": {
@@ -74196,7 +74196,7 @@
         "rugby_league"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
-      "deterministic_ordering_key": "nordic_curl|01|98|01|02|standing_leg_curl",
+      "deterministic_ordering_key": "nordic_curl|01|98|01|01|standing_leg_curl",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "one_arm_pull_up__to__archer_pull_up": {

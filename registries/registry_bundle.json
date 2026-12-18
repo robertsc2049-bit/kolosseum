@@ -23162,26 +23162,26 @@
           "rom": "full",
           "stability": "stable",
           "equipment_tier": "TIER_4",
-          "difficulty_tier": "advanced",
+          "difficulty_tier": "intermediate",
           "joint_stress_tags": [
             "knee"
           ],
           "tempo_capability": "paused_and_tempo",
-          "instruction_short_text": "Nordic curl: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
+          "instruction_short_text": "Nordic curl: Kneeling with your ankles held down, lower your body forward slowly as far as you can control, then catch yourself with your hands.",
           "instruction_detail_text": [
-            "Set up the bodyweight, glute_ham_bench securely and establish the prescribed starting position before the first repetition.",
-            "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
-            "Reset nordic curl deliberately between repetitions so range, alignment and load position remain repeatable."
+            "Kneel on a pad with your ankles anchored under a bench, a strap or a partner's hands, body straight from knees to head.",
+            "Lower yourself forward as slowly as you can, hips straight, only as far as you can still control the lowering.",
+            "Catch yourself with your hands, push lightly off the floor to come back up, and reset before the next rep."
           ],
           "coaching_cues": [
-            "Control the working joint",
-            "Keep the rest of the body still",
-            "Use a deliberate return"
+            "Keep the hips straight",
+            "Lower slowly, only as far as you control",
+            "Catch with the hands and push back up"
           ],
           "common_faults": [
-            "Using momentum",
-            "Shortening the range without intent",
-            "Shifting position to move more load"
+            "Bending at the hips to make it easier",
+            "Dropping fast once the lowering gets hard",
+            "Going further than you can control too soon"
           ],
           "fast_execution": false,
           "equipment_requirements": [
@@ -48624,7 +48624,7 @@
                 "landmine_press",
                 "band_assisted_pull_up",
                 "self_resisted_neck_isometric",
-                "band_leg_curl",
+                "nordic_curl",
                 "front_rack_carry"
               ],
               "item_prescriptions": [
@@ -48675,12 +48675,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 2,
@@ -48701,7 +48700,7 @@
                     "countermovement_jump",
                     "trap_bar_deadlift",
                     "bulgarian_split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "neck_flexion_isometric",
                     "pallof_press"
                   ],
@@ -48734,12 +48733,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -49697,7 +49695,7 @@
                         "medicine_ball_chest_pass",
                         "goblet_squat",
                         "romanian_deadlift",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "self_resisted_neck_isometric",
                         "farmers_carry"
                       ],
@@ -49730,12 +49728,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -50333,7 +50330,7 @@
                     "trap_bar_deadlift",
                     "bulgarian_split_squat",
                     "landmine_press",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric"
                   ],
                   "item_prescriptions": [
@@ -50375,12 +50372,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -50402,7 +50398,7 @@
                         "countermovement_jump",
                         "trap_bar_deadlift",
                         "bulgarian_split_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "self_resisted_neck_isometric"
                       ],
                       "item_prescriptions": [
@@ -50443,12 +50439,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -54343,7 +54338,7 @@
             "nordic_curl",
             "trap_bar_deadlift",
             "bulgarian_split_squat",
-            "cable_hip_adduction",
+            "copenhagen_plank",
             "single_leg_calf_raise"
           ],
           "item_prescriptions": [
@@ -54383,12 +54378,13 @@
             },
             {
               "sets": 3,
-              "reps": 10,
+              "reps": 1,
               "intensity": {
                 "type": "rpe",
                 "value": 7
               },
-              "rest_seconds": 60
+              "rest_seconds": 60,
+              "duration_seconds": 20
             },
             {
               "sets": 3,
@@ -54404,10 +54400,10 @@
             "beginner": {
               "exercise_eligibility": [
                 "countermovement_jump",
-                "band_leg_curl",
+                "nordic_curl",
                 "trap_bar_deadlift",
                 "bulgarian_split_squat",
-                "cable_hip_adduction",
+                "copenhagen_plank",
                 "single_leg_calf_raise"
               ],
               "item_prescriptions": [
@@ -54421,12 +54417,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 2,
@@ -54448,12 +54443,13 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 10,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 60,
+                  "duration_seconds": 20
                 },
                 {
                   "sets": 2,
@@ -54473,8 +54469,8 @@
                     "ten_metre_acceleration",
                     "twenty_metre_acceleration",
                     "trap_bar_deadlift",
-                    "band_leg_curl",
-                    "cable_hip_adduction",
+                    "nordic_curl",
+                    "copenhagen_plank",
                     "single_leg_calf_raise"
                   ],
                   "item_prescriptions": [
@@ -54507,21 +54503,21 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
-                      "reps": 10,
+                      "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 60,
+                      "duration_seconds": 20
                     },
                     {
                       "sets": 2,
@@ -54677,7 +54673,7 @@
                 "nordic_curl",
                 "trap_bar_deadlift",
                 "bulgarian_split_squat",
-                "cable_hip_adduction",
+                "copenhagen_plank",
                 "single_leg_calf_raise"
               ],
               "item_prescriptions": [
@@ -54717,12 +54713,13 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 10,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 60,
+                  "duration_seconds": 20
                 },
                 {
                   "sets": 3,
@@ -54743,7 +54740,7 @@
                     "flying_twenty_sprint",
                     "trap_bar_deadlift",
                     "nordic_curl",
-                    "cable_hip_adduction",
+                    "copenhagen_plank",
                     "single_leg_calf_raise"
                   ],
                   "item_prescriptions": [
@@ -54784,12 +54781,13 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 10,
+                      "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 60,
+                      "duration_seconds": 20
                     },
                     {
                       "sets": 3,
@@ -54948,7 +54946,7 @@
                 "flying_twenty_sprint",
                 "trap_bar_deadlift",
                 "nordic_curl",
-                "cable_hip_adduction",
+                "copenhagen_plank",
                 "single_leg_calf_raise"
               ],
               "item_prescriptions": [
@@ -54989,12 +54987,13 @@
                 },
                 {
                   "sets": 3,
-                  "reps": 10,
+                  "reps": 1,
                   "intensity": {
                     "type": "rpe",
                     "value": 7
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 60,
+                  "duration_seconds": 20
                 },
                 {
                   "sets": 3,
@@ -55281,8 +55280,8 @@
                         "drop_to_stick",
                         "trap_bar_deadlift",
                         "lateral_lunge",
-                        "band_leg_curl",
-                        "cable_hip_adduction",
+                        "nordic_curl",
+                        "copenhagen_plank",
                         "pallof_press"
                       ],
                       "item_prescriptions": [
@@ -55314,21 +55313,21 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
-                          "reps": 10,
+                          "reps": 1,
                           "intensity": {
                             "type": "rpe",
                             "value": 7
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 60,
+                          "duration_seconds": 20
                         },
                         {
                           "sets": 2,
@@ -55550,7 +55549,7 @@
                         "lateral_bound",
                         "lateral_lunge",
                         "nordic_curl",
-                        "cable_hip_adduction",
+                        "copenhagen_plank",
                         "pallof_press"
                       ],
                       "item_prescriptions": [
@@ -55600,12 +55599,13 @@
                         },
                         {
                           "sets": 3,
-                          "reps": 10,
+                          "reps": 1,
                           "intensity": {
                             "type": "rpe",
                             "value": 7
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 60,
+                          "duration_seconds": 20
                         },
                         {
                           "sets": 3,
@@ -55764,7 +55764,7 @@
                     "trap_bar_deadlift",
                     "lateral_lunge",
                     "nordic_curl",
-                    "cable_hip_adduction",
+                    "copenhagen_plank",
                     "pallof_press"
                   ],
                   "item_prescriptions": [
@@ -55804,12 +55804,13 @@
                     },
                     {
                       "sets": 3,
-                      "reps": 10,
+                      "reps": 1,
                       "intensity": {
                         "type": "rpe",
                         "value": 7
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 60,
+                      "duration_seconds": 20
                     },
                     {
                       "sets": 3,
@@ -56031,7 +56032,7 @@
                 "vertical_jump_to_stick",
                 "bulgarian_split_squat",
                 "single_leg_rdl",
-                "band_leg_curl",
+                "nordic_curl",
                 "single_leg_calf_raise"
               ],
               "item_prescriptions": [
@@ -56071,12 +56072,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 2,
@@ -56096,7 +56096,7 @@
                     "drop_to_stick",
                     "vertical_jump_to_stick",
                     "trap_bar_deadlift",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "single_leg_calf_raise",
                     "pallof_press"
                   ],
@@ -56128,12 +56128,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -59141,7 +59140,7 @@
                 "trap_bar_deadlift",
                 "split_squat",
                 "self_resisted_neck_isometric",
-                "band_leg_curl",
+                "nordic_curl",
                 "single_leg_calf_raise"
               ],
               "item_prescriptions": [
@@ -59193,12 +59192,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 2,
@@ -59219,7 +59217,7 @@
                     "twenty_metre_acceleration",
                     "trap_bar_deadlift",
                     "split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric"
                   ],
                   "item_prescriptions": [
@@ -59261,12 +59259,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -59988,7 +59985,7 @@
                 "lateral_lunge",
                 "band_assisted_pull_up",
                 "pallof_press",
-                "band_leg_curl"
+                "nordic_curl"
               ],
               "item_prescriptions": [
                 {
@@ -60038,12 +60035,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 }
               ],
               "microcycle": [
@@ -60054,7 +60050,7 @@
                     "ten_metre_acceleration",
                     "trap_bar_deadlift",
                     "forward_lunge",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "cable_hip_adduction",
                     "single_leg_calf_raise"
                   ],
@@ -60088,12 +60084,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -60862,7 +60857,7 @@
                         "drop_to_stick",
                         "trap_bar_deadlift",
                         "lateral_lunge",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "cable_hip_adduction",
                         "pallof_press"
                       ],
@@ -60895,12 +60890,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -61842,7 +61836,7 @@
                     "broad_jump_to_stick",
                     "front_squat",
                     "lateral_lunge",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "single_arm_dumbbell_row",
                     "side_plank"
                   ],
@@ -61875,12 +61869,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -64949,7 +64942,7 @@
                     "ten_metre_acceleration",
                     "trap_bar_deadlift",
                     "split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "single_leg_calf_raise",
                     "pallof_press"
                   ],
@@ -64983,12 +64976,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -65691,7 +65683,7 @@
                   "exercise_eligibility": [
                     "trap_bar_deadlift",
                     "split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "band_assisted_pull_up",
                     "side_plank",
                     "pallof_press"
@@ -65717,12 +65709,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 3,
@@ -65761,7 +65752,7 @@
                         "countermovement_jump",
                         "trap_bar_deadlift",
                         "split_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "single_leg_calf_raise",
                         "side_plank"
                       ],
@@ -65794,12 +65785,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -66700,7 +66690,7 @@
                         "ten_metre_acceleration",
                         "single_leg_rdl",
                         "lateral_lunge",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "side_plank"
                       ],
                       "item_prescriptions": [
@@ -66733,12 +66723,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -67983,7 +67972,7 @@
                 "landmine_press",
                 "self_resisted_neck_isometric",
                 "chest_supported_row",
-                "band_leg_curl"
+                "nordic_curl"
               ],
               "item_prescriptions": [
                 {
@@ -68042,12 +68031,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 }
               ],
               "microcycle": [
@@ -68059,7 +68047,7 @@
                     "countermovement_jump",
                     "goblet_squat",
                     "romanian_deadlift",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric"
                   ],
                   "item_prescriptions": [
@@ -68100,12 +68088,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -69675,7 +69662,7 @@
                     "trap_bar_deadlift",
                     "bulgarian_split_squat",
                     "dumbbell_bench_press",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric"
                   ],
                   "item_prescriptions": [
@@ -69717,12 +69704,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -69744,7 +69730,7 @@
                         "countermovement_jump",
                         "trap_bar_deadlift",
                         "bulgarian_split_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "self_resisted_neck_isometric"
                       ],
                       "item_prescriptions": [
@@ -69785,12 +69771,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -70507,7 +70492,7 @@
                 "drop_to_stick",
                 "trap_bar_deadlift",
                 "bulgarian_split_squat",
-                "band_leg_curl",
+                "nordic_curl",
                 "single_leg_calf_raise"
               ],
               "item_prescriptions": [
@@ -70548,12 +70533,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 2,
@@ -70573,7 +70557,7 @@
                     "falling_start_sprint",
                     "trap_bar_deadlift",
                     "bulgarian_split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "single_leg_calf_raise"
                   ],
                   "item_prescriptions": [
@@ -70606,12 +70590,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -71130,7 +71113,7 @@
                         "goblet_squat",
                         "trap_bar_deadlift",
                         "bulgarian_split_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "side_plank"
                       ],
                       "item_prescriptions": [
@@ -71171,12 +71154,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -72230,7 +72212,7 @@
                     "drop_to_stick",
                     "dumbbell_squat",
                     "bulgarian_split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "single_leg_calf_raise",
                     "pallof_press"
                   ],
@@ -72263,12 +72245,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -72296,7 +72277,7 @@
                       "exercise_eligibility": [
                         "drop_to_stick",
                         "dumbbell_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "single_leg_calf_raise",
                         "dead_bug"
                       ],
@@ -72320,12 +72301,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -81879,7 +81859,7 @@
                     "trap_bar_deadlift",
                     "barbell_hip_thrust",
                     "cable_hip_adduction",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "neck_extension_isometric"
                   ],
                   "item_prescriptions": [
@@ -81920,12 +81900,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -83606,7 +83585,7 @@
                     "broad_jump_to_stick",
                     "trap_bar_deadlift",
                     "split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric",
                     "pallof_press"
                   ],
@@ -83639,12 +83618,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -86336,7 +86314,7 @@
                 "bulgarian_split_squat",
                 "pendlay_row",
                 "self_resisted_neck_isometric",
-                "band_leg_curl",
+                "nordic_curl",
                 "pallof_press"
               ],
               "item_prescriptions": [
@@ -86387,12 +86365,11 @@
                 },
                 {
                   "sets": 2,
-                  "reps": 12,
+                  "reps": 3,
                   "intensity": {
-                    "type": "rpe",
-                    "value": 7
+                    "type": "bodyweight"
                   },
-                  "rest_seconds": 60
+                  "rest_seconds": 90
                 },
                 {
                   "sets": 2,
@@ -86412,7 +86389,7 @@
                     "countermovement_jump",
                     "trap_bar_deadlift",
                     "bulgarian_split_squat",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric",
                     "pallof_press"
                   ],
@@ -86445,12 +86422,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -87264,7 +87240,7 @@
                         "countermovement_jump",
                         "trap_bar_deadlift",
                         "bulgarian_split_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "self_resisted_neck_isometric",
                         "sled_push"
                       ],
@@ -87297,12 +87273,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
@@ -88037,7 +88012,7 @@
                     "trap_bar_deadlift",
                     "bulgarian_split_squat",
                     "landmine_press",
-                    "band_leg_curl",
+                    "nordic_curl",
                     "self_resisted_neck_isometric"
                   ],
                   "item_prescriptions": [
@@ -88079,12 +88054,11 @@
                     },
                     {
                       "sets": 2,
-                      "reps": 12,
+                      "reps": 3,
                       "intensity": {
-                        "type": "rpe",
-                        "value": 7
+                        "type": "bodyweight"
                       },
-                      "rest_seconds": 60
+                      "rest_seconds": 90
                     },
                     {
                       "sets": 2,
@@ -88106,7 +88080,7 @@
                         "countermovement_jump",
                         "trap_bar_deadlift",
                         "bulgarian_split_squat",
-                        "band_leg_curl",
+                        "nordic_curl",
                         "self_resisted_neck_isometric"
                       ],
                       "item_prescriptions": [
@@ -88147,12 +88121,11 @@
                         },
                         {
                           "sets": 2,
-                          "reps": 12,
+                          "reps": 3,
                           "intensity": {
-                            "type": "rpe",
-                            "value": 7
+                            "type": "bodyweight"
                           },
-                          "rest_seconds": 60
+                          "rest_seconds": 90
                         },
                         {
                           "sets": 2,
