@@ -1,9 +1,9 @@
 {
-  "canonical_copy_registry_sha256": "7e0e759afce2fc0cb765198aef22ac2c55b3424317c7e87d2f4573f6ae84edca",
+  "canonical_copy_registry_sha256": "643173263093a08a3c107598542b87d56841f292a64d335b4ff87ec93c783a4f",
   "copy_schema_sha256": "d79a449d8ddcd3e32a64141567df5cf756f945511f618f4a8c1de2ae6685f450",
   "coverage_policy": "every_explicit_active_source_record",
   "evidence_version": "1.0.0",
-  "exact_copy_control_count": 50186,
+  "exact_copy_control_count": 50183,
   "licensed_content_inference": false,
   "no_runtime_inference": true,
   "no_source_content_mutation": true,
@@ -15,7 +15,7 @@
     "manual_review_status": "approved",
     "source": "canonical_project_document"
   },
-  "provenance_record_count": 44758,
+  "provenance_record_count": 44755,
   "slice_id": "REG-FULL-08",
   "source_file_count": 18,
   "source_files": [
@@ -62,8 +62,8 @@
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/exercise/exercise.registry.json",
-      "source_file_sha256": "34540be4f70f9f74d85be8e6ca947a2ea8620ac7a451a6b76dbb76e19ff7a140",
-      "source_git_blob_sha": "c1de28e385c372611d505795638e455b1edcdc6a",
+      "source_file_sha256": "833ca7ee294254b6dbead91e50f6e41823ad74bb9b3e8e8e8a657af06a081d4c",
+      "source_git_blob_sha": "65b0515c4d0ed20d51f81eafe13f1a1ed0587437",
       "source_record_count": 556,
       "source_registry_id": "exercise_registry_3a"
     },
@@ -94,9 +94,9 @@
     {
       "source_authority": "authoritative",
       "source_file": "registries/exercise_equipment_compatibility/exercise_equipment_compatibility.registry.json",
-      "source_file_sha256": "74bc38c370d23c307bccc54f8e42a194107f9d3662a2dd66b1d539c56fc70e4d",
-      "source_git_blob_sha": "41399cc4c497cc20c9588508c731c39ce593713c",
-      "source_record_count": 1021,
+      "source_file_sha256": "e4b73d4ac8f849595a7a405b14143b5ce82b8bb07ad80500a9f42a7f0803a843",
+      "source_git_blob_sha": "699ae5f8d8e768cc5ec8ab5ffee992ad321cacc8",
+      "source_record_count": 1018,
       "source_registry_id": "exercise_equipment_compatibility_registry"
     },
     {
@@ -164,6 +164,6 @@
       "source_registry_id": "copy_registry"
     }
   ],
-  "source_record_count": 44758,
+  "source_record_count": 44755,
   "status": "authoritative"
 }
