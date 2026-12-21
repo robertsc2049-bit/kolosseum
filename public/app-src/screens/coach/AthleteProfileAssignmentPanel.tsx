@@ -4,6 +4,7 @@ import { PhoneMore } from "../../components/PhoneMore";
 import { type JsonRecord } from "../../api/transport";
 import { revealSection } from "../../components/GuideChecklist";
 import { countdownLabel, formatDate, titleCase } from "../../utils/format";
+import { sportLabel } from "../../utils/sportLabel";
 import { type AssignmentEntry, useAthleteProfileAssignment } from "./useAthleteProfileAssignment";
 
 // The maxes editor sits in the profile's collapsed "Units, bodyweight and
@@ -38,7 +39,7 @@ function AssignmentHistoryCard({ entry }: { entry: AssignmentEntry }) {
     <article className="record-card assignment-history-card" data-assignment-id={entry.assignmentId}>
       <div>
         <h4>{entry.templateName}</h4>
-        <p>{titleCase(entry.activityId || "training")} · {formatDate(entry.recordedAt)}</p>
+        <p>{entry.activityId ? sportLabel(entry.activityId) : "Training"} · {formatDate(entry.recordedAt)}</p>
         {entry.preservedSessionCount > 0 ? (
           <p className="muted small">{entry.preservedSessionCount} prior session{entry.preservedSessionCount === 1 ? "" : "s"} preserved.</p>
         ) : null}
@@ -144,7 +145,7 @@ export function AthleteProfileAssignmentPanel() {
                 <div>
                   <p className="eyebrow">Current assignment</p>
                   <h4>{currentAssignment.templateName}</h4>
-                  <p>{titleCase(currentAssignment.activityId || "training")} · Version {currentAssignment.templateVersion}</p>
+                  <p>{currentAssignment.activityId ? sportLabel(currentAssignment.activityId) : "Training"} · Version {currentAssignment.templateVersion}</p>
                   <p className="muted small">Assigned {formatDate(currentAssignment.recordedAt)}</p>
                 </div>
                 <span className="badge complete">Assigned</span>

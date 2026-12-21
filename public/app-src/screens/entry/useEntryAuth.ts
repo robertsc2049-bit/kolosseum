@@ -66,8 +66,25 @@ function dispatchEntryAuthSucceeded(response: JsonRecord, mode: "create" | "sign
   return rejectedMessage;
 }
 
+// Someone who has just signed out has an account: open on Sign in.
+export const SIGNED_OUT_KEY = "kolosseum_signed_out";
+function justSignedOut(): boolean {
+  try {
+    const signedOut = window.sessionStorage.getItem(SIGNED_OUT_KEY) === "1";
+    window.sessionStorage.removeItem(SIGNED_OUT_KEY);
+    return signedOut;
+  }
+  catch {
+    return false;
+  }
+}
+
 export function useEntryAuth() {
   const [state, setState] = useState<EntryAuthState>(initialState);
+
+  useEffect(() => {
+    if (justSignedOut()) setState((current) => ({ ...current, mode: "sign-in" }));
+  }, []);
 
   useEffect(() => {
     loadCurrentTerms()

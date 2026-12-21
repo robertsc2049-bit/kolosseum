@@ -189,3 +189,10 @@ test("the overview and the whole programme open with a cover: who it's for and f
   assert.equal(document.querySelector("[data-testid='print-cover']"), null, "a single week prints without a cover");
   await act(async () => { window.dispatchEvent(new window.Event("afterprint")); });
 });
+
+test("an athlete training on the week they built is told so, not that there's no programme (live walk 21 Dec)", async () => {
+  installMocks({ ok: true, status: "none", own_week: true });
+  render(<AthleteMyProgrammePanel />);
+  await screen.findByText("You're following your own week");
+  assert.equal(screen.queryByText("No programme yet"), null);
+});

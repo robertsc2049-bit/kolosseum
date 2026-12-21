@@ -545,3 +545,28 @@ test("no break, no welcome-back note", async () => {
   await screen.findByText("Session done", { selector: "h3" });
   assert.equal(screen.queryByTestId("today-reentry-note"), null);
 });
+
+test("Today lists a sprint's distance and a hold's time, by the names the session uses (live walk 21 Dec)", async () => {
+  installMocks({
+    state: "ok", coach_user_id: "coach_1", assignment: { template_name: "Off-season", activity_id: "football_soccer" }, event: null, notes: [],
+    session: { action: "start", session_id: "session_1", planned_items: [
+      { exercise_id: "ten_metre_acceleration", display_name: "10-metre acceleration", sets: 4, distance_value: 10, distance_unit: "metres", intensity: { type: "bodyweight" } },
+      { exercise_id: "copenhagen_plank", display_name: "Copenhagen plank", sets: 2, duration_seconds: 20, intensity: { type: "rpe", value: 6 } }
+    ] }
+  });
+  render(<AthleteTodaySessionCard />);
+  await waitFor(() => screen.getByText("10-metre acceleration"));
+  assert.ok(screen.getByText("4 × 10 m"));
+  assert.ok(screen.getByText("2 × 20 s, RPE 6"));
+});
+
+test("a session open when the coaching ended can still be finished from Today (live walk 21 Dec)", async () => {
+  installMocks({ state: "relationship_ended", coach_user_id: "coach_1", assignment: null, session: { action: "continue", session_id: "session_1" }, event: null, notes: [] });
+  render(<AthleteTodaySessionCard />);
+  await waitFor(() => screen.getByRole("button", { name: "Finish the session you started" }));
+  assert.ok(screen.getByRole("button", { name: "Train on my own" }));
+  cleanup();
+  render(<AthleteTodayCreateSessionButton />);
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+  assert.deepEqual(screen.queryAllByRole("button", { name: /session/iu }).map((node) => node.textContent), [], "no new session from a programme that has stopped");
+});

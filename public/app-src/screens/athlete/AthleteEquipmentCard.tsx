@@ -225,7 +225,7 @@ export function AthleteEquipmentCard() {
     <article className="onboarding-card athlete-equipment" data-testid="athlete-equipment">
       <p className="eyebrow">Your equipment</p>
       <h3>What can you train with?</h3>
-      <p className="muted">Your exercise options and sessions only use what you have. Anything you can't do is swapped for a substitute that fits - and marked as one.</p>
+      <p className="muted">Your exercise options and sessions only use what you have. Anything you can't do is swapped for a substitute that fits - and marked as one. If a coach sets your sessions, those exercises are marked instead, and your coach sees what you have.</p>
       <section className="athlete-gyms" data-testid="athlete-gyms">
         <h4>Your gyms</h4>
         <p className="choice-hint">Choose the gym you train at and its listed equipment counts as yours. The gym only sees how many athletes chose it, never who.</p>
@@ -270,8 +270,6 @@ export function AthleteEquipmentCard() {
           ) : <p className="choice-hint">No listed gyms match. Your gym can list itself for free from the organisation app.</p>
         ) : null}
       </section>
-      {error ? <p className="field-error" role="alert">{error}</p> : null}
-      {saved ? <p className="muted" role="status">Your equipment is saved.</p> : null}
       {mainGym ? <p className="choice-hint">The {mainGym.equipment.length} pieces of kit listed at {mainGym.display_name} count as yours. Add your home kit below - anything you have away from the gym.</p> : null}
       <fieldset className="choice-chips equipment-mode">
         <legend>{mainGym ? "Your home kit" : "Where do you train?"}</legend>
@@ -299,6 +297,8 @@ export function AthleteEquipmentCard() {
           ))}
         </div>
       ) : null}
+      {error ? <p className="field-error" role="alert">{error}</p> : null}
+      {saved ? <p className="inline-result" role="status">Your equipment is saved.</p> : null}
       <div className="onboarding-actions">
         <button className="button primary" type="button" disabled={saving} onClick={() => void save()}>{mainGym ? "Save home kit" : "Save equipment"}</button>
       </div>

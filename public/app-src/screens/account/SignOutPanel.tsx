@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import { signOutAccount } from "../../api/client";
+import { SIGNED_OUT_KEY } from "../entry/useEntryAuth";
 
 // DEV NOTE: dispatched whether the sign-out request succeeds or fails -
 // legacy's clearLocalSession() clears local session state and redirects in
@@ -23,6 +24,7 @@ export function SignOutPanel({ csrfToken }: { csrfToken: string }) {
       // revoke call succeeding - see the DEV NOTE above.
     }
     finally {
+      try { window.sessionStorage.setItem(SIGNED_OUT_KEY, "1"); } catch { /* storage off: Create account shows first */ }
       document.dispatchEvent(new CustomEvent(ACCOUNT_SESSION_ENDED_EVENT));
     }
   }

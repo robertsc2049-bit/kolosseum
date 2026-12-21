@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 
 import { type JsonRecord } from "../../api/transport";
+import { revealSection } from "../../components/GuideChecklist";
 import { useAthleteMyProgramme } from "./useAthleteMyProgramme";
 import { restLabel } from "../../utils/format";
 import { PRINTING_CLASS, ProgrammePrintSheet, type ProgrammeCover } from "./ProgrammePrintSheet";
@@ -134,9 +135,9 @@ export function AthleteMyProgrammePanel() {
   if (data.status === "none") {
     return (
       <div className="empty-state" data-testid="my-programme-empty">
-        <h3>No programme yet</h3>
-        <p className="muted">When a coach assigns you a programme, every block, week and session shows here. Training on your own? Your sessions follow the week you build in My training.</p>
-        <button className="button secondary" type="button" onClick={() => (document.getElementById("athleteOnboardingNav") as HTMLElement | null)?.click()}>My training</button>
+        <h3>{data.own_week === true ? "You're following your own week" : "No programme yet"}</h3>
+        <p className="muted">{data.own_week === true ? "Your sessions follow the week you built in My training." : "When a coach assigns you a programme, every block, week and session shows here. Training on your own? Your sessions follow the week you build in My training."}</p>
+        <button className="button secondary" type="button" onClick={() => { (document.getElementById("athleteOnboardingNav") as HTMLElement | null)?.click(); revealSection('[data-testid="my-training"]'); }}>My training</button>
       </div>
     );
   }

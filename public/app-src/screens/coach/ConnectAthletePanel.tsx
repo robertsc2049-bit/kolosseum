@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 
-import { ActivityCategoryFilter } from "../../components/ActivityCategoryFilter";
 import { useConnectAthlete } from "./useConnectAthlete";
 
 // DEV NOTE: ported from index.html's #connectAthleteForm ("Relationship
@@ -12,7 +11,6 @@ export function ConnectAthletePanel() {
   const { submitting, error, connect } = useConnectAthlete();
   const [displayName, setDisplayName] = useState("");
   const [athleteUserId, setAthleteUserId] = useState("");
-  const [activityId, setActivityId] = useState<string>("powerlifting");
   const [expiryDate, setExpiryDate] = useState("");
   const [consent, setConsent] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -27,7 +25,6 @@ export function ConnectAthletePanel() {
     const ok = await connect({
       athleteUserId: athleteUserId.trim(),
       displayName: displayName.trim(),
-      activityId,
       relationshipState: "invited",
       expiryDate
     });
@@ -36,7 +33,6 @@ export function ConnectAthletePanel() {
       setNotice(`Invitation sent to ${displayName.trim()}. You're connected once they accept it in their app.`);
       setDisplayName("");
       setAthleteUserId("");
-      setActivityId("powerlifting");
       setExpiryDate("");
       setConsent(false);
     }
@@ -68,8 +64,6 @@ export function ConnectAthletePanel() {
           onChange={(event) => setAthleteUserId(event.target.value)}
         />
       </label>
-
-      <ActivityCategoryFilter value={activityId} onChange={setActivityId} sportLabel="Activity" />
 
       <label className="field">
         <span>Invitation expiry (optional)</span>

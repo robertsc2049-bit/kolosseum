@@ -6,6 +6,7 @@ import { countdownLabel, formatDate, sentenceCase, strengthSourceLabel } from ".
 import { useAthleteHistory } from "./useAthleteHistory";
 import { topPersonalRecord } from "../../utils/personalRecords";
 import { CoachProgrammePrintButton } from "./CoachProgrammePrintButton";
+import { AthleteEquipmentView } from "./AthleteEquipmentView";
 import { AthleteProgrammeAdjust } from "./AthleteProgrammeAdjust";
 import { AthleteReadinessLightening } from "./AthleteReadinessLightening";
 import { sportLabel } from "../../utils/sportLabel";
@@ -154,6 +155,7 @@ export function AthleteCurrentProgrammeCard() {
         </button>
         <CoachProgrammePrintButton athleteUserId={athleteUserId} />
       </div>
+      <AthleteEquipmentView athleteUserId={athleteUserId} />
       <AthleteProgrammeAdjust athleteUserId={athleteUserId} />
       <AthleteReadinessLightening athleteUserId={athleteUserId} />
     </article>

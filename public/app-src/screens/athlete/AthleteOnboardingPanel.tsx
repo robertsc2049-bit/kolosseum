@@ -334,7 +334,7 @@ function StageFields({ stage, draft, onChange, onChoosePosition }: { stage: stri
     ];
     return (
       <>
-        <p>This presentation preference remains editable.</p>
+        <p>You can change this later.</p>
         {options.map(([value, title, detail]) => (
           <label className="onboarding-choice" key={value}>
             <input type="radio" name="density" value={value} checked={draft.instruction_density === value} onChange={() => onChange({ ...draft, instruction_density: value })} />

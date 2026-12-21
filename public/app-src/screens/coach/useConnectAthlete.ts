@@ -39,7 +39,6 @@ export function useConnectAthlete() {
   const connect = useCallback(async (input: {
     athleteUserId: string;
     displayName: string;
-    activityId: string;
     // Invite only - the athlete accepts in their own signed-in app.
     relationshipState: "invited";
     expiryDate: string;

@@ -559,8 +559,11 @@ export function AthleteSessionExecutionPanel() {
                 ) : null}
                 {Array.isArray(exercise?.equipment_missing) && (exercise.equipment_missing as string[]).length ? (
                   <p className="inline-result equipment-note" data-tone="warning">
-                    {`You told us you don't have: ${(exercise.equipment_missing as string[]).join(", ").toLowerCase()}. Skip this exercise or use what you have.`}
+                    {`You told us you don't have: ${(exercise.equipment_missing as string[]).join(", ").toLowerCase()}. Swap or skip this exercise, or use what you have.`}
                   </p>
+                ) : null}
+                {Array.isArray(exercise?.equipment_used) && (exercise.equipment_used as string[]).length ? (
+                  <p className="inline-result equipment-note">{`Use your ${(exercise.equipment_used as string[]).join(" or ").toLowerCase()} for this one.`}</p>
                 ) : null}
                 {isRecord(exercise?.fight_camp) ? (
                   <p className="inline-result fight-camp-note" data-tone="warning">
