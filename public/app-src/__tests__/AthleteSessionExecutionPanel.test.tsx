@@ -1656,3 +1656,21 @@ test("how hard it was is one tap, in the programme's own scale, and what comes n
   await waitFor(() => assert.equal(screen.getByLabelText("Borg 15").getAttribute("aria-pressed"), "true"));
   assert.ok(posts.some((body) => JSON.stringify(body).includes('"borg_value":15')));
 });
+
+test("a leg curl swapped in for a Nordic curl asks for a leg curl's reps, not the Nordic's", async () => {
+  seedActiveSession("session_1");
+  installMocks({
+    sessionState: baseSessionState({
+      started: true,
+      current_step: { type: "EXERCISE", exercise: baseExercise({ exercise_id: "nordic_curl", display_name: "Nordic curl", sets: 2, reps: 3, resolved_load: null, intensity: { type: "bodyweight" } }) },
+      set_logs: { band_leg_curl: [{ set_index: 1, reps: 12, substitute_for: "nordic_curl", substitution_edge_id: "edge_1" }] }
+    })
+  });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("In place of Nordic curl. This is a different exercise, so pick a weight for it."));
+  assert.equal(document.querySelector(".exercise-focus h3")?.textContent, "Band leg curl");
+  const focus = document.querySelector(".exercise-focus")?.textContent ?? "";
+  assert.match(focus, /12/u);
+  assert.match(focus, /RPE 7/u);
+  assert.equal((screen.getByLabelText("Set 2 reps") as HTMLInputElement).value, "12");
+});

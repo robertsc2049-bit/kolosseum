@@ -14,6 +14,7 @@ import { trainingCycleSummary } from "../../utils/trainingPlan";
 import { programmePositionLine } from "./AthleteProgrammeCard";
 import { SetLogger, setsToLog } from "./SetLogger";
 import { activeSwap, currentExerciseId, currentStepExercise, type ExerciseSwap, useAthleteSessionExecution } from "./useAthleteSessionExecution";
+import { withStandInDose } from "./standInDose";
 import { SessionEffortCard } from "./SessionEffortCard";
 
 // DEV NOTE: FULL-UI-15C session execution - ported from app.js's
@@ -295,9 +296,11 @@ function EffortRatingNote({ ratings }: { ratings: JsonRecord }) {
 
 // A swap is a different exercise: the planned sets, reps, rest and effort
 // target carry over, but not its weight (or a % of a max), which was for
-// the planned lift - the athlete picks a weight for the substitute.
+// the planned lift - the athlete picks a weight for the substitute. A few
+// swaps can't share the planned dose and get their own (standInDose.ts).
 const EFFORT_INTENSITY = new Set(["rpe", "rir", "borg", "cr10", "bodyweight"]);
-function swapExercise(planned: JsonRecord, swap: ExerciseSwap): JsonRecord {
+function swapExercise(plannedExercise: JsonRecord, swap: ExerciseSwap): JsonRecord {
+  const planned = withStandInDose(plannedExercise, swap.exerciseId, swap.substituteId);
   const out: JsonRecord = { exercise_id: swap.substituteId, display_name: swap.name };
   for (const key of ["sets", "set_range", "reps", "rep_range", "rest_seconds", "tempo", "segment", "duration_seconds", "duration_range", "distance_value", "distance_range", "distance_unit"]) {
     if (planned[key] !== undefined) out[key] = planned[key];
