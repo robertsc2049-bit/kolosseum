@@ -58,13 +58,6 @@
       "compatibility_type": "required",
       "copy_legal_boundary_notes": "factual declared exercise-equipment compatibility only; no inference, fallback, recommendation or suitability claim"
     },
-    "archer_pull_up__resistance_band": {
-      "compatibility_id": "archer_pull_up__resistance_band",
-      "exercise_id": "archer_pull_up",
-      "equipment_id": "resistance_band",
-      "compatibility_type": "alternative",
-      "copy_legal_boundary_notes": "factual declared exercise-equipment compatibility only; no inference, fallback, recommendation or suitability claim"
-    },
     "archer_push_up__bodyweight": {
       "compatibility_id": "archer_push_up__bodyweight",
       "exercise_id": "archer_push_up",
@@ -100,13 +93,6 @@
       "compatibility_type": "required",
       "copy_legal_boundary_notes": "factual declared exercise-equipment compatibility only; no inference, fallback, recommendation or suitability claim"
     },
-    "assisted_dip__resistance_band": {
-      "compatibility_id": "assisted_dip__resistance_band",
-      "exercise_id": "assisted_dip",
-      "equipment_id": "resistance_band",
-      "compatibility_type": "alternative",
-      "copy_legal_boundary_notes": "factual declared exercise-equipment compatibility only; no inference, fallback, recommendation or suitability claim"
-    },
     "assisted_dip__dip_bars": {
       "compatibility_id": "assisted_dip__dip_bars",
       "exercise_id": "assisted_dip",
@@ -119,13 +105,6 @@
       "exercise_id": "assisted_pull_up",
       "equipment_id": "machine_general",
       "compatibility_type": "required",
-      "copy_legal_boundary_notes": "factual declared exercise-equipment compatibility only; no inference, fallback, recommendation or suitability claim"
-    },
-    "assisted_pull_up__resistance_band": {
-      "compatibility_id": "assisted_pull_up__resistance_band",
-      "exercise_id": "assisted_pull_up",
-      "equipment_id": "resistance_band",
-      "compatibility_type": "alternative",
       "copy_legal_boundary_notes": "factual declared exercise-equipment compatibility only; no inference, fallback, recommendation or suitability claim"
     },
     "atlas_stone_carry__atlas_stone": {
