@@ -20,7 +20,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import type { PoolClient } from "pg";
 
-import { painFreeAlternatives } from "@kolosseum/engine/phases/phase4.js";
+import { painFreeAlternatives, withStandInDose } from "@kolosseum/engine/phases/phase4.js";
 import { pool } from "../db/pool.js";
 import { requireCoachAthleteAccess } from "./beta19_coach_workspace_service.js";
 
@@ -304,7 +304,7 @@ export async function applyPainCarryForward(
       }).find((alt) => !inSession.has(alt) && !affecting.some((f) => flagCovers(f.flag_key, alt)));
       if (alternative) {
         inSession.add(alternative);
-        out.push({ ...exercise, exercise_id: alternative, display_name: exerciseLabel(alternative), pain_swap: reason });
+        out.push({ ...withStandInDose(exercise, id, alternative), exercise_id: alternative, display_name: exerciseLabel(alternative), pain_swap: reason });
         continue;
       }
     }

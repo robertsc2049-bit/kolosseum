@@ -13,7 +13,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-import { alternativesFor, canDoWithEquipment } from "@kolosseum/engine/phases/phase4.js";
+import { alternativesFor, canDoWithEquipment, withStandInDose } from "@kolosseum/engine/phases/phase4.js";
 import { pool } from "../db/pool.js";
 
 type Json = Record<string, unknown>;
@@ -190,7 +190,7 @@ export async function applyAthleteEquipment(
     if (!alternative) return { ...exercise, equipment_missing: missing };
     inSession.add(alternative);
     return {
-      ...exercise,
+      ...withStandInDose(exercise, id, alternative),
       exercise_id: alternative,
       display_name: reg().exercises.get(alternative)?.label ?? alternative,
       equipment_swap: { from_exercise_id: text(exercise.exercise_id), from_display_name: text(exercise.display_name) || known.label, missing }

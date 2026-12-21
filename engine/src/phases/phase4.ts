@@ -4,6 +4,7 @@
 // canonical registries, and validated contracts only.
 
 import { loadRegistryBundle } from "../registries/loadRegistryBundle.js";
+import { withStandInDose } from "./phase4/stand_in_dose.js";
 import { applySelectionsToDay, canDoWith, listProgrammeSlots, recommendedExercisesForSlot, type ExerciseSelections, type SlotConstraints, type SlotContext, type SlotListing } from "./phase4/exercise_slots.js";
 import path from "node:path";
 import { loadExerciseEntriesFromPath } from "../registries/loadExerciseEntries.js";
@@ -130,7 +131,10 @@ export function phase4AssembleProgram(
     const unchosenRecovery = !applied.ok && applied.failure_token === "exercise_selection_required" && cycled.training_cycle?.recovery_session === true;
     if (!applied.ok && !unchosenRecovery) return { ok: false, failure_token: applied.failure_token, details: applied.details };
     if (applied.ok) {
-      template = { ...cycled, intent: applied.intent };
+      // A stand-in that can't share the programme exercise's dose (a leg curl
+      // for a Nordic curl) gets its own.
+      const prescriptions = cycled.prescriptions?.map((p, i) => withStandInDose(p, cycled.intent[i], applied.intent[i]));
+      template = { ...cycled, intent: applied.intent, ...(prescriptions ? { prescriptions } : {}) };
       // The athlete's own exercises and numbered repeats join the session's pool.
       registryForSession = { ...registry, entries: { ...registry.entries, ...(applied.exercises as Record<string, ExerciseSignature>) } };
     }
@@ -230,3 +234,4 @@ export type { CycleModel, TrainingCycle, TrainingCycleOutput } from "./phase4/pe
 import { isPowerOrEccentricWork, periodisePrescriptions, type TrainingCycle } from "./phase4/periodisation.js";
 export { CUSTOM_EXERCISE_PREFIX, baseExerciseId, isCustomExerciseId, recommendedExercisesForSlot, repeatOf, slotFitIssue, slotIdsForDay } from "./phase4/exercise_slots.js";
 export type { ExerciseSelections, SlotListing } from "./phase4/exercise_slots.js";
+export { standInDose, withStandInDose } from "./phase4/stand_in_dose.js";
