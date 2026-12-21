@@ -273,7 +273,7 @@ export async function createRelationshipInvitationByEmail(
     (existing ? cleanString(existing.relationship_id) : "") ||
     `relationship_${crypto.randomUUID().replaceAll("-", "")}`;
 
-  return writeRelationshipTransition({
+  const invitation = await writeRelationshipTransition({
     relationship_id: relationshipId,
     coach_user_id: coachUserIdClean,
     athlete_user_id: athlete.user_id,
@@ -282,6 +282,14 @@ export async function createRelationshipInvitationByEmail(
     updated_at_iso8601: timestamp,
     accepted_at_iso8601: null
   });
+  // The address the coach typed: all their roster shows of the athlete until
+  // they accept (listCoachAthleteRelationships). Erased with the athlete.
+  await pool.query(
+    `INSERT INTO product_account_events (event_id, user_id, event_type, event_payload, occurred_at)
+     VALUES ($1, $2, 'coach_invitation_emailed', $3::jsonb, now())`,
+    [`account_event_${crypto.randomUUID().replaceAll("-", "")}`, coachUserIdClean, JSON.stringify({ athlete_user_id: athlete.user_id, athlete_email: email })]
+  );
+  return invitation;
 }
 
 async function latestRelationshipRecordsForAthlete(

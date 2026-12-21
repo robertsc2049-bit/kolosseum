@@ -770,17 +770,19 @@ export async function compileBlock(req: Request, res: Response) {
     }
   }
   // Exercises a self-directed athlete can't do with their equipment are
-  // swapped for a flagged substitute, or flagged when nothing fits.
-  if (create_session && beta_individual_subject_user_id) {
+  // swapped for a flagged substitute, or flagged when nothing fits. On a
+  // coach's programme they're only flagged: the exercise is the coach's call.
+  if (create_session && pain_subject_user_id) {
     planned_session_from_engine = {
       ...planned_session_from_engine,
       exercises: (await applyAthleteEquipment(
-        beta_individual_subject_user_id,
+        pain_subject_user_id,
         {
           activity_id: String((canonical_input as any)?.activity_id ?? ""),
           experience_level: typeof (canonical_input as any)?.experience_level === "string" ? (canonical_input as any).experience_level : undefined
         },
-        planned_session_from_engine.exercises as any
+        planned_session_from_engine.exercises as any,
+        { swap: !!beta_individual_subject_user_id }
       )) as any
     };
   }

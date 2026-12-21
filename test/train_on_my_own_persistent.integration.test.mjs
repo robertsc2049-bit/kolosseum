@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import test from "node:test";
 
 import { app } from "../dist/src/server.js";
+import { applyAthleteEquipment, coachViewOfEquipment } from "../dist/src/api/athlete_equipment_service.js";
 import { pool } from "../dist/src/db/pool.js";
 
 async function request(base, method, route, body, options = {}) {
@@ -77,8 +78,21 @@ test("a powerlifter whose coach stops coaching her carries on training on her ow
 
   const invite = await request(base, "POST", "/coach-workspace/relationship-invitations", { athlete_email: athlete.email }, coach);
   assert.ok(invite.response.status < 300, `invite: ${invite.text}`);
+  // Until she accepts, Jo sees only the address Jo typed.
+  const rosterEntry = async () => expect(await request(base, "GET", "/coach-workspace/relationships", undefined, coach), 200, "roster").relationships.find((r) => r.athlete_user_id === athlete.userId);
+  const pending = await rosterEntry();
+  assert.deepEqual([pending.display_name, pending.email, pending.activity_id, pending.position, pending.details_hidden], [athlete.email, athlete.email, null, null, true]);
+  assert.ok(!JSON.stringify(pending).includes("Ria Lifter"));
   const invitation = expect(await request(base, "GET", "/coach-workspace/relationship-invitations", undefined, athlete), 200, "invitations").invitations.find((i) => i.coach_user_id === coach.userId);
   expect(await request(base, "POST", `/coach-workspace/relationship-invitations/${invitation.relationship_id}/accept`, {}, athlete), 201, "accept");
+  const accepted = await rosterEntry();
+  assert.deepEqual([accepted.display_name, accepted.email, accepted.activity_id], ["Ria Lifter", athlete.email, "powerlifting"]);
+
+  // Her kit, for the coach who coaches her only.
+  const kitPath = `/coach-workspace/athletes/${athlete.userId}/equipment`;
+  assert.equal(expect(await request(base, "GET", kitPath, undefined, coach), 200, "kit not given").given, false);
+  expect(await request(base, "PUT", "/account/onboarding/equipment", { available_equipment: ["resistance_band"] }, athlete), 200, "bands only");
+  assert.deepEqual(expect(await request(base, "GET", kitPath, undefined, coach), 200, "kit").equipment, ["Resistance band"]);
 
   // While Jo coaches her, Jo sets her sessions: no switching around it.
   const refused = await request(base, "POST", "/account/onboarding/train-on-my-own", {}, athlete);
@@ -90,7 +104,20 @@ test("a powerlifter whose coach stops coaching her carries on training on her ow
   const forged = await request(base, "POST", "/account/onboarding/train-on-my-own", {}, { cookie: athlete.cookie });
   assert.ok(forged.response.status >= 400, forged.text);
 
+  // With bands only: Jo's exercises are marked, never swapped; a cable one done
+  // with the band says so; and Jo is told which don't fit.
+  const planned = [{ exercise_id: "back_squat" }, { exercise_id: "pallof_press" }, { exercise_id: "assisted_pull_up" }];
+  const marked = await applyAthleteEquipment(athlete.userId, { activity_id: "powerlifting" }, planned, { swap: false });
+  assert.deepEqual(marked.map((e) => e.exercise_id), planned.map((e) => e.exercise_id));
+  assert.ok(marked[0].equipment_missing.length > 0 && marked[2].equipment_missing.length > 0);
+  assert.deepEqual([marked[1].equipment_missing, marked[1].equipment_used], [undefined, ["Resistance band"]]);
+  assert.deepEqual((await coachViewOfEquipment(athlete.userId, planned.map((e) => e.exercise_id))).cannot_do.map((e) => e.exercise_id), ["back_squat", "assisted_pull_up"]);
+
   expect(await request(base, "POST", `/coach-workspace/relationships/${encodeURIComponent(invitation.relationship_id)}/end`, {}, athlete), 200, "she ends the coaching");
+  // Jo's own records keep her name; her sport and kit are no longer Jo's to see.
+  const ended = await rosterEntry();
+  assert.deepEqual([ended.display_name, ended.activity_id], ["Ria Lifter", null]);
+  assert.equal((await request(base, "GET", kitPath, undefined, coach)).response.status, 403);
 
   const before = await scope();
   const switched = expect(await request(base, "POST", "/account/onboarding/train-on-my-own", {}, athlete), 200, "train on my own");
@@ -107,4 +134,8 @@ test("a powerlifter whose coach stops coaching her carries on training on her ow
   // Today now treats her as training on her own.
   const today = expect(await request(base, "POST", "/sessions/beta-athlete-today", { athlete_user_id: athlete.userId }, athlete), 200, "today");
   assert.equal(today.state, "no_current_assignment");
+
+  // And no ex-coach's programme on the Programme page.
+  const programme = expect(await request(base, "GET", "/account/onboarding/my-programme", undefined, athlete), 200, "my programme");
+  assert.deepEqual([programme.status, programme.own_week], ["none", false]);
 });

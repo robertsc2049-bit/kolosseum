@@ -16,7 +16,7 @@ import {
   templateAdjustsForBreaks,
   materialiseNextCoachTemplateProgram
 } from "./beta18_programme_template_service.js";
-import { athleteTrainsOnOwn, getAthleteTrainingPlan } from "./athlete_onboarding_service.js";
+import { athleteTrainsOnOwn, getAthleteTrainingPlan, sessionExerciseDisplayNames } from "./athlete_onboarding_service.js";
 import { getCurrentTrainingWeek } from "./athlete_training_week_service.js";
 import { gapReentryForAthlete } from "./training_cycle_service.js";
 import {
@@ -276,6 +276,20 @@ async function latestOpenSelfDirectedSession(
   return terminal ? null : { session_id: sessionId };
 }
 
+// The session they'd started when their coaching ended: still theirs to finish.
+async function startedSessionFromCoach(athleteUserId: string, coachUserId: string): Promise<string> {
+  const result = await pool.query(
+    `SELECT session_id FROM sessions
+     WHERE beta_subject_user_id = $1 AND beta_coach_user_id = $2
+     ORDER BY created_at DESC, session_id DESC LIMIT 1`,
+    [athleteUserId, coachUserId]
+  );
+  const sessionId = cleanString(result.rows?.[0]?.session_id);
+  if (!sessionId) return "";
+  const sessionState = await getSessionStateQuery(sessionId).catch(() => null);
+  return cleanString((sessionState as JsonRecord | null)?.execution_status) === "in_progress" ? sessionId : "";
+}
+
 function sessionContextFromMaterialised(
   materialised: JsonRecord,
   action: "start" | "start_next" | "continue",
@@ -285,6 +299,8 @@ function sessionContextFromMaterialised(
   const execution = isRecord(materialised.coach_template_execution)
     ? materialised.coach_template_execution
     : {};
+  const plannedItems = Array.isArray(materialised.planned_items) ? materialised.planned_items.filter(isRecord) : [];
+  const names = sessionExerciseDisplayNames(plannedItems.map((item) => cleanString(item.exercise_id)), {});
 
   return deepFreeze({
     action,
@@ -300,7 +316,8 @@ function sessionContextFromMaterialised(
     template_week_index_global: execution.template_week_index_global ?? null,
     total_session_count: totalSessionCount,
     target_exercise_id: cleanString(materialised.target_exercise_id),
-    planned_items: Array.isArray(materialised.planned_items) ? materialised.planned_items : []
+    // Named as the session names them ("10-metre acceleration").
+    planned_items: plannedItems.map((item) => ({ ...item, display_name: names[cleanString(item.exercise_id)] ?? null }))
   });
 }
 
@@ -347,8 +364,10 @@ export async function loadAthleteTodayView(
     if (await athleteTrainsOnOwn(athleteUserId).catch(() => false)) {
       return unassigned({ coaching_ended: true });
     }
+    const openSessionId = coachUserId ? await startedSessionFromCoach(athleteUserId, coachUserId) : "";
     return baseResponse("relationship_ended", athleteUserId, {
-      coach_user_id: coachUserId || null
+      coach_user_id: coachUserId || null,
+      session: openSessionId ? deepFreeze({ action: "continue", session_id: openSessionId }) : null
     });
   }
 

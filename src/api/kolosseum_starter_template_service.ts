@@ -16,6 +16,7 @@ import {
   describeProgrammeSlots,
   phase4AssembleProgram
 } from "@kolosseum/engine/phases/phase4.js";
+import { V1_ACTIVITIES } from "../../shared/v1-boundary/v1ActivityRegistry.mjs";
 import { SPORT_ROLE_GROUP_BY_POSITION } from "./athlete_onboarding_service.js";
 import { type WeekDose, readWeekDose } from "./athlete_training_week.js";
 import { saveCoachProgrammeTemplate } from "./beta18_programme_template_service.js";
@@ -34,7 +35,10 @@ const isRecord = (v: unknown): v is Json => !!v && typeof v === "object" && !Arr
 const titleCase = (id: string) => id.replaceAll("_", " ").replace(/\b\w/gu, (c) => c.toUpperCase());
 
 // Someone not training for a sport is "General training" in a programme's name.
-const activityName = (id: string) => (id === "general_strength" ? "General training" : titleCase(id));
+// Otherwise the sport's own name as the registry writes it ("Football", "MMA").
+const SPORT_LABEL = new Map(V1_ACTIVITIES.map((activity) => [activity.activity_id, activity.display_label]));
+const sportName = (id: string) => SPORT_LABEL.get(id) ?? titleCase(id);
+const activityName = (id: string) => (id === "general_strength" ? "General training" : sportName(id));
 
 export class StarterTemplateError extends Error {
   constructor(public readonly code: string, public readonly status: number, public readonly fieldErrors?: Json) {
@@ -177,8 +181,8 @@ export async function createKolosseumStarterTemplate(coachUserId: string, input:
   return saveCoachProgrammeTemplate({
     coach_user_id: coachUserId,
     template_version: 1,
-    template_name: `Kolosseum ${titleCase(activity)} - ${LEVEL_LABEL[level]}, ${days} day${days === 1 ? "" : "s"}`,
-    description: `Started from the Kolosseum ${titleCase(activity)} programme (${LEVEL_LABEL[level].toLowerCase()}): one 4-week block - three loading weeks and a deload. ${METHOD_SOURCES} Change anything before assigning it.`,
+    template_name: `Kolosseum ${sportName(activity)} - ${LEVEL_LABEL[level]}, ${days} day${days === 1 ? "" : "s"}`,
+    description: `Started from the Kolosseum ${sportName(activity)} programme (${LEVEL_LABEL[level].toLowerCase()}): one 4-week block - three loading weeks and a deload. ${METHOD_SOURCES} Change anything before assigning it.`,
     activity_id: activity,
     event_plan: null,
     blocks: [{

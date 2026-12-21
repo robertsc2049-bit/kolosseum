@@ -393,9 +393,10 @@ test(
     assert.equal(acceptedRow[3], "accepted");
     assert.ok(acceptedRow[4], "expected a non-empty connected_since date for the accepted relationship");
 
-    const pendingRow = rows.find((row) => row[0] === "Pending Athlete");
+    // Not accepted yet: the row is there, without the athlete's own name.
+    const pendingRow = rows.find((row) => row[3] === "invited");
     assert.ok(pendingRow, "expected the pending athlete's row");
-    assert.equal(pendingRow[3], "invited");
+    assert.ok(!rosterExport.text.includes("Pending Athlete"), "a pending athlete's name must not be exported");
 
     // ============================================================
     // Deterministic compile output is completely unaffected by any of
