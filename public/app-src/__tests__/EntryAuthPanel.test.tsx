@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import React from "react";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { EntryAuthPanel } from "../screens/entry/EntryAuthPanel";
 
@@ -366,4 +366,15 @@ test("completing a password reset shows a success message on the sign-in form", 
 
   await screen.findByText("Password reset complete. Sign in with the new password.");
   assert.ok(screen.getByRole("button", { name: "Sign in" }));
+});
+
+test("after signing out the page opens on Sign in, once (live walk 21 Dec)", async () => {
+  installMocks();
+  window.sessionStorage.setItem("kolosseum_signed_out", "1");
+  const view = render(<EntryAuthPanel />);
+  await screen.findByText("Forgot password?");
+  view.unmount();
+  render(<EntryAuthPanel />);
+  await screen.findByText("v3");
+  assert.equal(screen.queryByText("Forgot password?"), null);
 });

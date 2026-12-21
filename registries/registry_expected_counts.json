@@ -12,9 +12,9 @@
     "resolved_exercise_count": 556,
     "movement_count": 56,
     "equipment_count": 76,
-    "equipment_compatibility_edge_count": 1021,
+    "equipment_compatibility_edge_count": 1018,
     "required_equipment_edge_count": 758,
-    "alternative_equipment_edge_count": 263,
+    "alternative_equipment_edge_count": 260,
     "activity_relation_pair_count": 13052,
     "applicability_row_count": 39156,
     "programme_template_count": 108,
@@ -22,8 +22,8 @@
     "substitution_source_count": 509,
     "substitution_target_count": 457,
     "copy_source_file_count": 18,
-    "copy_source_record_count": 44758,
-    "copy_provenance_record_count": 44758,
-    "exact_copy_control_count": 50186
+    "copy_source_record_count": 44755,
+    "copy_provenance_record_count": 44755,
+    "exact_copy_control_count": 50183
   }
 }

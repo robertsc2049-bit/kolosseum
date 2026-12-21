@@ -4700,7 +4700,7 @@ button, a, label, select, summary, [role="button"] { touch-action: manipulation;
 /* History detail scrolls into view below the sticky top bar; its status
    badges keep their size. Coach Overview's empty sections line up with their
    heading instead of floating indented; coach Setup's cards are spaced. */
-.history-detail-panel { scroll-margin-top: calc(80px + env(safe-area-inset-top)); }
+.history-detail-panel, [data-testid="my-training"] { scroll-margin-top: calc(80px + env(safe-area-inset-top)); }
 .history-exercise-row .badge { justify-self: start; }
 .dashboard-empty-state { place-content: center start; padding-right: 0; padding-left: 0; }
 #coach-onboarding-root { display: grid; gap: var(--k-space-3); justify-items: stretch; }
@@ -5642,7 +5642,7 @@ summary:focus-visible { outline: 3px solid var(--k-focus); outline-offset: 2px; 
 .set-log-list > .set-log-row.logged strong { font-family: var(--k-font-display); font-size: 1.35rem; color: var(--k-text); }
 .effort-row { margin-top: var(--k-space-5); }
 .effort-row-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 var(--k-space-2); }
-.effort-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; max-width: 34rem; }
+.effort-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); gap: 6px; max-width: 34rem; }
 .effort-chip { min-height: 48px; border: 1px solid var(--k-control-border); border-radius: var(--k-radius-s); background: var(--k-surface-1); color: var(--k-text); font-family: var(--k-font-display); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
 .effort-chip[aria-pressed="true"] { border-color: var(--k-accent); background: var(--k-accent); color: var(--k-on-accent); }
 .session-actions { display: block; }
@@ -5941,3 +5941,16 @@ form > .checkbox-field > input[type="checkbox"] { margin-top: 0.25em; }
   .award-certificate .award-certificate-name { font: 600 26pt/1.1 Rajdhani, Arial, sans-serif; margin-top: 3mm; }
   .award-certificate .award-certificate-block { font-weight: 700; }
 }
+
+/* Phones: nothing in the session card or the programme facts wider than its box. */
+.exercise-focus { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 480px) {
+  .programme-detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .programme-detail-facts span { font-size: 0.8rem; }
+}
+/* The narrowest phones: the exercise's state goes under its name, so long names keep their words whole. */
+@media (max-width: 380px) {
+  .exercise-row { grid-template-columns: 30px minmax(0, 1fr); }
+  .exercise-row > :nth-child(n + 3) { grid-column: 2; justify-self: start; }
+}
+.equipment-gaps { margin: var(--k-space-2) 0 0; padding-left: 1.2em; font-size: 0.9rem; }

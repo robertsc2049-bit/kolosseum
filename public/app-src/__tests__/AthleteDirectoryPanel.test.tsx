@@ -358,3 +358,20 @@ test("a coach with no athletes yet is pointed to inviting one or sharing their l
   assert.ok(screen.getByRole("button", { name: "Share your link" }));
   assert.equal(screen.queryByText("No matching relationships"), null);
 });
+
+// Live walk of 21 Dec: an invited athlete's email and sport showed before they
+// accepted.
+test("an athlete who hasn't accepted shows only what the coach typed to invite them", async () => {
+  installMocks({
+    relationships: [
+      { athlete_user_id: "athlete_1", display_name: "sam@example.com", email: "sam@example.com", activity_id: null, details_hidden: true, relationship_state: "invited" },
+      { athlete_user_id: "athlete_2", display_name: "Invited athlete", email: null, activity_id: null, details_hidden: true, relationship_state: "invited" }
+    ]
+  });
+  render(<AthleteDirectoryPanel />);
+  await waitFor(() => screen.getByText("Invited athlete"));
+  assert.equal(screen.getAllByText("sam@example.com").length, 1);
+  assert.ok(screen.getByText("Account code athlete_2"));
+  assert.equal(screen.getAllByText("Details show once they accept").length, 2);
+  assert.equal(screen.queryByText("No programme assigned"), null);
+});

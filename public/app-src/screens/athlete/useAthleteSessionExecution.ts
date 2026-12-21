@@ -275,6 +275,8 @@ export function useAthleteSessionExecution() {
   const [state, setState] = useState<AthleteSessionExecutionState>(initialState);
   const restIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const restTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The session the running rest belongs to.
+  const restSessionRef = useRef<string | null>(null);
 
   const refresh = useCallback(async () => {
     const sessionId = readActiveSessionId();
@@ -374,11 +376,21 @@ export function useAthleteSessionExecution() {
     setState((current) => ({ ...current, restRemainingSeconds: null, restDone: false }));
   }, []);
 
+  // Opening another session ends the rest from the one before.
+  useEffect(() => {
+    if (restSessionRef.current && restSessionRef.current !== state.sessionId) {
+      restSessionRef.current = null;
+      stopRestTimer();
+    }
+  }, [state.sessionId, stopRestTimer]);
+
   const playRestCompleteCue = useCallback(() => playRestCue(), []);
 
   const startRestTimer = useCallback((totalSeconds: number) => {
     if (restIntervalRef.current !== null) clearInterval(restIntervalRef.current);
     if (restTimeoutRef.current !== null) clearTimeout(restTimeoutRef.current);
+
+    restSessionRef.current = readActiveSessionId();
 
     // Count down to a fixed end time, not by ticks: a phone throttles timers
     // when the screen dims, and the rest must still end on time.

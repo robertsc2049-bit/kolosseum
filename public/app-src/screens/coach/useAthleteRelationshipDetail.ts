@@ -112,7 +112,7 @@ export function useAthleteRelationshipDetail() {
         loading: false,
         notFound: false,
         displayName: String(entry.display_name ?? athleteUserId),
-        activityId: String(entry.activity_id ?? "powerlifting"),
+        activityId: String(entry.activity_id ?? ""),
         position: String(entry.position ?? ""),
         trainingFocus: Array.isArray(entry.training_focus) ? entry.training_focus.map(String) : [],
         effectiveState: relationshipEffectiveState(entry),

@@ -5,6 +5,7 @@ import { ActivityCategoryFilter } from "../../components/ActivityCategoryFilter"
 import { PositionSelect } from "../../components/PositionSelect";
 import { TRAINING_FOCUS_OPTIONS } from "../../components/TrainingFocusCheckboxes";
 import { formatDate, relationshipStateLabel, titleCase } from "../../utils/format";
+import { sportLabel } from "../../utils/sportLabel";
 import { useAthleteRelationshipDetail } from "./useAthleteRelationshipDetail";
 
 // Read-only for the coach - training_focus has no coach-initiated change
@@ -73,14 +74,14 @@ function ActivityChangeSection({
     if (requestState === "proposed") {
       return (
         <div className="relationship-activity-change">
-          <p className="muted small">{`Awaiting the athlete's response to change to ${titleCase(newActivityId)}.`}</p>
+          <p className="muted small">{`Awaiting the athlete's response to change to ${sportLabel(newActivityId)}.`}</p>
         </div>
       );
     }
     if (requestState === "queued") {
       return (
         <div className="relationship-activity-change">
-          <p className="muted small">{`Will change to ${titleCase(newActivityId)} once the athlete's current session finishes.`}</p>
+          <p className="muted small">{`Will change to ${sportLabel(newActivityId)} once the athlete's current session finishes.`}</p>
         </div>
       );
     }
@@ -174,7 +175,7 @@ export function AthleteRelationshipDetailPanel() {
   const invited = effectiveState === "invited" || effectiveState === "expired";
   const action = accepted ? "revoke" : "cancel";
   const question = accepted
-    ? `End coaching ${displayName}? They'll train on their own from now on. Their sessions and notes are kept.`
+    ? `End coaching ${displayName}? Your programme stops for them. Their sessions and notes are kept.`
     : `Cancel the invitation to ${displayName}?`;
 
   function handleTransitionClick() {
@@ -189,7 +190,7 @@ export function AthleteRelationshipDetailPanel() {
           <p className="eyebrow">Coaching history</p>
           <h3>{loading ? "Loading…" : displayName}</h3>
           {!loading && !notFound ? (
-            <p className="muted">{relationshipStateLabel(effectiveState)} · {titleCase(activityId)}</p>
+            <p className="muted">{relationshipStateLabel(effectiveState)}{activityId ? ` · ${sportLabel(activityId)}` : ""}</p>
           ) : null}
         </div>
 
@@ -209,9 +210,11 @@ export function AthleteRelationshipDetailPanel() {
               ))}
           </dl>
 
-          <p className="muted small">
-            Training focus: {trainingFocus.length > 0 ? trainingFocus.map(trainingFocusLabel).join(", ") : "None declared"}
-          </p>
+          {accepted ? (
+            <p className="muted small">
+              Training focus: {trainingFocus.length > 0 ? trainingFocus.map(trainingFocusLabel).join(", ") : "None declared"}
+            </p>
+          ) : null}
 
           {transitionError ? <p role="status" className="muted small error">{transitionError}</p> : null}
 

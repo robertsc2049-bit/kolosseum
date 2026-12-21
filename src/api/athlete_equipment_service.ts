@@ -5,6 +5,9 @@
 //   no yoke) is swapped for a recommended alternative that fits, marked as a
 //   substitute ("No yoke - Farmer's carry instead"), or, with nothing
 //   suitable, kept and flagged so the athlete can skip it or improvise.
+// On a coach's programme nothing is swapped - the coach chose the exercise -
+// but it's flagged the same way, and the coach sees what the athlete has and
+// which exercises don't fit (coachViewOfEquipment).
 // An athlete can also choose their gyms (up to 3, from approved listings -
 // gym_listing_service.ts) and name one their main gym: their equipment is
 // then the main gym's listed equipment plus their own list (their home kit).
@@ -31,7 +34,7 @@ export class AthleteEquipmentError extends Error {
   }
 }
 
-type Registry = { equipment: Map<string, string>; exercises: Map<string, { label: string; needs: string[] }> };
+type Registry = { equipment: Map<string, string>; exercises: Map<string, { label: string; needs: string[]; alternatives: string[] }> };
 let registry: Registry | null = null;
 function reg(): Registry {
   if (!registry) {
@@ -39,7 +42,7 @@ function reg(): Registry {
     const equipment = new Map(Object.values(isRecord(load("equipment").entries) ? load("equipment").entries : {}).filter(isRecord)
       .map((e) => [text(e.equipment_id), text(e.display_label) || text(e.equipment_id)]));
     const exercises = new Map(Object.values(isRecord(load("exercise").entries) ? load("exercise").entries : {}).filter(isRecord)
-      .map((e) => [text(e.exercise_id), { label: text(e.display_label) || text(e.exercise_id), needs: Array.isArray(e.equipment_requirements) ? e.equipment_requirements.map(String) : [] }]));
+      .map((e) => [text(e.exercise_id), { label: text(e.display_label) || text(e.exercise_id), needs: Array.isArray(e.equipment_requirements) ? e.equipment_requirements.map(String) : [], alternatives: Array.isArray(e.equipment_alternatives) ? e.equipment_alternatives.map(String) : [] }]));
     registry = { equipment, exercises };
   }
   return registry;
@@ -170,11 +173,40 @@ export async function saveAthleteGyms(userId: string, input: unknown): Promise<R
   return describeAthleteEquipment(userId);
 }
 
-// Swap or flag exercises the athlete can't do with their equipment.
+const labelsFor = (ids: string[]) => ids.map((id) => reg().equipment.get(id) ?? id);
+const missingFor = (id: string, have: readonly string[]): string[] => {
+  const haveSet = new Set([...have, ...ALWAYS]);
+  return (reg().exercises.get(id)?.needs ?? []).filter((need) => !haveSet.has(need));
+};
+
+// Done with something else they have than the kit it's named for (a cable
+// exercise with a band): say so, since the name and picture don't.
+function withEquipmentUsed(exercise: Json, id: string, have: readonly string[]): Json {
+  if (!missingFor(id, have).length) return exercise;
+  const used = (reg().exercises.get(id)?.alternatives ?? []).filter((alt) => have.includes(alt));
+  return used.length ? { ...exercise, equipment_used: labelsFor(used.slice(0, 1)) } : exercise;
+}
+
+// What the coach sees: the athlete's equipment (null when they haven't said),
+// and which of these exercises they can't do with it.
+export async function coachViewOfEquipment(userId: string, exerciseIds: string[]): Promise<Readonly<Json>> {
+  const have = await getAthleteEquipment(userId);
+  if (!have) return Object.freeze({ given: false, equipment: [], cannot_do: [] });
+  const ids = [...new Set(exerciseIds.map(baseExerciseId))].filter((id) => reg().exercises.has(id) && !canDoWithEquipment(id, have));
+  return Object.freeze({
+    given: true,
+    equipment: labelsFor(have.filter((id) => !ALWAYS.has(id))),
+    cannot_do: ids.map((id) => ({ exercise_id: id, name: reg().exercises.get(id)!.label, missing: labelsFor(missingFor(id, have)) }))
+  });
+}
+
+// Swap or flag exercises the athlete can't do with their equipment. swap:
+// false flags only (a coach's programme).
 export async function applyAthleteEquipment(
   userId: string,
   context: { activity_id: string; experience_level?: string },
-  exercises: Json[]
+  exercises: Json[],
+  options: { swap?: boolean } = {}
 ): Promise<Json[]> {
   const have = await getAthleteEquipment(userId);
   if (!have) return exercises;
@@ -182,18 +214,19 @@ export async function applyAthleteEquipment(
   return exercises.map((exercise) => {
     const id = baseExerciseId(text(exercise.exercise_id));
     const known = reg().exercises.get(id);
-    if (!known || canDoWithEquipment(id, have)) return exercise;
-    const haveSet = new Set([...have, ...ALWAYS]);
-    const missing = known.needs.filter((need) => !haveSet.has(need)).map((need) => reg().equipment.get(need) ?? need);
+    if (!known) return exercise;
+    if (canDoWithEquipment(id, have)) return withEquipmentUsed(exercise, id, have);
+    const missing = labelsFor(missingFor(id, have));
+    if (options.swap === false) return { ...exercise, equipment_missing: missing };
     const alternative = alternativesFor({ activity_id: context.activity_id, experience_level: context.experience_level, exercise_id: id, constraints: { available_equipment: have } })
       .find((alt) => !inSession.has(alt));
     if (!alternative) return { ...exercise, equipment_missing: missing };
     inSession.add(alternative);
-    return {
+    return withEquipmentUsed({
       ...withStandInDose(exercise, id, alternative),
       exercise_id: alternative,
       display_name: reg().exercises.get(alternative)?.label ?? alternative,
       equipment_swap: { from_exercise_id: text(exercise.exercise_id), from_display_name: text(exercise.display_name) || known.label, missing }
-    };
+    }, alternative, have);
   });
 }

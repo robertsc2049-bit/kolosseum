@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { loadStarterTrainingWeek, loadTrainingWeek, saveTrainingWeek } from "../../api/athleteOnboardingClient";
 import { loadAccountDetail } from "../../api/client";
@@ -27,6 +27,14 @@ export function MyTrainingCard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [starterNote, setStarterNote] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+
+  // Saving folds a long form away: bring the card back into view, with its
+  // "saved" message, instead of leaving them further down the page.
+  useEffect(() => {
+    if (saved) cardRef.current?.scrollIntoView?.({ block: "start" });
+  }, [saved]);
 
   function apply(result: JsonRecord) {
     setData(result);
@@ -90,6 +98,7 @@ export function MyTrainingCard() {
       const csrf = typeof account.csrf_token === "string" ? account.csrf_token : "";
       apply(await saveTrainingWeek({ days, lighter_every_fourth: lighter }, csrf));
       setEditing(false);
+      setSaved(true);
     }
     catch (caught) {
       const fields = (caught as { payload?: JsonRecord })?.payload?.field_errors as JsonRecord | undefined;
@@ -103,12 +112,13 @@ export function MyTrainingCard() {
   if (!data && !error) return null;
 
   return (
-    <article className="onboarding-card my-training" data-testid="my-training">
+    <article className="onboarding-card my-training" data-testid="my-training" ref={cardRef}>
       <p className="eyebrow">My training</p>
       <h3>{week ? `${days.length} day${days.length === 1 ? "" : "s"} a week` : "Build your training"}</h3>
       {error ? <p className="field-error" role="alert">{error}</p> : null}
       {!editing ? (
         <>
+          {saved ? <p className="inline-result" role="status">Your training week is saved. Your next session follows it.</p> : null}
           {week ? (
             <>
               {next ? (
@@ -127,7 +137,7 @@ export function MyTrainingCard() {
             <p className="muted">Choose your training days and the exercises for each - your sessions then follow it in order, week after week, with the weights set the way you've chosen. Until you do, you choose the exercises for each session when you start it.</p>
           )}
           <div className="button-row">
-            <button className="button primary" type="button" onClick={() => setEditing(true)}>{week ? "Edit my training" : "Build my training"}</button>
+            <button className="button primary" type="button" onClick={() => { setSaved(false); setEditing(true); }}>{week ? "Edit my training" : "Build my training"}</button>
           </div>
         </>
       ) : (

@@ -18,7 +18,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Back squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Reset back squat deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -101,7 +101,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "High-bar back squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Position the bar high on the upper traps and keep the torso appropriate to that position."
       ],
@@ -182,7 +182,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Low-bar back squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Position the bar securely across the rear deltoid shelf and maintain that bar position throughout."
       ],
@@ -262,7 +262,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Front squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Keep the bar supported on the front rack with the elbows maintained high enough to preserve the rack."
       ],
@@ -342,7 +342,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Paused back squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Hold the defined pause without relaxing position before completing the rep."
       ],
@@ -423,7 +423,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Tempo back squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Use the prescribed deliberate tempo and keep each phase distinct."
       ],
@@ -502,7 +502,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Box squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, rack and bench securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Contact the box under control, maintain the brace, and stand without rocking for momentum."
       ],
@@ -584,7 +584,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Pin squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Begin or reverse the rep from the configured rack pins without bouncing."
       ],
@@ -744,7 +744,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Leg press: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Reset leg press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -818,7 +818,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Split squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Reset split squat deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -1202,7 +1202,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Deficit deadlift: Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
       "instruction_detail_text": [
-        "Set up the barbell, plate securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and plate securely and establish the prescribed starting position before the first repetition.",
         "Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
         "Stand on the prescribed plate elevation and preserve the same close bar path through the longer pull."
       ],
@@ -1282,7 +1282,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Block pull: Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
       "instruction_detail_text": [
-        "Set up the barbell, plate securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and plate securely and establish the prescribed starting position before the first repetition.",
         "Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
         "Start the bar from the prescribed block height and reset fully between reps."
       ],
@@ -1362,7 +1362,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Rack pull: Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
         "Start from the prescribed rack-pin height and avoid rebounding from the supports."
       ],
@@ -1599,7 +1599,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Good morning: Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
         "Keep the bar fixed on the back while the hips travel rearward; stop before trunk position is lost."
       ],
@@ -1833,7 +1833,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Single-leg Romanian deadlift: Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Push the hips back with a braced trunk, keep the load close, then extend the hips to finish tall.",
         "Reset single-leg romanian deadlift deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -1913,7 +1913,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Bulgarian split squat: Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight, box securely and establish the prescribed starting position before the first repetition.",
+        "Set up the box securely and establish the prescribed starting position before the first repetition.",
         "Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
         "Reset bulgarian split squat deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -1993,7 +1993,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Reverse lunge: Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
         "Reset reverse lunge deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2071,7 +2071,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Forward lunge: Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
         "Reset forward lunge deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2149,7 +2149,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Walking lunge: Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
         "Reset walking lunge deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2227,7 +2227,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Step-up: Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight, box securely and establish the prescribed starting position before the first repetition.",
+        "Set up the box securely and establish the prescribed starting position before the first repetition.",
         "Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
         "Reset step-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2306,7 +2306,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Lateral lunge: Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Control the working leg through the prescribed depth while keeping the pelvis level, then drive back to the start.",
         "Reset lateral lunge deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2535,7 +2535,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Single-leg good morning: Hinge over the working hip with the pelvis square, then drive the hip forward to return to balance.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Hinge over the working hip with the pelvis square, then drive the hip forward to return to balance.",
         "Keep the bar fixed on the back while the hips travel rearward; stop before trunk position is lost."
       ],
@@ -2611,7 +2611,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Single-leg hip-hinge reach: Hinge over the working hip with the pelvis square, then drive the hip forward to return to balance.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Hinge over the working hip with the pelvis square, then drive the hip forward to return to balance.",
         "Reset single-leg hip-hinge reach deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2760,7 +2760,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Leg extension: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset leg extension deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2904,7 +2904,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Seated leg curl: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset seated leg curl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -2976,7 +2976,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Lying leg curl: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset lying leg curl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3120,7 +3120,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable hip abduction: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset cable hip abduction deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3194,7 +3194,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine hip abduction: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset machine hip abduction deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3268,7 +3268,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable hip adduction: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset cable hip adduction deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3342,7 +3342,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine hip adduction: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset machine hip adduction deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3490,7 +3490,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Glute bridge: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset glute bridge deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3565,7 +3565,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable glute kickback: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset cable glute kickback deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3711,7 +3711,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable hip flexion: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset cable hip flexion deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3786,7 +3786,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Standing calf raise: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset standing calf raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3862,7 +3862,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Seated calf raise: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset seated calf raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -3938,7 +3938,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Single-leg calf raise: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset single-leg calf raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -4012,7 +4012,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Wall tibialis raise: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset wall tibialis raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -4157,7 +4157,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Bench press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Reset bench press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -4237,7 +4237,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Paused bench press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Hold the defined pause without relaxing position before completing the rep."
       ],
@@ -4315,7 +4315,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Tempo bench press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Use the prescribed deliberate tempo and keep each phase distinct."
       ],
@@ -4392,7 +4392,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Close-grip bench press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Use the deliberately narrower grip while keeping the forearms stacked and shoulders controlled."
       ],
@@ -4470,7 +4470,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Spoto press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Pause the bar just above the chest without touching before pressing."
       ],
@@ -4547,7 +4547,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Pin press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Begin or reverse the rep from the configured rack pins without bouncing."
       ],
@@ -4624,7 +4624,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Floor press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the barbell, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and rack securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Let the upper arms settle lightly to the floor before pressing without heaving."
       ],
@@ -4703,7 +4703,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Dumbbell bench press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Reset dumbbell bench press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -4783,7 +4783,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Single-arm dumbbell bench press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Reset single-arm dumbbell bench press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -4857,7 +4857,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Push-up: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Reset push-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -4933,7 +4933,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Machine chest press: Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Set the shoulder girdle, lower through the prescribed range, then press to controlled elbow extension.",
         "Reset machine chest press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5006,7 +5006,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Incline bench press: Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
         "Reset incline bench press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5081,7 +5081,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Incline dumbbell press: Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
         "Reset incline dumbbell press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5155,7 +5155,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Low-incline dumbbell press: Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
         "Reset low-incline dumbbell press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5229,7 +5229,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Incline push-up: Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
       "instruction_detail_text": [
-        "Set up the bodyweight, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the bench securely and establish the prescribed starting position before the first repetition.",
         "Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
         "Reset incline push-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5303,7 +5303,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine incline press: Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Press on the inclined line while keeping the shoulder blades controlled and the load stacked over the forearms.",
         "Reset machine incline press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5376,7 +5376,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Decline bench press: Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
       "instruction_detail_text": [
-        "Set up the barbell, bench, rack securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell, bench and rack securely and establish the prescribed starting position before the first repetition.",
         "Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
         "Reset decline bench press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5452,7 +5452,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Decline dumbbell press: Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
         "Reset decline dumbbell press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5526,7 +5526,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Feet-elevated push-up: Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
       "instruction_detail_text": [
-        "Set up the bodyweight, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the bench securely and establish the prescribed starting position before the first repetition.",
         "Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
         "Reset feet-elevated push-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5914,7 +5914,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Pike push-up: Brace the trunk and press overhead to a stacked lockout, then lower under control to the start.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Brace the trunk and press overhead to a stacked lockout, then lower under control to the start.",
         "Reset pike push-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -5990,7 +5990,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Machine shoulder press: Brace the trunk and press overhead to a stacked lockout, then lower under control to the start.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Brace the trunk and press overhead to a stacked lockout, then lower under control to the start.",
         "Reset machine shoulder press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -6219,7 +6219,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Standing cable angled press: Press along the prescribed diagonal line while resisting trunk rotation and maintaining shoulder control.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Press along the prescribed diagonal line while resisting trunk rotation and maintaining shoulder control.",
         "Reset standing cable angled press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -6759,7 +6759,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine row: Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
         "Reset machine row deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -6978,7 +6978,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Pull-up: Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
       "instruction_detail_text": [
-        "Set up the bodyweight, pull up bar securely and establish the prescribed starting position before the first repetition.",
+        "Set up the pull-up bar securely and establish the prescribed starting position before the first repetition.",
         "Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
         "Reset pull-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7056,7 +7056,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Chin-up: Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
       "instruction_detail_text": [
-        "Set up the bodyweight, pull up bar securely and establish the prescribed starting position before the first repetition.",
+        "Set up the pull-up bar securely and establish the prescribed starting position before the first repetition.",
         "Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
         "Reset chin-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7289,7 +7289,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Band-assisted pull-up: Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
       "instruction_detail_text": [
-        "Set up the bodyweight, pull up bar, resistance band securely and establish the prescribed starting position before the first repetition.",
+        "Set up the pull-up bar and resistance band securely and establish the prescribed starting position before the first repetition.",
         "Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
         "Reset band-assisted pull-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7367,7 +7367,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine pulldown: Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Pull from overhead toward the torso while controlling the shoulder blades, then return to a full overhead reach.",
         "Reset machine pulldown deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7439,7 +7439,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Face pull: Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
         "Reset face pull deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7589,7 +7589,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable scapular retraction: Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
         "Reset cable scapular retraction deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7664,7 +7664,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Push-up plus: Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
         "Reset push-up plus deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7736,7 +7736,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable serratus punch: Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
         "Reset cable serratus punch deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7810,7 +7810,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Wall slide: Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
         "Reset wall slide deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -7954,7 +7954,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable scapular depression: Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder blade through the prescribed action under control without compensating through the trunk.",
         "Reset cable scapular depression deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -8175,7 +8175,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable external rotation: Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
         "Reset cable external rotation deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -8396,7 +8396,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable internal rotation: Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
         "Reset cable internal rotation deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -8544,7 +8544,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable lateral raise: Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
         "Reset cable lateral raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -8620,7 +8620,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine lateral raise: Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
         "Reset machine lateral raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -8766,7 +8766,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable reverse fly: Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the shoulder through the prescribed isolated path with a stable trunk and controlled resistance.",
         "Reset cable reverse fly deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -9140,7 +9140,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable curl: Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
         "Reset cable curl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -9217,7 +9217,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Preacher curl: Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
         "Reset preacher curl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -9292,7 +9292,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable triceps pressdown: Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
         "Reset cable triceps pressdown deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -9370,7 +9370,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Overhead cable triceps extension: Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
         "Reset overhead cable triceps extension deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -9595,7 +9595,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Machine triceps extension: Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
       "instruction_detail_text": [
-        "Set up the machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Move at the elbow through the prescribed range while keeping the upper arm and trunk controlled.",
         "Reset machine triceps extension deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10340,7 +10340,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Farmer carry: Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
       "instruction_detail_text": [
-        "Set up the dumbbell, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
         "Reset farmer carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10423,7 +10423,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Trap-bar carry: Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
       "instruction_detail_text": [
-        "Set up the trap bar, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the trap bar securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
         "Reset trap-bar carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10499,7 +10499,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Kettlebell farmer carry: Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
       "instruction_detail_text": [
-        "Set up the kettlebell, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the kettlebell securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
         "Reset kettlebell farmer carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10580,7 +10580,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Front-rack carry: Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
       "instruction_detail_text": [
-        "Set up the barbell, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Stand tall with matched loads and walk under control while maintaining even steps and trunk position.",
         "Reset front-rack carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10656,7 +10656,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Suitcase carry: Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
       "instruction_detail_text": [
-        "Set up the dumbbell, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
         "Reset suitcase carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10735,7 +10735,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Single-arm front-rack carry: Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
       "instruction_detail_text": [
-        "Set up the dumbbell, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
         "Reset single-arm front-rack carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10813,7 +10813,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Single-arm overhead carry: Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
       "instruction_detail_text": [
-        "Set up the dumbbell, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
         "Reset single-arm overhead carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10891,7 +10891,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Plate suitcase carry: Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
       "instruction_detail_text": [
-        "Set up the plate, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the plate securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Carry the offset load while keeping the trunk upright and resisting lateral flexion or rotation.",
         "Reset plate suitcase carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -10964,7 +10964,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Front plank: Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
         "Reset front plank deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11040,7 +11040,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Dead bug: Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
         "Reset dead bug deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11117,7 +11117,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Long-lever plank: Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
         "Reset long-lever plank deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11191,7 +11191,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Band-resisted dead bug: Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
       "instruction_detail_text": [
-        "Set up the bodyweight, resistance band securely and establish the prescribed starting position before the first repetition.",
+        "Set up the resistance band securely and establish the prescribed starting position before the first repetition.",
         "Create full-body tension and resist lumbar extension while maintaining the prescribed position.",
         "Reset band-resisted dead bug deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11265,7 +11265,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Pallof press: Brace against the external rotational demand and keep the ribcage and pelvis square.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Brace against the external rotational demand and keep the ribcage and pelvis square.",
         "Reset pallof press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11340,7 +11340,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Half-kneeling Pallof press: Brace against the external rotational demand and keep the ribcage and pelvis square.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Brace against the external rotational demand and keep the ribcage and pelvis square.",
         "Reset half-kneeling pallof press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11415,7 +11415,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Bird dog: Brace against the external rotational demand and keep the ribcage and pelvis square.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Brace against the external rotational demand and keep the ribcage and pelvis square.",
         "Reset bird dog deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11561,7 +11561,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Side plank: Maintain a tall stacked trunk while resisting side-bending under the prescribed load or body position.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Maintain a tall stacked trunk while resisting side-bending under the prescribed load or body position.",
         "Reset side plank deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11634,7 +11634,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable anti-lateral hold: Maintain a tall stacked trunk while resisting side-bending under the prescribed load or body position.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Maintain a tall stacked trunk while resisting side-bending under the prescribed load or body position.",
         "Reset cable anti-lateral hold deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11780,7 +11780,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Curl-up: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset curl-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -11854,7 +11854,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable crunch: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset cable crunch deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12001,7 +12001,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Back extension: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset back extension deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12076,7 +12076,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Weighted back extension: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the bodyweight, plate securely and establish the prescribed starting position before the first repetition.",
+        "Set up the plate securely and establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset weighted back extension deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12150,7 +12150,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable trunk extension: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset cable trunk extension deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12224,7 +12224,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Medicine-ball rotational throw: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset medicine-ball rotational throw deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12297,7 +12297,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Cable woodchop: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset cable woodchop deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12446,7 +12446,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Standing cable rotation: Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
       "instruction_detail_text": [
-        "Set up the cable machine securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cable machine or resistance band securely and establish the prescribed starting position before the first repetition.",
         "Move the trunk through the prescribed range under control while keeping the load and pelvis organised.",
         "Reset standing cable rotation deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12523,7 +12523,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Brisk walk: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Reset brisk walk deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12597,7 +12597,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Backward walk: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Reset backward walk deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12671,7 +12671,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Tempo run: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Use the prescribed deliberate tempo and keep each phase distinct."
       ],
@@ -12746,7 +12746,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Easy run: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Reset easy run deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12822,7 +12822,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Bear crawl: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Reset bear crawl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12897,7 +12897,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Lateral bear crawl: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Reset lateral bear crawl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -12972,7 +12972,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Leopard crawl: Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Travel through the prescribed pattern with controlled posture, rhythm and foot or hand placement.",
         "Reset leopard crawl deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13046,7 +13046,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Countermovement jump: Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
         "Reset countermovement jump deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13123,7 +13123,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Squat jump: Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
         "Reset squat jump deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13200,7 +13200,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Box jump: Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, box, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the box securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
         "Step down from the box after a controlled landing rather than repeatedly jumping down."
       ],
@@ -13279,7 +13279,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Pogo jump: Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
         "Reset pogo jump deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13356,7 +13356,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Vertical jump to stick: Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Load through the hips, knees and ankles, jump vertically with intent, then absorb the landing under control.",
         "Reset vertical jump to stick deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13433,7 +13433,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Standing broad jump: Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
         "Reset standing broad jump deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13511,7 +13511,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Repeated broad jump: Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
         "Reset repeated broad jump deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13588,7 +13588,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Lateral bound: Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
         "Reset lateral bound deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13665,7 +13665,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Broad jump to stick: Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Project the body horizontally with coordinated hip, knee and ankle extension, then absorb the landing under control.",
         "Reset broad jump to stick deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13742,7 +13742,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "10-metre acceleration: Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
         "Reset 10-metre acceleration deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13818,7 +13818,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "20-metre acceleration: Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
         "Reset 20-metre acceleration deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -13894,7 +13894,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Sled sprint: Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space, sled securely and establish the prescribed starting position before the first repetition.",
+        "Set up the sled securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
         "Keep the sled load light enough that acceleration mechanics remain recognisable and continuous."
       ],
@@ -13971,7 +13971,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Falling-start sprint: Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
         "Reset falling-start sprint deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14047,7 +14047,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Three-point-start sprint: Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Accelerate with forward projection and progressively longer powerful steps while maintaining coordinated arm action.",
         "Reset three-point-start sprint deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14123,7 +14123,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Flying 20-metre sprint: Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
         "Reset flying 20-metre sprint deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14199,7 +14199,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Flying 30-metre sprint: Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
         "Reset flying 30-metre sprint deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14275,7 +14275,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Upright max-velocity sprint: Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
         "Reset upright max-velocity sprint deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14351,7 +14351,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Build-up sprint: Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Build into upright sprinting and maintain tall posture, fast ground contacts and relaxed coordinated limb action.",
         "Reset build-up sprint deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14427,7 +14427,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Sprint-to-stick deceleration: Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
         "Reset sprint-to-stick deceleration deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14504,7 +14504,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "10-metre deceleration: Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
         "Reset 10-metre deceleration deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14581,7 +14581,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Rapid-stop drill: Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
         "Reset rapid-stop drill deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14658,7 +14658,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Lateral deceleration: Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
         "Reset lateral deceleration deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14735,7 +14735,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Drop-to-stick landing: Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Reduce speed under control by lowering the centre of mass and using multiple aligned braking contacts.",
         "Absorb the drop into a stable landing and hold the finish before resetting."
       ],
@@ -14812,7 +14812,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "5-10-5 shuttle: Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
         "Reset 5-10-5 shuttle deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14889,7 +14889,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "45-degree cut: Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
         "Reset 45-degree cut deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -14966,7 +14966,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "90-degree cut: Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
         "Reset 90-degree cut deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15043,7 +15043,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "180-degree turn: Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
         "Reset 180-degree turn deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15120,7 +15120,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Lateral-shuffle cut: Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Approach under control, lower into the plant, redirect force through an aligned foot and accelerate away.",
         "Reset lateral-shuffle cut deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15198,7 +15198,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Medicine-ball chest pass: Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
         "Reset medicine-ball chest pass deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15275,7 +15275,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Overhead medicine-ball slam: Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
         "Reset overhead medicine-ball slam deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15352,7 +15352,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Rotational medicine-ball throw: Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
         "Reset rotational medicine-ball throw deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15429,7 +15429,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Medicine-ball scoop toss: Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
         "Reset medicine-ball scoop toss deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15506,7 +15506,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Backward overhead medicine-ball throw: Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Brace, sequence the hips and trunk into the throw or slam, and release the medicine ball into a clear target area.",
         "Reset backward overhead medicine-ball throw deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15583,7 +15583,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Bike ergometer: Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
       "instruction_detail_text": [
-        "Set up the cardio machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cardio machine securely and establish the prescribed starting position before the first repetition.",
         "Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
         "Reset bike ergometer deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15657,7 +15657,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Treadmill run: Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
       "instruction_detail_text": [
-        "Set up the cardio machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cardio machine securely and establish the prescribed starting position before the first repetition.",
         "Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
         "Reset treadmill run deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15730,7 +15730,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Stair climber: Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
       "instruction_detail_text": [
-        "Set up the cardio machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cardio machine securely and establish the prescribed starting position before the first repetition.",
         "Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
         "Reset stair climber deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15803,7 +15803,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Continuous shuttle conditioning: Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Maintain the prescribed cyclical pace with repeatable mechanics and controlled transitions between work and recovery.",
         "Reset continuous shuttle conditioning deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15878,7 +15878,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Rowing ergometer: Drive the row from the legs through the trunk to the arms, then recover in the reverse sequence at the prescribed pace.",
       "instruction_detail_text": [
-        "Set up the cardio machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cardio machine securely and establish the prescribed starting position before the first repetition.",
         "Drive the row from the legs through the trunk to the arms, then recover in the reverse sequence at the prescribed pace.",
         "Reset rowing ergometer deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -15954,7 +15954,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Interval row: Drive the row from the legs through the trunk to the arms, then recover in the reverse sequence at the prescribed pace.",
       "instruction_detail_text": [
-        "Set up the cardio machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cardio machine securely and establish the prescribed starting position before the first repetition.",
         "Drive the row from the legs through the trunk to the arms, then recover in the reverse sequence at the prescribed pace.",
         "Reset interval row deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16028,7 +16028,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Sled push: Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
       "instruction_detail_text": [
-        "Set up the sled, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the sled securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
         "Reset sled push deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16104,7 +16104,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Sled drag: Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
       "instruction_detail_text": [
-        "Set up the sled, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the sled securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
         "Reset sled drag deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16180,7 +16180,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Backward sled drag: Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
       "instruction_detail_text": [
-        "Set up the sled, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the sled securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
         "Reset backward sled drag deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16255,7 +16255,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Lateral sled drag: Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
       "instruction_detail_text": [
-        "Set up the sled, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the sled securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Apply continuous force into the sled while maintaining the prescribed body angle, step rhythm and direction.",
         "Reset lateral sled drag deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16330,7 +16330,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Yoke walk: Stand tall under the loaded yoke and walk under control while maintaining even steps and trunk position.",
       "instruction_detail_text": [
-        "Set up the yoke, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the yoke securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Stand tall under the loaded yoke and walk under control while maintaining even steps and trunk position.",
         "Reset yoke walk deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16380,7 +16380,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Atlas stone carry: Lift the stone to the torso with a braced trunk, then carry it under control before setting it down deliberately.",
       "instruction_detail_text": [
-        "Set up the atlas stone, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the atlas stone securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Lift the stone to the torso with a braced trunk, then carry it under control before setting it down deliberately.",
         "Reset atlas stone carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16528,7 +16528,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Tire flip: Hinge to grip the tire low, drive through the hips to lift it, then push it forward to complete the flip.",
       "instruction_detail_text": [
-        "Set up the tire, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the tire securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Hinge to grip the tire low, drive through the hips to lift it, then push it forward to complete the flip.",
         "Reset tire flip deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16580,7 +16580,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Sandbag carry: Brace, lift the sandbag to the torso, then walk tall under control while maintaining even steps.",
       "instruction_detail_text": [
-        "Set up the sandbag, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the sandbag securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Brace, lift the sandbag to the torso, then walk tall under control while maintaining even steps.",
         "Reset sandbag carry deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16628,7 +16628,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Hack squat: Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the machine_general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the machine securely and establish the prescribed starting position before the first repetition.",
         "Descend with the load balanced over the mid-foot to the prescribed depth, then drive to full standing extension.",
         "Reset hack squat deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -16987,7 +16987,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Barbell hip thrust: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the barbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset barbell hip thrust deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17066,7 +17066,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Dip: Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
       "instruction_detail_text": [
-        "Set up the bodyweight, dip_bars securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dip bars securely and establish the prescribed starting position before the first repetition.",
         "Press on the declined line through the prescribed range while maintaining stable shoulder and trunk position.",
         "Reset dip deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17293,7 +17293,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "T-bar row: Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
       "instruction_detail_text": [
-        "Set up the barbell, landmine_attachment securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and landmine attachment securely and establish the prescribed starting position before the first repetition.",
         "Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
         "Reset t-bar row deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17370,7 +17370,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Chest-supported row: Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
         "Reset chest-supported row deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17449,7 +17449,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Inverted row: Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
       "instruction_detail_text": [
-        "Set up the bodyweight, pull_up_bar securely and establish the prescribed starting position before the first repetition.",
+        "Set up the pull-up bar securely and establish the prescribed starting position before the first repetition.",
         "Pull the resistance toward the torso with the shoulder blade moving under control, then return to full reach.",
         "Reset inverted row deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17524,7 +17524,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Landmine press: Press along the prescribed diagonal line while resisting trunk rotation and maintaining shoulder control.",
       "instruction_detail_text": [
-        "Set up the barbell, landmine_attachment securely and establish the prescribed starting position before the first repetition.",
+        "Set up the barbell and landmine attachment securely and establish the prescribed starting position before the first repetition.",
         "Press along the prescribed diagonal line while resisting trunk rotation and maintaining shoulder control.",
         "Reset landmine press deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17746,7 +17746,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Pullover: Lower the resistance in a controlled arc behind the head while keeping the trunk stable, then pull back over the chest.",
       "instruction_detail_text": [
-        "Set up the dumbbell, bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the dumbbell and bench securely and establish the prescribed starting position before the first repetition.",
         "Lower the resistance in a controlled arc behind the head while keeping the trunk stable, then pull back over the chest.",
         "Reset pullover deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -17967,7 +17967,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Reverse hyper: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the glute_ham_bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the glute-ham bench securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset reverse hyper deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18112,7 +18112,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Glute-ham raise: Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
       "instruction_detail_text": [
-        "Set up the bodyweight, glute_ham_bench securely and establish the prescribed starting position before the first repetition.",
+        "Set up the glute-ham bench securely and establish the prescribed starting position before the first repetition.",
         "Move the target joint through the prescribed isolated range with a stable body position and controlled resistance.",
         "Reset glute-ham raise deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18341,7 +18341,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Ski erg: Drive the pull from the lats through the trunk to the arms at the prescribed pace, then recover for the next stroke.",
       "instruction_detail_text": [
-        "Set up the cardio machine general securely and establish the prescribed starting position before the first repetition.",
+        "Set up the cardio machine securely and establish the prescribed starting position before the first repetition.",
         "Drive the pull from the lats through the trunk to the arms at the prescribed pace, then recover for the next stroke.",
         "Reset ski erg deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18388,7 +18388,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Burpee broad jump: Drop to a chest-to-floor burpee, stand, then project the body horizontally before absorbing the landing.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Drop to a chest-to-floor burpee, stand, then project the body horizontally before absorbing the landing.",
         "Reset burpee broad jump deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18489,7 +18489,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Wall ball: Squat to the prescribed depth then drive the medicine ball to the target with coordinated hip and arm extension.",
       "instruction_detail_text": [
-        "Set up the medicine ball, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Set up the medicine ball securely with clear floor space around you and establish the prescribed starting position before the first repetition.",
         "Squat to the prescribed depth then drive the medicine ball to the target with coordinated hip and arm extension.",
         "Reset wall ball deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18742,7 +18742,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Muscle-up: Pull from a dead hang through the transition, then press out above the support to a full lockout.",
       "instruction_detail_text": [
-        "Set up the bodyweight, gymnastics rings securely and establish the prescribed starting position before the first repetition.",
+        "Set up the gymnastics rings securely and establish the prescribed starting position before the first repetition.",
         "Pull from a dead hang through the transition, then press out above the support to a full lockout.",
         "Reset muscle-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18792,7 +18792,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Toes-to-bar: Hang from the bar, then raise the feet to make contact with the bar under control and return to a full hang.",
       "instruction_detail_text": [
-        "Set up the bodyweight, pull up bar securely and establish the prescribed starting position before the first repetition.",
+        "Set up the pull-up bar securely and establish the prescribed starting position before the first repetition.",
         "Hang from the bar, then raise the feet to make contact with the bar under control and return to a full hang.",
         "Reset toes-to-bar deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18840,7 +18840,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Double-under: Turn the rope twice per jump with quick wrist rotation at the prescribed cyclical pace.",
       "instruction_detail_text": [
-        "Set up the bodyweight, jump rope securely and establish the prescribed starting position before the first repetition.",
+        "Set up the jump rope securely and establish the prescribed starting position before the first repetition.",
         "Turn the rope twice per jump with quick wrist rotation at the prescribed cyclical pace.",
         "Reset double-under deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18889,7 +18889,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Rope climb: Pull and step up the rope to the prescribed height, then descend under control.",
       "instruction_detail_text": [
-        "Set up the bodyweight, climbing rope securely and establish the prescribed starting position before the first repetition.",
+        "Set up the climbing rope securely and establish the prescribed starting position before the first repetition.",
         "Pull and step up the rope to the prescribed height, then descend under control.",
         "Reset rope climb deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18939,7 +18939,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Handstand push-up: Lower the head toward the floor from an inverted support, then press back to full arm lockout.",
       "instruction_detail_text": [
-        "Set up the bodyweight against a wall for support and establish the prescribed starting position before the first repetition.",
+        "Stand against a wall for support and establish the prescribed starting position before the first repetition.",
         "Lower the head toward the floor from an inverted support, then press back to full arm lockout.",
         "Reset handstand push-up deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -18988,7 +18988,7 @@
       "tempo_capability": "not_applicable",
       "instruction_short_text": "Burpee: Drop to a chest-to-floor position, return to standing, then finish with a vertical jump.",
       "instruction_detail_text": [
-        "Set up the bodyweight, open floor space securely and establish the prescribed starting position before the first repetition.",
+        "Find clear floor space and establish the prescribed starting position before the first repetition.",
         "Drop to a chest-to-floor position, return to standing, then finish with a vertical jump.",
         "Reset burpee deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -19038,7 +19038,7 @@
       "tempo_capability": "paused_and_tempo",
       "instruction_short_text": "Air squat: Descend to the prescribed depth under bodyweight alone, then drive to full standing extension.",
       "instruction_detail_text": [
-        "Set up the bodyweight securely and establish the prescribed starting position before the first repetition.",
+        "Establish the prescribed starting position before the first repetition.",
         "Descend to the prescribed depth under bodyweight alone, then drive to full standing extension.",
         "Reset air squat deliberately between repetitions so range, alignment and load position remain repeatable."
       ],
@@ -19803,7 +19803,7 @@
       "tempo_capability": "tempo",
       "instruction_short_text": "Copenhagen plank: Lie on your side with the top leg on a bench and lift your hips, holding the body straight on the inside of that leg.",
       "instruction_detail_text": [
-        "Lie on your side with your forearm on the floor and the inside of your top leg resting on a bench, at the knee for the short lever or the ankle for the long lever.",
+        "Lie on your side with your forearm on the floor and the inside of your top leg resting on a bench or a sturdy box or chair, at the knee for the short lever or the ankle for the long lever.",
         "Squeeze the top leg down into the bench to lift your hips until the body is straight, bottom leg off the floor or resting under the bench.",
         "Hold for the prescribed time or lower and lift for the prescribed reps, then change sides."
       ],
@@ -23659,9 +23659,9 @@
         "elbow"
       ],
       "tempo_capability": "tempo",
-      "instruction_short_text": "Assisted dip: Dip on an assisted-dip machine, or with a band, so you lift only part of your bodyweight.",
+      "instruction_short_text": "Assisted dip: Dip on an assisted-dip machine, so you lift only part of your bodyweight.",
       "instruction_detail_text": [
-        "Set the assistance, kneel or stand on the platform (or the band) and support yourself on the bars.",
+        "Set the assistance, kneel or stand on the platform and support yourself on the bars.",
         "Lower until the upper arms are about level.",
         "Press back up to straight arms."
       ],
@@ -23680,7 +23680,6 @@
         "machine_general"
       ],
       "equipment_alternatives": [
-        "resistance_band",
         "dip_bars"
       ],
       "primary_activity_applicability": "general_strength",
@@ -26522,9 +26521,7 @@
       "equipment_requirements": [
         "machine_general"
       ],
-      "equipment_alternatives": [
-        "resistance_band"
-      ],
+      "equipment_alternatives": [],
       "primary_activity_applicability": "general_strength",
       "secondary_activity_applicability": [
         "powerlifting",
@@ -26678,9 +26675,7 @@
         "bodyweight",
         "pull_up_bar"
       ],
-      "equipment_alternatives": [
-        "resistance_band"
-      ],
+      "equipment_alternatives": [],
       "primary_activity_applicability": "general_strength",
       "secondary_activity_applicability": [
         "powerlifting",

@@ -9661,6 +9661,12 @@
       "tracked_by_area": "coach_workspace"
     },
     {
+      "method": "GET",
+      "path": "/coach-workspace/athletes/:athlete_id/equipment",
+      "source": "src/api/coach_workspace.routes.ts",
+      "tracked_by_area": "coach_workspace"
+    },
+    {
       "method": "POST",
       "path": "/coach-workspace/squad/sessions",
       "source": "src/api/coach_workspace.routes.ts",

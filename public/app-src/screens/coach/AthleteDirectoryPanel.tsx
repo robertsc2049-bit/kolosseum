@@ -168,16 +168,20 @@ export function AthleteDirectoryPanel() {
             const athleteUserId = String(record.athlete_user_id ?? "");
             const effectiveState = relationshipEffectiveState(record);
             const accepted = effectiveState === "accepted";
+            const waiting = effectiveState === "invited" || effectiveState === "expired";
+            const email = String(record.email ?? "");
             const unreadCount = Number(unreadByAthlete[athleteUserId] ?? 0);
             const onPackage = accepted ? packageByAthlete[athleteUserId] : undefined;
 
             return (
               <article className="record-card athlete-record-card relationship-directory-card" key={athleteUserId || index}>
                 <div>
-                  <p className="eyebrow">{record.activity_id ? sportLabel(String(record.activity_id)) : "Sport not set"}</p>
+                  <p className="eyebrow">{record.details_hidden === true ? (waiting ? "Details show once they accept" : "") : record.activity_id ? sportLabel(String(record.activity_id)) : "Sport not set"}</p>
                   <h3>{String(record.display_name || "Connected athlete")}</h3>
-                  <p>{String(record.email || "No email on file")}</p>
-                  <p className="muted small">{programmeLabelFor(athleteUserId, assignments, templates)}</p>
+                  {record.details_hidden !== true ? <p>{email || "No email on file"}</p>
+                    : email && email !== record.display_name ? <p>{email}</p>
+                    : !email && waiting ? <p className="muted small">{`Account code ${athleteUserId}`}</p> : null}
+                  {accepted ? <p className="muted small">{programmeLabelFor(athleteUserId, assignments, templates)}</p> : null}
                   {onPackage ? <p className="muted small">{`Package: ${onPackage.name}`}</p> : null}
                 </div>
 

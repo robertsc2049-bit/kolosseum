@@ -459,6 +459,19 @@ function normaliseProfileInput(input: JsonRecord): Readonly<JsonRecord> {
   });
 }
 
+// The email addresses this coach typed to invite each athlete
+// (relationship_invitation_service.ts), so their roster can show those back.
+async function emailsCoachInvited(coachUserId: string): Promise<Map<string, string>> {
+  const result = await pool.query(
+    `SELECT event_payload->>'athlete_user_id' AS athlete_user_id, event_payload->>'athlete_email' AS athlete_email
+     FROM product_account_events
+     WHERE user_id = $1 AND event_type = 'coach_invitation_emailed'
+     ORDER BY occurred_at ASC, event_id ASC`,
+    [coachUserId]
+  );
+  return new Map(result.rows.filter((row) => row.athlete_email).map((row) => [String(row.athlete_user_id), String(row.athlete_email)]));
+}
+
 export async function listCoachAthleteRelationships(
   coachUserIdInput: string
 ): Promise<readonly Readonly<JsonRecord>[]> {
@@ -503,6 +516,8 @@ export async function listCoachAthleteRelationships(
       (relationship): relationship is JsonRecord =>
         relationship !== null
     );
+
+  const invitedEmails = await emailsCoachInvited(coachUserId);
 
   const athletes = await Promise.all(
     relationships.map(async (relationship) => {
@@ -584,6 +599,30 @@ export async function listCoachAthleteRelationships(
         Boolean(expiresAt) &&
         Number.isFinite(Date.parse(expiresAt)) &&
         Date.parse(expiresAt) <= Date.now();
+
+      // Until the athlete accepts, the coach sees only what they typed
+      // themselves (the email they invited, or the account code): never the
+      // athlete's name, email, sport or position. After the coaching ends
+      // the name stays on the coach's own records; the rest goes.
+      if (storedState !== "accepted") {
+        const invitedEmail = invitedEmails.get(athleteUserId) ?? null;
+        const coachedBefore = Boolean(cleanString(relationship.accepted_at_iso8601));
+        return deepFreeze({
+          athlete_user_id: athleteUserId,
+          display_name:
+            (coachedBefore && cleanString(auth?.display_name)) ||
+            invitedEmail ||
+            "Invited athlete",
+          email: invitedEmail,
+          activity_id: null,
+          position: null,
+          training_focus: [],
+          details_hidden: true,
+          relationship_state: expired ? "expired" : storedState,
+          relationship_expired: expired,
+          relationship
+        });
+      }
 
       return deepFreeze({
         athlete_user_id: athleteUserId,

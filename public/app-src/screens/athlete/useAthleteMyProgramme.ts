@@ -2,13 +2,13 @@ import { tryAgain } from "../../utils/friendlyError";
 import { useCallback, useEffect, useState } from "react";
 
 import { accountMayBeAthlete } from "../../api/client";
-import { loadAthleteMyProgramme } from "../../api/athleteOnboardingClient";
+import { loadAthleteMyProgramme, TRAINING_SCOPE_CHANGED_EVENT } from "../../api/athleteOnboardingClient";
 import { type JsonRecord } from "../../api/transport";
 import { ENTRY_AUTH_SUCCEEDED_EVENT } from "../entry/useEntryAuth";
 
 // A finished or newly created session moves the athlete along, so both of
 // the app's own change events refetch, as does opening the page.
-const CHANGED_EVENTS = ["kolosseum:today-changed", "kolosseum:history-changed", ENTRY_AUTH_SUCCEEDED_EVENT];
+const CHANGED_EVENTS = ["kolosseum:today-changed", "kolosseum:history-changed", TRAINING_SCOPE_CHANGED_EVENT, ENTRY_AUTH_SUCCEEDED_EVENT];
 export const MY_PROGRAMME_HASH = "#/athlete/programme";
 
 export function useAthleteMyProgramme() {

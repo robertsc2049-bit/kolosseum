@@ -63,7 +63,7 @@ import {
 import {
   getCoachAthleteDetail
 } from "./coach_workspace.handlers.js";
-import { loadCoachAthleteProgramme } from "./athlete_my_programme_service.js";
+import { coachAthleteEquipment, loadCoachAthleteProgramme } from "./athlete_my_programme_service.js";
 import { analyseAthleteForCoach, analyseRosterForCoach } from "./coach_analysis_service.js";
 import { AthleteTestInputError, listTestResultsForCoach, recordTestResult, removeTestResult } from "./athlete_tests_service.js";
 import { InjuryInputError, listInjuriesForCoach, recordInjury, removeInjury, updateInjury } from "./injury_log_service.js";
@@ -399,6 +399,23 @@ coachWorkspaceRouter.get(
     const coachUserId = await authenticatedCoach(req, false);
     try {
       return res.status(200).json(await loadCoachAthleteProgramme(coachUserId, String(req.params.athlete_id)));
+    }
+    catch (error) {
+      if (error instanceof Beta19CoachWorkspaceError) return res.status(403).json({ ok: false, error: error.message });
+      throw error;
+    }
+  })
+);
+
+// What the athlete can train with, and which exercises on the coach's
+// programme don't fit it.
+coachWorkspaceRouter.get(
+  "/athletes/:athlete_id/equipment",
+  coachProgrammePrintRateLimit,
+  asyncHandler(async (req, res) => {
+    const coachUserId = await authenticatedCoach(req, false);
+    try {
+      return res.status(200).json(await coachAthleteEquipment(coachUserId, String(req.params.athlete_id)));
     }
     catch (error) {
       if (error instanceof Beta19CoachWorkspaceError) return res.status(403).json({ ok: false, error: error.message });

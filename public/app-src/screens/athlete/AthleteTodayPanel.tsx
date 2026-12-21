@@ -5,6 +5,7 @@ import { loadAthleteRelationshipsMine } from "../../api/accountRelationshipsClie
 import { loadAthleteOnboardingState, loadTrainingWeek, trainOnMyOwn, TRAINING_SCOPE_CHANGED_EVENT } from "../../api/athleteOnboardingClient";
 import { loadAccountDetail } from "../../api/client";
 import { type JsonRecord } from "../../api/transport";
+import { revealSection } from "../../components/GuideChecklist";
 import { InfoTooltip } from "../../components/InfoTooltip";
 import { InstallAppPrompt } from "../../components/InstallAppPrompt";
 import { type DayItem, type ExerciseOption, TrainingDayEditor, newDayItem, toExerciseOption } from "../../components/TrainingDayEditor";
@@ -129,8 +130,10 @@ function useCoachState(needed: boolean, refreshKey: unknown): CoachState | null 
 
 const isRecord = (value: unknown): value is JsonRecord => value !== null && typeof value === "object" && !Array.isArray(value);
 
+// My training itself, opened - not just the top of the page it's on.
 function openTrainingSetup() {
   (document.getElementById("athleteOnboardingNav") as HTMLElement | null)?.click();
+  revealSection('[data-testid="my-training"]');
 }
 
 // After coaching ends, or while still waiting for a coach: switch to
@@ -274,8 +277,9 @@ export function AthleteTodayCreateSessionButton() {
   // below); a second session would skip them ahead in their programme.
   // Likewise a self-coached session in progress: the card's "Continue
   // session" carries on with it.
-  // And nothing while Today itself couldn't be loaded (the card has Retry).
-  if (coachedWithOpenSession || selfCoachedOpenSession(today) || String(today?.state ?? "service_unavailable") === "service_unavailable") return null;
+  // And nothing while Today itself couldn't be loaded (the card has Retry),
+  // or once the coaching has ended (the card has Train on my own).
+  if (today?.state === "relationship_ended" || coachedWithOpenSession || selfCoachedOpenSession(today) || String(today?.state ?? "service_unavailable") === "service_unavailable") return null;
   return (
     <button className="button primary" type="button" disabled={checking} onClick={() => void start()}>
       {createSessionButtonLabel(today)}
@@ -313,7 +317,11 @@ function todayItemName(item: JsonRecord): string {
 // "3 x 5, 70 kg": sets and reps, then the weight or effort if there is one.
 function todayItemWork(item: JsonRecord): string {
   const range = isRecord(item.rep_range) ? item.rep_range : null;
-  const reps = range ? `${Number(range.minimum)}-${Number(range.maximum)}` : item.reps !== undefined && item.reps !== null ? String(item.reps) : "";
+  const span = (value: unknown, one: unknown, unit: string) => isRecord(value) ? `${Number(value.minimum)}-${Number(value.maximum)}${unit}` : Number(one) > 0 ? `${Number(one)}${unit}` : "";
+  // A sprint's distance or a hold's time, where that's the work.
+  const reps = item.distance_value ? span(item.distance_range, item.distance_value, item.distance_unit === "feet" ? " ft" : " m")
+    : item.duration_seconds ? span(item.duration_range, item.duration_seconds, " s")
+    : range ? `${Number(range.minimum)}-${Number(range.maximum)}` : item.reps !== undefined && item.reps !== null ? String(item.reps) : "";
   const load = isRecord(item.resolved_load) ? (item.resolved_load as JsonRecord) : null;
   const intensity = isRecord(item.intensity) ? (item.intensity as JsonRecord) : null;
   const work = item.sets ? `${Number(item.sets)}${reps ? ` × ${reps}` : ` set${Number(item.sets) === 1 ? "" : "s"}`}` : "";
@@ -401,6 +409,7 @@ export function AthleteTodaySessionCard() {
           {(waitingForCoach || selfCoached) && !inProgress ? <TodayCoachInvitations /> : null}
           {stateKey === "relationship_ended" ? (
             <>
+              {session?.action === "continue" ? <button className="button secondary" type="button" onClick={continueToSession}>Finish the session you started</button> : null}
               <TrainOnMyOwnButton label="Train on my own" />
               <TodayCoachInvitations />
             </>

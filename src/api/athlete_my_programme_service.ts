@@ -15,6 +15,9 @@ import { loadTodayEventStatus } from "./athlete_today_service.js";
 import { getWeightClass } from "./weight_class_service.js";
 import type { PlannedWeek } from "./forward_load.js";
 import { loadProgrammeOverrides } from "./athlete_programme_override_service.js";
+import { coachViewOfEquipment } from "./athlete_equipment_service.js";
+import { getCurrentTrainingWeek } from "./athlete_training_week_service.js";
+import { loadBeta17StoredCoachContext } from "./beta_product_record_store.js";
 
 type Json = Record<string, unknown>;
 
@@ -31,8 +34,11 @@ async function currentAssignment(athleteUserId: string): Promise<Json | null> {
     [athleteUserId]
   );
   const latest = result.rows[0]?.record_payload;
-  if (!isRecord(latest)) return null;
-  return (text(latest.assignment_status) || "assigned") === "assigned" ? latest : null;
+  if (!isRecord(latest) || (text(latest.assignment_status) || "assigned") !== "assigned") return null;
+  // A coach's programme stops with their coaching: it's no longer the
+  // athlete's current one.
+  const context = await loadBeta17StoredCoachContext(text(latest.assigned_by_coach_id), athleteUserId);
+  return text(context?.relationship?.relationship_state) === "accepted" ? latest : null;
 }
 
 // Template session index -> the athlete's session for it (the latest one).
@@ -290,7 +296,10 @@ async function buildProgramme(athleteUserId: string, viewer: Viewer, assignment:
 export async function loadAthleteMyProgramme(athleteUserId: string): Promise<Readonly<Json>> {
   const assignment = await currentAssignment(athleteUserId);
   const run = assignment ? null : await getCurrentProgrammeRun(athleteUserId);
-  return buildProgramme(athleteUserId, "athlete", assignment, run);
+  const programme = await buildProgramme(athleteUserId, "athlete", assignment, run);
+  if (programme.status !== "none") return programme;
+  // No programme: whether their sessions follow a week they built themselves.
+  return { ...programme, own_week: Boolean(await getCurrentTrainingWeek(athleteUserId).catch(() => null)) };
 }
 
 // The coach's printable copy of the programme they assigned this athlete.
@@ -318,6 +327,20 @@ export async function loadCoachAthleteProgramme(coachUserId: string, athleteUser
     }))
   }));
   return { ...programme, blocks: withOverrides };
+}
+
+// The athlete's equipment for their coach, checked against the programme that
+// coach assigned them.
+export async function coachAthleteEquipment(coachUserId: string, athleteUserId: string): Promise<Readonly<Json>> {
+  await requireCoachAthleteAccess(coachUserId, athleteUserId);
+  const assignment = await currentAssignment(athleteUserId);
+  const template = assignment && text(assignment.assigned_by_coach_id) === coachUserId
+    ? await loadExecutableCoachTemplateById(coachUserId, text(assignment.template_id)).catch(() => null)
+    : null;
+  const ids = template
+    ? orderedTemplateSessions(template).flatMap((session) => (Array.isArray(session.work_items) ? session.work_items : []).filter(isRecord).map((item) => text(item.exercise_id)))
+    : [];
+  return { ok: true, ...(await coachViewOfEquipment(athleteUserId, ids)) };
 }
 
 // The programme's weeks still to come, as numbers for the coach's Analysis

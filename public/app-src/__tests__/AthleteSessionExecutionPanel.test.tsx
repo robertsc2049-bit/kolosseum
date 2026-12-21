@@ -345,7 +345,15 @@ test("a substitute for missing equipment says so, and an exercise with nothing t
   installMocks({ sessionState: baseSessionState({ started: true, current_step: { type: "EXERCISE", exercise: stones }, remaining_exercises: [stones] }) });
   render(<AthleteSessionExecutionPanel />);
   await waitFor(() => screen.getByText("Mark exercise complete"));
-  assert.ok(screen.getByText("You told us you don't have: atlas stone. Skip this exercise or use what you have."));
+  assert.ok(screen.getByText("You told us you don't have: atlas stone. Swap or skip this exercise, or use what you have."));
+  cleanup();
+
+  // A cable exercise done with a band says which kit to use.
+  const pallof = baseExercise({ exercise_id: "pallof_press", display_name: "Pallof press", equipment_used: ["Resistance band"] });
+  installMocks({ sessionState: baseSessionState({ started: true, current_step: { type: "EXERCISE", exercise: pallof }, remaining_exercises: [pallof] }) });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Mark exercise complete"));
+  assert.ok(screen.getByText("Use your resistance band for this one."));
   cleanup();
 });
 
@@ -1673,4 +1681,22 @@ test("a leg curl swapped in for a Nordic curl asks for a leg curl's reps, not th
   assert.match(focus, /12/u);
   assert.match(focus, /RPE 7/u);
   assert.equal((screen.getByLabelText("Set 2 reps") as HTMLInputElement).value, "12");
+});
+
+test("a rest from one session doesn't carry into the next one opened (live walk 21 Dec)", async () => {
+  seedActiveSession("session_1");
+  installMocks({ sessionState: baseSessionState({ started: true, set_logs: ALL_SETS_LOGGED }), completeLeavesWork: true });
+  render(<AthleteSessionExecutionPanel />);
+  await waitFor(() => screen.getByText("Mark exercise complete"));
+  await act(async () => { fireEvent.click(screen.getByText("Mark exercise complete")); });
+  await waitFor(() => screen.getByText("Resting"));
+
+  // The same session refreshing keeps its rest.
+  await act(async () => { document.dispatchEvent(new CustomEvent("kolosseum:today-changed")); });
+  assert.ok(screen.getByText("Resting"));
+
+  seedActiveSession("session_2");
+  installMocks({ sessionState: baseSessionState({ session_id: "session_2" }) });
+  await act(async () => { document.dispatchEvent(new CustomEvent("kolosseum:today-changed")); });
+  await waitFor(() => assert.equal(screen.queryAllByText("Resting").length, 0));
 });
