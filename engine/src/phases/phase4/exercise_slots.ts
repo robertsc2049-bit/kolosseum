@@ -127,12 +127,21 @@ export function canDoWith(exercise: SlotExercise | undefined, available: readonl
 
 // The exercises that fit a slot. The programme's own exercise (the one the
 // session was designed around) comes first when it fits; the rest follow in
-// name order.
+// name order, except that a loaded strength lift's bodyweight-only versions
+// come last: the first that fits is what the app swaps in, and an air squat is
+// no stand-in for a heavy squat while there are dumbbells to use.
+const STRENGTH_PATTERN = /squat|hinge|push|pull/;
+const NO_KIT = new Set(["bodyweight", "open_floor_space"]);
+const needsKit = (ex: SlotExercise | undefined) => (ex?.equipment_requirements ?? ex?.equipment_ids ?? []).some((id) => !NO_KIT.has(id));
 export function recommendedExercisesForSlot(referenceId: string, ctx: SlotContext): string[] {
   const fits = Object.keys(ctx.exercises)
     .filter((id) => slotFitIssue(id, referenceId, ctx) === null)
     .sort();
-  return fits.includes(referenceId) ? [referenceId, ...fits.filter((id) => id !== referenceId)] : fits;
+  const reference = ctx.exercises[referenceId];
+  const ordered = needsKit(reference) && !isFast(reference) && STRENGTH_PATTERN.test(patternOf(reference))
+    ? [...fits.filter((id) => needsKit(ctx.exercises[id])), ...fits.filter((id) => !needsKit(ctx.exercises[id]))]
+    : fits;
+  return ordered.includes(referenceId) ? [referenceId, ...ordered.filter((id) => id !== referenceId)] : ordered;
 }
 
 export type SlotSelectionFailure =

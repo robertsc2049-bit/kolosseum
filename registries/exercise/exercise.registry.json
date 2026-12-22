@@ -18561,7 +18561,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution"
@@ -18611,7 +18613,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -18661,7 +18665,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -18714,7 +18720,9 @@
         "pull_up_bar"
       ],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",
@@ -18857,7 +18865,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "grip_sport",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "restricted",
       "template_eligibility": "eligible",
@@ -19003,7 +19013,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",
@@ -19298,7 +19310,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -19349,7 +19363,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -19400,7 +19416,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -19451,7 +19469,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -19553,7 +19573,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -19705,7 +19727,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -31866,7 +31890,9 @@
         "resistance_band"
       ],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",
@@ -31915,7 +31941,9 @@
         "dumbbell"
       ],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",
@@ -32186,7 +32214,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",
@@ -32235,7 +32265,9 @@
         "rack"
       ],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",
@@ -33104,7 +33136,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -33155,7 +33189,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -33358,7 +33394,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -33409,7 +33447,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -33462,7 +33502,9 @@
         "kettlebell"
       ],
       "primary_activity_applicability": "olympic_weightlifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [
         "high_external_load",
         "high_speed_execution",
@@ -34195,7 +34237,9 @@
       ],
       "equipment_alternatives": [],
       "primary_activity_applicability": "street_lifting",
-      "secondary_activity_applicability": [],
+      "secondary_activity_applicability": [
+        "general_strength"
+      ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
       "template_eligibility": "eligible",

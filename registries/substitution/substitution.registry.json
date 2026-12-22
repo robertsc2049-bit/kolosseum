@@ -401,6 +401,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -956,6 +957,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -972,6 +974,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -3518,6 +3521,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -3534,6 +3538,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -7921,6 +7926,22 @@
       "deterministic_ordering_key": "barbell_reverse_lunge|01|99|01|00|bulgarian_split_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "barbell_reverse_lunge__to__single_leg_box_squat": {
+      "substitution_edge_id": "barbell_reverse_lunge__to__single_leg_box_squat",
+      "source_exercise_id": "barbell_reverse_lunge",
+      "target_exercise_id": "single_leg_box_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "barbell_reverse_lunge|01|99|01|00|single_leg_box_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "barbell_reverse_lunge__to__single_leg_press": {
       "substitution_edge_id": "barbell_reverse_lunge__to__single_leg_press",
       "source_exercise_id": "barbell_reverse_lunge",
@@ -8129,6 +8150,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "barbell_reverse_lunge|01|99|02|00|split_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "barbell_reverse_lunge__to__suspension_single_leg_squat": {
+      "substitution_edge_id": "barbell_reverse_lunge__to__suspension_single_leg_squat",
+      "source_exercise_id": "barbell_reverse_lunge",
+      "target_exercise_id": "suspension_single_leg_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "barbell_reverse_lunge|01|99|02|00|suspension_single_leg_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "barbell_reverse_wrist_curl__to__dumbbell_wrist_extension": {
@@ -13695,6 +13732,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -13711,6 +13749,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -13840,6 +13879,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "box_step_up|00|97|01|00|step_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "box_step_up__to__single_leg_box_squat": {
+      "substitution_edge_id": "box_step_up__to__single_leg_box_squat",
+      "source_exercise_id": "box_step_up",
+      "target_exercise_id": "single_leg_box_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "same_required_equipment",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "box_step_up|00|98|00|00|single_leg_box_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "box_step_up__to__step_down": {
@@ -14086,6 +14141,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "box_step_up|00|99|02|00|split_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "box_step_up__to__suspension_single_leg_squat": {
+      "substitution_edge_id": "box_step_up__to__suspension_single_leg_squat",
+      "source_exercise_id": "box_step_up",
+      "target_exercise_id": "suspension_single_leg_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "box_step_up|00|99|02|00|suspension_single_leg_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "box_step_up__to__walking_lunge": {
@@ -14689,6 +14760,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -14705,6 +14777,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -15796,6 +15869,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -15812,6 +15886,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24863,6 +24938,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24879,6 +24955,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24895,6 +24972,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24911,6 +24989,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24927,6 +25006,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24943,6 +25023,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24959,6 +25040,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24975,6 +25057,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -24991,6 +25074,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25007,6 +25091,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25023,6 +25108,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25039,6 +25125,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25055,6 +25142,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25071,6 +25159,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25087,6 +25176,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25103,6 +25193,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25119,6 +25210,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25135,6 +25227,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25151,6 +25244,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25167,6 +25261,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25791,6 +25886,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25807,6 +25903,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25823,6 +25920,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25839,6 +25937,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25855,6 +25954,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25871,6 +25971,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25887,6 +25988,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25903,6 +26005,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25919,6 +26022,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25935,6 +26039,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25951,6 +26056,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25967,6 +26073,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25983,6 +26090,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -25999,6 +26107,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -26015,6 +26124,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -26031,6 +26141,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -26047,6 +26158,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -26063,6 +26175,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -26079,6 +26192,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -26095,6 +26209,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -29365,6 +29480,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "curl_up|00|99|00|00|twisting_crunch",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "curtsy_lunge__to__suspension_single_leg_squat": {
+      "substitution_edge_id": "curtsy_lunge__to__suspension_single_leg_squat",
+      "source_exercise_id": "curtsy_lunge",
+      "target_exercise_id": "suspension_single_leg_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "curtsy_lunge|01|99|01|00|suspension_single_leg_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "curved_treadmill_run__to__treadmill_run": {
@@ -37011,6 +37142,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -37027,6 +37159,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -37043,6 +37176,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -37059,6 +37193,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -37075,6 +37210,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -37091,6 +37227,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38505,6 +38642,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38521,6 +38659,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38537,6 +38676,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38553,6 +38693,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38569,6 +38710,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38585,6 +38727,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38646,6 +38789,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -38662,6 +38806,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -44509,6 +44654,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -44525,6 +44671,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -45929,6 +46076,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -45945,6 +46093,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47154,6 +47303,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47170,6 +47320,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47186,6 +47337,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47202,6 +47354,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47218,6 +47371,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47234,6 +47388,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47250,6 +47405,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47266,6 +47422,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47282,6 +47439,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47298,6 +47456,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47314,6 +47473,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47330,6 +47490,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47346,6 +47507,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47362,6 +47524,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47378,6 +47541,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47394,6 +47558,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47410,6 +47575,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47426,6 +47592,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47442,6 +47609,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47458,6 +47626,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47474,6 +47643,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47490,6 +47660,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47506,6 +47677,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47522,6 +47694,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47538,6 +47711,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47554,6 +47728,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47570,6 +47745,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47586,6 +47762,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47602,6 +47779,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47618,6 +47796,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47634,6 +47813,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47650,6 +47830,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47666,6 +47847,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47682,6 +47864,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47698,6 +47881,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47714,6 +47898,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47730,6 +47915,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47746,6 +47932,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47762,6 +47949,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -47778,6 +47966,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -49919,6 +50108,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -49935,6 +50125,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -55939,6 +56130,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -55955,6 +56147,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -60788,6 +60981,22 @@
       "deterministic_ordering_key": "leg_press|01|99|01|00|tempo_back_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "leg_press__to__air_squat": {
+      "substitution_edge_id": "leg_press__to__air_squat",
+      "source_exercise_id": "leg_press",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "leg_press|01|99|02|01|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "leg_press__to__dumbbell_squat": {
       "substitution_edge_id": "leg_press__to__dumbbell_squat",
       "source_exercise_id": "leg_press",
@@ -60870,6 +61079,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "leg_press|01|99|02|01|goblet_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "leg_press__to__supported_squat": {
+      "substitution_edge_id": "leg_press__to__supported_squat",
+      "source_exercise_id": "leg_press",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "leg_press|01|99|02|01|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "leg_swing__to__lateral_leg_swing": {
@@ -61752,6 +61977,38 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "low_bar_back_squat|01|98|01|01|v_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "low_bar_back_squat__to__air_squat": {
+      "substitution_edge_id": "low_bar_back_squat__to__air_squat",
+      "source_exercise_id": "low_bar_back_squat",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "low_bar_back_squat|01|98|02|01|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "low_bar_back_squat__to__supported_squat": {
+      "substitution_edge_id": "low_bar_back_squat__to__supported_squat",
+      "source_exercise_id": "low_bar_back_squat",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "low_bar_back_squat|01|98|02|01|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "low_bar_back_squat__to__leg_press": {
@@ -72207,6 +72464,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72223,6 +72481,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72239,6 +72498,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72255,6 +72515,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72271,6 +72532,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72287,6 +72549,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72303,6 +72566,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72319,6 +72583,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72335,6 +72600,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72351,6 +72617,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -72367,10 +72634,27 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "muscle_up|01|98|01|02|assisted_pull_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "muscle_up__to__barbell_pullover": {
+      "substitution_edge_id": "muscle_up__to__barbell_pullover",
+      "source_exercise_id": "muscle_up",
+      "target_exercise_id": "barbell_pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "muscle_up|01|99|01|01|barbell_pullover",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "muscle_up__to__lat_pulldown": {
@@ -72383,10 +72667,91 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "muscle_up|01|99|01|01|lat_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "muscle_up__to__machine_pulldown": {
+      "substitution_edge_id": "muscle_up__to__machine_pulldown",
+      "source_exercise_id": "muscle_up",
+      "target_exercise_id": "machine_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "muscle_up|01|99|01|01|machine_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "muscle_up__to__neutral_grip_pulldown": {
+      "substitution_edge_id": "muscle_up__to__neutral_grip_pulldown",
+      "source_exercise_id": "muscle_up",
+      "target_exercise_id": "neutral_grip_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "muscle_up|01|99|01|01|neutral_grip_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "muscle_up__to__machine_pullover": {
+      "substitution_edge_id": "muscle_up__to__machine_pullover",
+      "source_exercise_id": "muscle_up",
+      "target_exercise_id": "machine_pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "muscle_up|01|99|01|02|machine_pullover",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "muscle_up__to__pullover": {
+      "substitution_edge_id": "muscle_up__to__pullover",
+      "source_exercise_id": "muscle_up",
+      "target_exercise_id": "pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "muscle_up|01|99|01|02|pullover",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "muscle_up__to__straight_arm_pulldown": {
+      "substitution_edge_id": "muscle_up__to__straight_arm_pulldown",
+      "source_exercise_id": "muscle_up",
+      "target_exercise_id": "straight_arm_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "muscle_up|01|99|01|02|straight_arm_pulldown",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "muscle_up__to__underhand_lat_pulldown": {
@@ -72399,6 +72764,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -75093,6 +75459,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -75109,6 +75476,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77009,6 +77377,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77025,6 +77394,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77041,6 +77411,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77057,6 +77428,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77073,6 +77445,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77089,6 +77462,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77105,6 +77479,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77121,6 +77496,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77137,6 +77513,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77153,6 +77530,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77169,10 +77547,43 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "overhead_squat|01|98|01|02|v_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "overhead_squat__to__air_squat": {
+      "substitution_edge_id": "overhead_squat__to__air_squat",
+      "source_exercise_id": "overhead_squat",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "overhead_squat|01|98|02|02|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "overhead_squat__to__supported_squat": {
+      "substitution_edge_id": "overhead_squat__to__supported_squat",
+      "source_exercise_id": "overhead_squat",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "overhead_squat|01|98|02|02|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "overhead_squat__to__leg_press": {
@@ -77185,6 +77596,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -77201,6 +77613,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -79074,6 +79487,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -79090,6 +79504,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -84090,6 +84505,38 @@
       "deterministic_ordering_key": "pin_squat|01|98|01|01|v_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "pin_squat__to__air_squat": {
+      "substitution_edge_id": "pin_squat__to__air_squat",
+      "source_exercise_id": "pin_squat",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "pin_squat|01|98|02|01|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "pin_squat__to__supported_squat": {
+      "substitution_edge_id": "pin_squat__to__supported_squat",
+      "source_exercise_id": "pin_squat",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "pin_squat|01|98|02|01|supported_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "pin_squat__to__leg_press": {
       "substitution_edge_id": "pin_squat__to__leg_press",
       "source_exercise_id": "pin_squat",
@@ -84954,6 +85401,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -84970,6 +85418,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -84986,6 +85435,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85002,6 +85452,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85018,6 +85469,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85034,6 +85486,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85050,6 +85503,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85066,6 +85520,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85082,6 +85537,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85098,6 +85554,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85114,6 +85571,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85130,6 +85588,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85146,6 +85605,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85162,6 +85622,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85178,6 +85639,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85194,6 +85656,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85210,6 +85673,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85226,6 +85690,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85242,6 +85707,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85258,6 +85724,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85274,6 +85741,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85290,6 +85758,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85306,6 +85775,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85322,6 +85792,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85338,6 +85809,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85354,6 +85826,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85370,6 +85843,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85386,6 +85860,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85402,6 +85877,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85418,6 +85894,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85434,6 +85911,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85450,6 +85928,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85466,6 +85945,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85482,6 +85962,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85498,6 +85979,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85514,6 +85996,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85530,6 +86013,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85546,6 +86030,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85562,6 +86047,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -85578,6 +86064,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -86955,6 +87442,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -86971,6 +87459,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -86987,6 +87476,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87003,6 +87493,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87019,6 +87510,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87035,6 +87527,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87051,6 +87544,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87067,6 +87561,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87083,6 +87578,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87099,6 +87595,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87115,6 +87612,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87131,6 +87629,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87147,6 +87646,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87163,6 +87663,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87179,6 +87680,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87195,6 +87697,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87211,6 +87714,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87227,6 +87731,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87243,6 +87748,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87259,6 +87765,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87275,6 +87782,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87291,6 +87799,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87307,6 +87816,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87323,6 +87833,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87339,6 +87850,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -87355,6 +87867,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90358,6 +90871,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90374,6 +90888,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90390,6 +90905,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90406,6 +90922,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90422,6 +90939,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90438,6 +90956,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90454,6 +90973,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90470,6 +90990,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90486,6 +91007,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90502,6 +91024,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -90518,10 +91041,27 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "ring_muscle_up|01|98|01|02|assisted_pull_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "ring_muscle_up__to__barbell_pullover": {
+      "substitution_edge_id": "ring_muscle_up__to__barbell_pullover",
+      "source_exercise_id": "ring_muscle_up",
+      "target_exercise_id": "barbell_pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "ring_muscle_up|01|99|01|01|barbell_pullover",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "ring_muscle_up__to__lat_pulldown": {
@@ -90534,10 +91074,91 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "ring_muscle_up|01|99|01|01|lat_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "ring_muscle_up__to__machine_pulldown": {
+      "substitution_edge_id": "ring_muscle_up__to__machine_pulldown",
+      "source_exercise_id": "ring_muscle_up",
+      "target_exercise_id": "machine_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "ring_muscle_up|01|99|01|01|machine_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "ring_muscle_up__to__neutral_grip_pulldown": {
+      "substitution_edge_id": "ring_muscle_up__to__neutral_grip_pulldown",
+      "source_exercise_id": "ring_muscle_up",
+      "target_exercise_id": "neutral_grip_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "ring_muscle_up|01|99|01|01|neutral_grip_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "ring_muscle_up__to__machine_pullover": {
+      "substitution_edge_id": "ring_muscle_up__to__machine_pullover",
+      "source_exercise_id": "ring_muscle_up",
+      "target_exercise_id": "machine_pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "ring_muscle_up|01|99|01|02|machine_pullover",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "ring_muscle_up__to__pullover": {
+      "substitution_edge_id": "ring_muscle_up__to__pullover",
+      "source_exercise_id": "ring_muscle_up",
+      "target_exercise_id": "pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "ring_muscle_up|01|99|01|02|pullover",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "ring_muscle_up__to__straight_arm_pulldown": {
+      "substitution_edge_id": "ring_muscle_up__to__straight_arm_pulldown",
+      "source_exercise_id": "ring_muscle_up",
+      "target_exercise_id": "straight_arm_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "ring_muscle_up|01|99|01|02|straight_arm_pulldown",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "ring_muscle_up__to__underhand_lat_pulldown": {
@@ -90550,6 +91171,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92124,6 +92746,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92140,6 +92763,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92156,10 +92780,27 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "rope_climb|00|99|01|00|kipping_pull_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__muscle_up": {
+      "substitution_edge_id": "rope_climb__to__muscle_up",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "muscle_up",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|00|99|01|00|muscle_up",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "rope_climb__to__one_arm_pull_up": {
@@ -92172,10 +92813,27 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "rope_climb|00|99|01|00|one_arm_pull_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__ring_muscle_up": {
+      "substitution_edge_id": "rope_climb__to__ring_muscle_up",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "ring_muscle_up",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|00|99|01|00|ring_muscle_up",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "rope_climb__to__band_assisted_pull_up": {
@@ -92188,6 +92846,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92204,6 +92863,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92220,6 +92880,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92236,6 +92897,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -92252,10 +92914,27 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "rope_climb|00|99|01|01|ring_pull_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__barbell_pullover": {
+      "substitution_edge_id": "rope_climb__to__barbell_pullover",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "barbell_pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|01|99|01|01|barbell_pullover",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "rope_climb__to__lat_pulldown": {
@@ -92268,10 +92947,43 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "rope_climb|01|99|01|01|lat_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__machine_pulldown": {
+      "substitution_edge_id": "rope_climb__to__machine_pulldown",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "machine_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|01|99|01|01|machine_pulldown",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__neutral_grip_pulldown": {
+      "substitution_edge_id": "rope_climb__to__neutral_grip_pulldown",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "neutral_grip_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|01|99|01|01|neutral_grip_pulldown",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "rope_climb__to__assisted_pull_up": {
@@ -92284,10 +92996,59 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "rope_climb|01|99|01|02|assisted_pull_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__machine_pullover": {
+      "substitution_edge_id": "rope_climb__to__machine_pullover",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "machine_pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|01|99|01|02|machine_pullover",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__pullover": {
+      "substitution_edge_id": "rope_climb__to__pullover",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "pullover",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|01|99|01|02|pullover",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "rope_climb__to__straight_arm_pulldown": {
+      "substitution_edge_id": "rope_climb__to__straight_arm_pulldown",
+      "source_exercise_id": "rope_climb",
+      "target_exercise_id": "straight_arm_pulldown",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "rope_climb|01|99|01|02|straight_arm_pulldown",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "rope_climb__to__underhand_lat_pulldown": {
@@ -92300,6 +93061,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "grip_sport"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -93509,6 +94271,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -93525,6 +94288,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -93743,6 +94507,22 @@
       "deterministic_ordering_key": "sandbag_lunge|01|99|02|00|bulgarian_split_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "sandbag_lunge__to__single_leg_box_squat": {
+      "substitution_edge_id": "sandbag_lunge__to__single_leg_box_squat",
+      "source_exercise_id": "sandbag_lunge",
+      "target_exercise_id": "single_leg_box_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "sandbag_lunge|01|99|02|00|single_leg_box_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "sandbag_lunge__to__single_leg_press": {
       "substitution_edge_id": "sandbag_lunge__to__single_leg_press",
       "source_exercise_id": "sandbag_lunge",
@@ -93789,6 +94569,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "sandbag_lunge|01|99|02|00|step_up",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "sandbag_lunge__to__suspension_single_leg_squat": {
+      "substitution_edge_id": "sandbag_lunge__to__suspension_single_leg_squat",
+      "source_exercise_id": "sandbag_lunge",
+      "target_exercise_id": "suspension_single_leg_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "sandbag_lunge|01|99|02|00|suspension_single_leg_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "sandbag_lunge__to__smith_machine_split_squat": {
@@ -96789,6 +97585,22 @@
       "deterministic_ordering_key": "seated_leg_press|00|99|00|00|v_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "seated_leg_press__to__air_squat": {
+      "substitution_edge_id": "seated_leg_press__to__air_squat",
+      "source_exercise_id": "seated_leg_press",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "seated_leg_press|01|99|02|00|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "seated_leg_press__to__dumbbell_squat": {
       "substitution_edge_id": "seated_leg_press__to__dumbbell_squat",
       "source_exercise_id": "seated_leg_press",
@@ -96871,6 +97683,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "seated_leg_press|01|99|02|00|goblet_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "seated_leg_press__to__supported_squat": {
+      "substitution_edge_id": "seated_leg_press__to__supported_squat",
+      "source_exercise_id": "seated_leg_press",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "seated_leg_press|01|99|02|00|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "self_resisted_neck_isometric__to__chin_tuck": {
@@ -100839,10 +101667,43 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "single_leg_box_squat|00|96|02|00|suspension_single_leg_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "single_leg_box_squat__to__single_leg_press": {
+      "substitution_edge_id": "single_leg_box_squat__to__single_leg_press",
+      "source_exercise_id": "single_leg_box_squat",
+      "target_exercise_id": "single_leg_press",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "single_leg_box_squat|01|97|01|00|single_leg_press",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "single_leg_box_squat__to__curtsy_lunge": {
+      "substitution_edge_id": "single_leg_box_squat__to__curtsy_lunge",
+      "source_exercise_id": "single_leg_box_squat",
+      "target_exercise_id": "curtsy_lunge",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "single_leg_box_squat|01|99|02|00|curtsy_lunge",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "single_leg_calf_raise__to__standing_calf_raise": {
@@ -101860,6 +102721,38 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "single_leg_hop|00|99|00|00|vertical_jump_to_stick",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "single_leg_press__to__single_leg_box_squat": {
+      "substitution_edge_id": "single_leg_press__to__single_leg_box_squat",
+      "source_exercise_id": "single_leg_press",
+      "target_exercise_id": "single_leg_box_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "single_leg_press|01|97|01|00|single_leg_box_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "single_leg_press__to__suspension_single_leg_squat": {
+      "substitution_edge_id": "single_leg_press__to__suspension_single_leg_squat",
+      "source_exercise_id": "single_leg_press",
+      "target_exercise_id": "suspension_single_leg_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "single_leg_press|01|97|02|00|suspension_single_leg_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "single_leg_press__to__curtsy_lunge": {
@@ -103781,6 +104674,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103887,6 +104781,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103903,6 +104798,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103919,6 +104815,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103935,6 +104832,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103951,6 +104849,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103967,6 +104866,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103983,6 +104883,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -103999,6 +104900,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104015,6 +104917,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104031,6 +104934,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104047,6 +104951,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104063,6 +104968,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104079,6 +104985,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104095,10 +105002,43 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "snatch_balance|01|99|01|02|v_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "snatch_balance__to__air_squat": {
+      "substitution_edge_id": "snatch_balance__to__air_squat",
+      "source_exercise_id": "snatch_balance",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "snatch_balance|01|99|02|02|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "snatch_balance__to__supported_squat": {
+      "substitution_edge_id": "snatch_balance__to__supported_squat",
+      "source_exercise_id": "snatch_balance",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "snatch_balance|01|99|02|02|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "snatch_grip_deadlift__to__partial_deadlift": {
@@ -104785,6 +105725,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104801,6 +105742,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104817,6 +105759,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104833,6 +105776,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104849,6 +105793,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104865,6 +105810,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104881,6 +105827,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104897,6 +105844,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104913,6 +105861,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104929,6 +105878,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104945,6 +105895,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104961,6 +105912,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104977,6 +105929,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -104993,6 +105946,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -105009,6 +105963,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -105025,6 +105980,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -105041,6 +105997,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -105057,6 +106014,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -105073,6 +106031,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -105089,6 +106048,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "olympic_weightlifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -111624,6 +112584,22 @@
       "deterministic_ordering_key": "step_up|00|99|00|00|bulgarian_split_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "step_up__to__single_leg_box_squat": {
+      "substitution_edge_id": "step_up__to__single_leg_box_squat",
+      "source_exercise_id": "step_up",
+      "target_exercise_id": "single_leg_box_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "step_up|00|99|01|00|single_leg_box_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "step_up__to__forward_lunge": {
       "substitution_edge_id": "step_up__to__forward_lunge",
       "source_exercise_id": "step_up",
@@ -111790,6 +112766,22 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "step_up|00|99|02|00|split_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "step_up__to__suspension_single_leg_squat": {
+      "substitution_edge_id": "step_up__to__suspension_single_leg_squat",
+      "source_exercise_id": "step_up",
+      "target_exercise_id": "suspension_single_leg_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "step_up|00|99|02|00|suspension_single_leg_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "step_up__to__walking_lunge": {
@@ -114656,6 +115648,7 @@
       "excluded_equipment_handling": "explicit_target_required_equipment_filter",
       "joint_stress_handling": "target_subset_or_equal",
       "activity_applicability": [
+        "general_strength",
         "street_lifting"
       ],
       "difficulty_tier_compatibility": "same_or_lower",
@@ -116647,6 +117640,22 @@
       "deterministic_ordering_key": "suspension_reverse_fly|01|97|01|01|dumbbell_reverse_fly",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
+    "suspension_single_leg_squat__to__curtsy_lunge": {
+      "substitution_edge_id": "suspension_single_leg_squat__to__curtsy_lunge",
+      "source_exercise_id": "suspension_single_leg_squat",
+      "target_exercise_id": "curtsy_lunge",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "lateral",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "suspension_single_leg_squat|01|99|01|00|curtsy_lunge",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
     "suspension_triceps_extension__to__dumbbell_overhead_triceps_extension": {
       "substitution_edge_id": "suspension_triceps_extension__to__dumbbell_overhead_triceps_extension",
       "source_exercise_id": "suspension_triceps_extension",
@@ -117657,6 +118666,38 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "tempo_back_squat|01|98|01|01|v_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "tempo_back_squat__to__air_squat": {
+      "substitution_edge_id": "tempo_back_squat__to__air_squat",
+      "source_exercise_id": "tempo_back_squat",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "tempo_back_squat|01|98|02|01|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "tempo_back_squat__to__supported_squat": {
+      "substitution_edge_id": "tempo_back_squat__to__supported_squat",
+      "source_exercise_id": "tempo_back_squat",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "tempo_back_squat|01|98|02|01|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "tempo_back_squat__to__leg_press": {
@@ -130780,6 +131821,38 @@
       ],
       "difficulty_tier_compatibility": "same_or_lower",
       "deterministic_ordering_key": "zercher_squat|01|98|01|02|v_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "zercher_squat__to__air_squat": {
+      "substitution_edge_id": "zercher_squat__to__air_squat",
+      "source_exercise_id": "zercher_squat",
+      "target_exercise_id": "air_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "zercher_squat|01|98|02|02|air_squat",
+      "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
+    },
+    "zercher_squat__to__supported_squat": {
+      "substitution_edge_id": "zercher_squat__to__supported_squat",
+      "source_exercise_id": "zercher_squat",
+      "target_exercise_id": "supported_squat",
+      "movement_pattern_preservation": "exact",
+      "stimulus_intent_preservation": "exact",
+      "equipment_change_type": "downgrade",
+      "excluded_equipment_handling": "explicit_target_required_equipment_filter",
+      "joint_stress_handling": "target_subset_or_equal",
+      "activity_applicability": [
+        "general_strength"
+      ],
+      "difficulty_tier_compatibility": "same_or_lower",
+      "deterministic_ordering_key": "zercher_squat|01|98|02|02|supported_squat",
       "copy_legal_boundary_notes": "factual explicit substitution edge only; caller must apply current activity context and available-equipment facts; no closest-exercise inference; no recommendation; no medical claim; no suitability claim; no performance guarantee"
     },
     "zercher_squat__to__leg_press": {

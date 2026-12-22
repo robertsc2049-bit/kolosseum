@@ -16,15 +16,15 @@
     "compatibility_edge_count": 1018,
     "required_equipment_edge_count": 758,
     "alternative_equipment_edge_count": 260,
-    "activity_relation_pair_count": 12845,
-    "applicability_row_count": 38535
+    "activity_relation_pair_count": 12867,
+    "applicability_row_count": 38601
   },
   "sha256": {
-    "exercise_registry": "273ec8220b2af48561b1f3b225f335493b192ecf6a3ad822023ddfad129fa6ea",
+    "exercise_registry": "d3d9864c09ef3c555187875036712a44b17638cb8d840daf6df67f90fc0831ff",
     "movement_registry": "a1f2f7bc1faf105c1f756e758f8f5e13e870cdbde57e28bd8257ebf11c674a15",
-    "equipment_registry": "98cc40ae85fd58d0c306e5640d113854964026e1699bcb2974f025fa913d206b",
+    "equipment_registry": "3e391d963e97236c8b8ccd1306f2dcd71d298394dc209037c49be4ddf85235f2",
     "activity_registry": "0afe0979ae6d0fdc2ce13b051a68562458f34d35fdc0ab6326eb4260018d4e8d",
-    "exercise_activity_applicability_registry": "75ae65b6022c69d8ba9fe646b18ef192eda357aaf8c6e4db9112a77ef6bd03c4",
+    "exercise_activity_applicability_registry": "89bfb1e8766850a7d133034cf15b5697b1d13e214764072917abecb9aa0f6846",
     "exercise_equipment_compatibility_registry": "e4b73d4ac8f849595a7a405b14143b5ce82b8bb07ad80500a9f42a7f0803a843"
   }
 }
