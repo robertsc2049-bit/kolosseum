@@ -26,8 +26,10 @@ import React from "react";
 //   of the elbow. Muscle-up: straight arms, no kick, elbows over together.
 // - Wall ball and lunge: HYROX singles (25/26). Hips below knees; back knee
 //   touches, then stand tall.
-// None of these but the pull-up says where to film from: the views are worked
-// out from what the judge has to see.
+// None of these but the pull-up says where to film from, so the views are a
+// coach's call: the corner for most lifts, as bars and plates cover the lifter
+// from the side and the front hides lockouts (an RDL's hips, say). The side is
+// for bar path, and the front only for an even bar, knees and feet.
 type View = Readonly<{ name: string; where: string; shows: string }>;
 type Lift = Readonly<{ id: string; name: string; is: RegExp; views: readonly View[]; also: string }>;
 
@@ -52,59 +54,59 @@ const LIFTS: readonly Lift[] = [
   {
     id: "deadlift", name: "Deadlift", is: /deadlift|\b(block|rack) pull/iu, also: "Keep the floor, the plates and your head in the picture.",
     views: [
-      { name: "Lockout", where: "Side view, then one step towards the front, phone at waist height", shows: "Shows your knees locked and shoulders back at the top, and whether the bar dips or rests on your thighs on the way up." },
+      { name: "Lockout", where: "Corner view, phone at waist height", shows: "Shows your hips and knees locked and shoulders back at the top, and whether the bar dips or rests on your thighs on the way up. The same goes for an RDL." },
       { name: "Bar path", where: "Side view, phone just above knee height", shows: "Shows the line the bar takes." },
-      { name: "Grip and feet", where: "Front view, phone at waist height", shows: "Shows your grip, your feet, and whether the bar comes up level." }
+      { name: "Grip and feet", where: "Front view, phone at waist height", shows: "Shows your grip, your feet, and whether the bar comes up level. It hides the lockout." }
     ]
   },
   {
     id: "olympic", name: "Snatch, clean and jerk", is: /\b(snatch|clean|jerk)/iu, also: "Leave room above for the bar at arm's length, and stand further back if you need to.",
     views: [
-      { name: "Lockout and feet", where: "Front view, phone at waist height", shows: "Shows both arms locking out together, any press-out or bent elbows as you stand up, and your feet finishing in line." },
-      { name: "Elbows in the clean", where: "Corner view, phone at waist height", shows: "Shows whether your elbows or upper arms touch your knees or thighs at the bottom." },
-      { name: "Bar path", where: "Side view, phone at waist height", shows: "Shows the line the bar takes." }
+      { name: "Catch and lockout", where: "Corner view, phone at waist height", shows: "Shows your arms locking out, any press-out or bent elbows as you stand up, and whether your elbows touch your knees or thighs in the clean." },
+      { name: "Bar path", where: "Side view, phone at waist height", shows: "Shows the line the bar takes." },
+      { name: "Even arms and feet", where: "Front view, phone at waist height", shows: "Shows whether both arms finish together and your feet finish in line." }
     ]
   },
   {
     id: "overhead", name: "Overhead, log and axle press", is: /\b(overhead press|push press|military press|shoulder press|strict press|log press|axle bar press|circus dumbbell press|viking press)/iu, also: "Leave room above for the bar at arm's length.",
     views: [
-      { name: "Lockout", where: "Front view, phone level with your chest", shows: "Shows your elbows and knees locked, your feet in line, and whether the bar stays level." },
-      { name: "Bar path", where: "Side view, phone level with your head", shows: "Shows the line the bar takes, and your head coming through at the top." }
+      { name: "Lockout", where: "Corner view, phone level with your chest", shows: "Shows your elbows, hips and knees locked, and your head coming through at the top." },
+      { name: "Bar path", where: "Side view, phone level with your head", shows: "Shows the line the bar takes." },
+      { name: "Even press", where: "Front view, phone level with your chest", shows: "Shows whether the bar stays level and your feet are in line." }
     ]
   },
   {
     id: "muscleup", name: "Muscle-up", is: /muscle[- ]up/iu, also: "Keep your whole body in the picture, from hanging to the top.",
     views: [
-      { name: "Elbows", where: "Front view, phone level with the bar or rings", shows: "Shows both elbows going over together, and your arms straight at the bottom and the top." },
-      { name: "Swing", where: "Side view, phone level with your chest when you hang", shows: "Shows how much you swing or kick to get over." }
+      { name: "Swing and lockout", where: "Corner view, phone level with your chest when you hang", shows: "Shows how much you swing or kick to get over, and your arms straight at the bottom and the top." },
+      { name: "Elbows", where: "Front view, phone level with the bar or rings", shows: "Shows whether both elbows go over together." }
     ]
   },
   {
     id: "pullup", name: "Pull-up and chin-up", is: /\b(pull|chin)[- ]up/iu, also: "Keep your whole body in the picture when you hang.",
     views: [
       { name: "Chin over the bar", where: "Side view, phone level with the bar", shows: "Shows whether your chin goes over and past the bar. From below, it looks higher or lower than it is." },
-      { name: "Straight arms", where: "Front view, phone level with your chest when you hang", shows: "Shows your elbows straight before each rep, and any kick from your legs." }
+      { name: "Straight arms", where: "Corner view, phone level with your chest when you hang", shows: "Shows your elbows straight before each rep, and any kick from your legs." }
     ]
   },
   {
     id: "dip", name: "Dip", is: /^(?!.*\b(bench|machine)\b).*\bdip\b/iu, also: "Keep your head, elbows and hips in the picture.",
     views: [
-      { name: "Depth", where: "Side view, phone level with your elbow at the bottom", shows: "Shows whether the back of your shoulder goes below the top of your elbow. Make sure the bar upright doesn't cover either." },
-      { name: "Lockout", where: "Front view, phone level with your chest", shows: "Shows both arms straight at the start and the end." }
+      { name: "Depth and lockout", where: "Corner view, phone level with your elbow at the bottom", shows: "Shows whether the back of your shoulder goes below the top of your elbow, and your arms straight at the top. Make sure the uprights don't cover your shoulder or elbow." }
     ]
   },
   {
     id: "lunge", name: "Lunge and split squat", is: /^(?!.*\b(lateral|curtsy|stretch)\b).*(\blunge|split squat)/iu, also: "For walking lunges, film a stretch of two or three steps as you pass the phone.",
     views: [
-      { name: "Back knee", where: "Side view, phone low and level, at shin height", shows: "Shows how low your back knee goes and whether it touches the floor, and whether you stand up fully." },
+      { name: "Back knee", where: "Corner view, phone low and level, at shin height", shows: "Shows how low your back knee goes and whether it touches the floor, and whether you stand up fully. Film from the side your back leg is on." },
       { name: "Front knee", where: "Front view, phone at hip height", shows: "Shows the line of your front knee over your foot, and your hips staying level." }
     ]
   },
   {
-    id: "wallball", name: "Wall ball and thruster", is: /wall ball|thruster/iu, also: "Keep your feet in the picture.",
+    id: "wallball", name: "Wall ball and thruster", is: /wall ball|thruster/iu, also: "Keep your feet in the picture. If the wall is in the way, film from the corner behind you.",
     views: [
-      { name: "Depth", where: "Side view, phone level with the top of your knee at the bottom", shows: "Shows whether your hips go lower than your knees." },
-      { name: "Finish", where: "Side view, phone at chest height, further back", shows: "Shows you standing up fully, and the ball hitting the target or the bar locked out overhead." }
+      { name: "Depth", where: "Corner view, phone level with the top of your knee at the bottom", shows: "Shows whether your hips go lower than your knees." },
+      { name: "Finish", where: "Corner view, phone at chest height, further back", shows: "Shows you standing up fully, and the ball hitting the target or the bar locked out overhead." }
     ]
   }
 ];
@@ -126,7 +128,7 @@ export function liftFor(exercise: string): Lift | null {
 // From above: where the lifter, the bar and the two camera spots are.
 function WhereToStand() {
   return (
-    <svg className="filming-guide-plan" viewBox="0 0 330 230" role="img" aria-label="Seen from above. Side view: straight out from the end of the bar, for bar path. Corner view: halfway between the side and the front, for squat depth. Front view: straight in front of you.">
+    <svg className="filming-guide-plan" viewBox="0 0 330 230" role="img" aria-label="Seen from above. Side view: straight out from the end of the bar, for bar path. Corner view: halfway between the side and the front, for most lifts. Front view: straight in front of you.">
       <g className="sight">
         <path d="M232 62H140" />
         <path d="M196 146 118 80" />
@@ -139,10 +141,10 @@ function WhereToStand() {
       <circle className="lifter" cx="78" cy="62" r="13" />
       <path className="facing" d="M78 82v18m-6-7 6 7 6-7" />
       <text x="78" y="120" textAnchor="middle">Facing this way</text>
-      <rect className="phone best" x="234" y="50" width="12" height="24" rx="3" />
+      <rect className="phone" x="234" y="50" width="12" height="24" rx="3" />
       <text x="254" y="60"><tspan className="strong">Side</tspan><tspan x="254" dy="20">Bar path</tspan></text>
-      <rect className="phone" x="196" y="140" width="12" height="24" rx="3" transform="rotate(40 202 152)" />
-      <text x="222" y="152"><tspan className="strong">Corner</tspan><tspan x="222" dy="20">Squat depth</tspan></text>
+      <rect className="phone best" x="196" y="140" width="12" height="24" rx="3" transform="rotate(40 202 152)" />
+      <text x="222" y="152"><tspan className="strong">Corner</tspan><tspan x="222" dy="20">Most lifts</tspan></text>
       <rect className="phone" x="66" y="196" width="24" height="12" rx="3" />
       <text x="100" y="207"><tspan className="strong">Front</tspan></text>
     </svg>
@@ -167,9 +169,9 @@ function BenchFromAbove() {
       </g>
       <rect className="phone" x="66" y="12" width="24" height="12" rx="3" />
       <text x="100" y="18"><tspan className="strong">Head end</tspan><tspan x="100" dy="20">Even press</tspan></text>
-      <rect className="phone best" x="222" y="90" width="12" height="24" rx="3" />
+      <rect className="phone" x="222" y="90" width="12" height="24" rx="3" />
       <text x="242" y="100"><tspan className="strong">Side</tspan><tspan x="242" dy="20">Bar path</tspan></text>
-      <rect className="phone" x="184" y="180" width="12" height="24" rx="3" transform="rotate(45 190 192)" />
+      <rect className="phone best" x="184" y="180" width="12" height="24" rx="3" transform="rotate(45 190 192)" />
       <text x="212" y="192"><tspan className="strong">Corner</tspan><tspan x="212" dy="20">Bar touch</tspan></text>
     </svg>
   );
@@ -185,7 +187,7 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
     <div className="filming-guide">
       {exercise ? (
         <div className="filming-guide-lead">
-          {lift ? <ul>{lift.views.map((view) => <li key={view.name}><strong>{view.name}:</strong> {view.where.charAt(0).toLowerCase() + view.where.slice(1)}.</li>)}</ul> : <p>Phone level with the middle of the movement. Side view for bar path, corner view for your position.</p>}
+          {lift ? <ul>{lift.views.map((view) => <li key={view.name}><strong>{view.name}:</strong> {view.where.charAt(0).toLowerCase() + view.where.slice(1)}.</li>)}</ul> : <p>Corner view, phone level with the middle of the movement. Side view only for bar path.</p>}
           <p>Stand it 3 to 5 metres away, propped up, level and still. {lift?.also ?? "Keep your whole body in the picture."}</p>
         </div>
       ) : null}
@@ -194,9 +196,9 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
         <h4>Where to put the phone</h4>
         <WhereToStand />
         <ul>
-          <li><strong>Side view:</strong> straight out from the end of the bar. The Bar path line and joint angles only read true from here.</li>
-          <li><strong>Corner view:</strong> halfway between the side and the front. Your body shows clear of the plates.</li>
-          <li><strong>Front view:</strong> straight in front of you.</li>
+          <li><strong>Corner view:</strong> halfway between the side and the front. It's the best view for most lifts: your body shows clear of the bar and plates, and you can see lockouts.</li>
+          <li><strong>Side view:</strong> straight out from the end of the bar. It's for bar path: the Bar path line and joint angles only read true from here. Bars and plates can cover your body.</li>
+          <li><strong>Front view:</strong> straight in front of you. It shows an even bar, knees and feet, but hides lockouts.</li>
           <li><strong>Each view shows different things.</strong> Pick the one for what you want checked, or film a set from each.</li>
           <li><strong>3 to 5 metres back.</strong> Too close bends the picture. If you can't get that far, go as far as you can. Don't use the 0.5x lens.</li>
           <li><strong>Upright and level</strong>, on a tripod, bench or box. Don't lean it on the floor pointing up, because that changes how deep a squat looks. When it needs to be low, keep it level.</li>
@@ -211,7 +213,7 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
             <p>{one.also}</p>
           </details>
         ))}
-        <p><strong>Anything else:</strong> level with the middle of the movement, with your whole body in the picture.</p>
+        <p><strong>Anything else:</strong> corner view, level with the middle of the movement, with your whole body in the picture.</p>
         <h4>What to check</h4>
         <ul>
           <li>Bar path: the end of the bar shows for the whole set, with no rack post or person in front of it.</li>

@@ -24,8 +24,10 @@ test("the lift on screen leads; without one only the full guide shows", () => {
   assert.equal(container.querySelector("details.current[open] summary")?.textContent, "Squat");
   rerender(<FilmingGuide exercise="Bench press" />);
   assert.match(lead(), /^Bar touch and lockout: corner view from the foot end, phone level with your chest\.Bar path: side view,/u);
+  rerender(<FilmingGuide exercise="Romanian deadlift" />);
+  assert.match(lead(), /^Lockout: corner view,/u);
   rerender(<FilmingGuide exercise="Leg press" />);
-  assert.match(lead(), /^Phone level with the middle of the movement\./u);
+  assert.match(lead(), /^Corner view, phone level with the middle of the movement\./u);
   rerender(<FilmingGuide />);
   assert.equal(lead(), "");
   assert.equal(container.querySelectorAll("details details[open]").length, 0, "every lift is folded");
