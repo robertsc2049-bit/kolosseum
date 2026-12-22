@@ -1599,7 +1599,8 @@
       "display_label": "Climbing rope",
       "equipment_class": "fixed_support",
       "activity_applicability": [
-        "grip_sport"
+        "grip_sport",
+        "general_strength"
       ],
       "movement_pattern_applicability": [
         "vertical_pull"
@@ -1614,7 +1615,8 @@
       "display_label": "Gymnastics rings",
       "equipment_class": "fixed_support",
       "activity_applicability": [
-        "street_lifting"
+        "street_lifting",
+        "general_strength"
       ],
       "movement_pattern_applicability": [
         "vertical_pull",

@@ -263,3 +263,22 @@ test("equipment: what an athlete can do with what they have - requirements, or o
   const yokeSubs = alternativesFor({ activity_id: "strongman", experience_level: "amateur", exercise_id: "yoke_walk", constraints: { available_equipment: home } });
   assert.ok(yokeSubs.length && yokeSubs.every((id) => canDoWithEquipment(id, home)), yokeSubs.join(","));
 });
+
+test("equipment: a lifter with dumbbells gets a dumbbell lift in place of a barbell one; bodyweight only when nothing heavier fits", async () => {
+  const { alternativesFor } = await import("../dist/engine/src/phases/phase4.js");
+  const swap = (activity_id, exercise_id, available_equipment, experience_level = "amateur") => alternativesFor({ activity_id, experience_level, exercise_id, constraints: { available_equipment } });
+  assert.equal(swap("general_strength", "back_squat", ["dumbbell"])[0], "dumbbell_squat");
+  assert.equal(swap("powerlifting", "bench_press", ["dumbbell", "bench"])[0], "dumbbell_bench_press");
+  assert.ok(swap("general_strength", "back_squat", ["dumbbell"]).includes("air_squat"), "still on the list, after the loaded ones");
+  assert.equal(swap("general_strength", "back_squat", ["bodyweight"])[0], "air_squat");
+  // A beginner is never handed the advanced ones.
+  const beginner = [...swap("general_strength", "lat_pulldown", ["pull_up_bar", "gymnastics_rings", "climbing_rope"], "beginner"), ...swap("general_strength", "goblet_squat", ["barbell", "rack"], "beginner")];
+  for (const id of ["muscle_up", "ring_muscle_up", "rope_climb", "overhead_squat", "snatch_balance"]) assert.ok(!beginner.includes(id), id);
+});
+
+test("a General strength athlete can train the lifts the class workouts used: Olympic lifts, push press, air squat, rope climb", () => {
+  const rows = JSON.parse(fs.readFileSync("registries/exercise_activity_applicability/exercise_activity_applicability.registry.json", "utf8")).entries;
+  for (const id of ["power_clean", "clean_and_jerk", "snatch", "push_press", "push_jerk", "dumbbell_snatch", "air_squat", "pistol_squat", "rope_climb", "muscle_up"]) {
+    assert.equal(rows[`${id}__general_strength__training`]?.applicability_state, "allowed", id);
+  }
+});
