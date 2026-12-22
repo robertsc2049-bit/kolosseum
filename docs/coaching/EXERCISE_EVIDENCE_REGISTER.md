@@ -90,12 +90,12 @@ A choice graded P must be changed to a supported alternative, or explicitly mark
 
 | Lift | Where used | Evidence | Grade | Verdict |
 |---|---|---|---|---|
-| Snatch, clean and jerk, clean | Weightlifting amateur and pro, CrossFit pro | Competition lifts (weightlifting). For other athletes: NSCA position statement on weightlifting for sports performance, Comfort et al. 2023, *J Strength Cond Res* 37:1163-1190 [Salford repository](https://salford-repository.worktribe.com/output/1561617). Morris et al. 2022, *Sports Med*, meta-analysis: large effect on countermovement jump versus other training [Springer](https://link.springer.com/article/10.1007/s40279-021-01627-2) | Sport rule / A / D | Defensible |
+| Snatch, clean and jerk, clean | Weightlifting amateur and pro | Competition lifts (weightlifting). For other athletes: NSCA position statement on weightlifting for sports performance, Comfort et al. 2023, *J Strength Cond Res* 37:1163-1190 [Salford repository](https://salford-repository.worktribe.com/output/1561617). Morris et al. 2022, *Sports Med*, meta-analysis: large effect on countermovement jump versus other training [Springer](https://link.springer.com/article/10.1007/s40279-021-01627-2) | Sport rule / A / D | Defensible |
 | Hang power snatch, hang power clean (beginner weightlifting) | Weightlifting beginners | Suchomel, Comfort and Stone 2015, *Sports Med*: derivatives as the teaching progression for the full lifts [doi](https://www.doi.org/10.1007/S40279-015-0314-Y). NSCA position statement 2023. | D | Defensible |
 
-### Strongman, CrossFit and grip events
+### Strongman and grip events
 
-Atlas stones, log and axle press, yoke, farmer's carry, sled push and drag, wall balls, rowing and ski ergometer, sandbag lunges and grip implements are the competition events themselves. They are defended by specificity to the sport's rules, which must be checked against the current rulebooks. No lift-level studies were searched in this pass. Hindle et al. 2019, *Sports Med Open*, systematic review of strongman exercise biomechanics, found no basic biomechanical data for the yoke walk, atlas stone or log lift, and called for research into what these exercises train. [PubMed 31820223](https://pubmed.ncbi.nlm.nih.gov/31820223/) (C/D). The CrossFit movements (burpees, wall balls, double-unders, toes-to-bar, handstand push-ups, muscle-ups, rope climbs, thrusters, kettlebell swings, ergometers) are defended in the same way, by specificity to the sport.
+Atlas stones, log and axle press, yoke, farmer's carry, sled push and drag, wall balls, rowing and ski ergometer, sandbag lunges and grip implements are the competition events themselves. They are defended by specificity to the sport's rules, which must be checked against the current rulebooks. No lift-level studies were searched in this pass. Hindle et al. 2019, *Sports Med Open*, systematic review of strongman exercise biomechanics, found no basic biomechanical data for the yoke walk, atlas stone or log lift, and called for research into what these exercises train. [PubMed 31820223](https://pubmed.ncbi.nlm.nih.gov/31820223/) (C/D). The conditioning movements (burpees, wall balls, double-unders, toes-to-bar, handstand push-ups, muscle-ups, rope climbs, thrusters, kettlebell swings, ergometers) have no sport of their own in the app: they are library exercises under general strength, and choosing them is the coach's call. (P)
 
 ## Second pass: accessory and support work (2026-12-17)
 
@@ -154,11 +154,11 @@ Sources were found by live PubMed searches and checked against their PubMed reco
 | Exercise | Where used | Evidence | Grade | Verdict |
 |---|---|---|---|---|
 | Pin press, floor press, block pull, deficit deadlift, paused deadlift | Powerlifting (and 1 general plan for floor press) | Specificity to the competition lifts. No training studies found for these variants. | P | Coach's call, as with the paused and pin squat in the first pass. |
-| Snatch-grip deadlift, snatch pull, push jerk, split jerk, power clean | Weightlifting, CrossFit | Weightlifting derivatives: Suchomel, Comfort and Stone 2015 and the NSCA 2023 position statement (first pass). | D | Defensible |
+| Snatch-grip deadlift, snatch pull, push jerk, split jerk, power clean | Weightlifting | Weightlifting derivatives: Suchomel, Comfort and Stone 2015 and the NSCA 2023 position statement (first pass). | D | Defensible |
 | Zercher squat | 2 sports | Strongman specificity (lifting and carrying from the crook of the arm). No training study found. | Sport rule / P | Defensible in strongman. Elsewhere coach's call. |
 | Box jump, pogo jump, vertical jump to stick, squat jump, burpee broad jump | 1 to 3 sports | Plyometric meta-analyses (first pass). | A | Defensible |
 | Reverse, forward and walking lunge, box step-up | 1 to 6 sports | Unilateral training meta-analyses (first pass). | A (class) | Defensible |
-| Archer pull-up, dip, inverted row, pike push-up, air squat, kettlebell deadlift, dumbbell squat, jump rope | 1 sport each (mostly general strength and CrossFit) | Bodyweight and beginner progressions. The inverted row has muscle-activation support (Fenwick 2009, above). The rest have no study found. | C (inverted row) / P | Coach's call |
+| Archer pull-up, dip, inverted row, pike push-up, air squat, kettlebell deadlift, dumbbell squat, jump rope | 1 sport each (mostly general strength) | Bodyweight and beginner progressions. The inverted row has muscle-activation support (Fenwick 2009, above). The rest have no study found. | C (inverted row) / P | Coach's call |
 | Landmine press, half-kneeling dumbbell angled press | 11 and 5 sports | No study found. | P | Coach's call. Open decision 4. |
 
 ## Open decisions

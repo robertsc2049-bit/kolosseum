@@ -139,6 +139,6 @@ test("how a programme fits reads naturally: a 4-day plan for someone who trains 
     ["Your competition is in 5 weeks; this is an 8-week programme, so it won't peak on the day."]);
 });
 
-test("sports are named as the activity registry writes them: MMA, CrossFit, Brazilian jiu-jitsu - never 'Mma'", () => {
-  assert.deepEqual(["mma", "brazilian_jiu_jitsu", "crossfit", "rugby_union"].map(sportLabel), ["MMA", "Brazilian jiu-jitsu", "CrossFit", "Rugby union"]);
+test("sports are named as the activity registry writes them: MMA, Brazilian jiu-jitsu - never 'Mma'", () => {
+  assert.deepEqual(["mma", "brazilian_jiu_jitsu", "rugby_union"].map(sportLabel), ["MMA", "Brazilian jiu-jitsu", "Rugby union"]);
 });

@@ -193,9 +193,7 @@ test("periodisation: level ceilings, timed groups and distance/time doses hold i
             assert.ok(it.sets >= 1);
           }
           const groups = (items) => items.filter((x) => x.group_id && x.group_type !== "superset").map((x) => [x.exercise_id, x.sets, x.reps, x.group_time_cap_seconds]);
-          // CrossFit's conditioning changes with the cycle on purpose
-          // (test/strongman_stones_crossfit_conditioning_engine.test.mjs).
-          if (activity !== "crossfit") assert.deepEqual(groups(program.planned_items), groups(base[level]), `${activity}/${level}/${phase}/w${week}: timed groups untouched`);
+          assert.deepEqual(groups(program.planned_items), groups(base[level]), `${activity}/${level}/${phase}/w${week}: timed groups untouched`);
           checked++;
         }
       }

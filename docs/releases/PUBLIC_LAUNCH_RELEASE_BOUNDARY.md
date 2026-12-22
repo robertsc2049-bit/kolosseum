@@ -71,7 +71,6 @@ The public launch candidate uses the exact REG-FULL-09 accepted activity scope:
 - `general_strength`
 - `rugby_union`
 - `strongman`
-- `crossfit`
 - `football_soccer`
 - `netball`
 - `basketball`

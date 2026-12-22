@@ -115,7 +115,6 @@ export function programmeActivationIssues(template) {
     "general_strength",
     "rugby_union",
     "strongman",
-    "crossfit",
     "football_soccer",
     "netball",
     "basketball",

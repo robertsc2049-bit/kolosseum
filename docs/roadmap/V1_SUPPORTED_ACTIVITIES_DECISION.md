@@ -303,9 +303,9 @@ Authorisation: explicit direct chat instruction from the product owner ("do all"
 Rationale: grip sport is a distinct strength sport (grippers, pinch, thick-handle, rolling-handle and lever events), contested in its own federations, with no lifts in common with Olympic weightlifting. Its equipment and lifts were already in the registry (#1243); activating it needed only applicability rows (56 curated exercises), a programme (PROGRAM_GRIP_SPORT_V1 with beginner and pro variants), REG-FULL-07 templates (novice, intermediate, low-equipment), and the app's sport lists. It follows the same registry plan, substitution coverage plan, template plan, copy/legal review and CI proof this record requires for any post-v1 activity addition.
 Public and in-product copy may now also say that v1 supports grip sport. The remaining exclusions listed above are unchanged and still apply.
 
-## Amendment - Hyrox removed from v1's locked activities
+## Amendment - Hyrox and CrossFit removed from v1's locked activities
 Status: Accepted.
-v1 supported activities are now locked to the 32 listed in the prior amendments, less `hyrox`: 31 activities.
-Authorisation: explicit direct chat instruction from the product owner ("remove hyrox from the app entirely", 2026-12-22), who confirmed that nobody uses it and that the exercises stay for other sports.
-Scope: the sport, its divisions and race weights, its event types, its engine programme, its REG-FULL-07 templates and its three Kolosseum programmes are removed. The four exercises only it used (wall ball, sandbag lunge, ski ergometer, burpee broad jump) now belong to `crossfit`. A programme already published for it stays hidden.
-Public and in-product copy must no longer say that v1 supports Hyrox. Earlier amendments are kept as history.
+v1 supported activities are now locked to the 32 listed in the prior amendments, less `hyrox` and `crossfit`: 30 activities.
+Authorisation: explicit direct chat instruction from the product owner ("remove hyrox from the app entirely" and "also remove crossfit but keep the exercises", 2026-12-22), because both names are registered trade marks.
+Scope: both sports, their divisions and race weights, event types, engine programmes, REG-FULL-07 templates and Kolosseum programmes (three each) are removed. Every exercise stays: the twenty that only these sports used (such as wall ball, thruster, burpee, ski ergometer and double-under) now belong to `general_strength`. AMRAP, EMOM and for-time groups stay in the programme builder for every sport. A programme already published for either sport stays hidden.
+Public and in-product copy must no longer say that v1 supports Hyrox or CrossFit. Earlier amendments are kept as history.

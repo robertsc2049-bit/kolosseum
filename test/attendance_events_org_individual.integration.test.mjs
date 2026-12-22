@@ -303,7 +303,7 @@ test(
     // A regular coach (no org-owner session at all) is rejected outright.
     // ============================================================
     const coachAttempt = await request(baseUrl, "POST", `/org/organisations/${encodeURIComponent(gymOrgId)}/attendance-events`, {
-      title: "Tuesday CrossFit", location: "Main gym", activity_label: "CrossFit",
+      title: "Tuesday barbell class", location: "Main gym", activity_label: "Barbell class",
       occurrence_date: "2026-09-08", start_time: "18:00", end_time: "19:00"
     }, { cookie: coachA.cookie, csrf: coachA.csrf });
     assertStatus(coachAttempt, 401, "a coach session cannot create a gym-wide event via the owner route");
@@ -312,7 +312,7 @@ test(
     // A different org owner cannot reach this org at all.
     // ============================================================
     const otherOwnerAttempt = await request(baseUrl, "POST", `/org/organisations/${encodeURIComponent(gymOrgId)}/attendance-events`, {
-      title: "Tuesday CrossFit", location: "Main gym", activity_label: "CrossFit",
+      title: "Tuesday barbell class", location: "Main gym", activity_label: "Barbell class",
       occurrence_date: "2026-09-08", start_time: "18:00", end_time: "19:00"
     }, { cookie: otherOwner.cookie, csrf: otherOwner.csrf });
     assertStatus(otherOwnerAttempt, 403, "a different org owner cannot create an event for this org");
@@ -323,7 +323,7 @@ test(
     // event creation outright.
     // ============================================================
     const sharedModeAttempt = await request(baseUrl, "POST", `/org/organisations/${encodeURIComponent(teamOrgId)}/attendance-events`, {
-      title: "Tuesday CrossFit", location: "Main gym", activity_label: "CrossFit",
+      title: "Tuesday barbell class", location: "Main gym", activity_label: "Barbell class",
       occurrence_date: "2026-09-08", start_time: "18:00", end_time: "19:00"
     }, { cookie: owner.cookie, csrf: owner.csrf });
     assertStatus(sharedModeAttempt, 403, "a shared-mode org rejects gym-wide event creation");
@@ -335,7 +335,7 @@ test(
     // is auto-invited, and the outsider athlete is never swept in.
     // ============================================================
     const created = await request(baseUrl, "POST", `/org/organisations/${encodeURIComponent(gymOrgId)}/attendance-events`, {
-      title: "Tuesday CrossFit", description: "Whole-gym class", location: "Main gym", activity_label: "CrossFit",
+      title: "Tuesday barbell class", description: "Whole-gym class", location: "Main gym", activity_label: "Barbell class",
       occurrence_date: "2026-09-08", start_time: "18:00", end_time: "19:00",
       recurrence_rule: { frequency: "weekly", interval: 1, weekdays: ["tue"], ends: { type: "after_count", value: 2 } }
     }, { cookie: owner.cookie, csrf: owner.csrf });

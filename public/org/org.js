@@ -61,7 +61,6 @@ const POSITION_OPTIONS_BY_ACTIVITY = {
   powerlifting: [["athlete", "Athlete"]],
   general_strength: [["athlete", "Athlete"]],
   strongman: [["athlete", "Athlete"]],
-  crossfit: [["athlete", "Athlete"]],
   football_soccer: [
     ["athlete", "Not specified"],
     ["goalkeeper", "Goalkeeper"],

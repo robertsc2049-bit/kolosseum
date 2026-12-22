@@ -111,7 +111,7 @@ function GroupWorkoutFocus({ step }: { step: JsonRecord }) {
   );
 }
 
-// Rx or scaled: CrossFit scores are only comparable like for like.
+// Rx or scaled: workout scores are only comparable like for like.
 function ScaledToggle({ session }: { session: ReturnType<typeof useAthleteSessionExecution> }) {
   return (
     <fieldset className="rx-scaled-toggle">

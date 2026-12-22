@@ -92,7 +92,6 @@ test("exercise slots: competition lifts, event implements and timed-group moveme
   for (const lift of ["snatch", "clean_and_jerk", "push_jerk"]) assert.ok(fixedIn("olympic_weightlifting").has(lift), lift);
   for (const implement of ["yoke_walk", "strongman_log_press", "axle_bar_press"]) assert.ok(fixedIn("strongman").has(implement), implement);
   for (const lift of ["pull_up", "dip"]) assert.ok(fixedIn("street_lifting").has(lift), lift);
-  for (const move of ["burpee", "air_squat", "thruster"]) assert.ok(fixedIn("crossfit").has(move), `crossfit metcon ${move}`);
   // Everything else is open: a rugby or boxing programme names nothing.
   assert.equal(fixedIn("rugby_union").size, 0);
   assert.equal(fixedIn("boxing").size, 0);

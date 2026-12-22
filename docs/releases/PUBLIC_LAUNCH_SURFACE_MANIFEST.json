@@ -10,7 +10,7 @@
   },
   "sources": {
     "launch_00_boundary": "docs/releases/PUBLIC_LAUNCH_RELEASE_BOUNDARY.json",
-    "launch_00_boundary_blob_sha": "117dbde89fb0a7d5abc312c634e33ab30a28dace",
+    "launch_00_boundary_blob_sha": "cbdaf1e6fd48dd828e4faf0f5f30cc912a144b4b",
     "ui_function_manifest": "product/ui/function_manifest.json",
     "ui_function_manifest_blob_sha": "cd78d0e153d50d5c1c9c6fac75827a020f7e718d",
     "full_ui_gap_report": "docs/product/FULL_UI_GAP_REPORT.md",

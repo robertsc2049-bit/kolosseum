@@ -23,7 +23,6 @@ export const POSITION_OPTIONS_BY_ACTIVITY: Record<string, readonly { id: string;
   powerlifting: [{ id: "athlete", label: "Athlete" }],
   general_strength: [{ id: "athlete", label: "Athlete" }],
   strongman: [{ id: "athlete", label: "Athlete" }],
-  crossfit: [{ id: "athlete", label: "Athlete" }],
   football_soccer: [
     { id: "athlete", label: "Not specified" },
     { id: "goalkeeper", label: "Goalkeeper" },

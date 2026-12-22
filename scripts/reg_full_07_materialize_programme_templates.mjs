@@ -96,16 +96,6 @@ export const REG_FULL_07_FAMILY_SPECS = Object.freeze([
     Object.freeze([work("dumbbell_bench_press", 3, 10), work("kettlebell_farmers_carry", 3, 1)]),
     Object.freeze([work("kettlebell_deadlift", 3, 10), work("dumbbell_bench_press", 3, 8), work("kettlebell_farmers_carry", 3, 1)])
   ]) }),
-  Object.freeze({ template_id: "crossfit_novice", activity_id: "crossfit", weeks: 2, low_equipment: false, days: Object.freeze([
-    Object.freeze([work("thruster", 4, 6), work("toes_to_bar", 3, 8)])
-  ]) }),
-  Object.freeze({ template_id: "crossfit_intermediate", activity_id: "crossfit", weeks: 2, low_equipment: false, days: Object.freeze([
-    Object.freeze([work("power_clean", 5, 3), work("muscle_up", 3, 5)]),
-    Object.freeze([work("snatch", 5, 3), work("push_jerk", 5, 3)])
-  ]) }),
-  Object.freeze({ template_id: "crossfit_low_equipment", activity_id: "crossfit", weeks: 2, low_equipment: true, days: Object.freeze([
-    Object.freeze([work("toes_to_bar", 3, 8), work("handstand_push_up", 3, 5)])
-  ]) }),
   Object.freeze({ template_id: "football_soccer_off_season", activity_id: "football_soccer", weeks: 4, low_equipment: false, days: Object.freeze([
     Object.freeze([work("box_jump", 3, 5), work("back_squat", 4, 6), work("dumbbell_bench_press", 4, 8), work("single_arm_dumbbell_row", 4, 10)]),
     Object.freeze([work("backward_overhead_medicine_ball_throw", 4, 5), work("romanian_deadlift", 4, 6), work("dumbbell_overhead_press", 3, 8)]),

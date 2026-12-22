@@ -364,8 +364,12 @@ test("a beginner who opens a session after 5 weeks off but doesn't train still g
   for (const e of training(later.planned_session.exercises)) if (e.intensity?.type === "load") assert.ok(e.intensity.value < 40, `${e.exercise_id} ${e.intensity.value}`);
 }));
 
-test("a CrossFit beginner's starter week saves with its AMRAP, and the session runs it as one", { timeout: 240000 }, () => withServer(async (athlete) => {
-  const a = await athlete("crossfit", "beginner", 3, { no_fixed_date: true });
+test("a week with an AMRAP in it saves, and the session runs it as one", { timeout: 240000 }, () => withServer(async (athlete) => {
+  const a = await athlete("general_strength", "beginner", 3, { no_fixed_date: true });
+  const days = structuredClone(a.starter);
+  const dose = { intensity: { type: "bodyweight" }, rest_seconds: 0, group: { group_id: "metcon", group_type: "amrap", time_cap_seconds: 600 } };
+  days[0].items.push(...["band_assisted_pull_up", "burpee", "air_squat"].map((exercise_id) => ({ exercise_id, sets: 1, reps: 8, dose })));
+  assertStatus(await a.call("PUT", "/account/onboarding/training-week", { days }), 200, "save the week with an AMRAP");
   const workout = training(created(await a.create(), "day 1").planned_session.exercises).filter((e) => e.group_type === "amrap");
   assert.deepEqual(workout.map((e) => e.exercise_id), ["band_assisted_pull_up", "burpee", "air_squat"]);
   assert.ok(workout.every((e) => e.group_time_cap_seconds > 0));

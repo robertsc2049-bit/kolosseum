@@ -16,17 +16,17 @@ const working = (s) => ({ ...s, items: s.items.filter((i) => !i.segment) });
 const allSessionsOf = (p) => p.blocks.flatMap((b) => b.weeks.flat());
 const sessionsOf = (p) => allSessionsOf(p).map(working);
 
-test("seventy-five programmes: every sport has its own, team sports by family and position, athletics by event group, sport foundations for beginners, and pro versions of the sport builds and preps", () => {
+test("seventy-two programmes: every sport has its own, team sports by family and position, athletics by event group, sport foundations for beginners, and pro versions of the sport builds and preps", () => {
   assert.deepEqual(PROGRAMMES.map((p) => p.key), [
     "beginner_full_body", "intermediate_upper_lower", "powerlifting_meet_prep",
     "collision_forwards_off_season", "collision_backs_off_season", "collision_in_season", "field_ice_off_season", "field_ice_in_season", "court_off_season", "court_in_season",
     "endurance_run_ride_strength", "triathlon_strength", "endurance_swim_row_paddle_strength", "endurance_in_season", "combat_strength_power", "combat_fight_camp", "tennis_off_season", "tennis_in_season",
     "cricket_off_season", "cricket_fast_bowler_off_season", "cricket_in_season", "athletics_power_build", "athletics_throws_build", "athletics_competition_season",
-    "strongman_strength_events", "street_lifting_meet_prep", "crossfit_strength_conditioning",
+    "strongman_strength_events", "street_lifting_meet_prep",
     "olympic_weightlifting_meet_prep",
     "collision_forwards_off_season_pro", "collision_backs_off_season_pro", "field_ice_off_season_pro", "court_off_season_pro", "tennis_off_season_pro", "cricket_off_season_pro", "combat_strength_power_pro", "athletics_power_build_pro", "endurance_run_ride_strength_pro", "triathlon_strength_pro", "endurance_swim_row_paddle_strength_pro",
-    "beginner_contact_foundation", "beginner_field_court_foundation", "beginner_weightlifting_foundation", "beginner_street_lifting_foundation", "beginner_crossfit_on_ramp",
-    "powerlifting_meet_prep_pro", "olympic_weightlifting_meet_prep_pro", "strongman_strength_events_pro", "street_lifting_meet_prep_pro", "crossfit_strength_conditioning_pro",
+    "beginner_contact_foundation", "beginner_field_court_foundation", "beginner_weightlifting_foundation", "beginner_street_lifting_foundation",
+    "powerlifting_meet_prep_pro", "olympic_weightlifting_meet_prep_pro", "strongman_strength_events_pro", "street_lifting_meet_prep_pro",
     "beginner_grip_sport_foundation", "grip_sport_meet_prep", "grip_sport_meet_prep_pro",
     // The recognised programmes (recognised_programmes.mjs).
     "bodyweight_fundamentals", "novice_linear_3x5", "novice_5x5", "novice_amrap_linear", "wave_531_full_body",
@@ -117,7 +117,7 @@ test("each programme is listed for the athletes its design notes describe", () =
   for (const key of ["tennis_off_season", "tennis_in_season"]) assert.deepEqual(byKey[key].activity_ids, ["tennis"], key);
   for (const key of ["cricket_off_season", "cricket_fast_bowler_off_season", "cricket_in_season"]) assert.deepEqual(byKey[key].activity_ids, ["cricket"], key);
   for (const key of ["athletics_power_build", "athletics_throws_build", "athletics_competition_season"]) assert.deepEqual(byKey[key].activity_ids, ["athletics"], key);
-  for (const [key, sport] of [["strongman_strength_events", "strongman"], ["street_lifting_meet_prep", "street_lifting"], ["crossfit_strength_conditioning", "crossfit"], ["olympic_weightlifting_meet_prep", "olympic_weightlifting"]]) assert.deepEqual(byKey[key].activity_ids, [sport], key);
+  for (const [key, sport] of [["strongman_strength_events", "strongman"], ["street_lifting_meet_prep", "street_lifting"], ["olympic_weightlifting_meet_prep", "olympic_weightlifting"]]) assert.deepEqual(byKey[key].activity_ids, [sport], key);
   for (const p of PROGRAMMES.filter((x) => x.listing.activity_ids.length && x.key !== "powerlifting_meet_prep")) {
     assert.deepEqual(p.listing.levels, p.key.endsWith("_pro") ? ["pro"] : p.key.startsWith("beginner_") ? ["beginner"] : ["amateur", "pro"], `${p.key}: sport foundations are for beginners; pro versions are for pros`);
   }
@@ -200,7 +200,6 @@ test("each finished programme leads somewhere sensible: off-season to in-season 
     cricket_fast_bowler_off_season: "cricket_in_season",
     beginner_weightlifting_foundation: "olympic_weightlifting_meet_prep",
     beginner_street_lifting_foundation: "street_lifting_meet_prep",
-    beginner_crossfit_on_ramp: "crossfit_strength_conditioning",
     powerlifting_meet_prep_pro: "intermediate_upper_lower",
     olympic_weightlifting_meet_prep_pro: "intermediate_upper_lower",
     strongman_strength_events_pro: "intermediate_upper_lower",
@@ -390,14 +389,6 @@ test("a strongman loads stones - to a platform and over a bar - and pulls an axl
   for (const s of sessionsOf(p).filter((x) => x.title === "Event day")) for (const i of s.items.filter((x) => x.note)) assert.match(i.note, /contest/u, i.id);
 });
 
-test("CrossFit varies the conditioning week to week, and retests week 1's benchmark in week 8", () => {
-  const p = PROGRAMMES.find((x) => x.key === "crossfit_strength_conditioning");
-  const weeks = p.blocks.flatMap((b) => b.weeks);
-  const piece = (week, day) => week[day].items.filter((i) => i.group).map((i) => i.id).join(",");
-  for (const day of [0, 1, 2, 3]) assert.ok(new Set(weeks.slice(0, 4).map((w) => piece(w, day))).size === 4, `day ${day + 1}: four different workouts in four weeks`);
-  assert.equal(piece(weeks[7], 0), piece(weeks[0], 0), "week 8 retests week 1");
-});
-
 test("an intermediate's heavy 5s top out at 80%, and weeks 3 and 7 end each main lift with a rep-out that re-sets the max", () => {
   const p = PROGRAMMES.find((x) => x.key === "intermediate_upper_lower");
   const weeks = p.blocks.flatMap((b) => b.weeks);
@@ -441,7 +432,7 @@ test("a new street lifter builds bodyweight pull-ups and dips for eight weeks be
 });
 
 test("a pro powerlifter adds a heavy-single day and peaks at 95%; a pro weightlifter's last heavy single is 95%; pro preps add a day and leave the taper alone", () => {
-  for (const key of ["powerlifting_meet_prep", "olympic_weightlifting_meet_prep", "strongman_strength_events", "street_lifting_meet_prep", "crossfit_strength_conditioning"]) {
+  for (const key of ["powerlifting_meet_prep", "olympic_weightlifting_meet_prep", "strongman_strength_events", "street_lifting_meet_prep"]) {
     const amateur = PROGRAMMES.find((p) => p.key === key);
     const pro = PROGRAMMES.find((p) => p.key === `${key}_pro`);
     assert.equal(pro.listing.days_per_week, amateur.listing.days_per_week + 1, key);

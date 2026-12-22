@@ -70,7 +70,7 @@ function phase1Input() {
     phase1_schema_version: "1.0.0",
     actor_type: "athlete",
     execution_scope: "individual",
-    activity_id: "crossfit",
+    activity_id: "general_strength",
     nd_mode: false,
     instruction_density: "standard",
     exposure_prompt_density: "standard",
@@ -83,8 +83,8 @@ async function registerAccount(baseUrl, actorType, label, nonce) {
     actor_type: actorType,
     display_name: label,
     email: `${label.toLowerCase().replaceAll(/[^a-z0-9]/gu, "_")}_${nonce}@example.com`,
-    password: "Full82cCrossfitGroupWorkouts!2026",
-    activity_id: "crossfit",
+    password: "Full82cTimedGroupWorkouts!2026",
+    activity_id: "general_strength",
     accepted_terms: true,
     accepted_consent: true,
     accepted_terms_version: "terms_v1",
@@ -251,8 +251,8 @@ async function createActivatedTemplate(baseUrl, coachUserId, name) {
     coach_user_id: coachUserId,
     template_version: 1,
     template_name: name,
-    description: "FULL-UI-82C crossfit group-workout proof.",
-    activity_id: "crossfit",
+    description: "FULL-UI-82C group-workout proof.",
+    activity_id: "general_strength",
     event_plan: null,
     blocks: [blockWithSessions()],
     updated_at_iso8601: new Date().toISOString()
@@ -292,7 +292,7 @@ async function createSessionForAthlete(baseUrl, coach, athleteUserId, nonce) {
       coach_user_id: coach.userId,
       athlete_user_id: athleteUserId,
       template_id: template.template_id,
-      activity_id: "crossfit",
+      activity_id: "general_strength",
       event_id: ""
     },
     { cookie: coach.cookie, csrf: coach.csrf }
@@ -329,7 +329,7 @@ async function getEvents(baseUrl, sessionId) {
 }
 
 test(
-  "FULL-UI-82C crossfit group workouts: a real complex and a real AMRAP group build, execute and complete atomically through the real HTTP routes",
+  "FULL-UI-82C group workouts: a real complex and a real AMRAP group build, execute and complete atomically through the real HTTP routes",
   async () => {
     const nonce = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
     let server = null;

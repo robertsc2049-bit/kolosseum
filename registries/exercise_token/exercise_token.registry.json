@@ -35,7 +35,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_id": "squat",
@@ -152,7 +151,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_id": "core_anti_extension",

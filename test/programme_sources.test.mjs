@@ -9,7 +9,7 @@ import { PROGRAMME_SOURCES } from "../product/programmes/programme_sources.mjs";
 import { RECOGNISED_PROGRAMMES } from "../product/programmes/recognised_programmes.mjs";
 
 test("every programme lists at least one source, each a citation with an optional https link", () => {
-  assert.ok(PROGRAMMES.length >= 75);
+  assert.ok(PROGRAMMES.length >= 72);
   for (const programme of PROGRAMMES) {
     const sources = programme.listing.sources;
     assert.ok(Array.isArray(sources) && sources.length >= 1, `${programme.key} has no sources`);
@@ -48,7 +48,6 @@ test("a programme cites the named methods it uses", () => {
     [/copenhagen/iu, /^Har\u00f8y J/u, "Copenhagen adductions cite Har\u00f8y 2019"],
     [/nordic/iu, /van der Horst/u, "Nordics cite van der Horst 2015"],
     [/contrast/iu, /^Seitz LB, Haff GG/u, "contrast pairs cite Seitz & Haff 2016"],
-    [/"type":"(?:amrap|emom|for_time)"/u, /^Glassman G/u, "AMRAP/EMOM/for-time cite Glassman 2002"],
     [/conjugate|max effort|dynamic effort/iu, /^Zatsiorsky VM/u, "the conjugate method cites Zatsiorsky & Kraemer 2006"]
   ];
   for (const [uses_it, cited, label] of checks) {

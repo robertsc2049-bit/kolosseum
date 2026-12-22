@@ -66,7 +66,6 @@ export const ATHLETE_POSITIONS_BY_ACTIVITY: Readonly<Record<string, readonly str
   powerlifting: Object.freeze(["athlete"]),
   general_strength: Object.freeze(["athlete"]),
   strongman: Object.freeze(["athlete"]),
-  crossfit: Object.freeze(["athlete"]),
   football_soccer: Object.freeze([
     "athlete", "goalkeeper", "defender", "midfielder", "forward"
   ]),

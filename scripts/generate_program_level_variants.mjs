@@ -283,7 +283,7 @@ function attachWeek(label, activity, target, levelTargets, days) {
 }
 // Run directly, this rewrites the program registry's level variants. NOTE: the
 // registry has since been hand-fixed in places this script doesn't reproduce
-// (timed neck holds, beginner weightlifting hang variations, CrossFit scaling),
+// (timed neck holds, beginner weightlifting hang variations),
 // so it is imported for its rules (scripts/apply_role_programmes.mjs) rather
 // than re-run wholesale.
 const FIXED_EXERCISES = {

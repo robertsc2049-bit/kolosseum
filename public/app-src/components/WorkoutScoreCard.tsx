@@ -3,8 +3,8 @@ import React from "react";
 import { type JsonRecord } from "../api/transport";
 import { formatDate, groupTimingLabel, titleCase } from "../utils/format";
 
-// One timed workout (AMRAP, EMOM, for time) and its scores over time, the way
-// CrossFit keeps them: Rx and scaled are labelled on every score and have
+// One timed workout (AMRAP, EMOM, for time) and its scores over time:
+// Rx and scaled are labelled on every score and have
 // separate bests - shared by the coach's and the athlete's progress panels.
 export function WorkoutScoreCard({ workout, exercises }: { workout: JsonRecord; exercises: JsonRecord[] }) {
   const name = (id: string) => {

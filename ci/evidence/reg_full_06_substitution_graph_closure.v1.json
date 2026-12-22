@@ -31,22 +31,22 @@
   },
   "counts": {
     "exercise_count": 556,
-    "edge_count": 3547,
-    "source_exercise_count": 507,
-    "target_exercise_count": 455,
+    "edge_count": 3668,
+    "source_exercise_count": 510,
+    "target_exercise_count": 457,
     "equipment_change_type_counts": {
-      "same_required_equipment": 957,
-      "lateral": 1442,
-      "downgrade": 1148
+      "same_required_equipment": 1002,
+      "lateral": 1471,
+      "downgrade": 1195
     }
   },
   "hashes": {
-    "exercise_registry_sha256": "a6eb13c53884c1eaedfcff21b908e4962f3a06c817355ba991f2bb23c7f423c5",
-    "movement_registry_sha256": "9b02da1faf2b43cfd4688b95499f3b576e3ebdec335ab0d0261dc257f4580b74",
-    "equipment_registry_sha256": "52440af0ee78d8036371a27446acbe23ff72c0aa56ee02577b27433d4c86fb12",
+    "exercise_registry_sha256": "273ec8220b2af48561b1f3b225f335493b192ecf6a3ad822023ddfad129fa6ea",
+    "movement_registry_sha256": "a1f2f7bc1faf105c1f756e758f8f5e13e870cdbde57e28bd8257ebf11c674a15",
+    "equipment_registry_sha256": "98cc40ae85fd58d0c306e5640d113854964026e1699bcb2974f025fa913d206b",
     "equipment_compatibility_registry_sha256": "e4b73d4ac8f849595a7a405b14143b5ce82b8bb07ad80500a9f42a7f0803a843",
-    "activity_applicability_registry_sha256": "0d27a153aa89bd91648a8c283f675bf23fa919be1e6a647e349c0bf55e2977c7",
-    "substitution_registry_sha256": "a5096237691d0a3992ea8304380104fcad1430d821edc559fe0422a3c738a463",
+    "activity_applicability_registry_sha256": "75ae65b6022c69d8ba9fe646b18ef192eda357aaf8c6e4db9112a77ef6bd03c4",
+    "substitution_registry_sha256": "d4ecdb4922352d5b23aba1e9d9ba331669455d9b680b352511d879480e98f524",
     "legacy_graph_sha256": "8d97eab5a2149e6e8634f7bf82f3179ae78c2906825bc46fe6588c1d984852c9"
   }
 }

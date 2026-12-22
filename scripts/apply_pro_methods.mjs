@@ -12,7 +12,7 @@
 // - heavier primaries: a rep fewer on % work (strength, not more volume);
 // - each strength sport's own advanced variations (pin squats and deficit
 //   pulls; the full clean, snatch pulls and the split jerk; muscle-ups and
-//   archer pull-ups; Hercules holds and rope climbs; pistols in CrossFit).
+//   archer pull-ups; Hercules holds and rope climbs).
 // It edits the registry's current pro variants in place (they carry later
 // hand-fixes the level generator doesn't reproduce) and records each pro
 // variant it has done in scripts/apply_pro_methods.done.json, so a second run
@@ -43,7 +43,6 @@ const PRO_SWAPS_BY_ACTIVITY = {
   strongman: { romanian_deadlift: "deficit_deadlift" },
   street_lifting: { dumbbell_curl: "muscle_up", single_arm_dumbbell_row: "archer_pull_up" },
   grip_sport: { hammer_curl: "hercules_hold", barbell_row: "rope_climb" },
-  crossfit: { power_clean: "clean", air_squat: "pistol_squat" },
   // General strength pros train the barbell and bodyweight versions.
   general_strength: { goblet_squat: "back_squat", dumbbell_bench_press: "bench_press", lat_pulldown: "pull_up", split_squat: "bulgarian_split_squat" },
   // A rugby player with no position may be a forward: box jumps beside the
@@ -120,7 +119,7 @@ function heavier(ids, items, activity) {
 // Forwards contrast with 2 box jumps a set: 12 low-impact contacts beside a heavy pull, not 18 depth jumps.
 const LOW_IMPACT_CONTRAST_ROLES = new Set(["rugby_union/forwards", "rugby_league/forwards"]);
 function contrast(ids, items, dayId, activity, role = null) {
-  if (STRENGTH.has(activity) || ["crossfit", "grip_sport"].includes(activity)) return [ids, items];
+  if (STRENGTH.has(activity) || activity === "grip_sport") return [ids, items];
   const lift = ids.findIndex((id, i) => LOWER_STRENGTH.has(ex[id]?.movement_pattern_id) && items[i].intensity?.type === "percent_1rm" && items[i].intensity.value >= 70 && !items[i].group);
   const jump = ids.findIndex((id, i) => /^jump_/u.test(ex[id]?.movement_pattern_id ?? "") && !items[i].group && !items[i].distance_m && !items[i].duration_seconds);
   if (lift < 0 || jump < 0) return [ids, items];

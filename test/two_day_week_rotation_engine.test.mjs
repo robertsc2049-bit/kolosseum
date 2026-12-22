@@ -36,7 +36,7 @@ test("a street lifter on 2 days a week squats", () => {
 
 test("in strength, hybrid and combat sports, a 2-day week trains every day type of the 3-day week", () => {
   let checked = 0;
-  for (const activity of ["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "grip_sport", "general_strength", "crossfit", "boxing", "muay_thai", "mma", "wrestling", "judo", "brazilian_jiu_jitsu"]) {
+  for (const activity of ["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "grip_sport", "general_strength", "boxing", "muay_thai", "mma", "wrestling", "judo", "brazilian_jiu_jitsu"]) {
     const phase = MACRO_PHASES_BY_MODEL[cycleModelFor(activity)][1];
     for (const level of ["amateur", "pro"]) {
       const three = new Set(block(activity, level, phase, 3).map((p) => p.training_cycle.day_focus));
@@ -45,7 +45,7 @@ test("in strength, hybrid and combat sports, a 2-day week trains every day type 
       checked++;
     }
   }
-  assert.equal(checked, 26);
+  assert.equal(checked, 24);
 });
 
 test("a rugby player on 2 days a week keeps the lower-body power and upper-body strength days", () => {

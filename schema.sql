@@ -2886,7 +2886,7 @@ CREATE TABLE IF NOT EXISTS product_organisations (
     CHECK (
       activity_id IS NULL OR activity_id IN (
         'powerlifting', 'general_strength', 'rugby_union', 'strongman',
-        'crossfit', 'football_soccer', 'netball', 'basketball',
+        'football_soccer', 'netball', 'basketball',
         'rugby_sevens', 'field_hockey', 'ice_hockey', 'volleyball',
         'cricket', 'american_football', 'athletics', 'swimming',
         'olympic_weightlifting', 'cycling', 'rowing', 'kayaking',
@@ -2954,7 +2954,7 @@ BEGIN
       CHECK (
         activity_id IS NULL OR activity_id IN (
           'powerlifting', 'general_strength', 'rugby_union', 'strongman',
-          'crossfit', 'football_soccer', 'netball', 'basketball',
+          'football_soccer', 'netball', 'basketball',
           'rugby_sevens', 'field_hockey', 'ice_hockey', 'volleyball',
           'cricket', 'american_football', 'athletics', 'swimming',
           'olympic_weightlifting', 'cycling', 'rowing', 'kayaking',
@@ -2974,16 +2974,17 @@ $$;
 ALTER TABLE product_organisations
   DROP CONSTRAINT IF EXISTS product_organisations_activity_id_check;
 
--- HYROX was removed from the app (2026-12-22). A gym saved with it goes back to
+-- HYROX and CrossFit were removed from the app (2026-12-22: both are registered
+-- trade marks). A gym saved with either goes back to
 -- no declared sport, or the CHECK below would refuse the row and stop a deploy.
-UPDATE product_organisations SET activity_id = NULL WHERE activity_id = 'hyrox';
+UPDATE product_organisations SET activity_id = NULL WHERE activity_id IN ('hyrox', 'crossfit');
 
 ALTER TABLE product_organisations
   ADD CONSTRAINT product_organisations_activity_id_check
     CHECK (
       activity_id IS NULL OR activity_id IN (
         'powerlifting', 'general_strength', 'rugby_union', 'strongman',
-        'crossfit', 'football_soccer', 'netball', 'basketball',
+        'football_soccer', 'netball', 'basketball',
         'rugby_sevens', 'field_hockey', 'ice_hockey', 'volleyball',
         'cricket', 'american_football', 'athletics', 'swimming',
         'olympic_weightlifting', 'cycling', 'rowing', 'kayaking',

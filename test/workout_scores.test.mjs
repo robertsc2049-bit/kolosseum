@@ -1,4 +1,4 @@
-// Workout scores the way a CrossFit coach keeps them: the same workout over
+// Workout scores the way a coach keeps them: the same workout over
 // time, Rx and scaled never mixed.
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -4,19 +4,19 @@
   "slice_id": "REG-FULL-07",
   "status": "closed",
   "canonical_registry_path": "registries/program/sport_program_template.registry.json",
-  "canonical_registry_sha256": "764b62201925bc99ccde03be6a840f6ea7a691d2578a1ffba62794b6acf70400",
+  "canonical_registry_sha256": "b55dc50f7c131570afc4a1e8962c5a84694d2e99031ed9c3f2653825ed413d06",
   "source_authorities": {
     "activity": {
       "path": "registries/activity/activity.registry.json",
-      "sha256": "f90c9409c8c38be7df45d0fff0a1e112f49c5fba0db4ae7bba72123cb6f90ef5"
+      "sha256": "0afe0979ae6d0fdc2ce13b051a68562458f34d35fdc0ab6326eb4260018d4e8d"
     },
     "exercise": {
       "path": "registries/exercise/exercise.registry.json",
-      "sha256": "a6eb13c53884c1eaedfcff21b908e4962f3a06c817355ba991f2bb23c7f423c5"
+      "sha256": "273ec8220b2af48561b1f3b225f335493b192ecf6a3ad822023ddfad129fa6ea"
     },
     "equipment": {
       "path": "registries/equipment/equipment.registry.json",
-      "sha256": "52440af0ee78d8036371a27446acbe23ff72c0aa56ee02577b27433d4c86fb12"
+      "sha256": "98cc40ae85fd58d0c306e5640d113854964026e1699bcb2974f025fa913d206b"
     },
     "equipmentCompatibility": {
       "path": "registries/exercise_equipment_compatibility/exercise_equipment_compatibility.registry.json",
@@ -24,15 +24,15 @@
     },
     "applicability": {
       "path": "registries/exercise_activity_applicability/exercise_activity_applicability.registry.json",
-      "sha256": "0d27a153aa89bd91648a8c283f675bf23fa919be1e6a647e349c0bf55e2977c7"
+      "sha256": "75ae65b6022c69d8ba9fe646b18ef192eda357aaf8c6e4db9112a77ef6bd03c4"
     },
     "substitution": {
       "path": "registries/substitution/substitution.registry.json",
-      "sha256": "a5096237691d0a3992ea8304380104fcad1430d821edc559fe0422a3c738a463"
+      "sha256": "d4ecdb4922352d5b23aba1e9d9ba331669455d9b680b352511d879480e98f524"
     },
     "legacyProgram": {
       "path": "registries/program/program.registry.json",
-      "sha256": "ba6e167a5a162d5b4bb613a42115b7abc12f35b99c7d7696f5de2dfbc89af35b"
+      "sha256": "b1dff107dce57958730ba0f345dbb8f5e62e0281b838702bfeeaf80cb140b01d"
     },
     "legacyWarmup": {
       "path": "registries/exercise/exercise_warmup_mapping.registry.json",
@@ -40,7 +40,7 @@
     },
     "surfaceManifest": {
       "path": "registries/final_registry_surface_manifest.json",
-      "sha256": "b1de28a6a734e7aa2b91fd0aa7a9616258c840b0ee14d9c53b093e0703139117"
+      "sha256": "99b1da1e31622f9f49043b618008839f76f26f705f922634ba0b0d0644ec64d7"
     },
     "schemaManifest": {
       "path": "registries/final_registry_schema_manifest.json",
@@ -48,13 +48,12 @@
     }
   },
   "counts": {
-    "template_count": 105,
+    "template_count": 102,
     "templates_by_activity": {
       "powerlifting": 4,
       "general_strength": 3,
       "rugby_union": 4,
       "strongman": 3,
-      "crossfit": 3,
       "football_soccer": 4,
       "netball": 4,
       "basketball": 4,
@@ -82,9 +81,9 @@
       "street_lifting": 3,
       "grip_sport": 3
     },
-    "low_equipment_templates": 30,
-    "unique_scheduled_exercises": 35,
-    "scheduled_work_items": 2784
+    "low_equipment_templates": 29,
+    "unique_scheduled_exercises": 29,
+    "scheduled_work_items": 2768
   },
   "family_ids": [
     "powerlifting_novice",
@@ -101,9 +100,6 @@
     "strongman_novice",
     "strongman_intermediate",
     "strongman_low_equipment",
-    "crossfit_novice",
-    "crossfit_intermediate",
-    "crossfit_low_equipment",
     "football_soccer_off_season",
     "football_soccer_pre_season",
     "football_soccer_in_season",

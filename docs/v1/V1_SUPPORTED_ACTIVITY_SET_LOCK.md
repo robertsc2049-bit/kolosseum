@@ -16,9 +16,8 @@ The locked v1 supported activities are exactly:
 2. general_strength
 3. rugby_union
 4. strongman
-5. crossfit
 
-No other activity is active in v1 unless a later named boundary-change slice deliberately replaces this record and updates all linked guards, fixtures, tests, and release-boundary records. (Strongman and crossfit were added by such amendments - see docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md.)
+No other activity is active in v1 unless a later named boundary-change slice deliberately replaces this record and updates all linked guards, fixtures, tests, and release-boundary records. (Strongman was added by such an amendment - see docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md.)
 
 ## Boundary
 
@@ -54,7 +53,6 @@ The supported activity set contains only:
 - general_strength
 - rugby_union
 - strongman
-- crossfit
 
 Unsupported activities are rejected by boundary guards or remain dormant according to the release boundary.
 
@@ -93,7 +91,7 @@ The required proof is:
 S-V1-20 is accepted when:
 
 - docs/v1/V1_SUPPORTED_ACTIVITY_SET_LOCK.md exists
-- the supported set is exactly powerlifting, general_strength, rugby_union, strongman, and crossfit
+- the supported set is exactly powerlifting, general_strength, rugby_union, and strongman
 - the negative fixture exists
 - unsupported activity ids in the fixture are rejected
 - the S-V1-20 test exists and passes
@@ -123,5 +121,5 @@ The locked activity set now additionally includes `street_lifting`, per the amen
 ## Amendment - Grip sport activated (thirty-second locked activity)
 The locked activity set now additionally includes `grip_sport`, per the amendment recorded in docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md. Like strongman and street lifting, it uses a curated exercise set (56 exercises: every grip and forearm lift plus the pulls, carries, pulling, pressing and trunk work a grip athlete trains) rather than the full registry.
 
-## Amendment - Hyrox removed (thirty-one locked activities)
-The locked activity set no longer includes `hyrox`, per the amendment recorded in docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md. The set is now 31 activities. Mentions of it above are history. The four exercises only it used (wall ball, sandbag lunge, ski ergometer, burpee broad jump) now belong to `crossfit`.
+## Amendment - Hyrox and CrossFit removed (thirty locked activities)
+The locked activity set no longer includes `hyrox` or `crossfit` (both are registered trade marks), per the amendment recorded in docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md. The set is now 30 activities. Mentions of them above are history. The exercises only they used now belong to `general_strength`.

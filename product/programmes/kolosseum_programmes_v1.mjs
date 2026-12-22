@@ -943,80 +943,6 @@ const streetLifting = {
 };
 
 // ---------------------------------------------------------------------------
-// 13. CrossFit - amateur and pro, 4 days a week, 8 weeks. Strength or skill
-// first while fresh (squat, Olympic lifts, strict gymnastics), then one
-// conditioning piece in a different time domain each day: a short For Time,
-// an AMRAP, an EMOM and a longer chipper. Strict before kipping; Olympic
-// lifts in low reps, never high reps under fatigue.
-const CF_PCT = [72.5, 75, 77.5, 65, 77.5, 80, 82.5, 70];
-const rx = "Rx or scaled - log which.";
-// Each pool: four workouts in one time domain, rotated week to week.
-const CF_SHORT = [
-  () => [ex("thruster", 3, 12, { rpe: 7 }, 0, rx), ex("pull_up", 3, 12, "bw", 0, "Kip only once you have 10 strict.")],
-  () => [ex("wall_ball", 3, 15, { rpe: 7 }, 0, rx), ex("toes_to_bar", 3, 12, "bw", 0, "Scale to knee raises.")],
-  () => [ex("rowing_ergometer", 3, { metres: 500 }, { rpe: 8 }, 0), ex("burpee", 3, 12, "bw", 0)],
-  () => [ex("deadlift", 3, 10, { rpe: 7 }, 0, rx), ex("box_jump", 3, 12, "bw", 0, "Step down.")]
-];
-const CF_AMRAP = [
-  () => [ex("kettlebell_swing", 1, 15, { rpe: 7 }, 0), ex("box_jump", 1, 10, "bw", 0, "Step down."), ex("burpee", 1, 10, "bw", 0)],
-  () => [ex("wall_ball", 1, 15, { rpe: 7 }, 0, rx), ex("pull_up", 1, 10, "bw", 0), ex("rowing_ergometer", 1, { metres: 250 }, { rpe: 8 }, 0)],
-  () => [ex("double_under", 1, 50, "bw", 0, "Scale to 100 single-unders."), ex("kettlebell_swing", 1, 20, { rpe: 7 }, 0), ex("push_up", 1, 15, "bw", 0)],
-  () => [ex("bike_ergometer", 1, { metres: 500 }, { rpe: 8 }, 0), ex("air_squat", 1, 20, "bw", 0), ex("toes_to_bar", 1, 10, "bw", 0, "Scale to knee raises.")]
-];
-const CF_EMOM = [
-  () => [ex("double_under", 1, 40, "bw", 0, "Scale to 80 single-unders."), ex("toes_to_bar", 1, 10, "bw", 0, "Scale to knee raises.")],
-  () => [ex("rowing_ergometer", 1, { metres: 200 }, { rpe: 8 }, 0), ex("burpee", 1, 8, "bw", 0)],
-  () => [ex("kettlebell_swing", 1, 15, { rpe: 7 }, 0), ex("air_squat", 1, 15, "bw", 0)],
-  () => [ex("wall_ball", 1, 12, { rpe: 7 }, 0, rx), ex("double_under", 1, 30, "bw", 0, "Scale to 60 single-unders.")]
-];
-const CF_CHIPPER = [
-  () => [ex("rowing_ergometer", 1, { metres: 1000 }, { rpe: 8 }, 0), ex("wall_ball", 1, 40, { rpe: 7 }, 0), ex("toes_to_bar", 1, 30, "bw", 0), ex("kettlebell_swing", 1, 30, { rpe: 7 }, 0), ex("bike_ergometer", 1, { metres: 2000 }, { rpe: 8 }, 0)],
-  () => [ex("ski_erg", 1, { metres: 1000 }, { rpe: 8 }, 0), ex("thruster", 1, 30, { rpe: 7 }, 0, rx), ex("box_jump", 1, 30, "bw", 0, "Step down."), ex("pull_up", 1, 30, "bw", 0), ex("rowing_ergometer", 1, { metres: 1000 }, { rpe: 8 }, 0)],
-  () => [ex("bike_ergometer", 1, { metres: 2000 }, { rpe: 8 }, 0), ex("burpee", 1, 40, "bw", 0), ex("deadlift", 1, 30, { rpe: 7 }, 0, rx), ex("double_under", 1, 100, "bw", 0, "Scale to 200 single-unders."), ex("rowing_ergometer", 1, { metres: 1000 }, { rpe: 8 }, 0)],
-  () => [ex("treadmill_run", 1, { metres: 800 }, { rpe: 8 }, 0, "Outdoors is fine."), ex("wall_ball", 1, 50, { rpe: 7 }, 0, rx), ex("toes_to_bar", 1, 40, "bw", 0), ex("kettlebell_swing", 1, 40, { rpe: 7 }, 0), ex("bike_ergometer", 1, { metres: 1500 }, { rpe: 8 }, 0)]
-];
-const crossfitWeek = (week) => {
-  const pct = CF_PCT[week - 1];
-  const lighter = week % 4 === 0;
-  const s = (n) => (lighter ? Math.max(2, n - 1) : n);
-  const capScale = lighter ? 0.75 : 1;
-  const v = (week - 1) % 4;
-  // Week 8 repeats week 1's short workout: the benchmark retest.
-  const benchmark = week === 1 || week === 8;
-  const short = CF_SHORT[benchmark ? 0 : v]().map((item, i) => (benchmark && i === 0 ? { ...item, note: `Benchmark: ${week === 1 ? "log your time - you'll repeat this in week 8" : "your week 1 workout again - beat your time"}. ${rx}` } : item));
-  return [
-    { title: benchmark ? "Squat and the benchmark" : "Squat and a short For Time", items: [
-      ex("back_squat", s(5), 5, { pct }, 180),
-      ...group("for_time", { cap: Math.round(8 * capScale) * 60 }, short)
-    ] },
-    { title: "Clean and jerk, then an AMRAP", items: [
-      ex("power_clean", s(5), 2, { pct }, 120), ex("push_jerk", s(5), 2, { pct }, 120),
-      ...group("amrap", { cap: Math.round(12 * capScale) * 60 }, CF_AMRAP[v]())
-    ] },
-    { title: "Strict gymnastics, then an EMOM", items: [
-      ex("pull_up", s(5), 5, { rpe: 8 }, 120, "Strict. Add weight once 5 are easy."),
-      ex("handstand_push_up", s(4), 5, "bw", 120, "Strict; scale to a pike or box handstand push-up."),
-      ...group("emom", { round: 60, rounds: lighter ? 8 : 12 }, CF_EMOM[v]().filter((item) => item.id !== "pull_up"))
-    ] },
-    { title: "Snatch, then a chipper", items: [
-      ex("snatch", s(5), 2, { pct: pct - 5 }, 150, "Technique first: every rep the same."),
-      ...group("for_time", { cap: Math.round(20 * capScale) * 60 }, CF_CHIPPER[v]().filter((item) => item.id !== "snatch"))
-    ] }
-  ];
-};
-const crossfitBuild = {
-  key: "crossfit_strength_conditioning",
-  template_name: "CrossFit strength and conditioning",
-  activity_id: "crossfit",
-  description: "Eight weeks, four days a week: strength or skill first while fresh (squat, power clean and push jerk, snatch, strict pull-ups and handstand push-ups), then one conditioning piece a day in a different time domain - a short For Time, an AMRAP, an EMOM and a longer chipper - with four different workouts in each rotating week to week, and week 1's short workout retested as a benchmark in week 8. Strict before kipping, Olympic lifts in low reps. Every fourth week is lighter.",
-  listing: { title: "CrossFit strength and conditioning (8 weeks)", summary: "Four days a week: strength or skill first - squat, Olympic lifts, strict gymnastics - then one conditioning piece in a different time domain each day - different workouts every week, with a benchmark in week 1 retested in week 8. Rx or scaled, logged. Lighter every fourth week.", levels: ["amateur", "pro"], activity_ids: ["crossfit"], days_per_week: 4 },
-  blocks: [
-    { name: "Wave 1", block_type: "general", weeks: [1, 2, 3, 4].map(crossfitWeek) },
-    { name: "Wave 2", block_type: "general", weeks: [5, 6, 7, 8].map(crossfitWeek) }
-  ]
-};
-
-// ---------------------------------------------------------------------------
 // 14. Olympic weightlifting - amateur and pro, 4 days a week, 12 weeks. The
 // classic lifts first in every session while fresh, in low reps (never high
 // reps under fatigue): triples, then doubles, then singles, then a taper with
@@ -1137,9 +1063,8 @@ const PRO_VERSIONS = [
 
 // ---------------------------------------------------------------------------
 // 16. Sport-specific beginner programmes - beginner only. Where the sport's
-// own skills are lifts (weightlifting, street lifting) or
-// movements to learn (CrossFit), or where contact makes neck and hamstring
-// work non-negotiable from day one (collision and combat sports), a beginner
+// own skills are lifts (weightlifting, street lifting), or where contact makes
+// neck and hamstring work non-negotiable from day one (collision and combat sports), a beginner
 // starts on their sport's own foundation rather than a generic one. Loads
 // build from what they lift (the beginner default); efforts stay at RPE 6-7.
 const BEGINNER_LIGHTER = (week) => week % 4 === 0;
@@ -1243,36 +1168,6 @@ const streetBeginner = {
   ]
 };
 
-// CrossFit on-ramp: the fundamental movements before intensity. Short,
-// scaled conditioning pieces; strict gymnastics; barbell basics.
-const cfBeginnerWeek = (week) => {
-  const pct = BEGINNER_PCT[week - 1];
-  const s = beginnerS(week);
-  const cap = (BEGINNER_LIGHTER(week) ? 6 : 8) * 60;
-  return [
-    { title: "Squat and a short AMRAP", items: [
-      ex("back_squat", 3, 5, { pct }, 180),
-      ...group("amrap", { cap }, [ex("air_squat", 1, 10, "bw", 0), ex("push_up", 1, 8, "bw", 0, "From the knees or a box if needed."), ex("rowing_ergometer", 1, { metres: 200 }, { rpe: 7 }, 0)])
-    ] },
-    { title: "Deadlift, press and an EMOM", items: [
-      ex("deadlift", 1, 5, { pct }, 180), ex("overhead_press", 3, 5, { pct }, 150),
-      ...group("emom", { round: 60, rounds: BEGINNER_LIGHTER(week) ? 6 : 8 }, [ex("kettlebell_swing", 1, 10, { rpe: 6 }, 0, "Hips drive the bell: chest height, not overhead."), ex("box_jump", 1, 5, "bw", 0, "Low box, step down.")])
-    ] },
-    { title: "Gymnastics basics and a short For Time", items: [
-      ex("band_assisted_pull_up", s(4), 5, "bw", 90, "Strict. Lighter band as you get stronger."), ex("pike_push_up", s(3), 6, "bw", 90),
-      ...group("for_time", { cap }, [ex("wall_ball", 2, 10, { rpe: 6 }, 0, "Light ball: full squat, hit the target."), ex("burpee", 2, 6, "bw", 0)])
-    ] }
-  ];
-};
-const cfBeginner = {
-  key: "beginner_crossfit_on_ramp",
-  template_name: "CrossFit on-ramp (beginner)",
-  activity_id: "crossfit",
-  description: "Twelve weeks, three days a week, for new CrossFitters: the barbell basics (squat, deadlift, press) adding weight as every rep is made, strict gymnastics with a band, and one short, scaled conditioning piece a day - mechanics, then consistency, then intensity.",
-  listing: { title: "CrossFit on-ramp (beginner, 12 weeks)", summary: "New to CrossFit? Three days a week: squat, deadlift and press, strict pull-ups and push-ups, and one short, scaled workout a day. Mechanics first, then consistency, then intensity.", levels: ["beginner"], activity_ids: ["crossfit"], days_per_week: 3, next: "crossfit_strength_conditioning" },
-  blocks: [{ name: "On-ramp", block_type: "general", weeks: Array.from({ length: 12 }, (_, i) => cfBeginnerWeek(i + 1)) }]
-};
-
 // Field, court and racket beginners: the main lifts plus the injury
 // prevention their sports need from the first week - Nordic curls, Copenhagen
 // planks (short lever) and landing practice.
@@ -1344,8 +1239,7 @@ const cricketFastBowler = {
 // 17. Pro versions of the strength and hybrid preps - pro only. Full-time
 // lifters differ from amateurs in frequency and in how close to
 // their max they train, not in one more set: each pro prep adds a day built
-// around that - heavy singles for lifters, a second event day for strongmen,
-// gymnastics and engine volume for CrossFit -
+// around that - heavy singles for lifters, a second event day for strongmen -
 // and the lifting preps peak at 95%. Taper weeks are unchanged.
 const proPrep = (amateur, title, summary, extraDay, peakTo95 = false) => {
   let week = 0;
@@ -1410,19 +1304,12 @@ const streetSingleDay = (week, blockType) => {
     ex("muscle_up", 3, 3, "bw", 120, "Strict and fresh."), ex("band_external_rotation", 2, 15, { rpe: 6 }, 45)
   ] };
 };
-const crossfitEngine = (week) => ({ title: "Gymnastics volume and long engine", items: [
-  ex("muscle_up", 4, 3, "bw", 120, "Bar or rings; strict before kipping."), ex("rope_climb", 3, 1, "bw", 90),
-  ...group("amrap", { cap: (week % 4 === 0 ? 15 : 20) * 60 }, [
-    ex("rowing_ergometer", 1, { metres: 500 }, { rpe: 7 }, 0), ex("toes_to_bar", 1, 15, "bw", 0), ex("double_under", 1, 50, "bw", 0), ex("thruster", 1, 10, { rpe: 6 }, 0, "Light: sustainable for 20 minutes.")
-  ])
-] });
 
 const STRENGTH_PRO_VERSIONS = [
   proPrep(powerliftingMeetPrep, "Powerlifting meet prep - pro (12 weeks)", "a fifth day for a heavy single (RPE 7 to 9) with back-off sets, rotating squat, bench and deadlift, and the last peak week at 95%.", plSingleDay, true),
   proPrep(olympicWeightlifting, "Olympic weightlifting meet prep - pro (12 weeks)", "a fifth day of heavy singles in the snatch and clean & jerk - by effort in the build, then 90, 92.5 and 95% in the peak.", owlSingleDay),
   proPrep(strongmanBuild, "Strongman strength and events - pro (12 weeks)", "a second event day - the other stone event, axle clean and press, a vehicle-pull stand-in and tyre - for the event volume a full-time strongman handles.", strongmanEventTwo),
-  proPrep(streetLifting, "Street lifting meet prep - pro (12 weeks)", "a fourth day of heavy singles on the weighted pull-up and dip (RPE 7 to 9) with muscle-up practice.", streetSingleDay),
-  proPrep(crossfitBuild, "CrossFit strength and conditioning - pro (8 weeks)", "a fifth day of gymnastics volume (muscle-ups, rope climbs) and a long aerobic piece.", crossfitEngine)
+  proPrep(streetLifting, "Street lifting meet prep - pro (12 weeks)", "a fourth day of heavy singles on the weighted pull-up and dip (RPE 7 to 9) with muscle-up practice.", streetSingleDay)
 ];
 
 
@@ -1556,9 +1443,9 @@ export const PROGRAMMES = [
   collisionForwardsOffSeason, collisionBacksOffSeason, collisionInSeason, fieldIceOffSeason, fieldIceInSeason, courtOffSeason, courtInSeason,
   enduranceRunRide, triathlonStrength, enduranceSwimRowPaddle, enduranceInSeason, combatBuild, fightCamp, tennisOffSeason, tennisInSeason,
   cricketOffSeason, cricketFastBowler, cricketInSeason, athleticsPowerBuild, athleticsThrows, athleticsSeason,
-  strongmanBuild, streetLifting, crossfitBuild, olympicWeightlifting,
+  strongmanBuild, streetLifting, olympicWeightlifting,
   ...PRO_VERSIONS,
-  contactBeginner, fieldBeginner, owlBeginner, streetBeginner, cfBeginner,
+  contactBeginner, fieldBeginner, owlBeginner, streetBeginner,
   ...STRENGTH_PRO_VERSIONS,
   ...GRIP_PROGRAMMES,
   // The programmes coaches know by name (recognised_programmes.mjs).

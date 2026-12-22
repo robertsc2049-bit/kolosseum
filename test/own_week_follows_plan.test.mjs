@@ -108,12 +108,13 @@ test("a starter week keeps its jumps, and snatch pulls over the snatch max", () 
   for (const day of volleyball) assert.deepEqual(ids(day.items), ids(day.base.planned_items));
 });
 
-test("a CrossFit athlete who swaps the middle movement of an AMRAP keeps it in the AMRAP", () => {
-  const week = starter("crossfit", "amateur", 3, "build");
-  const day = week.days.findIndex((d) => d.items.filter((x) => x.dose?.group?.group_type === "amrap").length >= 3);
-  const middle = week.days[day].items.findIndex((x) => x.dose?.group) + 1;
+test("an athlete who swaps the middle movement of an AMRAP keeps it in the AMRAP", () => {
+  const week = starter("general_strength", "amateur", 3, "build");
+  const day = 0;
+  const middle = 2;
+  for (const n of [1, 2, 3]) week.days[day].items[n].dose.group = { group_id: "metcon", group_type: "amrap", time_cap_seconds: 720 };
   week.days[day].items[middle] = { exercise_id: "push_up", sets: 1, reps: 10 };
-  const items = ownTrainingProgram({}, week, { week_id: week.week_id, day_number: day + 1, days_total: 3, week_number: 1, lighter: false }, null, "amateur", "crossfit").planned_items;
+  const items = ownTrainingProgram({}, week, { week_id: week.week_id, day_number: day + 1, days_total: 3, week_number: 1, lighter: false }, null, "amateur", "general_strength").planned_items;
   assert.equal(items[middle].group_type, "amrap");
   assert.equal(items[middle + 1].group_type, "amrap");
 });

@@ -201,7 +201,7 @@ async function createActivatedTemplate(baseUrl, coachUserId, name) {
     template_version: 1,
     template_name: name,
     description: "FULL-UI-83 activity-change proof.",
-    activity_id: "crossfit",
+    activity_id: "swimming",
     event_plan: null,
     blocks: [blockWithSessions()],
     updated_at_iso8601: new Date().toISOString()
@@ -248,7 +248,7 @@ async function createInProgressSession(baseUrl, coach, athleteUserId, nonce) {
       coach_user_id: coach.userId,
       athlete_user_id: athleteUserId,
       template_id: template.template_id,
-      activity_id: "crossfit",
+      activity_id: "swimming",
       event_id: ""
     },
     { cookie: coach.cookie, csrf: coach.csrf }
@@ -257,7 +257,7 @@ async function createInProgressSession(baseUrl, coach, athleteUserId, nonce) {
 
   const compiled = await request(
     baseUrl, "POST", "/blocks/compile?create_session=true&beta_path=true",
-    { phase1_input: phase1Input("crossfit"), beta_user_id: athleteUserId, beta_coach_user_id: coach.userId }
+    { phase1_input: phase1Input("swimming"), beta_user_id: athleteUserId, beta_coach_user_id: coach.userId }
   );
   assertStatus(compiled, 201, "compile session");
   const sessionId = compiled.json.session_id;
@@ -341,14 +341,14 @@ test(
       // --- 1. Self-service, immediate. ---
       const immediateChange = await request(
         baseUrl, "PATCH", "/account/onboarding/activity",
-        { new_activity_id: "crossfit", apply_at: "immediately" },
+        { new_activity_id: "swimming", apply_at: "immediately" },
         { cookie: athlete.cookie, csrf: athlete.csrf }
       );
       assertStatus(immediateChange, 200, "self-service immediate activity change");
       assert.equal(immediateChange.json.request_state, "applied");
 
       const afterImmediate = await getOnboardingState(baseUrl, athlete);
-      assert.equal(afterImmediate.current_effective_declaration.fields.activity_id, "crossfit");
+      assert.equal(afterImmediate.current_effective_declaration.fields.activity_id, "swimming");
       assert.equal(afterImmediate.current_effective_declaration.declaration_version, 2);
 
       // --- 2. Self-service, deferred until the athlete's current session finishes. ---
@@ -357,7 +357,7 @@ test(
 
       const deferredChange = await request(
         baseUrl, "PATCH", "/account/onboarding/activity",
-        { new_activity_id: "crossfit", apply_at: "after_current_session" },
+        { new_activity_id: "swimming", apply_at: "after_current_session" },
         { cookie: athlete.cookie, csrf: athlete.csrf }
       );
       assertStatus(deferredChange, 200, "self-service deferred activity change");
@@ -365,16 +365,16 @@ test(
       assert.equal(deferredChange.json.queued_for_session_id, sessionId);
 
       const beforeSessionEnds = await getOnboardingState(baseUrl, athlete);
-      assert.equal(beforeSessionEnds.current_effective_declaration.fields.activity_id, "crossfit", "must not change before the queued session finishes");
+      assert.equal(beforeSessionEnds.current_effective_declaration.fields.activity_id, "swimming", "must not change before the queued session finishes");
 
       const pendingState = await getActivityChangeState(baseUrl, athlete);
       assert.equal(pendingState.request_state, "queued");
-      assert.equal(pendingState.new_activity_id, "crossfit");
+      assert.equal(pendingState.new_activity_id, "swimming");
 
       await driveSessionToTerminal(baseUrl, sessionId);
 
       const afterSessionEnds = await getOnboardingState(baseUrl, athlete);
-      assert.equal(afterSessionEnds.current_effective_declaration.fields.activity_id, "crossfit", "must change automatically once the queued session finishes");
+      assert.equal(afterSessionEnds.current_effective_declaration.fields.activity_id, "swimming", "must change automatically once the queued session finishes");
 
       const notificationsAfterDeferred = await request(baseUrl, "GET", "/account/notifications", undefined, { cookie: athlete.cookie });
       assertStatus(notificationsAfterDeferred, 200, "list athlete notifications");
@@ -392,8 +392,8 @@ test(
       assertStatus(proposal, 201, "coach proposes activity change");
       assert.equal(proposal.json.proposal.request_state, "proposed");
 
-      const stillCrossfitAfterProposal = await getOnboardingState(baseUrl, athlete);
-      assert.equal(stillCrossfitAfterProposal.current_effective_declaration.fields.activity_id, "crossfit", "a proposal alone must never mutate the athlete's declaration");
+      const stillSwimmingAfterProposal = await getOnboardingState(baseUrl, athlete);
+      assert.equal(stillSwimmingAfterProposal.current_effective_declaration.fields.activity_id, "swimming", "a proposal alone must never mutate the athlete's declaration");
 
       const notificationsAfterProposal = await request(baseUrl, "GET", "/account/notifications", undefined, { cookie: athlete.cookie });
       assert.ok(
@@ -410,7 +410,7 @@ test(
       assert.equal(decline.json.request_state, "declined");
 
       const afterDecline = await getOnboardingState(baseUrl, athlete);
-      assert.equal(afterDecline.current_effective_declaration.fields.activity_id, "crossfit", "a decline must not change the declaration");
+      assert.equal(afterDecline.current_effective_declaration.fields.activity_id, "swimming", "a decline must not change the declaration");
 
       const secondProposal = await request(
         baseUrl, "POST", "/coach-workspace/athlete-activity-change-proposal",

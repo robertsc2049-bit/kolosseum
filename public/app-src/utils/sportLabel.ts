@@ -3,7 +3,7 @@ import { V1_ACTIVITIES } from "../../../shared/v1-boundary/v1ActivityRegistry.mj
 
 import { titleCase } from "./format";
 
-// A sport's name as the activity registry writes it - "MMA", "CrossFit",
+// A sport's name as the activity registry writes it - "MMA",
 // "Brazilian jiu-jitsu" - never a title-cased id ("Mma").
 const LABELS = new Map((V1_ACTIVITIES as readonly { activity_id: string; display_label: string }[]).map((a) => [a.activity_id, a.display_label]));
 export function sportLabel(activityId: string): string {

@@ -897,30 +897,9 @@ strength. Muscle-ups are practised strict and fresh.
 
 The sport this section covered was removed from the app on 2026-12-22.
 
-## 13. CrossFit (amateur, pro · 4 days a week · 8 weeks)
+## 13. Removed
 
-**Why this structure:** strength or skill comes first while fresh, then one
-conditioning piece a day, in a deliberately different time domain:
-
-| Day | First | Then |
-|---|---|---|
-| 1 | Back squat 5 × 5 | **For Time** (8 min cap) |
-| 2 | Power clean + push jerk 5 × 2 | **AMRAP** 12 min |
-| 3 | Strict pull-ups, strict handstand push-ups | **EMOM** 12 min |
-| 4 | Snatch 5 × 2 | **Chipper For Time** (20 min cap) |
-
-**Varied, with a benchmark:** each time domain has four different workouts
-that rotate week to week (thrusters and pull-ups; wall balls and
-toes-to-bar; rowing and burpees; deadlifts and box jumps for the short For
-Time, and so on), so no workout repeats inside a four-week wave. Week 1's
-short For Time is a benchmark: logged, then repeated in week 8 to show what
-the eight weeks did.
-
-- **Gymnastics:** strict comes before kipping. The notes say kip only with
-  10 strict pull-ups.
-- **Olympic lifts:** always in doubles, never high reps under fatigue.
-- **Scoring:** Rx or scaled is logged.
-- **Lighter weeks:** weeks 4 and 8, with shorter caps.
+The sport this section covered was removed from the app on 2026-12-22.
 
 ## 14. Olympic weightlifting (amateur, pro · 4 days a week · 12 weeks)
 
@@ -1008,7 +987,6 @@ own foundation instead (listed first for them):
 | Field, court and racket foundation | football, field hockey, ice hockey, netball, basketball, volleyball, cricket, tennis | The same main lifts, plus Nordic curls, Copenhagen planks (short lever) and landing practice from week one |
 | Weightlifting foundation | Olympic weightlifting | The snatch and clean & jerk every week, light and perfect (triples and doubles at RPE 6–7), power and hang variants, pulls, squats |
 | Street lifting foundation | street lifting | Eight weeks of strict bodyweight pull-up and dip volume, then the first weighted sets; tendon care every week |
-| CrossFit on-ramp | CrossFit | Barbell basics, banded strict gymnastics, one short scaled workout a day |
 
 Each leads on to the sport's amateur programme when it's finished.
 
@@ -1024,7 +1002,6 @@ that, and the lifting preps peak at 95%. Taper weeks are unchanged.
 | Olympic weightlifting meet prep | Heavy singles in the snatch and clean & jerk: by effort in the build, then 90, 92.5 and 95% in the peak |
 | Strongman | A second event day: the other stone event, axle clean and press, a vehicle-pull stand-in, tyre, grip |
 | Street lifting | Heavy weighted pull-up and dip singles (RPE 7 → 9) with muscle-up practice |
-| CrossFit | Gymnastics volume (muscle-ups, rope climbs) and a long aerobic piece |
 
 ## 18. Grip sport (beginner, amateur, pro)
 

@@ -62,13 +62,6 @@ export const MICROCYCLES = {
     ["full", "full_body", ["trap_bar_deadlift 3x5 @rpe7 r150", "push_up 3x10 @rpe7 r90", "split_squat 3x8 @rpe7 r90", "seated_cable_row 3x10 @rpe7 r90", "farmers_carry 3x30m @rpe7 r90", "side_plank 3x30s @rpe6 r60"]]
   ],
 
-  // --- Hybrid ---
-  crossfit: [
-    ["strength_metcon", "strength_and_metcon", ["power_clean 5x3 @75% r150", "pull_up 1x5 @bw r0 g=metcon:amrap:720", "burpee 1x10 @bw r0 g=metcon:amrap:720", "air_squat 1x15 @bw r0 g=metcon:amrap:720", "toes_to_bar 3x10 @rpe7 r60", "double_under 3x50 @rpe7 r60"]],
-    ["lifting", "olympic_lifting_and_gymnastics", ["snatch 5x2 @72% r150", "front_squat 4x4 @75% r150", "handstand_push_up 4x5 @rpe8 r120", "chest_supported_row 3x10 @rpe7 r90", "front_plank 3x45s @rpe7 r60"]],
-    ["engine", "engine_and_strength", ["back_squat 5x5 @75% r180", "rowing_ergometer 1x500m @bw r0 g=chipper:for_time:900", "thruster 1x15 @rpe7 r0 g=chipper:for_time:900", "pull_up 1x15 @bw r0 g=chipper:for_time:900", "kettlebell_swing 3x15 @rpe7 r60"]]
-  ],
-
   // --- Collision sports ---
   // Union: the breakdown, scrum and lineout - neck in every plane and overhead
   // strength. League keeps the shared collision week.

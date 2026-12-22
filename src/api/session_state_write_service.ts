@@ -985,7 +985,7 @@ function ensureCompleteGroupShapeValid(event: unknown, planned: PlannedSession, 
   ensureGroupResultReportShapeValid(event, planned, summary, "COMPLETE_GROUP", COMPLETE_GROUP_ALLOWED_KEYS, "complex");
 }
 
-// CrossFit scoring keeps Rx and scaled results apart: a timed-group result may
+// Workout scoring keeps Rx and scaled results apart: a timed-group result may
 // say it was scaled (absent means as prescribed, Rx).
 function ensureScaledFlagValid(obj: Record<string, unknown>): void {
   if (obj.scaled !== undefined && typeof obj.scaled !== "boolean") {

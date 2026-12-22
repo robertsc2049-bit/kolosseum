@@ -1264,7 +1264,7 @@ test("an athlete who finishes in 18:42 types 18 and 42, and a time at or over th
   assert.equal((lastEventBody as { elapsed_seconds?: number }).elapsed_seconds, 1122);
 });
 
-function crossfitAmrapMember(overrides: Record<string, unknown> = {}) {
+function amrapMember(overrides: Record<string, unknown> = {}) {
   return {
     exercise_id: "pull_up",
     display_name: "Pull-up",
@@ -1284,9 +1284,9 @@ test("the session order shows a timed group's cap once, on its first member, and
   seedActiveSession("session_1");
   const warmUp = baseExercise({ exercise_id: "row_erg", display_name: "Row erg", segment: "warm_up" });
   const members = [
-    crossfitAmrapMember(),
-    crossfitAmrapMember({ exercise_id: "burpee", display_name: "Burpee" }),
-    crossfitAmrapMember({ exercise_id: "air_squat", display_name: "Air squat", reps: 15 })
+    amrapMember(),
+    amrapMember({ exercise_id: "burpee", display_name: "Burpee" }),
+    amrapMember({ exercise_id: "air_squat", display_name: "Air squat", reps: 15 })
   ];
   installMocks({
     sessionState: baseSessionState({
@@ -1308,12 +1308,12 @@ test("the session order shows a timed group's cap once, on its first member, and
 test("the session order labels EMOM and for-time groups with their rounds/cap", async () => {
   seedActiveSession("session_1");
   const emom = [
-    crossfitAmrapMember({ exercise_id: "kettlebell_swing", display_name: "Kettlebell swing", group_id: "emom1", group_type: "emom", group_time_cap_seconds: undefined, group_round_seconds: 60, group_total_rounds: 10 }),
-    crossfitAmrapMember({ exercise_id: "push_up", display_name: "Push-up", group_id: "emom1", group_type: "emom", group_time_cap_seconds: undefined, group_round_seconds: 60, group_total_rounds: 10 })
+    amrapMember({ exercise_id: "kettlebell_swing", display_name: "Kettlebell swing", group_id: "emom1", group_type: "emom", group_time_cap_seconds: undefined, group_round_seconds: 60, group_total_rounds: 10 }),
+    amrapMember({ exercise_id: "push_up", display_name: "Push-up", group_id: "emom1", group_type: "emom", group_time_cap_seconds: undefined, group_round_seconds: 60, group_total_rounds: 10 })
   ];
   const forTime = [
-    crossfitAmrapMember({ exercise_id: "thruster", display_name: "Thruster", group_id: "ft1", group_type: "for_time", group_time_cap_seconds: 900 }),
-    crossfitAmrapMember({ exercise_id: "box_jump", display_name: "Box jump", group_id: "ft1", group_type: "for_time", group_time_cap_seconds: 900 })
+    amrapMember({ exercise_id: "thruster", display_name: "Thruster", group_id: "ft1", group_type: "for_time", group_time_cap_seconds: 900 }),
+    amrapMember({ exercise_id: "box_jump", display_name: "Box jump", group_id: "ft1", group_type: "for_time", group_time_cap_seconds: 900 })
   ];
   installMocks({
     sessionState: baseSessionState({
@@ -1330,7 +1330,7 @@ test("the session order labels EMOM and for-time groups with their rounds/cap", 
 
 test("a grouped current exercise's badge carries the group's timing, not just its type", async () => {
   seedActiveSession("session_1");
-  const member = crossfitAmrapMember({ group_time_cap_seconds: 90 });
+  const member = amrapMember({ group_time_cap_seconds: 90 });
   installMocks({
     sessionState: baseSessionState({
       current_step: { type: "EXERCISE", exercise: member },
@@ -1605,7 +1605,7 @@ test("the day before a match, the session says it is a primer with no heavy leg 
   cleanup();
 });
 
-test("a CrossFitter who scaled today's AMRAP records it as scaled, so it is never compared with an Rx score", async () => {
+test("an athlete who scaled today's AMRAP records it as scaled, so it is never compared with an Rx score", async () => {
   seedActiveSession("session_1");
   let lastEventBody: Record<string, unknown> | null = null;
   installMocks({

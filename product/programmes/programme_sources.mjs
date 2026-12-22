@@ -32,7 +32,6 @@ const S = {
   haroy2019: { cite: "Harøy J, Clarsen B, Wiger EG, et al. The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med 2019;53(3):150-157 (the Copenhagen adduction exercise).", url: "https://doi.org/10.1136/bjsports-2017-098937" },
   markovic2007: { cite: "Markovic G. Does plyometric training improve vertical jump height? A meta-analytical review. Br J Sports Med 2007;41(6):349-355.", url: "https://doi.org/10.1136/bjsm.2007.035113" },
   seitzHaff2016: { cite: "Seitz LB, Haff GG. Factors modulating post-activation potentiation of jump, sprint, throw, and upper-body ballistic performances: a systematic review with meta-analysis. Sports Med 2016;46(2):231-240 (contrast pairs).", url: "https://doi.org/10.1007/s40279-015-0415-7" },
-  glassman2002: { cite: "Glassman G. What is fitness? CrossFit Journal, October 2002 (the AMRAP, EMOM and for-time formats as CrossFit uses them).", url: "https://games.crossfit.com/article/what-fitness" },
   tabata1996: { cite: "Tabata I, Nishimura K, Kouzaki M, et al. Effects of moderate-intensity endurance and high-intensity intermittent training on anaerobic capacity and VO2max. Med Sci Sports Exerc 1996;28(10):1327-1330 (the 20 s on / 10 s off protocol).", url: "https://doi.org/10.1097/00005768-199610000-00018" },
   zatsiorsky2006: { cite: "Zatsiorsky VM, Kraemer WJ. Science and Practice of Strength Training. 2nd ed. Champaign, IL: Human Kinetics; 2006 (the conjugate method)." },
 
@@ -97,13 +96,11 @@ export const PROGRAMME_SOURCES = {
   athletics_competition_season: [...ATHLETICS, S.ronnestad2011],
   strongman_strength_events: own("winwood2011", "haff2016", "issurin2010"),
   street_lifting_meet_prep: MEET_PREP,
-  crossfit_strength_conditioning: own("wilson2012", "haff2016", "helms2016"),
   olympic_weightlifting_meet_prep: own("issurin2010", "haff2016", "helms2016"),
   beginner_contact_foundation: own("acsm2009", "suchomel2016", "haff2016"),
   beginner_field_court_foundation: own("acsm2009", "suchomel2016", "haff2016"),
   beginner_weightlifting_foundation: own("acsm2009", "haff2016"),
   beginner_street_lifting_foundation: own("acsm2009", "haff2016"),
-  beginner_crossfit_on_ramp: own("acsm2009", "wilson2012", "haff2016"),
   beginner_grip_sport_foundation: own("acsm2009", "haff2016"),
   grip_sport_meet_prep: MEET_PREP,
 
@@ -141,7 +138,6 @@ const METHODS = [
   { test: /nordic/iu, source: S.vanderhorst2015 },
   { test: /plyometric|bound|depth_jump|box_jump|hurdle_hop|pogo/iu, source: S.markovic2007 },
   { test: /contrast/iu, source: S.seitzHaff2016 },
-  { test: /"type":"(?:amrap|emom|for_time)"/u, source: S.glassman2002 },
   { test: /tabata/iu, source: S.tabata1996 },
   { test: /conjugate|max effort|dynamic effort/iu, source: S.zatsiorsky2006 }
 ];
