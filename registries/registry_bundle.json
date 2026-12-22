@@ -89748,7 +89748,9 @@
           "equipment_id": "jump_rope",
           "display_label": "Jump rope",
           "equipment_class": "portable_resistance",
-          "activity_applicability": [],
+          "activity_applicability": [
+            "general_strength"
+          ],
           "movement_pattern_applicability": [
             "conditioning_cyclical"
           ],
