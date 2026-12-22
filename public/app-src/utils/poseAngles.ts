@@ -1,10 +1,12 @@
+import type { BarPoint } from "./barPath";
+
 // The line figure drawn over a form video: which joints, which lines, and the
 // angle at a joint. Points are 0-1 across and down the picture.
 export type Joint = "shoulder" | "elbow" | "wrist" | "hip" | "knee" | "ankle";
 export type AngleName = "knee" | "hip" | "elbow";
 export type Point = { x: number; y: number };
 export type Points = Partial<Record<Joint, Point>>;
-export type MarkedFrame = { time_seconds: number; points: Points; angles: AngleName[] };
+export type MarkedFrame = { time_seconds: number; points: Points; angles: AngleName[]; bar?: BarPoint[] };
 type Landmark = { x: number; y: number; visibility?: number };
 
 export const JOINTS: Joint[] = ["shoulder", "elbow", "wrist", "hip", "knee", "ankle"];
@@ -69,7 +71,7 @@ export function markedFrameFrom(value: unknown): MarkedFrame | null {
   if (!value || typeof value !== "object") return null;
   const frame = value as Partial<MarkedFrame>;
   if (typeof frame.time_seconds !== "number") return null;
-  return { time_seconds: frame.time_seconds, points: frame.points ?? {}, angles: Array.isArray(frame.angles) ? frame.angles : [] };
+  return { time_seconds: frame.time_seconds, points: frame.points ?? {}, angles: Array.isArray(frame.angles) ? frame.angles : [], ...(Array.isArray(frame.bar) && frame.bar.length > 1 ? { bar: frame.bar } : {}) };
 }
 
 export function clock(seconds: number): string {

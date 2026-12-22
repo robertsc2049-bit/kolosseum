@@ -646,7 +646,7 @@ test(
     );
     assertStatus(badMark, 400, "a mark that isn't one is refused, and nothing is sent");
 
-    const markedFrame = { time_seconds: 5.18, points: { hip: { x: 0.4, y: 0.5 }, knee: { x: 0.5, y: 0.6 }, ankle: { x: 0.45, y: 0.8 } }, angles: ["knee"] };
+    const markedFrame = { time_seconds: 5.18, points: { hip: { x: 0.4, y: 0.5 }, knee: { x: 0.5, y: 0.6 }, ankle: { x: 0.45, y: 0.8 } }, angles: ["knee"], bar: [{ t: 4, x: 0.5, y: 0.2 }, { t: 5.18, x: 0.51, y: 0.45 }] };
     const feedbackResult = await request(
       baseUrl, "POST", `/coach-workspace/video-feedback/submissions/${encodeURIComponent(submissionId)}/feedback`,
       { feedback_text: "Nice depth - keep your chest up through the ascent.", marked_frame: markedFrame }, { cookie: coach.cookie, csrf: coach.csrf }

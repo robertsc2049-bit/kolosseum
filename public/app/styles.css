@@ -3649,6 +3649,13 @@ html[data-a11y-screen-reader-optimised="true"] [tabindex]:focus-visible {
   gap: var(--k-space-2);
 }
 
+.form-video-reps {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.form-video-reps .form-video-choice { flex: 1 0 44px; }
+
 .form-video-main .button.primary { flex: 1 1 auto; }
 
 .form-video-main .button.secondary {
