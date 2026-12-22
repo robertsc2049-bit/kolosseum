@@ -19,15 +19,15 @@ test("each lift gets its own camera height, and other exercises a general one", 
 
 test("the lift on screen leads; without one only the full guide shows", () => {
   const { container, rerender } = render(<FilmingGuide exercise="Back squat" />);
-  const lead = () => container.querySelector(".filming-guide > p")?.textContent;
-  assert.match(lead()!, /^Film from the side\. Phone at hip height, about 3 to 5 metres away/u);
+  const lead = () => [...container.querySelectorAll(".filming-guide > p")].map((p) => p.textContent).join(" ");
+  assert.match(lead(), /^Side view shows bar path\. Corner view shows depth, your knees and your feet\. Phone at hip height, about 3 to 5 metres away/u);
   assert.equal(container.querySelector("dl .current dt")?.textContent, "Squat");
   rerender(<FilmingGuide exercise="Bench press" />);
-  assert.match(lead()!, /Phone level with the bar halfway up,/u);
+  assert.match(lead(), /Phone level with the bar halfway up,/u);
   rerender(<FilmingGuide exercise="Pull-up" />);
-  assert.match(lead()!, /Phone level with the middle of the movement,/u);
+  assert.match(lead(), /Phone level with the middle of the movement,/u);
   rerender(<FilmingGuide />);
-  assert.equal(lead(), undefined);
+  assert.equal(lead(), "");
   assert.equal(container.querySelectorAll("details").length, 1);
 });
 
