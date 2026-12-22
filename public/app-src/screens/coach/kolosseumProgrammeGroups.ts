@@ -43,24 +43,24 @@ export const KOLOSSEUM_GENERAL_PROGRAMME_SPORTS: Record<string, string[]> = {
   "Swim, row and paddle strength (pro)": ["swimming","rowing","kayaking"],
   "Contact-sport foundation (beginner)": ["rugby_union","rugby_league","rugby_sevens","american_football","boxing","muay_thai","mma","wrestling","judo","brazilian_jiu_jitsu"],
   "Field, court and racket foundation (beginner)": ["football_soccer","field_hockey","ice_hockey","netball","basketball","volleyball","cricket","tennis"],
-  "Bodyweight fundamentals (based on the r/bodyweightfitness Recommended Routine)": [],
-  "Novice linear 3×5 (based on Starting Strength)": [],
-  "Novice 5×5 (based on StrongLifts 5×5)": [],
-  "Novice linear with AMRAP sets (based on Greyskull LP)": [],
-  "Wave 5s/3s/1s full body (based on 5/3/1 for Beginners)": [],
-  "Tiered T1/T2/T3 progression (based on GZCLP)": [],
-  "Volume, recovery and intensity days (based on the Texas Method)": [],
-  "Ramping weekly 5×5 (based on Madcow 5×5)": [],
-  "Wave 5s/3s/1s with 5×10 (based on 5/3/1 Boring But Big)": [],
-  "Rep waves 10s, 8s, 5s, 3s (based on the Juggernaut Method 2.0)": [],
-  "Three-lift strength waves (based on Tactical Barbell Operator)": [],
-  "Easy strength, 40 days (based on Easy Strength)": [],
-  "Power and hypertrophy upper/lower (based on PHUL)": [],
-  "Power and hypertrophy, 5 days (based on PHAT)": [],
-  "Push/pull/legs, 6 days (based on the r/Fitness PPL)": [],
-  "Five-day body-part split (based on the classic bodybuilding split)": [],
-  "Golden-era 6-day split (based on Arnold Schwarzenegger's split)": [],
-  "Ten sets of ten (based on German Volume Training)": [],
+  "Bodyweight fundamentals": [],
+  "Novice linear 3×5": [],
+  "Novice 5×5": [],
+  "Novice linear with AMRAP sets": [],
+  "Wave 5s/3s/1s full body": [],
+  "Tiered T1/T2/T3 progression": [],
+  "Volume, recovery and intensity days": [],
+  "Ramping weekly 5×5": [],
+  "Wave 5s/3s/1s with 5×10": [],
+  "Rep waves 10s, 8s, 5s, 3s": [],
+  "Three-lift strength waves": [],
+  "Submaximal strength, 40 days": [],
+  "Power and hypertrophy upper/lower": [],
+  "Power and hypertrophy, 5 days": [],
+  "Push/pull/legs, 6 days": [],
+  "Five-day body-part split": [],
+  "Golden-era 6-day split": [],
+  "Ten sets of ten": [],
 };
 
 // Named groups for the sport sets those programmes share.
@@ -85,9 +85,11 @@ export function sportGroupLabel(sports: string[]): string {
   return sports.length === 1 ? sportLabel(sports[0]) : sports.map(sportLabel).join(", ");
 }
 
-// The heading a programme is listed under in the coach's library.
+// The heading a programme is listed under in the coach's library. Programmes
+// saved before the originals' names came out of the titles still end
+// "(based on ...)".
 export function programmeSportGroup(template: { activity_id?: unknown; template_name?: unknown }): string {
   const activityId = String(template.activity_id ?? "");
-  const sports = activityId === "general_strength" ? KOLOSSEUM_GENERAL_PROGRAMME_SPORTS[String(template.template_name ?? "")] : undefined;
+  const sports = activityId === "general_strength" ? KOLOSSEUM_GENERAL_PROGRAMME_SPORTS[String(template.template_name ?? "").replace(/ \(based on .+\)$/u, "")] : undefined;
   return sports ? sportGroupLabel(sports) : sportLabel(activityId);
 }

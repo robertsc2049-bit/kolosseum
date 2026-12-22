@@ -1,7 +1,8 @@
 // Recognised programmes - the programmes coaches already know by name,
 // entered as published (product/programmes/kolosseum_programmes_v1.mjs
-// notation). Each is named for what it is, with "(based on ...)" in its
-// title and "Independent - not endorsed by ..." in its summary; the sets,
+// notation). Each is named for what it does: the originals' names are often
+// trade marks, so they stay out of titles, summaries and notes. The credit is
+// the citation in programme_sources.mjs, shown under "Based on". The sets,
 // reps, percentages, set-by-set climbs and repeated lifts are the original's.
 //
 // They are NOT adjusted to Kolosseum's own rules (the volume ranges, the 8-set
@@ -29,19 +30,22 @@ const superset = (...items) => {
   const id = `recognised_superset_${groupCount}`;
   return items.map((item) => ({ ...item, group: { id, type: "superset", cap: 0, round: 0, rounds: 0 } }));
 };
-const notEndorsed = (author) => `Independent - not endorsed by ${author}.`;
+// Also how the app tells that a programme follows someone else's
+// (CopyAndAdaptSection.tsx warns before its loads are changed).
+const KNOWN = "Follows a known programme, credited under Based on.";
+const INDEPENDENT = "Independent - not endorsed by its authors.";
 const round05 = (value) => Math.round(value * 2) / 2;
 const SUPERVISED = "Coach-supervised: stop and tell your coach if a joint aches.";
 
 // A programme from its parts; warnings go on the card (summary) and listing.
-const programme = ({ key, title, basedOn, author, summary, description, levels, activityIds = [], days, next, warnings = [], blocks, activity = "general_strength" }) => ({
+const programme = ({ key, title, summary, description, levels, activityIds = [], days, next, warnings = [], blocks, activity = "general_strength" }) => ({
   key,
-  template_name: `${title} (based on ${basedOn})`,
+  template_name: title,
   activity_id: activity,
-  description: `${description}${warnings.length ? ` Warnings: ${warnings.join(" ")}` : ""}`,
+  description: `${description} ${KNOWN}${warnings.length ? ` Warnings: ${warnings.join(" ")}` : ""}`,
   listing: {
-    title: `${title} (based on ${basedOn})`,
-    summary: `${summary}${warnings.length ? " Warning: see the programme notes before you start." : ""} Based on ${basedOn}. ${notEndorsed(author || "its authors")}`,
+    title,
+    summary: `${summary}${warnings.length ? " Warning: see the programme notes before you start." : ""} ${KNOWN} ${INDEPENDENT}`,
     levels, activity_ids: activityIds, days_per_week: days, ...(next ? { next } : {}),
     ...(warnings.length ? { warnings } : {})
   },
@@ -60,7 +64,7 @@ const twelveWeeks = (day) => [
 
 const SS = climb(65, 85);
 const startingStrength = programme({
-  key: "novice_linear_3x5", title: "Novice linear 3×5", basedOn: "Starting Strength", author: "Mark Rippetoe",
+  key: "novice_linear_3x5", title: "Novice linear 3×5",
   summary: "Three days a week, two alternating workouts: squat 3×5 every session, bench and press 3×5 in turn, deadlift 1×5, power cleans 5×3 - weight up every session.",
   description: "Phase 2 of the novice progression: workout A is squat 3x5, bench press 3x5, deadlift 1x5; workout B is squat 3x5, press 3x5, power clean 5x3; A and B alternate.",
   levels: ["beginner"], days: 3, next: "texas_method", warnings: [LINEAR],
@@ -71,7 +75,7 @@ const startingStrength = programme({
 
 const SL = climb(60, 80);
 const strongLifts = programme({
-  key: "novice_5x5", title: "Novice 5×5", basedOn: "StrongLifts 5×5", author: "Mehdi Hadim",
+  key: "novice_5x5", title: "Novice 5×5",
   summary: "Three days a week, two alternating workouts: squat 5×5 every session, bench and barbell row 5×5, overhead press 5×5 and deadlift 1×5 - weight up every session.",
   description: "Workout A: squat 5x5, bench press 5x5, barbell row 5x5. Workout B: squat 5x5, overhead press 5x5, deadlift 1x5. A and B alternate.",
   levels: ["beginner"], days: 3, next: "ramping_5x5", warnings: [LINEAR],
@@ -83,9 +87,9 @@ const strongLifts = programme({
 const GS = climb(65, 85);
 const plus5 = (pct) => [[2, 5, pct], [1, 5, pct, true]];
 const greyskull = programme({
-  key: "novice_amrap_linear", title: "Novice linear with AMRAP sets", basedOn: "Greyskull LP", author: "John Sheaffer",
+  key: "novice_amrap_linear", title: "Novice linear with AMRAP sets",
   summary: "Three days a week, two alternating workouts: each lift 2×5 then a last set of as many reps as you can (deadlift one all-out set of 5+); 10+ reps on the last set doubles the next jump.",
-  description: "Phrak's Greyskull LP. Workout A: overhead press 2x5, 1x5+; chin-up 2x5, 1x5+; squat 2x5, 1x5+. Workout B: bench press 2x5, 1x5+; barbell row 2x5, 1x5+; deadlift 1x5+. A and B alternate. Miss the reps and take 10% off.",
+  description: "Workout A: overhead press 2x5, 1x5+; chin-up 2x5, 1x5+; squat 2x5, 1x5+. Workout B: bench press 2x5, 1x5+; barbell row 2x5, 1x5+; deadlift 1x5+. A and B alternate. Miss the reps and take 10% off.",
   levels: ["beginner"], days: 3, next: "texas_method", warnings: [LINEAR],
   blocks: twelveWeeks((day, w) => day === "A"
     ? { title: "Workout A", items: [bySet("overhead_press", plus5(GS[w - 1]), PCT, 180, LINEAR), bySet("chin_up", [[2, 5], [1, 5, null, true]], "bw", 180), bySet("back_squat", plus5(GS[w - 1]), PCT, 180)] }
@@ -104,7 +108,7 @@ const rrSession = (title) => ({ title, items: [
   ex("reverse_hyper", 3, [8, 12], "bw", 60, "Extension: bodyweight reverse hyperextension.")
 ] });
 const recommendedRoutine = programme({
-  key: "bodyweight_fundamentals", title: "Bodyweight fundamentals", basedOn: "the r/bodyweightfitness Recommended Routine", author: "r/bodyweightfitness",
+  key: "bodyweight_fundamentals", title: "Bodyweight fundamentals",
   summary: "Three full-body sessions a week: three strength pairs (pull-up and squat, dip and hinge, row and push-up) at 3×5-8, then the core triplet at 3×8-12, moving up each ladder at 3×8.",
   description: "Strength pairs as supersets, 90 s rest: pull-up + squat, dip + hinge, row + push-up progressions, 3x5-8 each; core triplet 3x8-12: anti-extension, anti-rotation, extension.",
   levels: ["beginner"], days: 3, next: "novice_linear_3x5", warnings: [RR_WARNING],
@@ -123,7 +127,7 @@ const CYCLE_NOTE = "After each cycle raise the training max: 2.5 kg (5 lb) on be
 
 const fslWeek = (week) => {
   const wave = W531[(week - 1) % 3];
-  const main = (lift) => bySet(lift, [...wave, [5, 5, wave[0][2]]], PCT, 180, `5/3/1 then First Set Last 5x5. ${CYCLE_NOTE}`);
+  const main = (lift) => bySet(lift, [...wave, [5, 5, wave[0][2]]], PCT, 180, `Work sets, then 5x5 at the first set's weight. ${CYCLE_NOTE}`);
   return [
     { title: "Day 1", items: [main("back_squat"), main("bench_press"), ex("hanging_leg_raise", 5, 10, "bw", 60), ex("chin_up", 5, 10, "bw", 60), ex("push_up", 5, 15, "bw", 60)] },
     { title: "Day 2", items: [main("deadlift"), main("overhead_press"), ex("triceps_dip", 5, 10, "bw", 60), ex("inverted_row", 5, 10, "bw", 60), ex("bulgarian_split_squat", 5, 10, { rpe: 7 }, 60)] },
@@ -131,9 +135,9 @@ const fslWeek = (week) => {
   ];
 };
 const fiveThreeOneBeginners = programme({
-  key: "wave_531_full_body", title: "Wave 5s/3s/1s full body", basedOn: "5/3/1 for Beginners", author: "Jim Wendler",
-  summary: "Three full-body days a week: squat, bench, deadlift and press in a 3-week 5s / 3s / 5-3-1 wave from a 90% training max, 5×5 First Set Last after each, and push, pull and single-leg or core work.",
-  description: "Day 1 squat and bench, day 2 deadlift and press, day 3 bench and squat - each 5/3/1 then FSL 5x5 - plus 50-100 reps of push, pull and single-leg/core work. No deload in the 3-week cycle.",
+  key: "wave_531_full_body", title: "Wave 5s/3s/1s full body",
+  summary: "Three full-body days a week: squat, bench, deadlift and press in a 3-week 5s / 3s / 5-3-1 wave from a 90% training max, 5×5 at the first set's weight after each, and push, pull and single-leg or core work.",
+  description: "Day 1 squat and bench, day 2 deadlift and press, day 3 bench and squat - each a three-set wave then 5x5 at the first set's weight - plus 50-100 reps of push, pull and single-leg/core work. No deload in the 3-week cycle.",
   levels: ["beginner", "amateur"], days: 3, next: "wave_531_bbb",
   warnings: ["Week 3's top set is 85.5% for 1+ reps - past Kolosseum's usual beginner limit (85%, no singles).", CYCLE_NOTE],
   blocks: [1, 2, 3, 4].map((cycle) => ({ name: `Cycle ${cycle}`, block_type: "general", weeks: [1, 2, 3].map(fslWeek) }))
@@ -142,8 +146,8 @@ const fiveThreeOneBeginners = programme({
 const bbbWeek = (week) => {
   const deload = (week - 1) % 4 === 3;
   const wave = deload ? DELOAD_531 : W531[(week - 1) % 4];
-  const main = (lift) => bySet(lift, wave, PCT, 180, deload ? "Deload: 40/50/60% of the training max." : `5/3/1: the last set as many as you can. ${CYCLE_NOTE}`);
-  const bbb = (lift) => ex(lift, 5, 10, { pct: deload ? 36 : 45 }, 90, "Boring But Big: 5x10 at 50% of the training max (40% in the deload).");
+  const main = (lift) => bySet(lift, wave, PCT, 180, deload ? "Deload: 40/50/60% of the training max." : `Work sets: the last set as many as you can. ${CYCLE_NOTE}`);
+  const bbb = (lift) => ex(lift, 5, 10, { pct: deload ? 36 : 45 }, 90, "5x10 at 50% of the training max (40% in the deload).");
   return [
     { title: "Press", items: [main("overhead_press"), bbb("overhead_press"), ex("chin_up", 5, 10, "bw", 90)] },
     { title: "Deadlift", items: [main("deadlift"), bbb("deadlift"), ex("hanging_leg_raise", 5, 15, "bw", 60)] },
@@ -152,11 +156,11 @@ const bbbWeek = (week) => {
   ];
 };
 const fiveThreeOneBbb = programme({
-  key: "wave_531_bbb", title: "Wave 5s/3s/1s with 5×10", basedOn: "5/3/1 Boring But Big", author: "Jim Wendler",
-  summary: "Four days a week, one main lift a day in the 4-week 5/3/1 wave (5s, 3s, 5/3/1, deload) from a 90% training max, then 5×10 of the same lift at 50% and one assistance exercise for 5×10.",
-  description: "Press, deadlift, bench and squat days: 5/3/1 work sets, Boring But Big 5x10 of the same lift at 50% of the training max, then chin-ups 5x10, hanging leg raises 5x15, dumbbell rows 5x10 or leg curls 5x10.",
+  key: "wave_531_bbb", title: "Wave 5s/3s/1s with 5×10",
+  summary: "Four days a week, one main lift a day in the 4-week wave (5s, 3s, 5-3-1, deload) from a 90% training max, then 5×10 of the same lift at 50% and one assistance exercise for 5×10.",
+  description: "Press, deadlift, bench and squat days: three work sets, 5x10 of the same lift at 50% of the training max, then chin-ups 5x10, hanging leg raises 5x15, dumbbell rows 5x10 or leg curls 5x10.",
   levels: ["amateur", "pro"], days: 4, next: "rep_waves",
-  warnings: ["Boring But Big is 5x10 at 45% of max and the deload goes down to 36% - below Kolosseum's usual 50% floor.", CYCLE_NOTE],
+  warnings: ["The 5x10 is at 45% of max and the deload goes down to 36% - below Kolosseum's usual 50% floor.", CYCLE_NOTE],
   blocks: [1, 2, 3].map((cycle) => ({ name: `Cycle ${cycle}`, block_type: "volume", weeks: [1, 2, 3, 4].map(bbbWeek) }))
 });
 
@@ -181,7 +185,7 @@ const gzclpWeek = (week) => {
   ];
 };
 const gzclp = programme({
-  key: "tiered_linear", title: "Tiered T1/T2/T3 progression", basedOn: "GZCLP", author: "Cody Lefever",
+  key: "tiered_linear", title: "Tiered T1/T2/T3 progression",
   summary: "Four days a week: a heavy T1 lift (5×3+, then 6×2+, then 10×1+), a T2 volume lift (3×10, 3×8, 3×6) and a T3 accessory for 2×15 and 15+.",
   description: "Day 1 T1 squat, T2 bench, T3 lat pulldown; day 2 T1 press, T2 deadlift, T3 row; day 3 T1 bench, T2 squat; day 4 T1 deadlift, T2 press.",
   levels: ["beginner", "amateur"], days: 4, next: "wave_531_bbb",
@@ -205,7 +209,7 @@ const texasWeek = (week) => {
   ];
 };
 const texasMethod = programme({
-  key: "texas_method", title: "Volume, recovery and intensity days", basedOn: "the Texas Method", author: "Glenn Pendlay and Mark Rippetoe",
+  key: "texas_method", title: "Volume, recovery and intensity days",
   summary: "Three days a week past the novice stage: Monday 5×5 at 90% of Friday, Wednesday light, Friday one heavy set of 5 for a new best; bench and press swap weekly.",
   description: "Monday: squat 5x5, bench or press 5x5, deadlift 1x5. Wednesday: squat 2x5 at 80% of Monday, the other press 3x5, chin-ups 3 sets, back extensions 5x10. Friday: squat 1x5, bench or press 1x5, power cleans 5x3.",
   levels: ["amateur"], days: 3, next: "wave_531_bbb", warnings: ["The original adds a little to Friday's set every week; here as a weekly % climb - update the athlete's maxes as they rise."],
@@ -229,7 +233,7 @@ const madcowWeek = (week) => {
   ];
 };
 const madcow = programme({
-  key: "ramping_5x5", title: "Ramping weekly 5×5", basedOn: "Madcow 5×5", author: "after Bill Starr",
+  key: "ramping_5x5", title: "Ramping weekly 5×5",
   summary: "Three days a week: Monday ramps sets of 5 to a top set, Wednesday is light with incline and deadlifts, Friday ramps to a triple over Monday's top and a back-off 8 - a new best every week.",
   description: "Monday squat, bench and row 5x5 in 12.5% jumps; Wednesday squat 4x5 (light), incline bench 4x5, deadlift 4x5; Friday squat, bench and row 4 ramp sets, a triple, then 1x8; weighted hyperextensions, sit-ups, dips, curls and triceps extensions.",
   levels: ["amateur"], days: 3, next: "wave_531_bbb", warnings: ["Weekly top sets are written as % of max; the original adds about 2.5% each week from the athlete's 5RM - update maxes as they rise.", "Ramp sets start below Kolosseum's usual 50% floor."],
@@ -258,7 +262,7 @@ const juggWeek = (wave, phase) => {
   ];
 };
 const juggernaut = programme({
-  key: "rep_waves", title: "Rep waves 10s, 8s, 5s, 3s", basedOn: "the Juggernaut Method 2.0", author: "Chad Wesley Smith",
+  key: "rep_waves", title: "Rep waves 10s, 8s, 5s, 3s",
   summary: "Sixteen weeks, four days a week: 10s, 8s, 5s and 3s waves on squat, bench, press and deadlift - accumulation, intensification, an all-out realisation set and a deload in each.",
   description: "Each wave: accumulation (sets with the last all out), intensification (ramp, then work sets), realisation (ramp to one all-out set), deload. Assistance per day as listed.",
   levels: ["amateur", "pro"], days: 4, next: "wave_531_bbb", warnings: ["Ramp sets and the deload go below Kolosseum's usual 50% floor.", "Assistance is set by effort (RPE 8)."],
@@ -280,7 +284,7 @@ const operatorWeek = (week) => {
   ];
 };
 const operator = programme({
-  key: "three_lift_waves", title: "Three-lift strength waves", basedOn: "Tactical Barbell Operator", author: "K. Black",
+  key: "three_lift_waves", title: "Three-lift strength waves",
   summary: "Three sessions a week alongside conditioning: squat, bench and weighted pull-ups (deadlift on day 2) in 6-week waves - 70, 80, 90, 75, 85, 95% for 3-5 sets.",
   description: "Week 1 70% 3-5x5, week 2 80% 3-5x5, week 3 90% 3-4x3, week 4 75% 3-5x5, week 5 85% 3-5x3, week 6 95% 3-4x1-2.",
   levels: ["amateur", "pro"], days: 3, next: "easy_strength_40_day", warnings: ["Weighted pull-ups are set by effort (RPE) - the original uses % of the weighted pull-up max."],
@@ -294,7 +298,7 @@ const easyWeek = () => EASY.map(([sets, reps], d) => ({ title: `Day ${d + 1}`, i
   ex("ab_wheel_rollout", 1, 5, "bw", 60), ex("farmers_carry", 1, { metres: 30 }, { rpe: 6 }, 60)
 ] }));
 const easyStrength = programme({
-  key: "easy_strength_40_day", title: "Easy strength, 40 days", basedOn: "Easy Strength", author: "Dan John and Pavel Tsatsouline",
+  key: "easy_strength_40_day", title: "Submaximal strength, 40 days",
   summary: "Forty short sessions, five a week: a hinge, a press, a pull, an ab rollout and a loaded carry, about 10 reps each, never close to a limit.",
   description: "The 40-day workout: the same five movements every day, 2x5 most days, 5x2 or 1x10 on others, always easy.",
   levels: ["amateur", "pro"], days: 5, next: "three_lift_waves", warnings: ["Loads are written as RPE 6 - the original simply says easy, never near a limit."],
@@ -312,7 +316,7 @@ const phulWeek = () => [
   { title: "Lower hypertrophy", items: [ex("front_squat", [3, 4], [8, 12], r8, 120), ex("walking_lunge", [3, 4], [8, 12], r8, 90), ex("leg_extension", [3, 4], [10, 15], r8, 60), ex("seated_leg_curl", [3, 4], [10, 15], r8, 60), ex("seated_calf_raise", [3, 4], [8, 12], r8, 45), ex("leg_press_calf_raise", [3, 4], [8, 12], r8, 45)] }
 ];
 const phul = programme({
-  key: "power_hypertrophy_upper_lower", title: "Power and hypertrophy upper/lower", basedOn: "PHUL", author: "Brandon Campbell",
+  key: "power_hypertrophy_upper_lower", title: "Power and hypertrophy upper/lower",
   summary: "Four days a week: upper and lower power days (3-5 reps on the big lifts) and upper and lower hypertrophy days (8-15 reps).",
   description: "Upper power, lower power, upper hypertrophy, lower hypertrophy, each exercise with its published set and rep ranges.",
   levels: ["amateur", "pro"], days: 4, next: "power_hypertrophy_5_day", warnings: [EFFORT, "Barbell lunges are walking lunges here."],
@@ -328,7 +332,7 @@ const phatWeek = () => [
   { title: "Chest and arms hypertrophy", items: [ex("dumbbell_bench_press", 6, 3, { pct: 57.5 }, 60, SPEED), ex("incline_dumbbell_press", 3, [8, 12], r8, 90), ex("machine_chest_press", 3, [12, 15], r8, 60), ex("cable_fly", 2, [15, 20], r8, 60, "Incline cable fly."), ex("preacher_curl", 3, [8, 12], r8, 60), ex("concentration_curl", 2, [12, 15], r8, 45), ex("spider_curl", 2, [15, 20], r8, 45), ex("overhead_cable_triceps_extension", 3, [8, 12], r8, 45, "Seated triceps extension."), ex("cable_triceps_pressdown", 2, [12, 15], r8, 45), ex("dumbbell_kickback", 2, [15, 20], r8, 45, "Cable kickback.")] }
 ];
 const phat = programme({
-  key: "power_hypertrophy_5_day", title: "Power and hypertrophy, 5 days", basedOn: "PHAT", author: "Layne Norton",
+  key: "power_hypertrophy_5_day", title: "Power and hypertrophy, 5 days",
   summary: "Five days a week: upper and lower power days (3-5 reps), then back and shoulders, legs, and chest and arms hypertrophy days opening with speed triples.",
   description: "Upper power, lower power, rest, back and shoulders hypertrophy, lower hypertrophy, chest and arms hypertrophy - every exercise with its published sets and rep ranges.",
   levels: ["amateur", "pro"], days: 5, next: "power_hypertrophy_upper_lower",
@@ -353,7 +357,7 @@ const pplWeek = (week) => {
   return [pull("deadlift"), push("bench_press"), legs("Legs"), pull("barbell_row"), push("overhead_press"), legs("Legs 2")];
 };
 const redditPpl = programme({
-  key: "push_pull_legs_6_day", title: "Push/pull/legs, 6 days", basedOn: "the r/Fitness PPL", author: "Metallicadpa and r/Fitness",
+  key: "push_pull_legs_6_day", title: "Push/pull/legs, 6 days",
   summary: "Six days a week: pull, push and legs twice each - a main lift for 5s with an all-out last set, then 8-12s, face pulls 5×15-20 and lateral raises supersetted twice per push day.",
   description: "Pull: deadlift 1x5+ or rows 4x5, 1x5+; pulldowns, cable rows 3x8-12; face pulls 5x15-20; hammer and dumbbell curls 4x8-12. Push: bench or press 4x5, 1x5+; the other 3x8-12; incline dumbbell press 3x8-12; pushdowns and overhead extensions 3x8-12, each supersetted with lateral raises 3x15-20. Legs: squat 2x5, 1x5+; RDL, leg press, leg curls 3x8-12; calf raises 5x8-12.",
   levels: ["beginner", "amateur"], days: 6, next: "power_hypertrophy_upper_lower",
@@ -369,7 +373,7 @@ const broWeek = () => [
   { title: "Arms", items: [ex("barbell_curl", 3, 10, r8, 60), ex("barbell_skullcrusher", 3, 10, r8, 60), ex("hammer_curl", 3, 10, r8, 60), ex("cable_triceps_pressdown", 3, 10, r8, 60), ex("preacher_curl", 3, 12, r8, 60), ex("overhead_cable_triceps_extension", 3, 12, r8, 60)] }
 ];
 const broSplit = programme({
-  key: "body_part_split_5_day", title: "Five-day body-part split", basedOn: "the classic bodybuilding split", author: "",
+  key: "body_part_split_5_day", title: "Five-day body-part split",
   summary: "The classic bodybuilding week: chest, back, shoulders, legs and arms on their own days, each muscle trained hard once a week.",
   description: "Chest, back, shoulders, legs and arms days with the traditional exercises, sets and reps.",
   levels: ["amateur", "pro"], days: 5, next: "push_pull_legs_6_day", warnings: [EFFORT, "Cable crossovers are cable flies here."],
@@ -383,7 +387,7 @@ const arnoldWeek = () => {
   return [chestBack("Chest and back"), shouldersArms("Shoulders and arms"), legs("Legs"), chestBack("Chest and back 2"), shouldersArms("Shoulders and arms 2"), legs("Legs 2")];
 };
 const arnoldSplit = programme({
-  key: "golden_era_6_day", title: "Golden-era 6-day split", basedOn: "Arnold Schwarzenegger's split", author: "Arnold Schwarzenegger",
+  key: "golden_era_6_day", title: "Golden-era 6-day split",
   summary: "Six days a week: chest and back, shoulders and arms, and legs, each twice a week, with deadlifts on the chest and back day.",
   description: "Chest and back, shoulders and arms, legs - repeated - with the classic exercises, sets and reps.",
   levels: ["pro"], days: 6, next: "body_part_split_5_day", warnings: [EFFORT, "Six days a week and this volume runs past Kolosseum's usual per-muscle ranges.", "Reverse crunches are decline crunches here."],
@@ -398,7 +402,7 @@ const gvtWeek = () => [
   { title: "Arms and shoulders", items: [...superset(ex("triceps_dip", 10, 10, "bw", 90, `${GVT} ${SUPERVISED}`, { tempo: "3-0-2-0" }), ex("incline_dumbbell_curl", 10, 10, { pct: 60 }, 90, GVT, { tempo: "3-0-2-0" })), ...superset(ex("dumbbell_reverse_fly", 3, [10, 12], r8, 60), ex("dumbbell_lateral_raise", 3, [10, 12], r8, 60))] }
 ];
 const germanVolume = programme({
-  key: "ten_sets_of_ten", title: "Ten sets of ten", basedOn: "German Volume Training", author: "the Poliquin Group",
+  key: "ten_sets_of_ten", title: "Ten sets of ten",
   summary: "Six weeks of 10 sets of 10 at 60% on one antagonist pair per day - chest and back, legs, arms and shoulders - 90 s rest, slow tempo.",
   description: "Day 1 decline dumbbell press with chin-ups 10x10, then incline flies with one-arm rows 3x10-12; day 2 squats with lying leg curls 10x10, then crunches with calf raises; day 3 dips with incline curls 10x10, then reverse flies with lateral raises.",
   levels: ["amateur", "pro"], days: 3, next: "power_hypertrophy_upper_lower",
@@ -416,7 +420,7 @@ const smolovBase = (bump) => [
   smolovDay("Base day 3", [[7, 5, 80 + bump]]), smolovDay("Base day 4", [[10, 3, 85 + bump]])
 ];
 const smolov = programme({
-  key: "smolov_squat_pro", title: "Thirteen-week squat specialisation", basedOn: "the Smolov squat routine", author: "Sergey Smolov",
+  key: "smolov_squat_pro", title: "Thirteen-week squat specialisation",
   activity: "powerlifting", activityIds: ["powerlifting"],
   summary: "Thirteen weeks of squatting up to four times a week: introduction, the base cycle (4×9, 5×7, 7×5, 10×3 in one week), a test, switching, the intense cycle to 95%, and a final test.",
   description: "Introduction (2 weeks), base mesocycle (3 weeks, then a test), switching phase (2 weeks), intense mesocycle (4 weeks), taper and test.",
@@ -444,7 +448,7 @@ const smolov = programme({
 
 const smolovJrWeek = (bump) => [[6, 6, 70], [7, 5, 75], [8, 4, 80], [10, 3, 85]].map(([sets, reps, pct], d) => ({ title: `Day ${d + 1}`, items: [ex("back_squat", sets, reps, { pct: pct + bump }, 180, SUPERVISED)] }));
 const smolovJr = programme({
-  key: "smolov_jr_pro", title: "Three-week squat peak", basedOn: "Smolov Jr", author: "Sergey Smolov (the short version)",
+  key: "smolov_jr_pro", title: "Three-week squat peak",
   activity: "powerlifting", activityIds: ["powerlifting"],
   summary: "Three weeks, four squat days a week: 6×6 at 70%, 7×5 at 75%, 8×4 at 80% and 10×3 at 85%, heavier each week.",
   description: "The same four days each week, adding 2.5-5 kg (5-10 lb) to every day in weeks 2 and 3. Can be run on the bench press the same way.",
@@ -480,7 +484,7 @@ const sheikoWeeks = [
   ]
 ];
 const sheiko = programme({
-  key: "competition_lift_volume", title: "High-frequency competition-lift volume", basedOn: "Sheiko #29", author: "Boris Sheiko",
+  key: "competition_lift_volume", title: "High-frequency competition-lift volume",
   activity: "powerlifting", activityIds: ["powerlifting"],
   summary: "Four weeks, three days a week: squat, bench and deadlift several times a week in pyramids of 2-8 reps at 50-90%, a lift often twice in one session, never to failure.",
   description: "Monthly training plan #29 (preparatory): bench three times a week, squat two to three times, deadlift variations twice, each set at its own % - with dumbbell bench, good mornings, skullcrushers and lunges.",
@@ -506,7 +510,7 @@ const westsideWeek = (week) => {
   ];
 };
 const westside = programme({
-  key: "max_effort_dynamic_effort", title: "Max effort / dynamic effort", basedOn: "the Westside conjugate method", author: "Westside Barbell",
+  key: "max_effort_dynamic_effort", title: "Max effort / dynamic effort",
   activity: "powerlifting", activityIds: ["powerlifting"],
   summary: "Four days a week: max-effort upper and lower days working up to a 1-3 rep max on a variation that changes weekly, and speed days (bench 9×3, box squat 10×2, speed pulls) in 3-week waves.",
   description: "Max effort upper (close-grip, incline, then flat bench rotating), max effort lower (front squat, deficit deadlift, good morning rotating), dynamic effort upper and lower, with the accessory work.",
@@ -524,10 +528,10 @@ const bulgarianWeek = () => Array.from({ length: 6 }, (_, d) => {
   return { title: `Day ${d + 1}`, items: [...max(power ? "power_snatch" : "snatch"), ...max(power ? "power_clean" : "clean_and_jerk"), ...max(d % 2 === 0 ? "front_squat" : "back_squat")] };
 });
 const bulgarian = programme({
-  key: "bulgarian_daily_max_pro", title: "Daily-max weightlifting", basedOn: "the Bulgarian method", author: "Ivan Abadjiev",
+  key: "bulgarian_daily_max_pro", title: "Daily-max weightlifting",
   activity: "olympic_weightlifting", activityIds: ["olympic_weightlifting"],
   summary: "Six days a week to a daily maximum single in the snatch, the clean & jerk and a squat, then back-off doubles - few lifts, maximum frequency.",
-  description: "The Bulgarian method is a set of principles (Ivan Abadjiev), not one published programme: snatch, clean & jerk and front squat taken to a daily maximum, every training day, with power variations on alternate days.",
+  description: "A set of principles, not one published programme: snatch, clean & jerk and front squat taken to a daily maximum, every training day, with power variations on alternate days.",
   levels: ["pro"], days: 6, next: "olympic_weightlifting_meet_prep",
   warnings: ["Particularly hard: a maximal single (RPE 10) in three lifts six days a week, past every Kolosseum limit. " + SUPERVISED, "The method is principles, not a fixed programme: this follows its core."],
   blocks: [{ name: "Daily max", block_type: "peak", weeks: Array.from({ length: 8 }, bulgarianWeek) }]

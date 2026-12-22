@@ -75,7 +75,7 @@ test("shows why a copy was refused", async () => {
 
 test("a recognised programme warns only when its loads would change", () => {
   installFetch();
-  render(<CopyAndAdaptSection template={{ ...TEMPLATE, template_name: "5/3/1 (based on Wendler 5/3/1)" }} />);
+  render(<CopyAndAdaptSection template={{ ...TEMPLATE, template_name: "Novice 5×5", description: "Follows a known programme, credited under Based on." }} />);
   fireEvent.click(screen.getByRole("button", { name: "Copy and adapt" }));
   assert.equal(screen.queryByRole("note"), null);
   fireEvent.change(screen.getByLabelText("Loads"), { target: { value: "5" } });

@@ -25,6 +25,10 @@
 // product/programmes/programme_sources.mjs) to the author's programmes that
 // are already listed for athletes. Everything else on each listing - title,
 // summary, levels, whether it's listed, what comes next - stays as it is.
+//
+// --rename: recognised programmes used to end "(based on <the original>)".
+// Gives the published ones their current title and summary, and brings drafts
+// nobody has edited up to date. Ones it can't rename are listed at the end.
 
 import { PROGRAMMES } from "../product/programmes/kolosseum_programmes_v1.mjs";
 import { templateBody } from "../product/programmes/programme_template_body.mjs";
@@ -35,6 +39,7 @@ const password = process.env.KOLOSSEUM_AUTHOR_PASSWORD;
 const publish = process.argv.includes("--publish");
 const refreshDrafts = process.argv.includes("--refresh-drafts");
 const addSources = process.argv.includes("--add-sources");
+const rename = process.argv.includes("--rename");
 if (!email || !password) {
   console.error("Set KOLOSSEUM_AUTHOR_EMAIL and KOLOSSEUM_AUTHOR_PASSWORD (the catalogue author's account).");
   process.exit(1);
@@ -89,7 +94,51 @@ function untouchedSinceSeeded(template) {
 }
 
 const libraryTemplates = (await call("GET", `/templates?coach_user_id=${encodeURIComponent(coachUserId)}`)).templates ?? [];
+// A programme saved under its old name ("... (based on ...)") is still that
+// programme, not a missing one.
+const FORMER_TITLES = { easy_strength_40_day: "Easy strength, 40 days" };
 const existing = new Map(libraryTemplates.map((t) => [t.template_name, t]));
+const formerly = new Map();
+for (const programme of PROGRAMMES) {
+  const old = libraryTemplates.filter((t) => t.template_name.startsWith(`${FORMER_TITLES[programme.key] ?? programme.template_name} (based on `) && t.template_name.endsWith(")"));
+  formerly.set(programme.key, old);
+  if (old.length && !existing.has(programme.template_name)) existing.set(programme.template_name, old.find((t) => t.template_status === "active") ?? old[0]);
+}
+
+if (rename) {
+  const left = [];
+  let renamed = 0;
+  for (const programme of PROGRAMMES) {
+    for (const template of formerly.get(programme.key)) {
+      if (template.template_status === "active") {
+        const { listing } = await call("GET", `/templates/${template.template_id}/catalogue-listing`);
+        if (listing && listing.title !== programme.listing.title) {
+          await call("PUT", `/templates/${template.template_id}/catalogue-listing`, {
+            title: programme.listing.title, summary: programme.listing.summary, levels: listing.levels, activity_ids: listing.activity_ids,
+            days_per_week: listing.days_per_week, listed: listing.listed, next_listing_id: listing.next_listing_id, sources: listing.sources
+          });
+          renamed += 1;
+          console.log(`published ${listing.title} -> ${programme.listing.title}`);
+        }
+        left.push(`${template.template_name} (active: the published title is changed, the name in your own library isn't)`);
+      }
+      else if (template.template_status === "draft" && untouchedSinceSeeded(template)) {
+        await call("POST", "/templates", {
+          ...templateBody(programme, coachUserId),
+          template_id: template.template_id,
+          template_family_id: template.template_family_id,
+          template_version: template.template_version
+        });
+        renamed += 1;
+        console.log(`draft     ${template.template_name} -> ${programme.template_name}`);
+      }
+      else left.push(`${template.template_name} (${template.template_status === "draft" ? "a draft you've edited: rename it in the builder" : template.template_status})`);
+    }
+  }
+  console.log(`${renamed} programme(s) renamed.`);
+  if (left.length) console.log(`\nStill carrying the old name:\n  ${left.join("\n  ")}`);
+  process.exit(0);
+}
 
 if (addSources) {
   let updated = 0;

@@ -551,12 +551,19 @@ test("a squat day stretches the hips and hamstrings, a bench day the chest and l
 const recognised = PROGRAMMES.filter(isRecognised);
 const mainOf = (p, week, title) => working(p.blocks.flatMap((b) => b.weeks)[week - 1].find((s) => s.title === title)).items[0];
 
-test("every recognised programme is named for what it is, credits the programme it's based on, and says it isn't endorsed", () => {
+test("every recognised programme is named for what it does, keeps the original's name out of its wording, and credits it in its sources", () => {
   assert.equal(recognised.length, 23);
+  const names = /based on [A-Z0-9]|starting strength|stronglifts|greyskull|5\/3\/1|boring but big|first set last|gzcl|texas|madcow|juggernaut|tactical barbell|easy strength|\bphul\b|\bphat\b|\br\/|schwarzenegger|german volume|smolov|sheiko|westside|bulgarian(?!.split)|wendler|rippetoe/iu;
+  assert.equal(new Set(PROGRAMMES.map((p) => p.template_name)).size, PROGRAMMES.length, "no two programmes share a name");
   for (const p of recognised) {
-    assert.match(p.listing.title, /\(based on [^)]+\)$/, `${p.key}: title credits the original`);
-    assert.equal(p.template_name, p.listing.title, `${p.key}: the coach's copy keeps the credit`);
-    assert.match(p.listing.summary, /Based on .+\. Independent - not endorsed by .+\.$/, `${p.key}: summary`);
+    const { sources, next, ...listing } = p.listing; // next is an internal key
+    const wording = JSON.stringify([p.template_name, p.description, listing, p.blocks]).replaceAll("credited under Based on.", "");
+    assert.doesNotMatch(wording, names, p.key);
+    assert.ok(sources.length > 0, `${p.key}: credited in its sources`);
+    assert.equal(p.template_name, p.listing.title);
+    assert.match(p.description, /Follows a known programme/u, `${p.key}: the copy warning looks for this`);
+    assert.ok(p.description.length <= 1000, `${p.key}: description length`);
+    assert.match(p.listing.summary, /Independent - not endorsed by its authors\.$/u, `${p.key}: summary`);
     assert.ok(p.listing.summary.length <= 400, `${p.key}: summary length`);
   }
 });

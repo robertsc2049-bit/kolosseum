@@ -1035,9 +1035,10 @@ support and wrist work at RPE 6 to build the tendons before heavy attempts.
 
 The programmes coaches already know by name, entered as published so a coach
 can start from the one they'd have written out by hand. Each is named for
-what it is and credits the programme it's based on in its title ("Wave
-5s/3s/1s with 5×10 (based on 5/3/1 Boring But Big)"), which is also the name a
-coach's copy keeps; every summary ends "Independent - not endorsed by ...".
+what it does. The originals' names are often trade marks, so since 2026-12-22
+they stay out of titles, summaries and notes; the credit is the citation shown
+under "Based on", and every summary ends "Independent - not endorsed by its
+authors."
 
 **As published, with warnings - not adjusted.** The coach (the product owner)
 decided these must be identical to the originals. They are not held to
@@ -1078,7 +1079,7 @@ Volume Training, Westside max effort.
 | Wave 5s/3s/1s with 5×10 | 5/3/1 Boring But Big | Amateur, Pro | 4 |
 | Rep waves 10s, 8s, 5s, 3s | the Juggernaut Method 2.0 | Amateur, Pro | 4 |
 | Three-lift strength waves | Tactical Barbell Operator | Amateur, Pro | 3 |
-| Easy strength, 40 days | Easy Strength | Amateur, Pro | 5 |
+| Submaximal strength, 40 days | Easy Strength | Amateur, Pro | 5 |
 | Power and hypertrophy upper/lower | PHUL | Amateur, Pro | 4 |
 | Power and hypertrophy, 5 days | PHAT | Amateur, Pro | 5 |
 | Push/pull/legs, 6 days | the r/Fitness PPL | Beginner, Amateur | 6 |
