@@ -2974,6 +2974,10 @@ $$;
 ALTER TABLE product_organisations
   DROP CONSTRAINT IF EXISTS product_organisations_activity_id_check;
 
+-- HYROX was removed from the app (2026-12-22). A gym saved with it goes back to
+-- no declared sport, or the CHECK below would refuse the row and stop a deploy.
+UPDATE product_organisations SET activity_id = NULL WHERE activity_id = 'hyrox';
+
 ALTER TABLE product_organisations
   ADD CONSTRAINT product_organisations_activity_id_check
     CHECK (
