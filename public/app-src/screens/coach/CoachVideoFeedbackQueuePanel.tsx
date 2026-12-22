@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 
 import { type JsonRecord } from "../../api/transport";
+import { FormVideoViewer } from "../../components/FormVideoViewer";
+import { type MarkedFrame, clock } from "../../utils/poseAngles";
 import { formatDate } from "../../utils/format";
 import { useCoachVideoFeedbackQueue } from "./useCoachVideoFeedbackQueue";
 
@@ -51,6 +53,9 @@ export function CoachVideoFeedbackQueuePanel() {
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [feedbackText, setFeedbackText] = useState("");
+  // Kept with the video it was marked on, so it can't go out with another.
+  const [marked, setMarked] = useState<{ submissionId: string; frame: MarkedFrame } | null>(null);
+  const [show, setShow] = useState<{ frame: MarkedFrame } | null>(null);
 
   const normalizedSearch = search.trim().toLowerCase();
   const filtered = normalizedSearch
@@ -67,11 +72,16 @@ export function CoachVideoFeedbackQueuePanel() {
     setSelectedId(String(selected.submission_id));
   }
 
+  const markedHere = marked && selected && marked.submissionId === String(selected.submission_id) ? marked.frame : null;
+
   async function handleSendFeedback() {
     const text = feedbackText.trim();
     if (!text || !selected) return;
-    const ok = await submitFeedback(String(selected.submission_id), text);
-    if (ok) setFeedbackText("");
+    const ok = await submitFeedback(String(selected.submission_id), text, markedHere);
+    if (!ok) return;
+    setFeedbackText("");
+    setMarked(null);
+    setShow(null);
   }
 
   if (loading && submissions.length === 0) {
@@ -129,7 +139,7 @@ export function CoachVideoFeedbackQueuePanel() {
                   submission={submission}
                   athleteName={athleteNameFor(submission, athleteNamesById)}
                   selected={String(submission.submission_id) === selectedId}
-                  onSelect={setSelectedId}
+                  onSelect={(submissionId) => { setSelectedId(submissionId); setShow(null); }}
                 />
               ))
             )}
@@ -143,15 +153,23 @@ export function CoachVideoFeedbackQueuePanel() {
                 <h3>{String(selected.exercise_label ?? "Exercise")}</h3>
               </div>
             </div>
-            <video
-              className="message-attachment-video"
-              controls
-              preload="metadata"
+            <FormVideoViewer
+              key={String(selected.submission_id)}
+              src={String(selected.url)}
               poster={selected.thumbnail_url ? String(selected.thumbnail_url) : undefined}
-            >
-              <source src={String(selected.url)} />
-            </video>
+              label={`${String(selected.exercise_label ?? "Exercise")} video from ${athleteNameFor(selected, athleteNamesById)}`}
+              canMark
+              onMark={(frame) => setMarked({ submissionId: String(selected.submission_id), frame })}
+              show={show}
+            />
             {selected.caption ? <p className="muted">{String(selected.caption)}</p> : null}
+            {markedHere ? (
+              <div className="form-video-marked">
+                <button type="button" className="text-button" onClick={() => setShow({ frame: markedHere })}>Marked at {clock(markedHere.time_seconds)}</button>
+                <button type="button" className="text-button" aria-label="Remove marked moment" onClick={() => { setMarked(null); setShow(null); }}>Remove</button>
+                <span className="muted small">{Object.keys(markedHere.points).length > 0 ? "The athlete sees this moment with your lines." : "The athlete can jump to this moment."}</span>
+              </div>
+            ) : null}
             <label className="field">
               <span>Feedback for the athlete</span>
               <textarea

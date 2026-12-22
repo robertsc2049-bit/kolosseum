@@ -98,7 +98,7 @@ test("each person's export carries all of their own data, and nothing secret", {
      VALUES ($1,$2,$3,'rel_x','sess_x','wi_x','Back squat','Top set',  'video/mp4', 1000, 'k', $4)`,
     [submission, athlete, coach, `${submission}_req`]
   );
-  await pool.query(`INSERT INTO product_video_submission_feedback (feedback_id, submission_id, coach_user_id, feedback_text) VALUES ($1,$2,$3,'Hips rose first.')`, [`fb_${nonce}`, submission, coach]);
+  await pool.query(`INSERT INTO product_video_submission_feedback (feedback_id, submission_id, coach_user_id, feedback_text, marked_frame) VALUES ($1,$2,$3,'Hips rose first.','{"time_seconds":5.18,"points":{},"angles":[]}')`, [`fb_${nonce}`, submission, coach]);
   await pool.query(
     `INSERT INTO product_session_reviews (review_record_id, coach_user_id, athlete_user_id, relationship_id, session_id, artefact_id, review_status, reviewed_at, recorded_at, record_sha256, review_payload)
      VALUES ($1,$2,$3,'rel_x','sess_x','art_x','reviewed',now(),now(),$4,'{"note":"Solid week."}')`,
@@ -149,6 +149,7 @@ test("each person's export carries all of their own data, and nothing secret", {
   assert.ok(a.messages.find((m) => m.body_text === null).removed_by_kolosseum_at_iso8601, "the removed message says so");
   assert.equal(a.video_submissions[0].role, "athlete");
   assert.deepEqual(a.video_submissions[0].feedback.map((f) => f.text), ["Hips rose first."]);
+  assert.deepEqual(a.video_submissions[0].feedback[0].marked_moment, { time_seconds: 5.18, points: {}, angles: [] });
   assert.deepEqual(a.session_reviews.map((r) => [r.role, r.review.note]), [["athlete", "Solid week."]]);
   assert.deepEqual(a.package_payments.map((p) => [p.role, p.package_name, p.amount_minor]), [["athlete", "Online coaching", 8000]]);
   assert.deepEqual(a.notifications.map((n) => n.notification_type), ["video_feedback_received"]);

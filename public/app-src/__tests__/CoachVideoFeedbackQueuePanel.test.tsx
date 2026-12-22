@@ -100,7 +100,7 @@ test("renders a queue card with exercise, athlete name and date, and auto-select
   assert.ok(screen.getByText("1 video submission awaiting review."));
   assert.equal(detailHeading(), "Back Squat");
   assert.ok(screen.getByText("Depth check"));
-  assert.ok(document.querySelector("video source"));
+  assert.equal(document.querySelector("video")?.getAttribute("src"), "/sub_1/media");
 });
 
 test("falls back to the raw athlete_user_id when no relationship record resolves a display name", async () => {
@@ -229,4 +229,38 @@ test("an exercise label containing markup renders as inert text, never as HTML",
   await waitFor(() => assert.match(cardHeading() ?? "", /img src=x/iu));
   assert.equal((globalThis as Record<string, unknown>).pwned, undefined);
   assert.equal(document.querySelectorAll(".record-card img").length, 0);
+});
+
+test("a marked moment goes with the feedback for its own video only", async () => {
+  installMocks({
+    submissions: [
+      { submission_id: "sub_1", exercise_label: "Back Squat", athlete_user_id: "athlete_1", created_at: "2026-08-20T10:00:00.000Z", url: "/sub_1/media" },
+      { submission_id: "sub_2", exercise_label: "Deadlift", athlete_user_id: "athlete_1", created_at: "2026-08-21T10:00:00.000Z", url: "/sub_2/media" }
+    ]
+  });
+  const serve = globalThis.fetch;
+  const sent: Record<string, unknown>[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (init?.method === "POST") sent.push(JSON.parse(String(init.body)));
+    return serve(input, init);
+  }) as typeof fetch;
+  render(<CoachVideoFeedbackQueuePanel />);
+  await waitFor(() => assert.equal(detailHeading(), "Back Squat"));
+  fireEvent.click(screen.getByRole("button", { name: "Add this moment to feedback" }));
+  assert.ok(screen.getByRole("button", { name: "Marked at 0:00.0" }));
+
+  // Another athlete's or exercise's video doesn't pick the mark up.
+  fireEvent.click(document.querySelectorAll(".record-card")[1]!);
+  await waitFor(() => assert.equal(detailHeading(), "Deadlift"));
+  assert.equal(screen.queryByRole("button", { name: /^Marked at/u }) === null, true);
+
+  fireEvent.click(document.querySelectorAll(".record-card")[0]!);
+  await waitFor(() => assert.equal(detailHeading(), "Back Squat"));
+  fireEvent.change(screen.getByLabelText("Feedback for the athlete"), { target: { value: "Good depth here" } });
+  fireEvent.click(screen.getByRole("button", { name: "Send feedback" }));
+  await waitFor(() => assert.equal(detailHeading(), "Deadlift"));
+  fireEvent.change(screen.getByLabelText("Feedback for the athlete"), { target: { value: "Bar closer" } });
+  fireEvent.click(screen.getByRole("button", { name: "Send feedback" }));
+  await waitFor(() => assert.equal(sent.length, 2));
+  assert.deepEqual(sent, [{ feedback_text: "Good depth here", marked_frame: { time_seconds: 0, points: {}, angles: [] } }, { feedback_text: "Bar closer" }]);
 });

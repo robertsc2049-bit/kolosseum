@@ -57,7 +57,7 @@ videoFeedbackCoachRouter.post(
   "/video-feedback/submissions/:submission_id/feedback",
   asyncHandler(async (request, response) => {
     const coachUserId = await authenticatedCoach(request, true);
-    const submission = await addFeedback(coachUserId, String(request.params.submission_id), request.body?.feedback_text);
+    const submission = await addFeedback(coachUserId, String(request.params.submission_id), request.body?.feedback_text, request.body?.marked_frame);
     return response.status(201).json({ ok: true, submission });
   })
 );

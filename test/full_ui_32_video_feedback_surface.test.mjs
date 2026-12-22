@@ -145,7 +145,7 @@ test("the athlete capture control, history section and coach queue exist as real
 
 test("the athlete's own history-detail video feedback card is React-owned and renders inert text, never raw HTML", () => {
   assert.doesNotMatch(historyPanel, /dangerouslySetInnerHTML/u);
-  assert.match(historyPanel, /function renderVideoSubmissionCard/u);
+  assert.match(historyPanel, /function VideoSubmissionCard/u);
   assert.match(historyPanel, /submission\.exercise_label/u);
 });
 

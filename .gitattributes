@@ -32,3 +32,4 @@ scripts/**/*.psm1 text eol=lf
 scripts/**/*.cmd text eol=lf
 docs/**/*.md text eol=lf
 docs/**/*.txt text eol=lf
+*.task binary

@@ -2,9 +2,11 @@ import { tryAgain } from "../../utils/friendlyError";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import { type JsonRecord } from "../../api/transport";
+import { FormVideoViewer } from "../../components/FormVideoViewer";
 import { InfoTooltip } from "../../components/InfoTooltip";
 import { PhoneDisclosure } from "../../components/PhoneDisclosure";
 import { formatDate, sentenceCase, titleCase } from "../../utils/format";
+import { type MarkedFrame, clock, markedFrameFrom } from "../../utils/poseAngles";
 import { sportLabel } from "../../utils/sportLabel";
 import { exercisesDoneLabel } from "./AthleteTodayRecentActivityPanel";
 import { useTrainingHistory } from "./useTrainingHistory";
@@ -28,22 +30,32 @@ function exerciseName(exercise: JsonRecord | undefined): string {
   return id ? sentenceCase(id) : "Exercise";
 }
 
-function renderVideoSubmissionCard(submission: JsonRecord, index: number) {
+function VideoSubmissionCard({ submission }: { submission: JsonRecord }) {
+  const [show, setShow] = useState<{ frame: MarkedFrame } | null>(null);
   const feedback = Array.isArray(submission.feedback) ? (submission.feedback as JsonRecord[]) : [];
   const reviewed = submission.review_status === "reviewed";
   return (
-    <div className="history-exercise-row video-feedback-submission" key={String(submission.submission_id ?? index)}>
+    <div className="history-exercise-row video-feedback-submission">
       <div>
         <strong>{String(submission.exercise_label || "Exercise")}</strong>
         <span className={`badge ${reviewed ? "complete" : "neutral"}`}>{reviewed ? "Reviewed" : "Awaiting review"}</span>
       </div>
-      <video className="message-attachment-video" controls preload="metadata" poster={submission.thumbnail_url ? String(submission.thumbnail_url) : undefined}>
-        <source src={String(submission.url ?? "")} />
-      </video>
+      <FormVideoViewer
+        src={String(submission.url ?? "")}
+        poster={submission.thumbnail_url ? String(submission.thumbnail_url) : undefined}
+        label={`${String(submission.exercise_label || "Exercise")} video`}
+        show={show}
+      />
       {submission.caption ? <p className="muted">{String(submission.caption)}</p> : null}
-      {feedback.map((entry, entryIndex) => (
-        <p className="muted exercise-coaching-note" key={entryIndex}>Coach: {String(entry.feedback_text ?? "")}</p>
-      ))}
+      {feedback.map((entry, entryIndex) => {
+        const frame = markedFrameFrom(entry.marked_frame);
+        return (
+          <React.Fragment key={entryIndex}>
+            <p className="muted exercise-coaching-note">Coach: {String(entry.feedback_text ?? "")}</p>
+            {frame ? <button type="button" className="button secondary" onClick={() => setShow({ frame })}>See the moment your coach marked ({clock(frame.time_seconds)})</button> : null}
+          </React.Fragment>
+        );
+      })}
     </div>
   );
 }
@@ -360,7 +372,7 @@ export function AthleteHistoryPanel() {
                 <>
                   <div className="panel-header"><div><p className="eyebrow">Form-check videos</p><h4>Video feedback</h4></div></div>
                   <div>
-                    {detailVideoSubmissions.map((submission, index) => renderVideoSubmissionCard(submission, index))}
+                    {detailVideoSubmissions.map((submission, index) => <VideoSubmissionCard key={String(submission.submission_id ?? index)} submission={submission} />)}
                   </div>
                 </>
               ) : null}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { loadAccountDetail } from "../../api/client";
 import { loadCoachVideoFeedbackQueue, submitCoachVideoFeedback } from "../../api/coachVideoFeedbackClient";
 import { loadCoachRelationships } from "../../api/coachWorkspaceClient";
+import { type MarkedFrame } from "../../utils/poseAngles";
 import { type JsonRecord } from "../../api/transport";
 import { ENTRY_AUTH_SUCCEEDED_EVENT } from "../entry/useEntryAuth";
 
@@ -60,12 +61,12 @@ export function useCoachVideoFeedbackQueue() {
     }
   }, []);
 
-  const submitFeedback = useCallback(async (submissionId: string, feedbackText: string): Promise<boolean> => {
+  const submitFeedback = useCallback(async (submissionId: string, feedbackText: string, markedFrame: MarkedFrame | null = null): Promise<boolean> => {
     setState((current) => ({ ...current, submitting: true, submitError: null }));
     try {
       const account = await loadAccountDetail();
       const csrfToken = typeof account.csrf_token === "string" ? account.csrf_token : "";
-      await submitCoachVideoFeedback(submissionId, feedbackText, csrfToken);
+      await submitCoachVideoFeedback(submissionId, feedbackText, csrfToken, markedFrame);
       setState((current) => ({
         ...current,
         submitting: false,

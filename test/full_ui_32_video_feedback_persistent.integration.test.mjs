@@ -640,9 +640,16 @@ test(
     assertStatus(missingFeedbackText, 400, "feedback requires non-empty text");
     assert.equal(missingFeedbackText.json?.error, "video_feedback_feedback_text_required");
 
+    const badMark = await request(
+      baseUrl, "POST", `/coach-workspace/video-feedback/submissions/${encodeURIComponent(submissionId)}/feedback`,
+      { feedback_text: "Look here", marked_frame: { time_seconds: -1 } }, { cookie: coach.cookie, csrf: coach.csrf }
+    );
+    assertStatus(badMark, 400, "a mark that isn't one is refused, and nothing is sent");
+
+    const markedFrame = { time_seconds: 5.18, points: { hip: { x: 0.4, y: 0.5 }, knee: { x: 0.5, y: 0.6 }, ankle: { x: 0.45, y: 0.8 } }, angles: ["knee"] };
     const feedbackResult = await request(
       baseUrl, "POST", `/coach-workspace/video-feedback/submissions/${encodeURIComponent(submissionId)}/feedback`,
-      { feedback_text: "Nice depth - keep your chest up through the ascent." }, { cookie: coach.cookie, csrf: coach.csrf }
+      { feedback_text: "Nice depth - keep your chest up through the ascent.", marked_frame: markedFrame }, { cookie: coach.cookie, csrf: coach.csrf }
     );
     assertStatus(feedbackResult, 201, "coach submits feedback");
     assert.equal(feedbackResult.json?.submission?.review_status, "reviewed");
@@ -665,6 +672,7 @@ test(
     assertStatus(athleteDetailAfterFeedback, 200, "athlete rereads submission detail after feedback");
     assert.equal(athleteDetailAfterFeedback.json?.submission?.review_status, "reviewed");
     assert.equal(athleteDetailAfterFeedback.json?.submission?.feedback?.[0]?.feedback_text, "Nice depth - keep your chest up through the ascent.");
+    assert.deepEqual(athleteDetailAfterFeedback.json?.submission?.feedback?.[0]?.marked_frame, markedFrame, "the athlete gets the moment the coach marked");
 
     // ============================================================
     // Ownership / validation gates: unsupported bytes, missing fields, an

@@ -352,7 +352,7 @@ test("video feedback submissions render in the detail panel, inert to markup", a
         review_status: "reviewed",
         url: "https://example.com/video.mp4",
         caption: "Good depth",
-        feedback: [{ feedback_text: "Nice work" }]
+        feedback: [{ feedback_text: "Nice work", marked_frame: { time_seconds: 5.18, points: {}, angles: [] } }, { feedback_text: "And again", marked_frame: null }]
       }
     ]
   });
@@ -368,6 +368,8 @@ test("video feedback submissions render in the detail panel, inert to markup", a
   assert.ok(screen.getByText("Reviewed"));
   assert.ok(screen.getByText("Good depth"));
   assert.ok(screen.getByText("Coach: Nice work"));
+  assert.equal(screen.getAllByRole("button", { name: /moment your coach marked/u }).length, 1, "only feedback with a marked moment offers it");
+  assert.ok(screen.getByRole("button", { name: "See the moment your coach marked (0:05.2)" }));
   assert.equal((globalThis as Record<string, unknown>).pwned, undefined);
   assert.equal(document.querySelectorAll("img").length, 0);
 });

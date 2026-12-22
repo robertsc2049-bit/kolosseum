@@ -144,6 +144,8 @@ app.get("/", (_req, res) => {
 });
 // Fonts never change under their name: kept for a year.
 app.use("/app/fonts", express.static(path.join(productAppDir, "fonts"), { immutable: true, maxAge: "365d" }));
+// Body tracking for form videos: large, and only fetched when a coach turns it on.
+app.use("/app/pose", express.static(path.join(productAppDir, "pose"), { maxAge: "30d" }));
 // Scripts and styles never change under their name either: the page asks for
 // them at /app/v/<version of the files>/..., so nothing is rechecked until an
 // update, and then everything is new together.

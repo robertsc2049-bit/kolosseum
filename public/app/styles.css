@@ -3582,6 +3582,111 @@ html[data-a11y-screen-reader-optimised="true"] [tabindex]:focus-visible {
 }
 
 .message-attachment-image,
+/* A form video with slow motion, frame stepping and the coach's line figure
+   (public/app-src/components/FormVideoViewer.tsx). */
+.form-video {
+  display: grid;
+  gap: var(--k-space-2);
+  min-width: 0;
+  max-width: 560px;
+  margin-bottom: var(--k-space-3);
+}
+
+.form-video p { margin: 0; }
+
+.form-video-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--k-radius-m);
+  background: #000;
+}
+
+.form-video-stage video {
+  display: block;
+  width: 100%;
+  height: min(50vh, 560px);
+  object-fit: contain;
+}
+
+.form-video-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.form-video-stage canvas.editing {
+  cursor: grab;
+  touch-action: none;
+}
+
+.form-video-hint {
+  position: absolute;
+  top: var(--k-space-3);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: var(--k-space-2) var(--k-space-3);
+  border-radius: var(--k-radius-m);
+  background: rgb(16 20 24 / .86);
+  color: #fff;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.form-video-hint:empty { display: none; }
+
+.form-video input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--k-primary);
+}
+
+.form-video-row {
+  display: flex;
+  gap: var(--k-space-2);
+}
+
+.form-video-main .button.primary { flex: 1 1 auto; }
+
+.form-video-main .button.secondary {
+  flex: 0 0 64px;
+  width: 64px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.form-video-choice {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--k-space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--k-radius-m);
+  background: var(--ink-3);
+  color: var(--stone);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-video-choice[aria-pressed="true"] {
+  border-color: var(--k-text);
+  background: var(--k-text);
+  color: var(--k-canvas);
+}
+
+.form-video-marked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-space-2) var(--k-space-5);
+  margin-bottom: var(--k-space-3);
+}
+
+.form-video-marked .small { flex-basis: 100%; }
+
 .message-attachment-video {
   max-width: 280px;
   width: 100%;

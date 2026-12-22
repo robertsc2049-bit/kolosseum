@@ -24,12 +24,17 @@ export const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'"
 ].join("; ");
 
+// The app also compiles WebAssembly: the body tracking a coach can switch on
+// for a form video (public/app/pose). It allows no other generated code, and
+// connect-src stays 'self', which stops that library's usage reports to Google.
+export const APP_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'");
+
 // A year; only sent over HTTPS (behind Caddy, req.secure comes from
 // X-Forwarded-Proto via the trust proxy setting).
 export const STRICT_TRANSPORT_SECURITY = "max-age=31536000; includeSubDomains";
 
 export function securityHeaders(req: Request, res: Response, next: NextFunction): void {
-  res.setHeader("Content-Security-Policy", CONTENT_SECURITY_POLICY);
+  res.setHeader("Content-Security-Policy", req.path === "/app" || req.path.startsWith("/app/") ? APP_CONTENT_SECURITY_POLICY : CONTENT_SECURITY_POLICY);
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
