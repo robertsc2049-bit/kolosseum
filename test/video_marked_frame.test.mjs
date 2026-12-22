@@ -25,6 +25,17 @@ test("anything else is refused", () => {
     { ...good, angles: ["ankle"] }, { ...good, angles: "knee" }]) assert.equal(parseMarkedFrame(bad), undefined, JSON.stringify(bad));
 });
 
+test("a mark can carry the bar's path through a rep, in order and of a sensible size", () => {
+  const bar = [{ t: 1, x: 0.51239, y: 0.2 }, { t: 1.03333, x: 0.5, y: 0.25, note: "x" }];
+  assert.deepEqual(parseMarkedFrame({ ...good, bar }).bar, [{ t: 1, x: 0.5124, y: 0.2 }, { t: 1.033, x: 0.5, y: 0.25 }]);
+  assert.equal("bar" in parseMarkedFrame(good), false);
+  const long = (n) => Array.from({ length: n }, (_, i) => ({ t: i / 30, x: 0.5, y: 0.5 }));
+  assert.equal(parseMarkedFrame({ ...good, bar: long(300) }).bar.length, 300);
+  for (const bad of [null, "x", {}, [], long(1), long(301), [bar[1], bar[0]], [bar[0], null], [bar[0], { t: 2, x: 1.1, y: 0 }], [bar[0], { t: "2", x: 0, y: 0 }], [bar[0], { t: 3601, x: 0, y: 0 }]]) {
+    assert.equal(parseMarkedFrame({ ...good, bar: bad }), undefined, JSON.stringify(bad)?.slice(0, 80));
+  }
+});
+
 test("only the app may compile WebAssembly, and nothing may connect to another site", async () => {
   const app = express();
   app.use(securityHeaders);

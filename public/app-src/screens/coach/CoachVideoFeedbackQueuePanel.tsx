@@ -167,7 +167,7 @@ export function CoachVideoFeedbackQueuePanel() {
               <div className="form-video-marked">
                 <button type="button" className="text-button" onClick={() => setShow({ frame: markedHere })}>Marked at {clock(markedHere.time_seconds)}</button>
                 <button type="button" className="text-button" aria-label="Remove marked moment" onClick={() => { setMarked(null); setShow(null); }}>Remove</button>
-                <span className="muted small">{Object.keys(markedHere.points).length > 0 ? "The athlete sees this moment with your lines." : "The athlete can jump to this moment."}</span>
+                <span className="muted small">{Object.keys(markedHere.points).length > 0 || markedHere.bar ? "The athlete sees this moment with your lines." : "The athlete can jump to this moment."}</span>
               </div>
             ) : null}
             <label className="field">

@@ -1,18 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
+import { type BarPoint, type Rep, followBar, repAt, repsOf, runsOf, thinned } from "../utils/barPath";
 import { ANGLES, ANGLE_NAMES, type AngleName, type Joint, JOINTS, LINES, type MarkedFrame, type Points, type SideVotes, angleOf, clock, missingJoints, smoothed } from "../utils/poseAngles";
 import { type PoseTracker, loadPoseTracker } from "../utils/poseTracker";
 
 // A form video with slow motion and frame stepping. For a coach (canMark) it
 // can also draw a line figure on the lifter with joint angles, let them move a
-// point that's off, and mark a moment to send with their feedback. An athlete
+// point that's off, follow the bar from one tap and show its path a rep at a
+// time, and mark a moment to send with their feedback. An athlete
 // sees a marked moment as the coach left it.
 const FRAME = 1 / 30;
 const SPEEDS = [0.25, 0.5, 1];
 const REACH_PX = 28;
 const LINE_COLOUR = "#9AD600";
+const BAR_COLOUR = "#FFB020";
 const ANGLE_LABEL: Record<AngleName, string> = { knee: "Knee", hip: "Hip", elbow: "Elbow" };
 
+type Bar = "off" | "tap" | "working" | "on";
 type Lines = "off" | "loading" | "on" | "failed";
 type Props = {
   src: string;
@@ -35,6 +39,9 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
   const corrected = useRef(new Map<number, Points>());
   const dragging = useRef<Joint | null>(null);
   const shownRef = useRef<MarkedFrame | null>(null);
+  const path = useRef<BarPoint[]>([]);
+  const reps = useRef<Rep[]>([]);
+  const following = useRef(0); // which follow is under way; a new number stops it
 
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -42,9 +49,15 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
   const [lines, setLines] = useState<Lines>("off");
   const [angles, setAngles] = useState<AngleName[]>(["knee", "hip"]);
   const [hint, setHint] = useState("");
+  const [bar, setBar] = useState<Bar>("off");
+  const [barDone, setBarDone] = useState(0);
+  const [barNote, setBarNote] = useState("");
+  const [rep, setRep] = useState(0);
   const [broken, setBroken] = useState(false);
   const linesRef = useRef(lines);
   const anglesRef = useRef(angles);
+  const barRef = useRef(bar);
+  barRef.current = bar;
   linesRef.current = lines;
   anglesRef.current = angles;
 
@@ -63,7 +76,8 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     const canvas = canvasRef.current;
     if (!video || !canvas) return;
     const saved = shownRef.current;
-    const active = saved !== null || linesRef.current === "on" || linesRef.current === "failed";
+    const figure = saved !== null || linesRef.current === "on" || linesRef.current === "failed";
+    const active = figure || barRef.current === "on";
     const shownAngles = saved ? saved.angles : anglesRef.current;
     const area = picture();
     const ratio = window.devicePixelRatio || 1;
@@ -72,6 +86,47 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     const g = active && area ? canvas.getContext("2d") : null; // sizing it cleared it
     if (!g || !area) return setHint("");
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const current = repAt(path.current, reps.current, video.currentTime);
+    if (!saved && barRef.current === "on") setRep(current);
+    const only = reps.current[current];
+    const barPath = saved ? saved.bar ?? [] : barRef.current !== "on" ? [] : only ? path.current.slice(only.from, only.to + 1) : path.current;
+    if (barPath[0]) {
+      const spot = (p: { x: number; y: number }) => [area.left + p.x * area.width, area.top + p.y * area.height] as const;
+      const [startX] = spot(barPath[0]);
+      g.lineJoin = g.lineCap = "round";
+      // Straight up and down from where the rep started.
+      g.setLineDash([5, 7]);
+      g.lineWidth = 1.5;
+      g.strokeStyle = "rgb(255 255 255 / .65)";
+      g.beginPath();
+      g.moveTo(startX, area.top);
+      g.lineTo(startX, area.top + area.height);
+      g.stroke();
+      g.setLineDash([]);
+      const past = barPath.filter((p) => p.t <= video.currentTime + 0.02);
+      const trace = (points: BarPoint[], width: number, colour: string) => {
+        g.lineWidth = width;
+        g.strokeStyle = colour;
+        g.beginPath();
+        for (const run of runsOf(points)) run.forEach((p, i) => { if (i) g.lineTo(...spot(p)); else g.moveTo(...spot(p)); });
+        g.stroke();
+      };
+      // The whole rep faintly, and the part done so far over it.
+      trace(barPath, 3, "rgb(255 176 32 / .45)");
+      trace(past, 7, "rgb(0 0 0 / .55)");
+      trace(past, 3.5, BAR_COLOUR);
+      const now = past[past.length - 1];
+      if (now && video.currentTime - now.t < 0.1) {
+        g.beginPath();
+        g.arc(...spot(now), 7, 0, Math.PI * 2);
+        g.fillStyle = BAR_COLOUR;
+        g.fill();
+        g.lineWidth = 2;
+        g.strokeStyle = "#10150A";
+        g.stroke();
+      }
+    }
+    if (!figure) return setHint("");
     const place = (joint: Joint) => {
       const p = points.current[joint];
       return p ? { x: area.left + p.x * area.width, y: area.top + p.y * area.height } : null;
@@ -133,7 +188,7 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
   // What belongs on the frame now showing.
   const read = useCallback(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || barRef.current === "working") return;
     const saved = shownRef.current;
     if (saved) points.current = saved.points;
     else if (linesRef.current === "on" || linesRef.current === "failed") {
@@ -152,22 +207,23 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
 
   const place = useCallback(() => {
     const video = videoRef.current;
-    if (video) setPosition({ at: video.currentTime, of: Number.isFinite(video.duration) ? video.duration : 0 });
+    if (video && barRef.current !== "working") setPosition({ at: video.currentTime, of: Number.isFinite(video.duration) ? video.duration : 0 });
   }, []);
 
   // Follow the video while it plays.
   useEffect(() => {
     const video = videoRef.current;
-    if (!playing || !video) return undefined;
+    if (!playing || !video || bar === "working") return undefined;
     const perFrame = typeof video.requestVideoFrameCallback === "function";
     let handle = 0;
     const next = () => { handle = perFrame ? video.requestVideoFrameCallback(step) : requestAnimationFrame(step); };
     const step = () => { read(); place(); next(); };
     next();
     return () => { if (perFrame) video.cancelVideoFrameCallback(handle); else cancelAnimationFrame(handle); };
-  }, [playing, read, place]);
+  }, [playing, bar, read, place]);
 
-  useEffect(() => { read(); }, [lines, angles, read]);
+  useEffect(() => { read(); }, [lines, angles, bar, read]);
+  useEffect(() => () => { following.current++; }, []);
   useEffect(() => {
     window.addEventListener("resize", draw);
     return () => window.removeEventListener("resize", draw);
@@ -187,7 +243,7 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
   useEffect(() => {
     const video = videoRef.current;
     if (!show || !video) return undefined;
-    const open = () => { shownRef.current = show.frame; goTo(show.frame.time_seconds); read(); place(); };
+    const open = () => { following.current++; if (barRef.current === "working") { barRef.current = "off"; setBar("off"); } shownRef.current = show.frame; goTo(show.frame.time_seconds); read(); place(); };
     if (video.readyState >= 1) { open(); return undefined; }
     video.addEventListener("loadedmetadata", open, { once: true });
     video.load();
@@ -230,6 +286,51 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     }
   }
 
+  function toggleBar() {
+    following.current++;
+    setBarNote("");
+    if (bar !== "off") {
+      if (bar === "working") finishFollowing("off");
+      return setBar("off");
+    }
+    leaveSaved();
+    videoRef.current?.pause();
+    goTo(0);
+    setBar("tap");
+  }
+  // Following plays the video silently at its own speed; put that back.
+  function finishFollowing(next: Bar) {
+    const video = videoRef.current;
+    barRef.current = next;
+    setBar(next);
+    if (!video) return;
+    video.pause();
+    video.muted = speed < 1;
+    video.playbackRate = speed;
+  }
+  async function followFrom(tap: { x: number; y: number }) {
+    const video = videoRef.current;
+    if (!video) return;
+    const mine = ++following.current;
+    const stopped = () => mine !== following.current;
+    const start = video.currentTime;
+    barRef.current = "working";
+    setBarNote("");
+    setBarDone(0);
+    setBar("working");
+    const found = await followBar(video, tap, { stopped, onProgress: (share) => setBarDone(Math.min(90, Math.floor(share * 10) * 10)) }).catch(() => ({ path: [], complete: false }));
+    if (stopped() || !found) return;
+    const followed = found.path.length >= 5;
+    path.current = found.path;
+    reps.current = repsOf(found.path);
+    finishFollowing(followed ? "on" : "tap");
+    setBarNote(!followed ? "The bar couldn't be followed from there. Go to where its end is clear and tap it again."
+      : found.complete ? ""
+      : "The bar went out of sight, so part of the line is missing.");
+    goTo(start);
+  }
+
+  const working = bar === "working";
   const editable = canMark && (lines === "on" || lines === "failed");
   function pointAt(event: React.PointerEvent) {
     const area = picture();
@@ -249,6 +350,12 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
   function takePoint(event: React.PointerEvent) {
     const video = videoRef.current;
     if (!video) return;
+    if (working) return;
+    if (bar === "tap" && video.paused) {
+      const tap = pointAt(event);
+      if (tap && tap.x >= 0 && tap.x <= 1 && tap.y >= 0 && tap.y <= 1) void followFrom(tap);
+      return;
+    }
     if (!editable || !video.paused) return void togglePlay();
     const at = pointAt(event);
     if (!at) return;
@@ -269,10 +376,13 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     if (!video || !onMark) return;
     video.pause();
     const drawn = lines === "on" || lines === "failed" ? points.current : {};
+    const only = reps.current[repAt(path.current, reps.current, video.currentTime)];
+    const line = bar === "on" ? thinned(only ? path.current.slice(only.from, only.to + 1) : path.current) : [];
     onMark({
       time_seconds: Math.round(video.currentTime * 1000) / 1000,
       points: { ...drawn },
-      angles: angles.filter((name) => angleOf(drawn, name, area?.aspect ?? 1) !== null)
+      angles: angles.filter((name) => angleOf(drawn, name, area?.aspect ?? 1) !== null),
+      ...(line.length > 1 ? { bar: line } : {})
     });
   }
 
@@ -281,7 +391,10 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     return <video className="message-attachment-video" controls preload="metadata" poster={poster} src={src} aria-label={label} />;
   }
 
-  const message = lines === "loading" ? "Getting the lines ready…" : hint;
+  const message = lines === "loading" ? "Getting the lines ready…"
+    : working ? `Following the bar… ${barDone}%`
+    : bar === "tap" && !playing ? "Tap the end of the bar"
+    : hint;
   return (
     <div className="form-video" role="group" aria-label={label}>
       <div className="form-video-stage">
@@ -301,7 +414,7 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
         />
         <canvas
           ref={canvasRef}
-          className={editable && !playing ? "editing" : undefined}
+          className={(editable || bar === "tap") && !playing ? "editing" : undefined}
           aria-hidden="true"
           onPointerDown={takePoint}
           onPointerMove={movePoint}
@@ -316,14 +429,15 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
         max={position.of || 1}
         step={0.01}
         value={Math.min(position.at, position.of || 1)}
+        disabled={working}
         aria-label="Position in video"
         aria-valuetext={clock(position.at)}
         onChange={(event) => { leaveSaved(); goTo(Number(event.target.value)); }}
       />
       <div className="form-video-row form-video-main">
-        <button type="button" className="button secondary" aria-label="Back one frame" onClick={() => step(-1)}><span aria-hidden="true">‹</span></button>
-        <button type="button" className="button primary" onClick={togglePlay}>{playing ? "Pause" : "Play"}</button>
-        <button type="button" className="button secondary" aria-label="Forward one frame" onClick={() => step(1)}><span aria-hidden="true">›</span></button>
+        <button type="button" className="button secondary" disabled={working} aria-label="Back one frame" onClick={() => step(-1)}><span aria-hidden="true">‹</span></button>
+        <button type="button" className="button primary" disabled={working} onClick={togglePlay}>{playing && !working ? "Pause" : "Play"}</button>
+        <button type="button" className="button secondary" disabled={working} aria-label="Forward one frame" onClick={() => step(1)}><span aria-hidden="true">›</span></button>
       </div>
       <div className="form-video-row" role="group" aria-label="Speed">
         {SPEEDS.map((value) => (
@@ -333,7 +447,7 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
       {canMark ? (
         <>
           <div className="form-video-row" role="group" aria-label="Lines and angles">
-            <button type="button" className="form-video-choice" aria-pressed={lines === "on" || lines === "failed"} disabled={lines === "loading"} onClick={toggleLines}>Lines</button>
+            <button type="button" className="form-video-choice" aria-pressed={lines === "on" || lines === "failed"} disabled={lines === "loading" || working} onClick={toggleLines}>Lines</button>
             {editable ? ANGLE_NAMES.map((name) => (
               <button
                 key={name}
@@ -349,7 +463,22 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
               : lines === "on" ? "Pause to move a point. Angles are estimates from this camera angle."
               : "Lines draws on the lifter and shows joint angles. The first time, it downloads about 24 MB."}
           </p>
-          {onMark ? <button type="button" className="button secondary wide" onClick={mark}>Add this moment to feedback</button> : null}
+          <div className="form-video-row" role="group" aria-label="Bar path">
+            <button type="button" className="form-video-choice" aria-pressed={bar !== "off"} onClick={toggleBar}>{working ? "Stop" : "Bar path"}</button>
+          </div>
+          {bar === "on" && reps.current.length > 1 ? (
+            <div className="form-video-row form-video-reps" role="group" aria-label="Rep to show">
+              <span aria-hidden="true">Rep</span>
+              {reps.current.map((one, i) => (
+                <button key={one.from} type="button" className="form-video-choice" aria-pressed={rep === i} aria-label={`Rep ${i + 1}`} onClick={() => { leaveSaved(); goTo(path.current[one.from]!.t + 0.001); }}>{i + 1}</button>
+              ))}
+            </div>
+          ) : null}
+          <p className="muted small" role="status">
+            {barNote || (bar === "on" ? "Bar path is an estimate. It can lean with the camera angle, so compare one rep with the next."
+              : "Bar path follows the end of the bar and shows one rep at a time. It starts from the frame you tap, and works best filmed side-on.")}
+          </p>
+          {onMark ? <button type="button" className="button secondary wide" disabled={working} onClick={mark}>Add this moment to feedback</button> : null}
         </>
       ) : null}
     </div>
