@@ -30,7 +30,7 @@
   },
   "inputs": {
     "constraints_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "registry_bundle_sha256": "63AF949989B2D64A639A8E35A4E5F4D509F8542E339AFC71127FA71E0087808E",
+    "registry_bundle_sha256": "6A03F99747EF3A18B9F4BB370199E86212F6D2CB7E5C1DFC0ED9F48025B13E05",
     "request_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "schema_sha256s": [
       {
@@ -39,7 +39,7 @@
       },
       {
         "path": "ci/schemas/activity.registry.schema.json",
-        "sha256": "BF238CB47F881EB1ADA076E31B032501B3B399A2E15537459C2A681A15E038BA"
+        "sha256": "CD85636CC808F2E1ABB91ACA14BCCC98B1324CE87952FEC130CC2785B5BD699C"
       },
       {
         "path": "ci/schemas/biomechanics_registry_4.registry.schema.json",
@@ -47,7 +47,7 @@
       },
       {
         "path": "ci/schemas/copy_registry.registry.schema.json",
-        "sha256": "D79A449D8DDCD3E32A64141567DF5CF756F945511F618F4A8C1DE2AE6685F450"
+        "sha256": "3CAD7161BC1BC4FF4E15998AEC08DCDC981044ED108C4E26C81D875488E29C1F"
       },
       {
         "path": "ci/schemas/equipment_environment_registry_3e.registry.schema.json",
@@ -55,7 +55,7 @@
       },
       {
         "path": "ci/schemas/equipment.registry.schema.json",
-        "sha256": "783343FD668C7B43A95F4BAE97CF740D6370D875A1354413DD7D580854E4C8D3"
+        "sha256": "072EA8D72F916CCA764F4388718FE07F87E6F70CD9F7C4B48B7290D875BF1060"
       },
       {
         "path": "ci/schemas/event_metric_registry_1d.registry.schema.json",
@@ -99,7 +99,7 @@
       },
       {
         "path": "ci/schemas/exercise_token.registry.schema.json",
-        "sha256": "5372C0A1C638E405EA1C0AE93356CCF590D135B866E3EF48B4D3466F396E3CF2"
+        "sha256": "3943B5399263D9FC2E5C03A74561473CB7339F09D639D8F4234E6CF466FBA9A5"
       },
       {
         "path": "ci/schemas/exercise_variant_applicability_registry_3d.registry.schema.json",
@@ -111,7 +111,7 @@
       },
       {
         "path": "ci/schemas/exercise.registry.schema.json",
-        "sha256": "B3C6A0DDD1177721176A1FE6114ADC628EDEE6308E5904A7BCC049A196673EFC"
+        "sha256": "1B499D092BC35B5F4AC2BA914B8183E1C941E594184F034FE56B00336EF684D7"
       },
       {
         "path": "ci/schemas/exercise.registry.schema.v1.0.0.json",
@@ -127,7 +127,7 @@
       },
       {
         "path": "ci/schemas/final_registry_surface_manifest.schema.json",
-        "sha256": "F3F4B7C8B40E91CD38604230E22F4D048EEA53494880601F04B4B0259B0E5B7B"
+        "sha256": "D197DA98A60354362073912A07B40EB60298A75AAFDAD604D532ED20E8F62C28"
       },
       {
         "path": "ci/schemas/metric_exercise_link_registry_1c_a.registry.schema.json",
@@ -143,7 +143,7 @@
       },
       {
         "path": "ci/schemas/movement.registry.schema.json",
-        "sha256": "AC0FB78FC83F4FCB585D71E75298402CDBC090CA897D15F6B764F035B9DE7882"
+        "sha256": "ED18D1A2EF30C96BFCC192E894527ACB745DC1CD01485DAC34C63B25B0EC9079"
       },
       {
         "path": "ci/schemas/phase1.input.schema.v1.0.0.json",
@@ -163,7 +163,7 @@
       },
       {
         "path": "ci/schemas/program.registry.schema.json",
-        "sha256": "915EF51DDEDE0318F518CEF364928119E5F3E904236A3A1EF8BA1A7B9F594E45"
+        "sha256": "2EA8EA3C000C6D78ED0312DDCBA1EC917EA73B8CE96E6502316CDB72DFFF90FE"
       },
       {
         "path": "ci/schemas/registry_entry.schema.json",
@@ -215,7 +215,7 @@
       },
       {
         "path": "ci/schemas/sport_program_template_registry_5f.registry.schema.json",
-        "sha256": "2F594F3286BCE689C815F5709F9B6F69C49EC15443BA01C515F8F28D22E742A4"
+        "sha256": "3941D80E96FC6FF050421B8B8307043863E85115384EDEEDAF95BBEC6184E023"
       },
       {
         "path": "ci/schemas/sport_role_registry_2.registry.schema.json",
@@ -239,7 +239,7 @@
       },
       {
         "path": "ci/schemas/substitution_registry.registry.schema.json",
-        "sha256": "14E227E14153D0A88F31BE32809FA810C8F77CD9CE808581143C697A42900A3D"
+        "sha256": "62E979C699731E3AFE9A5FEBE79C98C016F8796B69822AF6323ACC4A1DC85089"
       },
       {
         "path": "ci/schemas/threshold_marker.registry.schema.json",
