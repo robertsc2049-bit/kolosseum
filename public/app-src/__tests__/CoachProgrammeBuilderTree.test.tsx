@@ -405,7 +405,7 @@ test("a for_time-grouped work item also shows the shared time-cap input", async 
   assert.equal(timeCapInput.value, "480");
 });
 
-test("a coach writing a HYROX compromised run sets the rounds on a for-time group, next to its cap", async () => {
+test("a coach writing rounds of running and wall balls sets the rounds on a for-time group, next to its cap", async () => {
   const { container } = render(<CoachProgrammeBuilderTree />);
   await broadcast(draftWithWorkItem({ group_id: "group_1", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 }));
 

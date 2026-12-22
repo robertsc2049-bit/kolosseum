@@ -357,7 +357,7 @@ test(
 
       const deferredChange = await request(
         baseUrl, "PATCH", "/account/onboarding/activity",
-        { new_activity_id: "hyrox", apply_at: "after_current_session" },
+        { new_activity_id: "crossfit", apply_at: "after_current_session" },
         { cookie: athlete.cookie, csrf: athlete.csrf }
       );
       assertStatus(deferredChange, 200, "self-service deferred activity change");
@@ -369,12 +369,12 @@ test(
 
       const pendingState = await getActivityChangeState(baseUrl, athlete);
       assert.equal(pendingState.request_state, "queued");
-      assert.equal(pendingState.new_activity_id, "hyrox");
+      assert.equal(pendingState.new_activity_id, "crossfit");
 
       await driveSessionToTerminal(baseUrl, sessionId);
 
       const afterSessionEnds = await getOnboardingState(baseUrl, athlete);
-      assert.equal(afterSessionEnds.current_effective_declaration.fields.activity_id, "hyrox", "must change automatically once the queued session finishes");
+      assert.equal(afterSessionEnds.current_effective_declaration.fields.activity_id, "crossfit", "must change automatically once the queued session finishes");
 
       const notificationsAfterDeferred = await request(baseUrl, "GET", "/account/notifications", undefined, { cookie: athlete.cookie });
       assertStatus(notificationsAfterDeferred, 200, "list athlete notifications");
@@ -392,8 +392,8 @@ test(
       assertStatus(proposal, 201, "coach proposes activity change");
       assert.equal(proposal.json.proposal.request_state, "proposed");
 
-      const stillHyroxAfterProposal = await getOnboardingState(baseUrl, athlete);
-      assert.equal(stillHyroxAfterProposal.current_effective_declaration.fields.activity_id, "hyrox", "a proposal alone must never mutate the athlete's declaration");
+      const stillCrossfitAfterProposal = await getOnboardingState(baseUrl, athlete);
+      assert.equal(stillCrossfitAfterProposal.current_effective_declaration.fields.activity_id, "crossfit", "a proposal alone must never mutate the athlete's declaration");
 
       const notificationsAfterProposal = await request(baseUrl, "GET", "/account/notifications", undefined, { cookie: athlete.cookie });
       assert.ok(
@@ -410,7 +410,7 @@ test(
       assert.equal(decline.json.request_state, "declined");
 
       const afterDecline = await getOnboardingState(baseUrl, athlete);
-      assert.equal(afterDecline.current_effective_declaration.fields.activity_id, "hyrox", "a decline must not change the declaration");
+      assert.equal(afterDecline.current_effective_declaration.fields.activity_id, "crossfit", "a decline must not change the declaration");
 
       const secondProposal = await request(
         baseUrl, "POST", "/coach-workspace/athlete-activity-change-proposal",

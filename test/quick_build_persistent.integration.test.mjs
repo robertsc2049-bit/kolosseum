@@ -80,7 +80,7 @@ test("quick build makes a whole periodised draft from one short form", { timeout
   const goals = async (activity) => expect(await request(base, "GET", `/templates/quick-build/goals?activity_id=${activity}`, undefined, coach), 200, `${activity} goals`).goals.map((g) => g.goal_id);
   assert.deepEqual(await goals("powerlifting"), ["build", "peak"]);
   assert.deepEqual(await goals("rugby_union"), ["off_season", "pre_season", "in_season"]);
-  assert.deepEqual(await goals("hyrox"), ["base", "event_prep"]);
+  assert.deepEqual(await goals("rowing"), ["base", "event_prep"]);
   // Not training for a sport.
   assert.deepEqual(await goals("general_strength"), ["build", "muscle", "fitness", "fat_loss", "peak"]);
   expect(await request(base, "GET", "/templates/quick-build/goals?activity_id=quidditch", undefined, coach), 422, "unknown sport");
@@ -217,12 +217,11 @@ test("quick build makes a whole periodised draft from one short form", { timeout
   expect(await request(base, "POST", `/templates/${encodeURIComponent(peak.template_id)}/activate`, { coach_user_id: coach.userId }, coach), 200, "activate");
 });
 
-test("My training starter week (coach review 2026-12-03): HYROX keeps its runs, sleds and carries and a wrestler keeps neck work, each with the engine's dose", async () => {
+test("My training starter week (coach review 2026-12-03): a strongman keeps their carries and a wrestler keeps neck work, each with the engine's dose", async () => {
   const { starterWeekDays } = await import("../dist/src/api/kolosseum_starter_template_service.js");
-  const hyrox = starterWeekDays("hyrox", "amateur", 3, null, 10).flatMap((day) => day.items);
-  assert.ok(hyrox.some((item) => item.exercise_id === "tempo_run" && item.dose.distance_m > 0), "a run in the HYROX week");
-  assert.ok(hyrox.some((item) => item.exercise_id === "sled_push" && item.dose.distance_m > 0), "a sled push by distance");
-  assert.ok(hyrox.every((item) => item.dose.rest_seconds >= 0 && ["rpe", "percent_1rm"].includes(item.dose.intensity.type)));
+  const strongman = starterWeekDays("strongman", "amateur", 3, null, 10).flatMap((day) => day.items);
+  assert.ok(strongman.some((item) => item.exercise_id === "farmers_carry" && item.dose.distance_m > 0), "a carry by distance");
+  assert.ok(strongman.every((item) => item.dose.rest_seconds >= 0 && ["rpe", "percent_1rm"].includes(item.dose.intensity.type)));
   const wrestling = starterWeekDays("wrestling", "amateur", 3, null, 10).flatMap((day) => day.items);
   assert.ok(wrestling.some((item) => item.exercise_id.startsWith("neck_") && item.dose.duration_seconds > 0), "neck holds by time");
   const beginner = starterWeekDays("powerlifting", "beginner", 3, null, 10).flatMap((day) => day.items);

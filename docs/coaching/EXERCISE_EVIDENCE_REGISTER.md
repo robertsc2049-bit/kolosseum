@@ -93,9 +93,9 @@ A choice graded P must be changed to a supported alternative, or explicitly mark
 | Snatch, clean and jerk, clean | Weightlifting amateur and pro, CrossFit pro | Competition lifts (weightlifting). For other athletes: NSCA position statement on weightlifting for sports performance, Comfort et al. 2023, *J Strength Cond Res* 37:1163-1190 [Salford repository](https://salford-repository.worktribe.com/output/1561617). Morris et al. 2022, *Sports Med*, meta-analysis: large effect on countermovement jump versus other training [Springer](https://link.springer.com/article/10.1007/s40279-021-01627-2) | Sport rule / A / D | Defensible |
 | Hang power snatch, hang power clean (beginner weightlifting) | Weightlifting beginners | Suchomel, Comfort and Stone 2015, *Sports Med*: derivatives as the teaching progression for the full lifts [doi](https://www.doi.org/10.1007/S40279-015-0314-Y). NSCA position statement 2023. | D | Defensible |
 
-### Strongman, HYROX and grip events
+### Strongman, CrossFit and grip events
 
-Atlas stones, log and axle press, yoke, farmer's carry, sled push and drag, wall balls, rowing and ski ergometer, sandbag lunges and grip implements are the competition events themselves. They are defended by specificity to the sport's rules, which must be checked against the current rulebooks. No lift-level studies were searched in this pass. Hindle et al. 2019, *Sports Med Open*, systematic review of strongman exercise biomechanics, found no basic biomechanical data for the yoke walk, atlas stone or log lift, and called for research into what these exercises train. [PubMed 31820223](https://pubmed.ncbi.nlm.nih.gov/31820223/) (C/D). The CrossFit and HYROX movements (burpees, wall balls, double-unders, toes-to-bar, handstand push-ups, muscle-ups, rope climbs, thrusters, kettlebell swings, ergometers) are defended in the same way, by specificity to the sport.
+Atlas stones, log and axle press, yoke, farmer's carry, sled push and drag, wall balls, rowing and ski ergometer, sandbag lunges and grip implements are the competition events themselves. They are defended by specificity to the sport's rules, which must be checked against the current rulebooks. No lift-level studies were searched in this pass. Hindle et al. 2019, *Sports Med Open*, systematic review of strongman exercise biomechanics, found no basic biomechanical data for the yoke walk, atlas stone or log lift, and called for research into what these exercises train. [PubMed 31820223](https://pubmed.ncbi.nlm.nih.gov/31820223/) (C/D). The CrossFit movements (burpees, wall balls, double-unders, toes-to-bar, handstand push-ups, muscle-ups, rope climbs, thrusters, kettlebell swings, ergometers) are defended in the same way, by specificity to the sport.
 
 ## Second pass: accessory and support work (2026-12-17)
 
@@ -128,7 +128,7 @@ Sources were found by live PubMed searches and checked against their PubMed reco
 | Exercise | Where used | Evidence | Grade | Verdict |
 |---|---|---|---|---|
 | 10 m and 20 m accelerations, flying 20, three-point and falling starts, sprint to stick, tempo run | 1 to 9 sports | Rumpf et al. 2016, *J Strength Cond Res*, review of 48 studies (1,485 athletes): sprint-specific training had a moderate effect (effect size -1.00) and was the most effective method over the distances studied. Strength and power training also helped. [PubMed 26492101](https://pubmed.ncbi.nlm.nih.gov/26492101/) | A | Defensible |
-| Sled push, sled drag, lateral sled drag | 6, 1 and 1 sports, plus HYROX | Alcaraz et al. 2018, *Sports Med*, meta-analysis of 13 studies: resisted sled training improved early acceleration (effect size 0.61), but studies with a control group found it was not better than the same sprinting without a sled. [PubMed 29926369](https://pubmed.ncbi.nlm.nih.gov/29926369/). Sled push and pull are HYROX competition events. | A / sport rule (HYROX) | Defensible, but not better than plain sprints. |
+| Sled push, sled drag, lateral sled drag | 6, 1 and 1 sports | Alcaraz et al. 2018, *Sports Med*, meta-analysis of 13 studies: resisted sled training improved early acceleration (effect size 0.61), but studies with a control group found it was not better than the same sprinting without a sled. [PubMed 29926369](https://pubmed.ncbi.nlm.nih.gov/29926369/). | A | Defensible, but not better than plain sprints. |
 | Lateral deceleration, 10 m deceleration, drop to stick | 8, 2 and 12 sports | Harper et al. 2019, *Sports Med*, meta-analysis of match data: high-intensity decelerations are frequent in elite team sports, so players need to be exposed to them in training. [PubMed 31506901](https://pubmed.ncbi.nlm.nih.gov/31506901/). McBurnie et al. 2022, *Sports Med*, current opinion: train deceleration to handle braking loads. [PubMed 34716561](https://pubmed.ncbi.nlm.nih.gov/34716561/). No training study found that tests deceleration drills on performance or injuries. | D (justified by match demands) | Defensible as preparing for match demands. Make no injury claim. |
 
 ### Throws
@@ -141,7 +141,7 @@ Sources were found by live PubMed searches and checked against their PubMed reco
 
 | Exercise | Where used | Evidence | Grade | Verdict |
 |---|---|---|---|---|
-| Farmer's carry, front rack carry, dumbbell, trap bar and barbell static holds | 9, 5, 4, 4 and 2 sports | Competition events in strongman and grip sport. Hindle 2019 (above) found little data on what they train. No training study found for other sports. | Sport rule / P (other sports) | Defensible in strongman, grip sport and HYROX. Elsewhere coach's call. |
+| Farmer's carry, front rack carry, dumbbell, trap bar and barbell static holds | 9, 5, 4, 4 and 2 sports | Competition events in strongman and grip sport. Hindle 2019 (above) found little data on what they train. No training study found for other sports. | Sport rule / P (other sports) | Defensible in strongman and grip sport. Elsewhere coach's call. |
 
 ### Isolation and muscle-size work
 

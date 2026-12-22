@@ -73,7 +73,6 @@ test("REG-FULL-09 reports production totals from the centralized accepted-count 
     general_strength: 3,
     rugby_union: 4,
     strongman: 3,
-    hyrox: 3,
     crossfit: 3,
     football_soccer: 4,
     netball: 4,

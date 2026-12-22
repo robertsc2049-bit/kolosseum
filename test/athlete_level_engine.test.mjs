@@ -183,7 +183,7 @@ test("athlete level: every carry, sled, sprint, run and hold is prescribed by di
       }
     }
   }
-  assert.ok(checked >= 50, `expected the distance/time items across all levels, saw ${checked}`);
+  assert.ok(checked >= 45, `expected the distance/time items across all levels, saw ${checked}`);
 });
 
 test("athlete level: distance and time doses match the coaching intent", () => {
@@ -192,8 +192,6 @@ test("athlete level: distance and time doses match the coaching intent", () => {
     assert.ok(it, `${activity}/${level}: ${id} planned`);
     return it.distance_value ?? `${it.duration_seconds}s`;
   };
-  assert.equal(dose("hyrox", "amateur", "tempo_run"), 1000, "HYROX runs 1 km repeats (race run segment)");
-  assert.equal(dose("hyrox", "pro", "sled_push"), 25, "HYROX sled push in 25 m lengths");
   assert.equal(dose("strongman", "beginner", "yoke_walk"), 20);
   assert.equal(dose("strongman", "pro", "farmers_carry"), 30);
   assert.equal(dose("rugby_sevens", "amateur", "ten_metre_acceleration"), 10);

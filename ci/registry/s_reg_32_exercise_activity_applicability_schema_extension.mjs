@@ -79,19 +79,14 @@ export const S_REG_32_ACTIVITY_ALLOWED_MOVEMENT_IDS = Object.freeze({
   // check recognises it as a known activity id, per this file's own boundary
   // that later facts must not rewrite S-REG-32's historical record.
   strongman: Object.freeze(["squat", "hinge", "horizontal_push", "carry"]),
-  // hyrox is a later authorised registry-production activity (see
-  // docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md), added the same way as
-  // strongman above: a live-recognition placeholder only, with no historical
-  // movement-id evidence from S-REG-32's authoring time.
-  hyrox: Object.freeze(["carry", "conditioning_general", "squat", "lunge_split_stance"]),
   // crossfit is a later authorised registry-production activity (see
   // docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md), added the same way as
-  // strongman/hyrox above: a live-recognition placeholder only, with no
+  // strongman above: a live-recognition placeholder only, with no
   // historical movement-id evidence from S-REG-32's authoring time.
   crossfit: Object.freeze(["squat", "hinge", "vertical_push", "vertical_pull", "conditioning_general"]),
   // The 23 activities activated in the same batched slice (see
   // docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md) are added the same way
-  // as strongman/hyrox/crossfit above: live-recognition placeholders only,
+  // as strongman/crossfit above: live-recognition placeholders only,
   // with no historical movement-id evidence from S-REG-32's authoring time.
   football_soccer: Object.freeze(["squat", "hinge", "vertical_push", "vertical_pull", "conditioning_general"]),
   netball: Object.freeze(["squat", "hinge", "vertical_push", "vertical_pull", "conditioning_general"]),

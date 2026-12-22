@@ -179,3 +179,6 @@ The locked activity set now additionally includes `street_lifting`, per the amen
 
 ## Amendment - Grip sport activated (thirty-second locked activity)
 The locked activity set now additionally includes `grip_sport`, per the amendment recorded in docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md. Like strongman and street lifting, it uses a curated exercise set (56 exercises: every grip and forearm lift plus the pulls, carries, pulling, pressing and trunk work a grip athlete trains) rather than the full registry.
+
+## Amendment - Hyrox removed (thirty-one locked activities)
+The locked activity set no longer includes `hyrox`, per the amendment recorded in docs/roadmap/V1_SUPPORTED_ACTIVITIES_DECISION.md. The set is now 31 activities. Mentions of it above are history. The four exercises only it used (wall ball, sandbag lunge, ski ergometer, burpee broad jump) now belong to `crossfit`.

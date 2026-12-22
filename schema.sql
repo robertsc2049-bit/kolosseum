@@ -2886,7 +2886,7 @@ CREATE TABLE IF NOT EXISTS product_organisations (
     CHECK (
       activity_id IS NULL OR activity_id IN (
         'powerlifting', 'general_strength', 'rugby_union', 'strongman',
-        'hyrox', 'crossfit', 'football_soccer', 'netball', 'basketball',
+        'crossfit', 'football_soccer', 'netball', 'basketball',
         'rugby_sevens', 'field_hockey', 'ice_hockey', 'volleyball',
         'cricket', 'american_football', 'athletics', 'swimming',
         'olympic_weightlifting', 'cycling', 'rowing', 'kayaking',
@@ -2954,7 +2954,7 @@ BEGIN
       CHECK (
         activity_id IS NULL OR activity_id IN (
           'powerlifting', 'general_strength', 'rugby_union', 'strongman',
-          'hyrox', 'crossfit', 'football_soccer', 'netball', 'basketball',
+          'crossfit', 'football_soccer', 'netball', 'basketball',
           'rugby_sevens', 'field_hockey', 'ice_hockey', 'volleyball',
           'cricket', 'american_football', 'athletics', 'swimming',
           'olympic_weightlifting', 'cycling', 'rowing', 'kayaking',
@@ -2979,7 +2979,7 @@ ALTER TABLE product_organisations
     CHECK (
       activity_id IS NULL OR activity_id IN (
         'powerlifting', 'general_strength', 'rugby_union', 'strongman',
-        'hyrox', 'crossfit', 'football_soccer', 'netball', 'basketball',
+        'crossfit', 'football_soccer', 'netball', 'basketball',
         'rugby_sevens', 'field_hockey', 'ice_hockey', 'volleyball',
         'cricket', 'american_football', 'athletics', 'swimming',
         'olympic_weightlifting', 'cycling', 'rowing', 'kayaking',

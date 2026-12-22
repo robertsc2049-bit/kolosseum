@@ -28,17 +28,15 @@ test("a 2-day week runs squat/bench, deadlift/squat, bench/deadlift through the 
   assert.deepEqual(focus.slice(0, 6), ["squat_day", "bench_day", "deadlift_day", "squat_day", "bench_day", "deadlift_day"]);
 });
 
-test("a street lifter on 2 days a week squats and a HYROX athlete on 2 days a week runs", () => {
+test("a street lifter on 2 days a week squats", () => {
   for (const level of ["beginner", "amateur", "pro"]) {
     assert.ok(ids(block("street_lifting", level, "intensification", 2)).has("back_squat"), `street_lifting ${level}`);
-    const hyrox = ids(block("hyrox", level, "build", 2));
-    for (const id of ["tempo_run", "rowing_ergometer", "ski_erg"]) assert.ok(hyrox.has(id), `hyrox ${level} ${id}`);
   }
 });
 
 test("in strength, hybrid and combat sports, a 2-day week trains every day type of the 3-day week", () => {
   let checked = 0;
-  for (const activity of ["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "grip_sport", "general_strength", "hyrox", "crossfit", "boxing", "muay_thai", "mma", "wrestling", "judo", "brazilian_jiu_jitsu"]) {
+  for (const activity of ["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "grip_sport", "general_strength", "crossfit", "boxing", "muay_thai", "mma", "wrestling", "judo", "brazilian_jiu_jitsu"]) {
     const phase = MACRO_PHASES_BY_MODEL[cycleModelFor(activity)][1];
     for (const level of ["amateur", "pro"]) {
       const three = new Set(block(activity, level, phase, 3).map((p) => p.training_cycle.day_focus));
@@ -47,7 +45,7 @@ test("in strength, hybrid and combat sports, a 2-day week trains every day type 
       checked++;
     }
   }
-  assert.equal(checked, 28);
+  assert.equal(checked, 26);
 });
 
 test("a rugby player on 2 days a week keeps the lower-body power and upper-body strength days", () => {

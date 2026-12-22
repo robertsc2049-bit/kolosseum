@@ -300,7 +300,6 @@ test("S-V1-22 locks equipment registry contract to v1 activities and required fi
     "general_strength",
     "rugby_union",
     "strongman",
-    "hyrox",
     "crossfit",
     "football_soccer",
     "netball",

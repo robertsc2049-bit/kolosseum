@@ -91,7 +91,7 @@ The programme then carries on where it left off. The athlete is told why.
 ## Timed to the competition
 
 A programme that ends in a taper week (powerlifting, weightlifting,
-strongman and street lifting meet preps, the HYROX race build, fight camp)
+strongman and street lifting meet preps, fight camp)
 is timed to the competition, not to how many sessions the athlete has done.
 The date is the event the coach linked the programme to, else the
 competition date the athlete declared in their training plan.
@@ -893,41 +893,9 @@ strength. Muscle-ups are practised strict and fresh.
   added weight. A true street-lifting e1RM includes bodyweight. That's a
   product gap, noted in the review.
 
-## 12. HYROX (amateur, pro · 5 days a week · 12 weeks)
+## 12. Removed
 
-**Why this structure:** HYROX is 8 × 1 km runs, each followed by a station,
-in a fixed order:
-
-1. SkiErg 1,000 m
-2. Sled push
-3. Sled pull (hand over hand on a rope)
-4. Burpee broad jumps 80 m
-5. Row 1,000 m
-6. Farmer's carry
-7. Sandbag lunges
-8. Wall balls
-
-The deciding quality is **compromised running**: running well straight
-after station work - and the running itself is half the race. So the
-programme has five days:
-- **Strength:** squat, RDL, a heavy sled push and pull-ups.
-- **Compromised running:** rounds of a 1 km run straight into a pair of
-  stations, as one For Time piece. The pair rotates through all eight
-  stations in race order week by week, and rounds build from 2 to 4.
-- **Race simulation in week 10:** all eight stations in order, with a 1 km
-  run before each pair (4 km of running). The builder can't hold the same
-  exercise twice in one session, so it's 4 × 1 km rather than 8. Then a
-  taper.
-- **Station strength-endurance:** an AMRAP of wall balls, sandbag lunges,
-  farmer's carry and rowing, plus hard SkiErg repeats.
-- **Threshold run:** 2–4 repeats of 6–15 minutes at a comfortably hard
-  effort (a pace you could hold for about an hour), 2 minutes easy between.
-- **Easy run:** 5–10 km at conversational pace - the aerobic base the
-  whole race runs on.
-
-**Division weights** (Open/Pro, men's/women's) are never set here. Every
-station note says to use your division's race weight. The sled pull is the
-race's rope pull, hand over hand from the box.
+The sport this section covered was removed from the app on 2026-12-22.
 
 ## 13. CrossFit (amateur, pro · 4 days a week · 8 weeks)
 
@@ -1041,7 +1009,6 @@ own foundation instead (listed first for them):
 | Weightlifting foundation | Olympic weightlifting | The snatch and clean & jerk every week, light and perfect (triples and doubles at RPE 6–7), power and hang variants, pulls, squats |
 | Street lifting foundation | street lifting | Eight weeks of strict bodyweight pull-up and dip volume, then the first weighted sets; tendon care every week |
 | CrossFit on-ramp | CrossFit | Barbell basics, banded strict gymnastics, one short scaled workout a day |
-| HYROX first race | HYROX | Full-body strength, all eight stations learned light (half race dose) every four weeks, an easy run building to 6 km |
 
 Each leads on to the sport's amateur programme when it's finished.
 
@@ -1057,7 +1024,6 @@ that, and the lifting preps peak at 95%. Taper weeks are unchanged.
 | Olympic weightlifting meet prep | Heavy singles in the snatch and clean & jerk: by effort in the build, then 90, 92.5 and 95% in the peak |
 | Strongman | A second event day: the other stone event, axle clean and press, a vehicle-pull stand-in, tyre, grip |
 | Street lifting | Heavy weighted pull-up and dip singles (RPE 7 → 9) with muscle-up practice |
-| HYROX | Race-pace 1 km intervals with heavy sled push and pull |
 | CrossFit | Gymnastics volume (muscle-ups, rope climbs) and a long aerobic piece |
 
 ## 18. Grip sport (beginner, amateur, pro)
@@ -1196,7 +1162,5 @@ set-by-set detail.
   bowling workload: Orchard et al. (2009, 2015); Hulin et al. (2014).
 - Strength, power and sprint performance; strength before power: Suchomel
   et al. (2016, 2018); Haff and Nimphius (2012).
-- HYROX race format (8 × 1 km runs, 8 stations in order): HYROX official
-  rulebook; station weights are per division and set by the athlete.
 - Weighted pull-up and dip standards vary by federation (e.g. WSWCF, ISLF);
   the programme defers to the athlete's federation.

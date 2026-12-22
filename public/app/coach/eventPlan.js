@@ -32,12 +32,6 @@ const EVENT_TYPES_BY_ACTIVITY = Object.freeze({
     ["test_day", "Test day"],
     ["other", "Other event"]
   ],
-  hyrox: [
-    ["hyrox_race", "Hyrox race"],
-    ["hyrox_simulation", "Hyrox simulation"],
-    ["test_day", "Test day"],
-    ["other", "Other event"]
-  ],
   crossfit: [
     ["crossfit_competition", "CrossFit competition"],
     ["wod_event", "WOD event"],

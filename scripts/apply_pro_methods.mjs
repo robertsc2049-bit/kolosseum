@@ -52,9 +52,7 @@ const PRO_SWAPS_BY_ACTIVITY = {
   rugby_league: { countermovement_jump: "box_jump" },
   rugby_sevens: { sprint_to_stick: "hurdle_hop", split_squat: "bulgarian_split_squat" },
   rowing: { split_squat: "bulgarian_split_squat" },
-  kayaking: { dumbbell_bench_press: "bench_press" },
-  // HYROX pros train the race implement, not a stand-in.
-  hyrox: { walking_lunge: "sandbag_lunge" }
+  kayaking: { dumbbell_bench_press: "bench_press" }
 };
 // Position groups with no jump to make reactive get their own pro step up.
 const PRO_SWAPS_BY_ROLE = {
@@ -122,7 +120,7 @@ function heavier(ids, items, activity) {
 // Forwards contrast with 2 box jumps a set: 12 low-impact contacts beside a heavy pull, not 18 depth jumps.
 const LOW_IMPACT_CONTRAST_ROLES = new Set(["rugby_union/forwards", "rugby_league/forwards"]);
 function contrast(ids, items, dayId, activity, role = null) {
-  if (STRENGTH.has(activity) || ["crossfit", "hyrox", "grip_sport"].includes(activity)) return [ids, items];
+  if (STRENGTH.has(activity) || ["crossfit", "grip_sport"].includes(activity)) return [ids, items];
   const lift = ids.findIndex((id, i) => LOWER_STRENGTH.has(ex[id]?.movement_pattern_id) && items[i].intensity?.type === "percent_1rm" && items[i].intensity.value >= 70 && !items[i].group);
   const jump = ids.findIndex((id, i) => /^jump_/u.test(ex[id]?.movement_pattern_id ?? "") && !items[i].group && !items[i].distance_m && !items[i].duration_seconds);
   if (lift < 0 || jump < 0) return [ids, items];

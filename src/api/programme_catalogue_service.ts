@@ -26,6 +26,7 @@
 import crypto from "node:crypto";
 import type { PoolClient } from "pg";
 
+import { V1_ACTIVITY_IDS } from "../../shared/v1-boundary/v1ActivityRegistry.mjs";
 import { pool } from "../db/pool.js";
 import { loadActiveCoachTemplateById, loadExecutableCoachTemplateById, nextTemplateSessionIndex, orderedTemplateSessions, saveCoachProgrammeTemplate, templateRecordInput } from "./beta18_programme_template_service.js";
 import { getAthleteTrainingPlan, getAthleteTrainingProfile } from "./athlete_onboarding_service.js";
@@ -135,6 +136,11 @@ function listingFrom(payload: unknown, authorUserId: string, at: unknown): Progr
   };
 }
 
+// A programme published for a sport the app has since dropped stays hidden.
+const supportedSports: ReadonlySet<string> = new Set(V1_ACTIVITY_IDS);
+const forSupportedSport = (listing: ProgrammeListing) =>
+  listing.activity_ids.length === 0 || listing.activity_ids.some((id) => supportedSports.has(id));
+
 // Every listing's latest state (authors may have unlisted some).
 async function allListings(): Promise<ProgrammeListing[]> {
   const result = await pool.query(
@@ -151,7 +157,7 @@ async function allListings(): Promise<ProgrammeListing[]> {
   const authorIds = [...new Set(listings.map((l) => l.author_user_id))];
   const allowed = new Set<string>();
   for (const id of authorIds) if (await isProgrammeCatalogueAuthor(id)) allowed.add(id);
-  return listings.filter((l) => allowed.has(l.author_user_id));
+  return listings.filter((l) => allowed.has(l.author_user_id) && forSupportedSport(l));
 }
 
 // List (or relist, or unlist) one of the author's active programmes for athletes.

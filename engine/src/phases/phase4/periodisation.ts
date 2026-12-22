@@ -34,7 +34,6 @@ const MODEL_BY_ACTIVITY: Readonly<Record<string, CycleModel>> = Object.freeze({
   street_lifting: "meet",
   grip_sport: "meet",
   general_strength: "meet",
-  hyrox: "event",
   crossfit: "event",
   athletics: "event",
   swimming: "event",
@@ -400,7 +399,7 @@ export function applyLevelCeiling(p: Phase4ItemPrescription, level: string | und
   return q;
 }
 
-// Specific phase (the block before a race, fight or HYROX event): the gym
+// Specific phase (the block before a race or fight): the gym
 // work keeps the athlete strong without leaving them sore for race-pace
 // sessions or sparring, so no set-based work goes above RPE 8. Timed groups
 // keep their own effort - their structure is the workout.

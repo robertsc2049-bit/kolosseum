@@ -2,8 +2,8 @@
 // deterministic checks, and developer handover standards. Do not introduce hidden defaults,
 // broad discovery, or unreviewed boundary changes.
 
-// Hostile coach review, 2026-12-04: in the block before a race, fight or HYROX
-// event, split squats, chin-ups, hip thrusts, calf raises and Pallof presses
+// Hostile coach review, 2026-12-04: in the block before a race or fight,
+// split squats, chin-ups, hip thrusts, calf raises and Pallof presses
 // were at RPE 9 - soreness going into race-pace sessions and sparring. In the
 // specific phase no set-based gym work goes above RPE 8.
 
@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import { phase4AssembleProgram } from "../dist/engine/src/phases/phase4.js";
 
 const EVENT_SPORTS = [
-  "hyrox", "athletics", "swimming", "cycling", "rowing", "kayaking", "triathlon",
+  "athletics", "swimming", "cycling", "rowing", "kayaking", "triathlon",
   "boxing", "wrestling", "judo", "brazilian_jiu_jitsu", "muay_thai", "mma"
 ];
 
@@ -48,8 +48,8 @@ test("a boxer's split squat in fight camp is RPE 8, not 9", () => {
   assert.deepEqual(bss.intensity, { type: "rpe", value: 8 });
 });
 
-test("the cap is only for the specific phase: a pro HYROX athlete can still reach RPE 9 in the build phase's hardest week", () => {
-  const build = week("hyrox", "pro", "build", 3).filter((x) => !timed(x) && x.intensity.type === "rpe");
+test("the cap is only for the specific phase: a pro boxer can still reach RPE 9 in the build phase's hardest week", () => {
+  const build = week("boxing", "pro", "build", 3).filter((x) => !timed(x) && x.intensity.type === "rpe");
   assert.ok(build.some((x) => x.intensity.value === 9), build.map((x) => `${x.exercise_id} ${x.intensity.value}`).join(", "));
 });
 

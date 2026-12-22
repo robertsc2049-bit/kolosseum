@@ -97,7 +97,6 @@ export const PROGRAMME_SOURCES = {
   athletics_competition_season: [...ATHLETICS, S.ronnestad2011],
   strongman_strength_events: own("winwood2011", "haff2016", "issurin2010"),
   street_lifting_meet_prep: MEET_PREP,
-  hyrox_race_build: own("wilson2012", "beattie2014", "haff2016"),
   crossfit_strength_conditioning: own("wilson2012", "haff2016", "helms2016"),
   olympic_weightlifting_meet_prep: own("issurin2010", "haff2016", "helms2016"),
   beginner_contact_foundation: own("acsm2009", "suchomel2016", "haff2016"),
@@ -105,7 +104,6 @@ export const PROGRAMME_SOURCES = {
   beginner_weightlifting_foundation: own("acsm2009", "haff2016"),
   beginner_street_lifting_foundation: own("acsm2009", "haff2016"),
   beginner_crossfit_on_ramp: own("acsm2009", "wilson2012", "haff2016"),
-  beginner_hyrox_first_race: own("acsm2009", "wilson2012", "haff2016"),
   beginner_grip_sport_foundation: own("acsm2009", "haff2016"),
   grip_sport_meet_prep: MEET_PREP,
 

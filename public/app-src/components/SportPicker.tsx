@@ -10,7 +10,7 @@ import { V1_ACTIVITIES } from "../../../shared/v1-boundary/v1ActivityRegistry.mj
 export const SPORT_FAMILIES: Array<[string, string[]]> = [
   ["Not training for a sport", ["general_strength"]],
   ["Strength sports", ["powerlifting", "olympic_weightlifting", "strongman", "street_lifting", "grip_sport"]],
-  ["Hybrid fitness", ["hyrox", "crossfit"]],
+  ["Hybrid fitness", ["crossfit"]],
   ["Team sports", ["rugby_union", "rugby_league", "rugby_sevens", "american_football", "football_soccer", "field_hockey", "ice_hockey", "netball", "basketball", "volleyball", "cricket"]],
   ["Racket sports", ["tennis"]],
   ["Endurance", ["athletics", "swimming", "cycling", "rowing", "kayaking", "triathlon"]],

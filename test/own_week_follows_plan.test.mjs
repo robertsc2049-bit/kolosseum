@@ -200,8 +200,8 @@ test("a lifter's 5/3/1 ramp to a 120 kg single doesn't make the next 5x5 120 kg"
   assert.deepEqual([progressionPrescription([fives], 5, 2.5, "kg").basis, progressionPrescription([fives], 5, 2.5, "kg").value], ["progress", 112.5]);
 });
 
-test("a HYROX athlete back from 5 weeks off in their taper, or a rugby player in the transition, still gets fewer sets", () => {
-  for (const [activity, phase, build] of [["hyrox", "taper", "build"], ["rugby_union", "transition", "off_season"], ["athletics", "taper", "build"]]) {
+test("a rower back from 5 weeks off in their taper, or a rugby player in the transition, still gets fewer sets", () => {
+  for (const [activity, phase, build] of [["rowing", "taper", "build"], ["rugby_union", "transition", "off_season"], ["athletics", "taper", "build"]]) {
     for (const level of ["beginner", "amateur", "pro"]) {
       const week = starter(activity, level, 3, build);
       const cycle = { macro_phase: phase, meso_week: 4, days_per_week: 3, session_slot: 0 };

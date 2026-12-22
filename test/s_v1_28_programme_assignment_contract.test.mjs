@@ -32,7 +32,6 @@ test("S-V1-28 exposes a closed programme assignment contract surface", () => {
     "general_strength",
     "rugby_union",
     "strongman",
-    "hyrox",
     "crossfit",
     "football_soccer",
     "netball",

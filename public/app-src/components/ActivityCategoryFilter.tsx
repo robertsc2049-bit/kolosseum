@@ -32,7 +32,7 @@ export const CATEGORY_ACTIVITY_IDS: Record<string, readonly string[]> = {
   ],
   body_composition: ["general_strength"],
   conditioning: [
-    "hyrox", "football_soccer", "basketball", "rugby_sevens", "field_hockey",
+    "football_soccer", "basketball", "rugby_sevens", "field_hockey",
     "ice_hockey", "cricket", "athletics", "swimming", "cycling", "rowing",
     "kayaking", "boxing", "muay_thai", "mma", "tennis", "triathlon"
   ],
@@ -44,7 +44,7 @@ export const CATEGORY_ACTIVITY_IDS: Record<string, readonly string[]> = {
     "wrestling", "judo", "muay_thai", "mma", "tennis"
   ],
   plyometric: [
-    "rugby_union", "rugby_league", "hyrox", "football_soccer", "netball", "basketball",
+    "rugby_union", "rugby_league", "football_soccer", "netball", "basketball",
     "rugby_sevens", "field_hockey", "ice_hockey", "volleyball",
     "american_football", "athletics", "boxing", "muay_thai", "tennis"
   ]

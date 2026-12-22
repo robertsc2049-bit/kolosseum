@@ -155,7 +155,7 @@ test("the registry validator refuses a malformed role variant", () => {
 });
 
 test("the programme's own exercise comes first in every choice list: a winger's hinge slot offers the trap-bar deadlift first, not block pulls", () => {
-  for (const [activity, role] of [["rugby_union", "rugby_union__backs"], ["rugby_union", undefined], ["hyrox", undefined], ["swimming", undefined]]) {
+  for (const [activity, role] of [["rugby_union", "rugby_union__backs"], ["rugby_union", undefined], ["rowing", undefined], ["swimming", undefined]]) {
     for (const level of LEVELS) {
       const days = describeProgrammeSlots({ activity_id: activity, experience_level: level, days_per_week: 3, ...(role ? { sport_role_id: role } : {}) });
       for (const day of days) for (const item of day.items.filter((i) => i.kind === "slot")) {

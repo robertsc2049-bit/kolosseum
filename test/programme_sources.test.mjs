@@ -9,7 +9,7 @@ import { PROGRAMME_SOURCES } from "../product/programmes/programme_sources.mjs";
 import { RECOGNISED_PROGRAMMES } from "../product/programmes/recognised_programmes.mjs";
 
 test("every programme lists at least one source, each a citation with an optional https link", () => {
-  assert.ok(PROGRAMMES.length >= 78);
+  assert.ok(PROGRAMMES.length >= 75);
   for (const programme of PROGRAMMES) {
     const sources = programme.listing.sources;
     assert.ok(Array.isArray(sources) && sources.length >= 1, `${programme.key} has no sources`);

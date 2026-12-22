@@ -945,7 +945,6 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "hyrox",
         "street_lifting",
         "grip_sport"
       ],
@@ -1569,7 +1568,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "hyrox",
         "grip_sport"
       ],
       "contraindication_or_exclusion_tags": [
@@ -1724,7 +1722,6 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "hyrox",
         "strongman",
         "street_lifting",
         "grip_sport"
@@ -1805,8 +1802,7 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "street_lifting",
-        "hyrox"
+        "street_lifting"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -1884,7 +1880,6 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "hyrox",
         "street_lifting"
       ],
       "contraindication_or_exclusion_tags": [],
@@ -1964,8 +1959,7 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "street_lifting",
-        "hyrox"
+        "street_lifting"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -2019,7 +2013,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -2120,8 +2113,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -2198,8 +2190,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -2277,8 +2268,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -6423,7 +6413,6 @@
         "rugby_league",
         "street_lifting",
         "strongman",
-        "hyrox",
         "grip_sport"
       ],
       "contraindication_or_exclusion_tags": [],
@@ -6576,7 +6565,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "hyrox",
         "strongman",
         "grip_sport"
       ],
@@ -6651,8 +6639,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -6730,7 +6717,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "hyrox",
         "strongman",
         "grip_sport"
       ],
@@ -10369,7 +10355,6 @@
         "powerlifting",
         "rugby_union",
         "strongman",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -10526,7 +10511,6 @@
         "powerlifting",
         "rugby_union",
         "strongman",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -11012,7 +10996,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "hyrox",
         "crossfit",
         "grip_sport"
       ],
@@ -11090,7 +11073,6 @@
         "triathlon",
         "rugby_league",
         "street_lifting",
-        "hyrox",
         "grip_sport"
       ],
       "contraindication_or_exclusion_tags": [],
@@ -11164,7 +11146,6 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "hyrox",
         "street_lifting"
       ],
       "contraindication_or_exclusion_tags": [],
@@ -12717,8 +12698,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -12792,8 +12772,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -13456,7 +13435,6 @@
       "primary_activity_applicability": "rugby_union",
       "secondary_activity_applicability": [
         "general_strength",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -15529,7 +15507,6 @@
       "primary_activity_applicability": "rugby_union",
       "secondary_activity_applicability": [
         "general_strength",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -15900,7 +15877,6 @@
       "primary_activity_applicability": "rugby_union",
       "secondary_activity_applicability": [
         "general_strength",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -16051,7 +16027,6 @@
       "primary_activity_applicability": "rugby_union",
       "secondary_activity_applicability": [
         "general_strength",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -16127,7 +16102,6 @@
       "primary_activity_applicability": "rugby_union",
       "secondary_activity_applicability": [
         "general_strength",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -17421,7 +17395,6 @@
         "rugby_league",
         "powerlifting",
         "crossfit",
-        "hyrox",
         "strongman",
         "street_lifting"
       ],
@@ -17496,7 +17469,6 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "hyrox",
         "street_lifting"
       ],
       "contraindication_or_exclusion_tags": [],
@@ -18232,8 +18204,7 @@
         "tennis",
         "triathlon",
         "rugby_league",
-        "crossfit",
-        "hyrox"
+        "crossfit"
       ],
       "contraindication_or_exclusion_tags": [
         "high_speed_execution"
@@ -18311,8 +18282,7 @@
         "mma",
         "tennis",
         "triathlon",
-        "rugby_league",
-        "hyrox"
+        "rugby_league"
       ],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -18360,7 +18330,7 @@
         "cardio_machine_general"
       ],
       "equipment_alternatives": [],
-      "primary_activity_applicability": "hyrox",
+      "primary_activity_applicability": "crossfit",
       "secondary_activity_applicability": [],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -18408,7 +18378,7 @@
         "open_floor_space"
       ],
       "equipment_alternatives": [],
-      "primary_activity_applicability": "hyrox",
+      "primary_activity_applicability": "crossfit",
       "secondary_activity_applicability": [],
       "contraindication_or_exclusion_tags": [
         "impact_landing",
@@ -18458,7 +18428,7 @@
         "sandbag"
       ],
       "equipment_alternatives": [],
-      "primary_activity_applicability": "hyrox",
+      "primary_activity_applicability": "crossfit",
       "secondary_activity_applicability": [],
       "contraindication_or_exclusion_tags": [
         "high_external_load"
@@ -18509,7 +18479,7 @@
         "open_floor_space"
       ],
       "equipment_alternatives": [],
-      "primary_activity_applicability": "hyrox",
+      "primary_activity_applicability": "crossfit",
       "secondary_activity_applicability": [],
       "contraindication_or_exclusion_tags": [],
       "substitution_eligibility": "eligible",
@@ -19898,10 +19868,9 @@
         "open_floor_space"
       ],
       "equipment_alternatives": [],
-      "primary_activity_applicability": "hyrox",
+      "primary_activity_applicability": "crossfit",
       "secondary_activity_applicability": [
-        "general_strength",
-        "crossfit"
+        "general_strength"
       ],
       "contraindication_or_exclusion_tags": [
         "high_external_load"
@@ -25842,7 +25811,6 @@
         "powerlifting",
         "rugby_union",
         "strongman",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -25919,7 +25887,6 @@
         "powerlifting",
         "rugby_union",
         "strongman",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -25996,7 +25963,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "strongman",
         "football_soccer",
         "netball",
@@ -26074,7 +26040,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "strongman",
         "football_soccer",
         "netball",
@@ -26227,7 +26192,6 @@
       "primary_activity_applicability": "general_strength",
       "secondary_activity_applicability": [
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -26303,7 +26267,6 @@
       "primary_activity_applicability": "general_strength",
       "secondary_activity_applicability": [
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -26378,7 +26341,6 @@
       "primary_activity_applicability": "general_strength",
       "secondary_activity_applicability": [
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -26451,7 +26413,6 @@
       "primary_activity_applicability": "general_strength",
       "secondary_activity_applicability": [
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -29579,7 +29540,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -29655,7 +29615,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -29731,7 +29690,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -29805,7 +29763,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "street_lifting",
         "football_soccer",
         "netball",
@@ -29880,7 +29837,6 @@
         "powerlifting",
         "rugby_union",
         "street_lifting",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -30774,7 +30730,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "strongman",
         "football_soccer",
         "netball",
@@ -32076,7 +32031,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -32152,7 +32106,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -32475,7 +32428,6 @@
       "secondary_activity_applicability": [
         "powerlifting",
         "rugby_union",
-        "hyrox",
         "strongman",
         "football_soccer",
         "netball",
@@ -33743,7 +33695,6 @@
         "rugby_union",
         "strongman",
         "crossfit",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -33820,7 +33771,6 @@
         "rugby_union",
         "strongman",
         "crossfit",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -33897,7 +33847,6 @@
         "rugby_union",
         "strongman",
         "crossfit",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -35201,7 +35150,6 @@
       "primary_activity_applicability": "rugby_union",
       "secondary_activity_applicability": [
         "general_strength",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -36285,7 +36233,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36362,7 +36309,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36439,7 +36385,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36516,7 +36461,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36593,7 +36537,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36672,7 +36615,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36751,7 +36693,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36829,7 +36770,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36907,7 +36847,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -36985,7 +36924,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37063,7 +37001,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37141,7 +37078,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37222,7 +37158,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37300,7 +37235,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37378,7 +37312,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37456,7 +37389,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37533,7 +37465,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37610,7 +37541,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37688,7 +37618,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37766,7 +37695,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37845,7 +37773,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -37923,7 +37850,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38004,7 +37930,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38084,7 +38009,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38161,7 +38085,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38238,7 +38161,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38316,7 +38238,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38394,7 +38315,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38472,7 +38392,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38552,7 +38471,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38633,7 +38551,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38714,7 +38631,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38792,7 +38708,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38870,7 +38785,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -38949,7 +38863,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39027,7 +38940,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39104,7 +39016,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39181,7 +39092,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39258,7 +39168,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39335,7 +39244,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39415,7 +39323,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39494,7 +39401,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39573,7 +39479,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -39652,7 +39557,6 @@
         "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",

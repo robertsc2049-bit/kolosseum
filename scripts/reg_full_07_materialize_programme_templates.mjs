@@ -96,42 +96,6 @@ export const REG_FULL_07_FAMILY_SPECS = Object.freeze([
     Object.freeze([work("dumbbell_bench_press", 3, 10), work("kettlebell_farmers_carry", 3, 1)]),
     Object.freeze([work("kettlebell_deadlift", 3, 10), work("dumbbell_bench_press", 3, 8), work("kettlebell_farmers_carry", 3, 1)])
   ]) }),
-  Object.freeze({ template_id: "hyrox_novice", activity_id: "hyrox", weeks: 4, low_equipment: false, days: Object.freeze([
-    Object.freeze([
-      work("ski_erg", 1, 1),
-      work("sled_push", 3, 1),
-      work("sled_drag", 3, 1),
-      work("burpee_broad_jump", 3, 10),
-      work("rowing_ergometer", 1, 1),
-      work("farmers_carry", 3, 1),
-      work("sandbag_lunge", 3, 8),
-      work("wall_ball", 3, 10)
-    ])
-  ]) }),
-  Object.freeze({ template_id: "hyrox_intermediate", activity_id: "hyrox", weeks: 4, low_equipment: false, days: Object.freeze([
-    Object.freeze([
-      work("ski_erg", 2, 1),
-      work("sled_push", 4, 1),
-      work("sled_drag", 4, 1),
-      work("burpee_broad_jump", 4, 12),
-      work("rowing_ergometer", 2, 1),
-      work("farmers_carry", 4, 1),
-      work("sandbag_lunge", 4, 10),
-      work("wall_ball", 4, 12)
-    ])
-  ]) }),
-  Object.freeze({ template_id: "hyrox_race_prep", activity_id: "hyrox", weeks: 4, low_equipment: false, days: Object.freeze([
-    Object.freeze([
-      work("ski_erg", 1, 1),
-      work("sled_push", 1, 1),
-      work("sled_drag", 1, 1),
-      work("burpee_broad_jump", 1, 20),
-      work("rowing_ergometer", 1, 1),
-      work("farmers_carry", 1, 1),
-      work("sandbag_lunge", 1, 12),
-      work("wall_ball", 1, 15)
-    ])
-  ]) }),
   Object.freeze({ template_id: "crossfit_novice", activity_id: "crossfit", weeks: 2, low_equipment: false, days: Object.freeze([
     Object.freeze([work("thruster", 4, 6), work("toes_to_bar", 3, 8)])
   ]) }),

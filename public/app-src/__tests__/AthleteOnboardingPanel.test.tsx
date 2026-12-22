@@ -775,11 +775,11 @@ test("declining a coach-proposed activity change posts a decline and never appli
 test("a queued (deferred) activity change shows pending status with a cancel action", async () => {
   installMocks({
     initialState: completedState({ activity_id: "powerlifting" }),
-    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "hyrox", request_state: "queued" }
+    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "crossfit", request_state: "queued" }
   });
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Activity change pending");
-  assert.ok(screen.getByText(/change to Hyrox once your current session finishes/iu));
+  assert.ok(screen.getByText(/change to CrossFit once your current session finishes/iu));
   assert.ok(screen.getByText("Cancel this change"));
 });
 
@@ -860,7 +860,7 @@ test("competitive athletes plan to a competition date, and general strength to r
 
 test("an athlete without a training plan is prompted, and sets days and a competition date in Edit preferences", async () => {
   const fields = {
-    activity_id: "hyrox",
+    activity_id: "rowing",
     experience_level: "amateur",
     accessibility_preferences: { reduced_motion: false, high_contrast: false, larger_text: false, screen_reader_optimised: false },
     instruction_density: "standard"

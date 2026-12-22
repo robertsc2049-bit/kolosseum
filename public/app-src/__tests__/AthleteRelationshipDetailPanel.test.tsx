@@ -292,13 +292,13 @@ test("an outstanding proposed activity change shows its status instead of the pr
 
 test("a queued activity change shows the deferred-apply status", async () => {
   installMocks({
-    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "hyrox", request_state: "queued" }
+    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "crossfit", request_state: "queued" }
   });
   render(<AthleteRelationshipDetailPanel />);
   await openAudit();
   await screen.findByText("Jordan Athlete");
 
-  await screen.findByText(/Will change to Hyrox once the athlete's current session finishes/iu);
+  await screen.findByText(/Will change to CrossFit once the athlete's current session finishes/iu);
 });
 
 test("a display name containing markup renders as inert text, never as HTML", async () => {

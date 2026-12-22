@@ -77,8 +77,8 @@ function validateGroup(raw: unknown, at: string): Phase4ItemGroup {
     if (!positiveInt(time_cap_seconds)) die(`${at}.group.time_cap_seconds required for ${group_type}`);
     group.time_cap_seconds = time_cap_seconds;
   }
-  // Rounds for time: the members in order, then again, that many times (a
-  // HYROX compromised run: 1 km, a station, 1 km, ...).
+  // Rounds for time: the members in order, then again, that many times (1 km,
+  // a station, 1 km, ...).
   if (group_type === "for_time" && total_rounds !== undefined) {
     if (!positiveInt(total_rounds)) die(`${at}.group.total_rounds must be a positive integer`);
     group.total_rounds = total_rounds;
@@ -489,8 +489,7 @@ export function templateForCycle(
   // An athlete who trains fewer days than the template has (2 days on a
   // 3-day week) works through every day of it over the block - A/B, C/A,
   // B/C - rather than losing the last day for good: a full-power
-  // powerlifter on 2 days a week still deadlifts, a HYROX athlete still
-  // runs. Team sports keep their first days (lower-body power and upper
+  // powerlifter on 2 days a week still deadlifts. Team sports keep their first days (lower-body power and upper
   // strength), the sound 2-day split around matches; a phase that cuts the
   // sessions (in season, taper) also keeps the first days.
   const rotateAll = model !== "season" && perWeek > 1 && perWeek === cycle.days_per_week && (template.microcycle?.length ?? 0) > perWeek;

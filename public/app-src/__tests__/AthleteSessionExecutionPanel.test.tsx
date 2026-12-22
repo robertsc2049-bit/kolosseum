@@ -1156,7 +1156,7 @@ test("a for_time GROUP_WORKOUT step shows an elapsed-time input by default and p
   assert.equal(forTimeBody?.hit_time_cap, false);
 });
 
-test("a HYROX compromised run reads as rounds for time, in order", async () => {
+test("a run-and-wall-ball piece reads as rounds for time, in order", async () => {
   seedActiveSession("session_1");
   installMocks({
     sessionState: baseSessionState({
@@ -1218,7 +1218,7 @@ test("checking 'hit the time cap' on a for_time step hides the elapsed-time inpu
   assert.equal(forTimeCapBody?.hit_time_cap, true);
 });
 
-test("a HYROX athlete who finishes in 18:42 types 18 and 42, and a time at or over the cap points them to the cap box", async () => {
+test("an athlete who finishes in 18:42 types 18 and 42, and a time at or over the cap points them to the cap box", async () => {
   seedActiveSession("session_1");
   let lastEventBody: unknown = null;
   installMocks({

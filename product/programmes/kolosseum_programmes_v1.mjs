@@ -943,84 +943,6 @@ const streetLifting = {
 };
 
 // ---------------------------------------------------------------------------
-// 12. HYROX - amateur and pro, 3 days a week, 12 weeks. The race is 8 x 1 km
-// runs, each followed by a station: SkiErg, sled push, sled pull, burpee
-// broad jumps, row, farmer's carry, sandbag lunges, wall balls. One strength
-// day, one compromised-running day (runs straight after station work,
-// building to a race simulation) and one station strength-endurance day.
-// Station weights follow the athlete's division - they're never set here.
-// The athlete's other running (easy and threshold runs) stays their own.
-const race = "Race weight for your division (Open or Pro, men's or women's).";
-// The eight stations in race order, as four pairs.
-const station = {
-  ski: (sets) => ex("ski_erg", sets, { metres: 1000 }, { rpe: 8 }, 0),
-  push: (sets) => ex("sled_push", sets, { metres: 50 }, { rpe: 8 }, 0, race),
-  pull: (sets) => ex("sled_rope_pull", sets, { metres: 50 }, { rpe: 8 }, 0, `Hand over hand, standing in the box. ${race}`),
-  bbj: (sets) => ex("burpee_broad_jump", sets, { metres: 80 }, "bw", 0),
-  row: (sets) => ex("rowing_ergometer", sets, { metres: 1000 }, { rpe: 8 }, 0),
-  farmers: (sets) => ex("farmers_carry", sets, { metres: 200 }, { rpe: 8 }, 0, race),
-  lunge: (sets) => ex("sandbag_lunge", sets, { metres: 100 }, { rpe: 8 }, 0, race),
-  wallball: (sets) => ex("wall_ball", sets, 100, { rpe: 8 }, 0, race)
-};
-const PAIRS = [["ski", "push"], ["pull", "bbj"], ["row", "farmers"], ["lunge", "wallball"]];
-// Compromised running: rounds of a 1 km run straight into a pair of stations.
-const compromised = (rounds, pair) => group("for_time", { cap: rounds * 11 * 60 }, [
-  ex("treadmill_run", rounds, { metres: 1000 }, { rpe: 7 }, 0, "1 km at race-pace effort to start each round; outdoors is fine."),
-  station[PAIRS[pair][0]](rounds), station[PAIRS[pair][1]](rounds)
-]);
-// The race simulation: all eight stations in order, a 1 km run before each pair.
-const raceSimulation = () => group("for_time", { cap: 75 * 60 }, [
-  ex("treadmill_run", 4, { metres: 1000 }, { rpe: 7 }, 0, "4 x 1 km: one before each pair of stations, in race order."),
-  ...["ski", "push", "pull", "bbj", "row", "farmers", "lunge", "wallball"].map((name) => station[name](1))
-]);
-const HYROX_SQUAT = [72.5, 75, 77.5, 65, 77.5, 80, 82.5, 70, 80, 82.5, 75, 65];
-// Running is half the race. Threshold: [repeats, minutes] at a comfortably
-// hard effort, 2 min easy between; easy aerobic run in km.
-const HYROX_THRESHOLD = [[3, 8], [3, 9], [4, 8], [2, 8], [4, 9], [4, 10], [3, 12], [3, 8], [2, 15], [2, 10], [3, 10], [2, 6]];
-const HYROX_EASY = [6, 7, 8, 5, 8, 9, 10, 6, 10, 7, 8, 5];
-const HYROX_ROUNDS = [2, 2, 3, 2, 3, 3, 4, 3, 4, 0, 3, 2];
-const hyroxWeek = (week) => {
-  const lighter = week % 4 === 0 || week === 12;
-  const s = (n) => (lighter ? Math.max(2, n - 1) : n);
-  const simulation = week === 10;
-  return [
-    { title: "Strength", items: [
-      ex("back_squat", s(4), 5, { pct: HYROX_SQUAT[week - 1] }, 180), ex("romanian_deadlift", s(3), 8, { rpe: 7 }, 120),
-      ex("sled_push", s(4), { metres: 25 }, { rpe: 8 }, 120, "Heavier than race weight: drive low and steady."),
-      ex("pull_up", s(3), 8, { rpe: 7 }, 90), ex("side_plank", 2, { seconds: 30 }, "bw", 45)
-    ] },
-    { title: simulation ? "Race simulation: all 8 stations" : "Compromised running", items: simulation ? raceSimulation() : compromised(HYROX_ROUNDS[week - 1], (week - 1) % 4) },
-    { title: "Stations: strength-endurance", items: [
-      ...group("amrap", { cap: (lighter ? 10 : 14) * 60 }, [
-        ex("wall_ball", 1, 20, { rpe: 8 }, 0, race), ex("sandbag_lunge", 1, 20, { rpe: 8 }, 0, race),
-        ex("farmers_carry", 1, { metres: 50 }, { rpe: 8 }, 0, race), ex("rowing_ergometer", 1, { metres: 250 }, { rpe: 8 }, 0)
-      ]),
-      ex("ski_erg", s(4), { metres: 500 }, { rpe: 8 }, 90, "Hard repeats with 90 s rest.")
-    ] },
-    { title: "Threshold run", items: [
-      ex("tempo_run", HYROX_THRESHOLD[week - 1][0], { seconds: HYROX_THRESHOLD[week - 1][1] * 60 }, { rpe: 7 }, 120, "Comfortably hard: a pace you could hold for about an hour. 2 min easy jog between."),
-      ex("side_plank", 2, { seconds: 30 }, "bw", 45)
-    ] },
-    { title: "Easy run", items: [
-      ex("easy_run", 1, { metres: HYROX_EASY[week - 1] * 1000 }, { rpe: 5 }, 0, "Conversational pace the whole way - this builds the engine the race runs on.")
-    ] }
-  ];
-};
-const hyroxBuild = {
-  key: "hyrox_race_build",
-  template_name: "HYROX race build",
-  activity_id: "hyrox",
-  description: "Twelve weeks, five days a week, to a HYROX race: a strength day, a compromised-running day (rounds of a 1 km run straight into a pair of stations, through all eight in race order, and an all-station race simulation in week 10), a station strength-endurance day, a threshold run and an easy aerobic run - running is half the race. Station weights follow your division. Every fourth week is lighter and the last week is a taper.",
-  listing: { title: "HYROX race build (12 weeks)", summary: "Five days a week: strength, compromised running - 1 km runs straight into the stations, with a full race simulation in week 10 - station strength-endurance, a threshold run and an easy run. Station weights follow your division. Lighter every fourth week, then a taper.", levels: ["amateur", "pro"], activity_ids: ["hyrox"], days_per_week: 5, next: "intermediate_upper_lower" },
-  blocks: [
-    { name: "Base", block_type: "general", weeks: [1, 2, 3, 4].map(hyroxWeek) },
-    { name: "Build", block_type: "volume", weeks: [5, 6, 7, 8].map(hyroxWeek) },
-    { name: "Race specific", block_type: "peak", weeks: [9, 10, 11].map(hyroxWeek) },
-    { name: "Taper and race", block_type: "deload", weeks: [hyroxWeek(12)] }
-  ]
-};
-
-// ---------------------------------------------------------------------------
 // 13. CrossFit - amateur and pro, 4 days a week, 8 weeks. Strength or skill
 // first while fresh (squat, Olympic lifts, strict gymnastics), then one
 // conditioning piece in a different time domain each day: a short For Time,
@@ -1215,7 +1137,7 @@ const PRO_VERSIONS = [
 
 // ---------------------------------------------------------------------------
 // 16. Sport-specific beginner programmes - beginner only. Where the sport's
-// own skills are lifts (weightlifting, street lifting), stations (HYROX) or
+// own skills are lifts (weightlifting, street lifting) or
 // movements to learn (CrossFit), or where contact makes neck and hamstring
 // work non-negotiable from day one (collision and combat sports), a beginner
 // starts on their sport's own foundation rather than a generic one. Loads
@@ -1351,43 +1273,6 @@ const cfBeginner = {
   blocks: [{ name: "On-ramp", block_type: "general", weeks: Array.from({ length: 12 }, (_, i) => cfBeginnerWeek(i + 1)) }]
 };
 
-// HYROX first race: running base, full-body strength, and every station at
-// light weights learned before it's raced.
-const HYROX_BEGINNER_EASY = [3, 3, 4, 3, 4, 5, 5, 4, 5, 6, 6, 4];
-// A station at a learning dose: half the race distance (50 wall balls),
-// light, with rest.
-const lightStation = (name, sets) => {
-  const item = station[name](sets);
-  const reps = typeof item.reps === "object" && "metres" in item.reps ? { metres: Math.max(25, item.reps.metres / 2) } : Math.min(Number(item.reps), 50);
-  return { ...item, reps, load: item.load === "bw" ? "bw" : { rpe: 6 }, rest: 120, note: "Learn the movement at a light weight; race weight comes later." };
-};
-const hyroxBeginnerWeek = (week) => {
-  const pct = BEGINNER_PCT[week - 1];
-  const s = beginnerS(week);
-  const pair = PAIRS[(week - 1) % 4];
-  return [
-    { title: "Full-body strength", items: [
-      ex("back_squat", 3, 5, { pct }, 180), ex("romanian_deadlift", 3, 8, { rpe: 7 }, 120), ex("push_up", 3, [8, 12], "bw", 75),
-      ex("seated_cable_row", 3, 10, { rpe: 7 }, 75), ex("side_plank", 2, { seconds: 30 }, "bw", 45)
-    ] },
-    { title: "Learn the stations", items: [
-      lightStation(pair[0], s(3)), lightStation(pair[1], s(3)),
-      ...(pair.includes("wallball") ? [] : [ex("wall_ball", s(3), 15, { rpe: 6 }, 90, "Light ball, steady rhythm.")])
-    ] },
-    { title: "Easy run", items: [
-      ex("easy_run", 1, { metres: HYROX_BEGINNER_EASY[week - 1] * 1000 }, { rpe: 5 }, 0, "Conversational pace. Walk breaks are fine.")
-    ] }
-  ];
-};
-const hyroxBeginner = {
-  key: "beginner_hyrox_first_race",
-  template_name: "HYROX first race (beginner)",
-  activity_id: "hyrox",
-  description: "Twelve weeks, three days a week, to a first HYROX: a full-body strength day, a day learning two of the eight stations at light weights (all eight in race order every four weeks), and an easy run building from 3 to 6 km. Finish the race strong, then move on to the race build.",
-  listing: { title: "HYROX first race (beginner, 12 weeks)", summary: "Your first HYROX? Three days a week: full-body strength, learning the eight stations at light weights, and an easy run building to 6 km. Get to the start line ready to finish strong.", levels: ["beginner"], activity_ids: ["hyrox"], days_per_week: 3, next: "hyrox_race_build" },
-  blocks: [{ name: "First race", block_type: "general", weeks: Array.from({ length: 12 }, (_, i) => hyroxBeginnerWeek(i + 1)) }]
-};
-
 // Field, court and racket beginners: the main lifts plus the injury
 // prevention their sports need from the first week - Nordic curls, Copenhagen
 // planks (short lever) and landing practice.
@@ -1457,10 +1342,10 @@ const cricketFastBowler = {
 
 // ---------------------------------------------------------------------------
 // 17. Pro versions of the strength and hybrid preps - pro only. Full-time
-// lifters and racers differ from amateurs in frequency and in how close to
+// lifters differ from amateurs in frequency and in how close to
 // their max they train, not in one more set: each pro prep adds a day built
 // around that - heavy singles for lifters, a second event day for strongmen,
-// race-pace intervals for HYROX, gymnastics and engine volume for CrossFit -
+// gymnastics and engine volume for CrossFit -
 // and the lifting preps peak at 95%. Taper weeks are unchanged.
 const proPrep = (amateur, title, summary, extraDay, peakTo95 = false) => {
   let week = 0;
@@ -1525,11 +1410,6 @@ const streetSingleDay = (week, blockType) => {
     ex("muscle_up", 3, 3, "bw", 120, "Strict and fresh."), ex("band_external_rotation", 2, 15, { rpe: 6 }, 45)
   ] };
 };
-const hyroxIntervals = (week, blockType) => ({ title: "Race-pace intervals", items: [
-  ex("treadmill_run", blockType === "general" ? 4 : 5, { metres: 1000 }, { rpe: 8 }, 90, "Your target race pace for each 1 km, 90 s rest."),
-  ex("sled_push", 4, { metres: 25 }, { rpe: 8 }, 120, "Heavier than race weight."), ex("sled_rope_pull", 4, { metres: 25 }, { rpe: 8 }, 120, "Heavier than race weight, hand over hand."),
-  ex("ski_erg", 3, { metres: 500 }, { rpe: 8 }, 90)
-] });
 const crossfitEngine = (week) => ({ title: "Gymnastics volume and long engine", items: [
   ex("muscle_up", 4, 3, "bw", 120, "Bar or rings; strict before kipping."), ex("rope_climb", 3, 1, "bw", 90),
   ...group("amrap", { cap: (week % 4 === 0 ? 15 : 20) * 60 }, [
@@ -1542,7 +1422,6 @@ const STRENGTH_PRO_VERSIONS = [
   proPrep(olympicWeightlifting, "Olympic weightlifting meet prep - pro (12 weeks)", "a fifth day of heavy singles in the snatch and clean & jerk - by effort in the build, then 90, 92.5 and 95% in the peak.", owlSingleDay),
   proPrep(strongmanBuild, "Strongman strength and events - pro (12 weeks)", "a second event day - the other stone event, axle clean and press, a vehicle-pull stand-in and tyre - for the event volume a full-time strongman handles.", strongmanEventTwo),
   proPrep(streetLifting, "Street lifting meet prep - pro (12 weeks)", "a fourth day of heavy singles on the weighted pull-up and dip (RPE 7 to 9) with muscle-up practice.", streetSingleDay),
-  proPrep(hyroxBuild, "HYROX race build - pro (12 weeks)", "a sixth day of race-pace 1 km intervals and heavy sled push and pull.", hyroxIntervals),
   proPrep(crossfitBuild, "CrossFit strength and conditioning - pro (8 weeks)", "a fifth day of gymnastics volume (muscle-ups, rope climbs) and a long aerobic piece.", crossfitEngine)
 ];
 
@@ -1677,9 +1556,9 @@ export const PROGRAMMES = [
   collisionForwardsOffSeason, collisionBacksOffSeason, collisionInSeason, fieldIceOffSeason, fieldIceInSeason, courtOffSeason, courtInSeason,
   enduranceRunRide, triathlonStrength, enduranceSwimRowPaddle, enduranceInSeason, combatBuild, fightCamp, tennisOffSeason, tennisInSeason,
   cricketOffSeason, cricketFastBowler, cricketInSeason, athleticsPowerBuild, athleticsThrows, athleticsSeason,
-  strongmanBuild, streetLifting, hyroxBuild, crossfitBuild, olympicWeightlifting,
+  strongmanBuild, streetLifting, crossfitBuild, olympicWeightlifting,
   ...PRO_VERSIONS,
-  contactBeginner, fieldBeginner, owlBeginner, streetBeginner, cfBeginner, hyroxBeginner,
+  contactBeginner, fieldBeginner, owlBeginner, streetBeginner, cfBeginner,
   ...STRENGTH_PRO_VERSIONS,
   ...GRIP_PROGRAMMES,
   // The programmes coaches know by name (recognised_programmes.mjs).

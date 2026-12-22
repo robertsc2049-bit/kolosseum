@@ -60,7 +60,3 @@ test("loaded metcon movements carry an effort, and go up a notch in the specific
   assert.equal(item(session("crossfit", "beginner", "specific", 2, 2), "dumbbell_overhead_press").intensity.value, 7, "a beginner stays at RPE 7 or below");
 });
 
-test("other sports' timed groups are untouched: a HYROX compromised run is the same in base and specific", () => {
-  const ids = (items) => items.filter((x) => x.group_id).map((x) => [x.exercise_id, x.reps, x.distance_value, x.group_time_cap_seconds, x.group_total_rounds]);
-  assert.deepEqual(ids(session("hyrox", "amateur", "base", 2, 2)), ids(session("hyrox", "amateur", "specific", 2, 2)).map((x) => x));
-});

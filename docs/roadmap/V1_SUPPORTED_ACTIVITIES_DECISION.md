@@ -302,3 +302,10 @@ v1 supported activities are now locked to the 31 listed in the prior amendment, 
 Authorisation: explicit direct chat instruction from the product owner ("do all", 2026-10-08) on a list of next steps that named this one specifically - "Grip sport isn't a sport in the app ... the grip equipment is only reachable through strongman, the grappling sports and general strength" - following the addition of the full grip-sport equipment set and its lifts (PR #1243).
 Rationale: grip sport is a distinct strength sport (grippers, pinch, thick-handle, rolling-handle and lever events), contested in its own federations, with no lifts in common with Olympic weightlifting. Its equipment and lifts were already in the registry (#1243); activating it needed only applicability rows (56 curated exercises), a programme (PROGRAM_GRIP_SPORT_V1 with beginner and pro variants), REG-FULL-07 templates (novice, intermediate, low-equipment), and the app's sport lists. It follows the same registry plan, substitution coverage plan, template plan, copy/legal review and CI proof this record requires for any post-v1 activity addition.
 Public and in-product copy may now also say that v1 supports grip sport. The remaining exclusions listed above are unchanged and still apply.
+
+## Amendment - Hyrox removed from v1's locked activities
+Status: Accepted.
+v1 supported activities are now locked to the 32 listed in the prior amendments, less `hyrox`: 31 activities.
+Authorisation: explicit direct chat instruction from the product owner ("remove hyrox from the app entirely", 2026-12-22), who confirmed that nobody uses it and that the exercises stay for other sports.
+Scope: the sport, its divisions and race weights, its event types, its engine programme, its REG-FULL-07 templates and its three Kolosseum programmes are removed. The four exercises only it used (wall ball, sandbag lunge, ski ergometer, burpee broad jump) now belong to `crossfit`. A programme already published for it stays hidden.
+Public and in-product copy must no longer say that v1 supports Hyrox. Earlier amendments are kept as history.
