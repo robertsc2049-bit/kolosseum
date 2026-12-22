@@ -24,8 +24,8 @@ import React from "react";
 //   the bar from the side; the chin passes the bar and the arms lock out below.
 // - Dip and muscle-up: FinalRep (2025). Dip: back of the shoulder below the top
 //   of the elbow. Muscle-up: straight arms, no kick, elbows over together.
-// - Wall ball and lunge: HYROX singles (25/26). Hips below knees; back knee
-//   touches, then stand tall.
+// Wall ball, thruster and lunge have no rulebook here: depth, the back knee and
+// standing up fully are a coach's call.
 // None of these but the pull-up says where to film from, so the views are a
 // coach's call: the corner for most lifts, as bars and plates cover the lifter
 // from the side and the front hides lockouts (an RDL's hips, say). The side is
@@ -117,8 +117,7 @@ const SOURCES = [
   ["Weightlifting: IWF Technical and Competition Rules, 2024", "https://pzpc.pl/download/file/7080"],
   ["Strongman: Official Strongman, The English Open online qualifier, 2026", "https://officialstrongman.com/english-open-online-qualifier"],
   ["Pull-ups: World Pull-Up Organization rules, 2022", "https://worldpullup.org/wp/wp-content/uploads/World_Pull-Up_Organization_Technical_and_Competition_Rules.pdf"],
-  ["Dips and muscle-ups: FinalRep rulebook, 2025", "https://files.supersite.aruba.it/media/34071_61cc1b4890859f79cbbe5248b5cf032f517a0b08.pdf"],
-  ["Wall balls and lunges: HYROX singles rulebook, 2025/26", "https://hyrox.co.in/wp-content/uploads/2026/03/HYROX_RulebookSingles_EN.pdf"]
+  ["Dips and muscle-ups: FinalRep rulebook, 2025", "https://files.supersite.aruba.it/media/34071_61cc1b4890859f79cbbe5248b5cf032f517a0b08.pdf"]
 ] as const;
 
 export function liftFor(exercise: string): Lift | null {
