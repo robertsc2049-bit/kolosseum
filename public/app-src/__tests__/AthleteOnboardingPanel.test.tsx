@@ -631,13 +631,13 @@ test("the completed view offers a change-activity control, and submitting it pos
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Change sport", { selector: "h3" });
 
-  fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "crossfit" } });
+  fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "swimming" } });
   await act(async () => {
     fireEvent.click(screen.getByText("Change sport", { selector: "button" }));
   });
 
   await waitFor(() => assert.ok(lastBody));
-  assert.equal((lastBody as Record<string, unknown>).new_activity_id, "crossfit");
+  assert.equal((lastBody as Record<string, unknown>).new_activity_id, "swimming");
   assert.equal((lastBody as Record<string, unknown>).apply_at, "immediately");
 });
 
@@ -654,7 +654,7 @@ test("changing activity so it applies immediately sets the reload-required flag,
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Change sport", { selector: "h3" });
 
-  fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "crossfit" } });
+  fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "swimming" } });
   await act(async () => {
     fireEvent.click(screen.getByText("Change sport", { selector: "button" }));
   });
@@ -665,12 +665,12 @@ test("changing activity so it applies immediately sets the reload-required flag,
 test("a queued (deferred) activity change does NOT set the reload-required flag - nothing effective has changed yet", async () => {
   installMocks({
     initialState: completedState({ activity_id: "powerlifting" }),
-    onActivityChange: () => ({ request_state: "queued", request_id: "req_9", new_activity_id: "crossfit" })
+    onActivityChange: () => ({ request_state: "queued", request_id: "req_9", new_activity_id: "swimming" })
   });
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Change sport", { selector: "h3" });
 
-  fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "crossfit" } });
+  fireEvent.change(screen.getByLabelText("New activity"), { target: { value: "swimming" } });
   await act(async () => {
     fireEvent.click(screen.getByText("Change sport", { selector: "button" }));
   });
@@ -701,13 +701,13 @@ test("an athlete who completed onboarding without declaring an activity sees 'De
   const declareButton = screen.getByText("Choose your sport", { selector: "button" }) as HTMLButtonElement;
   assert.equal(declareButton.disabled, true);
 
-  fireEvent.change(sportSelect, { target: { value: "crossfit" } });
+  fireEvent.change(sportSelect, { target: { value: "swimming" } });
   await act(async () => {
     fireEvent.click(declareButton);
   });
 
   await waitFor(() => assert.ok(lastBody));
-  assert.equal((lastBody as Record<string, unknown>).new_activity_id, "crossfit");
+  assert.equal((lastBody as Record<string, unknown>).new_activity_id, "swimming");
   assert.equal((lastBody as Record<string, unknown>).apply_at, "immediately");
 });
 
@@ -715,7 +715,7 @@ test("a coach-proposed activity change shows Confirm/Decline, and confirming pos
   let lastBody: Record<string, unknown> | null = null;
   installMocks({
     initialState: completedState({ activity_id: "powerlifting" }),
-    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "crossfit", request_state: "proposed" },
+    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "swimming", request_state: "proposed" },
     onActivityProposalResponse: (body) => {
       lastBody = body;
       return { request_state: "applied" };
@@ -723,7 +723,7 @@ test("a coach-proposed activity change shows Confirm/Decline, and confirming pos
   });
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Activity change proposed");
-  assert.ok(screen.getByText(/coach proposed changing your activity to Crossfit/iu));
+  assert.ok(screen.getByText(/coach proposed changing your activity to Swimming/iu));
 
   await act(async () => {
     fireEvent.click(screen.getByText("Confirm"));
@@ -737,7 +737,7 @@ test("a coach-proposed activity change shows Confirm/Decline, and confirming pos
 test("confirming a coach-proposed activity change that applies immediately also sets the reload-required flag", async () => {
   installMocks({
     initialState: completedState({ activity_id: "powerlifting" }),
-    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "crossfit", request_state: "proposed" },
+    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "swimming", request_state: "proposed" },
     onActivityProposalResponse: () => ({ request_state: "applied" })
   });
   render(<AthleteOnboardingPanel />);
@@ -754,7 +754,7 @@ test("declining a coach-proposed activity change posts a decline and never appli
   let lastBody: Record<string, unknown> | null = null;
   installMocks({
     initialState: completedState({ activity_id: "powerlifting" }),
-    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "crossfit", request_state: "proposed" },
+    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "swimming", request_state: "proposed" },
     onActivityProposalResponse: (body) => {
       lastBody = body;
       return { request_state: "declined" };
@@ -775,11 +775,11 @@ test("declining a coach-proposed activity change posts a decline and never appli
 test("a queued (deferred) activity change shows pending status with a cancel action", async () => {
   installMocks({
     initialState: completedState({ activity_id: "powerlifting" }),
-    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "hyrox", request_state: "queued" }
+    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "swimming", request_state: "queued" }
   });
   render(<AthleteOnboardingPanel />);
   await screen.findByText("Activity change pending");
-  assert.ok(screen.getByText(/change to Hyrox once your current session finishes/iu));
+  assert.ok(screen.getByText(/change to Swimming once your current session finishes/iu));
   assert.ok(screen.getByText("Cancel this change"));
 });
 
@@ -860,7 +860,7 @@ test("competitive athletes plan to a competition date, and general strength to r
 
 test("an athlete without a training plan is prompted, and sets days and a competition date in Edit preferences", async () => {
   const fields = {
-    activity_id: "hyrox",
+    activity_id: "rowing",
     experience_level: "amateur",
     accessibility_preferences: { reduced_motion: false, high_contrast: false, larger_text: false, screen_reader_optimised: false },
     instruction_density: "standard"

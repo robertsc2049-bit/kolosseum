@@ -265,7 +265,7 @@ test("an accepted athlete shows a propose-activity-change control, and submittin
   await screen.findByText("Jordan Athlete");
 
   await screen.findByText("Propose a new activity");
-  fireEvent.change(screen.getByLabelText("Propose a new activity"), { target: { value: "crossfit" } });
+  fireEvent.change(screen.getByLabelText("Propose a new activity"), { target: { value: "swimming" } });
 
   await act(async () => {
     fireEvent.click(screen.getByText("Propose activity change"));
@@ -275,30 +275,30 @@ test("an accepted athlete shows a propose-activity-change control, and submittin
   assert.ok(proposeCall);
   const body = JSON.parse(String(proposeCall?.init?.body));
   assert.equal(body.athlete_user_id, "athlete_1");
-  assert.equal(body.activity_id, "crossfit");
+  assert.equal(body.activity_id, "swimming");
 });
 
 test("an outstanding proposed activity change shows its status instead of the propose control", async () => {
   installMocks({
-    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "crossfit", request_state: "proposed" }
+    activityChange: { request_id: "req_1", requested_by: "coach", new_activity_id: "swimming", request_state: "proposed" }
   });
   render(<AthleteRelationshipDetailPanel />);
   await openAudit();
   await screen.findByText("Jordan Athlete");
 
-  await screen.findByText(/Awaiting the athlete's response to change to Crossfit/iu);
+  await screen.findByText(/Awaiting the athlete's response to change to Swimming/iu);
   assert.equal(screen.queryByText("Propose activity change"), null);
 });
 
 test("a queued activity change shows the deferred-apply status", async () => {
   installMocks({
-    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "hyrox", request_state: "queued" }
+    activityChange: { request_id: "req_2", requested_by: "athlete", new_activity_id: "swimming", request_state: "queued" }
   });
   render(<AthleteRelationshipDetailPanel />);
   await openAudit();
   await screen.findByText("Jordan Athlete");
 
-  await screen.findByText(/Will change to Hyrox once the athlete's current session finishes/iu);
+  await screen.findByText(/Will change to Swimming once the athlete's current session finishes/iu);
 });
 
 test("a display name containing markup renders as inert text, never as HTML", async () => {

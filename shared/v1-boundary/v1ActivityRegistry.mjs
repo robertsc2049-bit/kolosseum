@@ -91,36 +91,6 @@ const V1_ACTIVITIES = Object.freeze([
     ])
   }),
   Object.freeze({
-    activity_id: "hyrox",
-    display_label: "Hyrox",
-    event_types: Object.freeze([
-      Object.freeze({ event_type_id: "hyrox_race", display_label: "Hyrox race" }),
-      Object.freeze({ event_type_id: "hyrox_simulation", display_label: "Hyrox simulation" }),
-      Object.freeze({ event_type_id: "test_day", display_label: "Test day" }),
-      Object.freeze({ event_type_id: "other", display_label: "Other event" })
-    ]),
-    programme_template_family_ids: Object.freeze([
-      "hyrox_novice",
-      "hyrox_intermediate",
-      "hyrox_race_prep"
-    ])
-  }),
-  Object.freeze({
-    activity_id: "crossfit",
-    display_label: "CrossFit",
-    event_types: Object.freeze([
-      Object.freeze({ event_type_id: "crossfit_competition", display_label: "CrossFit competition" }),
-      Object.freeze({ event_type_id: "wod_event", display_label: "WOD event" }),
-      Object.freeze({ event_type_id: "test_day", display_label: "Test day" }),
-      Object.freeze({ event_type_id: "other", display_label: "Other event" })
-    ]),
-    programme_template_family_ids: Object.freeze([
-      "crossfit_novice",
-      "crossfit_intermediate",
-      "crossfit_low_equipment"
-    ])
-  }),
-  Object.freeze({
     activity_id: "football_soccer",
     display_label: "Football",
     event_types: Object.freeze([

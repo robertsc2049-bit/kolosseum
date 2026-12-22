@@ -85,7 +85,7 @@ test("training cycle: a 4th session on a 3-day plan is past the plan, not day 1 
 
 test("training cycle: every computed cycle is one the engine accepts, for every sport and every day of a year", () => {
   const acts = {
-    season: ["rugby_union", "tennis"], meet: ["powerlifting", "general_strength"], event: ["hyrox", "judo", "rowing"]
+    season: ["rugby_union", "tennis"], meet: ["powerlifting", "general_strength"], event: ["triathlon", "judo", "rowing"]
   };
   const base = { consent_granted: true, engine_version: "EB2-1.0.0", enum_bundle_version: "EB2-1.0.0", phase1_schema_version: "1.0.0",
     actor_type: "athlete", execution_scope: "individual", nd_mode: false, instruction_density: "standard", exposure_prompt_density: "standard", bias_mode: "none" };

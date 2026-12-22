@@ -29,7 +29,7 @@ if (!mode) {
 // id sequence, since a fixed-length pattern silently stops matching (and
 // silently no-ops, since syncActivityArrays only replaces what it matches)
 // the moment a later activity is appended past its hardcoded end, as
-// happened here after crossfit's own activation. Matching everything from
+// happened here after a later sport's own activation. Matching everything from
 // the stable prefix to the array's own closing bracket keeps this working
 // for any current activity count without needing another future edit here.
 const ACTIVITY_ARRAY_PATTERN = /\[\s*"powerlifting"\s*,\s*"general_strength"\s*,\s*"rugby_union"\s*,[\s\S]*?\]/g;

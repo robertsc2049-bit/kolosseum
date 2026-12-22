@@ -22,10 +22,10 @@ test("REG-FULL-02 closes the exact activity and movement universe", () => {
   const result = auditRegFull02(process.cwd());
   assert.equal(result.ok, true, JSON.stringify(result.errors));
   assert.deepEqual(result.summary, {
-    activity_count: 32,
+    activity_count: 30,
     movement_count: 56,
-    activity_to_movement_permissions: 1792,
-    movement_to_activity_permissions: 1792
+    activity_to_movement_permissions: 1680,
+    movement_to_activity_permissions: 1680
   });
 });
 

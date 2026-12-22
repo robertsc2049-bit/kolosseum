@@ -39,7 +39,7 @@ test("loadCurrentAthleteDeclaration returns the server's current declaration, no
       status: 200,
       text: async () => JSON.stringify({
         account: { user_id: "u1", actor_type: "athlete" },
-        bootstrap: { declaration_record: declaration("decl_new", "hyrox") }
+        bootstrap: { declaration_record: declaration("decl_new", "swimming") }
       })
     };
   };
@@ -49,7 +49,7 @@ test("loadCurrentAthleteDeclaration returns the server's current declaration, no
 
     assert.deepEqual(calls, [{ url: "/account/session", method: "GET" }]);
     assert.equal(current.declaration_record.declaration_id, "decl_new");
-    assert.equal(current.phase1_input.activity_id, "hyrox");
+    assert.equal(current.phase1_input.activity_id, "swimming");
   }
   finally {
     globalThis.fetch = originalFetch;

@@ -228,12 +228,11 @@ test("Phase4: timebox pruning (general_strength) tb<30 drops all accessories; tb
 
 // Every activity athletes can declare must assemble a program: a missing
 // program-registry entry fails compile for that sport's athletes outright,
-// coach-assigned ones included (this happened to hyrox). Each planned exercise
+// coach-assigned ones included (this has happened). Each planned exercise
 // must also be training-allowed for the activity it was planned for.
 test("Phase4: every registry activity assembles a program of training-allowed exercises", () => {
   const activityDoc = JSON.parse(fs.readFileSync(path.resolve("registries/activity/activity.registry.json"), "utf8"));
   const activityIds = Object.keys(activityDoc.entries ?? activityDoc);
-  assert.ok(activityIds.includes("hyrox"), "activity registry must include hyrox");
 
   const applicabilityDoc = JSON.parse(fs.readFileSync(
     path.resolve("registries/exercise_activity_applicability/exercise_activity_applicability.registry.json"),
@@ -334,37 +333,6 @@ test("Phase4: program registry validation refuses ambiguous or invalid distance/
   assert.throws(() => validateProgramRegistry(doc({ distance_m: 20, duration_seconds: 30 })), /not both/);
   for (const bad of [0, -5, 10001, "20"]) assert.throws(() => validateProgramRegistry(doc({ distance_m: bad })), /distance_m/, `distance_m ${bad}`);
   for (const bad of [0, 1.5, 3601, "30"]) assert.throws(() => validateProgramRegistry(doc({ duration_seconds: bad })), /duration_seconds/, `duration_seconds ${bad}`);
-});
-
-// A CrossFit class is strength + a scored metcon + skill work - not a bodyweight
-// movement like toes-to-bar prescribed as % 1RM.
-test("Phase4: crossfit plans a strength lift, a 12-minute AMRAP metcon and skill work", () => {
-  const r = phase4AssembleProgram(mkInput("crossfit"), mkPhase3());
-  assert.equal(r.ok, true);
-  assertPhase4PlanContract(r.program, { minItems: 2 });
-
-  const plan = r.program.planned_items.map((it) => [it.exercise_id, it.sets, it.reps, it.intensity.type, it.group_type ?? null]);
-  assert.deepEqual(plan, [
-    ["power_clean", 5, 3, "percent_1rm", null],
-    ["pull_up", 1, 5, "bodyweight", "amrap"],
-    ["burpee", 1, 10, "bodyweight", "amrap"],
-    ["air_squat", 1, 15, "bodyweight", "amrap"],
-    ["toes_to_bar", 3, 10, "bodyweight", null],
-    ["double_under", 3, 50, "bodyweight", null]
-  ]);
-  for (const it of r.program.planned_items.filter((x) => x.group_id)) {
-    assert.equal(it.group_id, "metcon");
-    assert.equal(it.group_time_cap_seconds, 720);
-    assert.equal(it.rest_seconds, 0);
-  }
-});
-
-// Timebox pruning only drops accessories, so the metcon group survives whole.
-test("Phase4: crossfit short timebox keeps the whole AMRAP group", () => {
-  const r = phase4AssembleProgram(mkInput("crossfit", 25), mkPhase3());
-  assert.equal(r.ok, true);
-  assert.deepEqual(r.program.planned_exercise_ids, ["power_clean", "pull_up", "burpee", "air_squat"]);
-  assert.equal(r.program.planned_items.filter((x) => x.group_type === "amrap").length, 3);
 });
 
 // Team sports get the gym (S&C) work that supports the sport: power first,
@@ -487,21 +455,6 @@ test("Phase4: street_lifting trains weighted pull-up and dip by effort, without 
   for (const it of [pull, dip]) assert.equal(it.intensity.type, "rpe", `${it.exercise_id} must be prescribed by effort`);
   assert.ok(!r.program.planned_exercise_ids.includes("muscle_up"), "no muscle-up volume without an athlete level");
   assert.ok(r.program.planned_exercise_ids.includes("face_pull"), "elbow/shoulder care");
-});
-
-// HYROX is half running: the programme must run, and sleds/bodyweight
-// stations have no 1RM, so nothing may be prescribed as % 1RM.
-test("Phase4: hyrox runs, and prescribes every station by effort (never % 1RM)", () => {
-  const r = phase4AssembleProgram(mkInput("hyrox"), mkPhase3());
-  assert.equal(r.ok, true);
-  const ids = r.program.planned_exercise_ids;
-  assert.equal(ids[0], "tempo_run", "hyrox must include race-effort running");
-  for (const it of r.program.planned_items) {
-    assert.notEqual(it.intensity.type, "percent_1rm", `${it.exercise_id} must not be prescribed as % 1RM`);
-  }
-  for (const station of ["sled_push", "sled_drag", "wall_ball", "sandbag_lunge", "burpee_broad_jump"]) {
-    assert.ok(ids.includes(station), `hyrox: ${station}`);
-  }
 });
 
 // Powerlifting: the three competition lifts as top sets (competition-style

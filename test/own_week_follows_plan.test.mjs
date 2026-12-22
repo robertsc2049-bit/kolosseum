@@ -108,12 +108,13 @@ test("a starter week keeps its jumps, and snatch pulls over the snatch max", () 
   for (const day of volleyball) assert.deepEqual(ids(day.items), ids(day.base.planned_items));
 });
 
-test("a CrossFit athlete who swaps the middle movement of an AMRAP keeps it in the AMRAP", () => {
-  const week = starter("crossfit", "amateur", 3, "build");
-  const day = week.days.findIndex((d) => d.items.filter((x) => x.dose?.group?.group_type === "amrap").length >= 3);
-  const middle = week.days[day].items.findIndex((x) => x.dose?.group) + 1;
+test("an athlete who swaps the middle movement of an AMRAP keeps it in the AMRAP", () => {
+  const week = starter("general_strength", "amateur", 3, "build");
+  const day = 0;
+  const middle = 2;
+  for (const n of [1, 2, 3]) week.days[day].items[n].dose.group = { group_id: "metcon", group_type: "amrap", time_cap_seconds: 720 };
   week.days[day].items[middle] = { exercise_id: "push_up", sets: 1, reps: 10 };
-  const items = ownTrainingProgram({}, week, { week_id: week.week_id, day_number: day + 1, days_total: 3, week_number: 1, lighter: false }, null, "amateur", "crossfit").planned_items;
+  const items = ownTrainingProgram({}, week, { week_id: week.week_id, day_number: day + 1, days_total: 3, week_number: 1, lighter: false }, null, "amateur", "general_strength").planned_items;
   assert.equal(items[middle].group_type, "amrap");
   assert.equal(items[middle + 1].group_type, "amrap");
 });
@@ -200,8 +201,8 @@ test("a lifter's 5/3/1 ramp to a 120 kg single doesn't make the next 5x5 120 kg"
   assert.deepEqual([progressionPrescription([fives], 5, 2.5, "kg").basis, progressionPrescription([fives], 5, 2.5, "kg").value], ["progress", 112.5]);
 });
 
-test("a HYROX athlete back from 5 weeks off in their taper, or a rugby player in the transition, still gets fewer sets", () => {
-  for (const [activity, phase, build] of [["hyrox", "taper", "build"], ["rugby_union", "transition", "off_season"], ["athletics", "taper", "build"]]) {
+test("a rower back from 5 weeks off in their taper, or a rugby player in the transition, still gets fewer sets", () => {
+  for (const [activity, phase, build] of [["rowing", "taper", "build"], ["rugby_union", "transition", "off_season"], ["athletics", "taper", "build"]]) {
     for (const level of ["beginner", "amateur", "pro"]) {
       const week = starter(activity, level, 3, build);
       const cycle = { macro_phase: phase, meso_week: 4, days_per_week: 3, session_slot: 0 };

@@ -104,6 +104,6 @@ test("in every sport, a heavy squat or pull set by RPE stays at 32 reps or fewer
       }
     }
   }
-  assert.ok(checked > 10, `checked ${checked} lifts`);
+  assert.ok(checked >= 10, `checked ${checked} lifts`);
 });
 

@@ -6,11 +6,11 @@
   "entries": [
     {
       "path": "registries/activity/activity.registry.json",
-      "sha256": "f712125ea381f2197dd2683a8c357a7dcbe7c32f79f5e60cdad669c0bcc4dcac"
+      "sha256": "0afe0979ae6d0fdc2ce13b051a68562458f34d35fdc0ab6326eb4260018d4e8d"
     },
     {
       "path": "registries/exercise/exercise.registry.json",
-      "sha256": "833ca7ee294254b6dbead91e50f6e41823ad74bb9b3e8e8e8a657af06a081d4c"
+      "sha256": "273ec8220b2af48561b1f3b225f335493b192ecf6a3ad822023ddfad129fa6ea"
     },
     {
       "path": "registries/exercise/exercise_substitution_graph.json",
@@ -22,15 +22,15 @@
     },
     {
       "path": "registries/movement/movement.registry.json",
-      "sha256": "4f588172df58d40f2ee79008623a322143eac0261e4268038281faf87c2191cd"
+      "sha256": "a1f2f7bc1faf105c1f756e758f8f5e13e870cdbde57e28bd8257ebf11c674a15"
     },
     {
       "path": "registries/program/program.registry.json",
-      "sha256": "661f82dbf00334149a7622568f74ffdfc13035574fe40a4670a6b1c82962849b"
+      "sha256": "b1dff107dce57958730ba0f345dbb8f5e62e0281b838702bfeeaf80cb140b01d"
     },
     {
       "path": "registries/equipment/equipment.registry.json",
-      "sha256": "255907f6864d822ec294eb1d179d1ade367734b85a0f54dc932c3c8e88151a64"
+      "sha256": "98cc40ae85fd58d0c306e5640d113854964026e1699bcb2974f025fa913d206b"
     },
     {
       "path": "registries/sport_subdivision/sport_subdivision.registry.json",
@@ -54,11 +54,11 @@
     },
     {
       "path": "registries/exercise_token/exercise_token.registry.json",
-      "sha256": "be83e6847f1e013b4e2a5441f37795b6f9650d3a27b05159122e382e10a7748f"
+      "sha256": "6c5ae516e837a710cebf5c43fa436bf12bf21a3f0f547b89a1c00f01c09279cd"
     },
     {
       "path": "registries/exercise_activity_applicability/exercise_activity_applicability.registry.json",
-      "sha256": "9ee17b4c061eefab2fcf83ebe6b1a245e142dd0baad56cc4ede9a4080add41f2"
+      "sha256": "75ae65b6022c69d8ba9fe646b18ef192eda357aaf8c6e4db9112a77ef6bd03c4"
     }
   ]
 }

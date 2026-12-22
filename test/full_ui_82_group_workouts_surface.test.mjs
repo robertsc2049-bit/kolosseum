@@ -1,4 +1,4 @@
-// DEV NOTE: FULL-UI-82 crossfit activation + complex/AMRAP/EMOM/for-time
+// DEV NOTE: FULL-UI-82 complex/AMRAP/EMOM/for-time
 // group-workout static surface contract.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -8,7 +8,6 @@ import test from "node:test";
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-const activityRegistry = read("shared/v1-boundary/v1ActivityRegistry.mjs");
 const draft = read("public/app-src/screens/coach/programmeDraft.ts");
 const templateService = read("src/api/beta18_programme_template_service.ts");
 const readModel = read("src/api/session_state_read_model.ts");
@@ -20,11 +19,6 @@ const executionPanel = read("public/app-src/screens/athlete/AthleteSessionExecut
 const manifest = JSON.parse(read("product/ui/function_manifest.json"));
 
 const forbiddenEngineSrcImportsInApi = /from ["']\.\.\/\.\.\/engine\/src\/|from ["']\.\/engine\/src\/|@kolosseum\/engine\/src\//u;
-
-test("crossfit is unlocked as v1's sixth locked activity", () => {
-  assert.match(activityRegistry, /activity_id:\s*"crossfit"/u);
-  assert.match(activityRegistry, /display_label:\s*"CrossFit"/u);
-});
 
 test("group_type widens to include complex/amrap/emom/for_time on both the client draft and server template service", () => {
   assert.match(draft, /GROUP_TYPES = Object\.freeze\(\["straight", "superset", "circuit", "complex", "amrap", "emom", "for_time"\]/u);
@@ -127,16 +121,16 @@ test("the FULL-UI-82 manifest functions are declared as implemented with real te
   const builderFn = builderArea.functions.find((entry) => entry.function_id === "builder_group_workout");
   assert.ok(builderFn, "expected a builder_group_workout function");
   assert.equal(builderFn.state, "implemented");
-  assert.equal(builderFn.direct_test, "test/full_ui_82_crossfit_group_workouts_surface.test.mjs");
-  assert.equal(builderFn.integration_test, "test/full_ui_82c_crossfit_group_workouts_persistent.integration.test.mjs");
+  assert.equal(builderFn.direct_test, "test/full_ui_82_group_workouts_surface.test.mjs");
+  assert.equal(builderFn.integration_test, "test/full_ui_82c_group_workouts_persistent.integration.test.mjs");
   assert.notEqual(builderFn.persistence, "localStorage_only");
   assert.deepEqual(builderFn.actors, ["coach"]);
 
   const executionFn = executionArea.functions.find((entry) => entry.function_id === "session_group_workout");
   assert.ok(executionFn, "expected a session_group_workout function");
   assert.equal(executionFn.state, "implemented");
-  assert.equal(executionFn.direct_test, "test/full_ui_82_crossfit_group_workouts_surface.test.mjs");
-  assert.equal(executionFn.integration_test, "test/full_ui_82c_crossfit_group_workouts_persistent.integration.test.mjs");
+  assert.equal(executionFn.direct_test, "test/full_ui_82_group_workouts_surface.test.mjs");
+  assert.equal(executionFn.integration_test, "test/full_ui_82c_group_workouts_persistent.integration.test.mjs");
   assert.notEqual(executionFn.persistence, "localStorage_only");
   assert.deepEqual(executionFn.actors, ["athlete"]);
 

@@ -105,7 +105,6 @@ test("P153 matrix contains required supported and unsupported capabilities", () 
     onboarding_phase1_to_phase6: "SUPPORTED",
     activity_powerlifting: "SUPPORTED",
     activity_general_strength: "SUPPORTED",
-    activity_hyrox: "SUPPORTED",
     compile_program_to_session: "SUPPORTED",
     session_execution: "SUPPORTED",
     split_return: "SUPPORTED",

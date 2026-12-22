@@ -193,7 +193,6 @@
         "general_strength",
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -242,7 +241,6 @@
         "general_strength",
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -379,7 +377,6 @@
         "general_strength",
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -514,7 +511,6 @@
         "general_strength",
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -556,7 +552,6 @@
       "activity_applicability": [
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -687,7 +682,6 @@
         "general_strength",
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -728,7 +722,6 @@
         "general_strength",
         "rugby_union",
         "rugby_league",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -1384,7 +1377,6 @@
         "rugby_union",
         "rugby_league",
         "strongman",
-        "hyrox",
         "football_soccer",
         "netball",
         "basketball",
@@ -1592,7 +1584,7 @@
       "display_label": "Jump rope",
       "equipment_class": "portable_resistance",
       "activity_applicability": [
-        "crossfit"
+        "general_strength"
       ],
       "movement_pattern_applicability": [
         "conditioning_cyclical"
@@ -1607,7 +1599,6 @@
       "display_label": "Climbing rope",
       "equipment_class": "fixed_support",
       "activity_applicability": [
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -1623,7 +1614,6 @@
       "display_label": "Gymnastics rings",
       "equipment_class": "fixed_support",
       "activity_applicability": [
-        "crossfit",
         "street_lifting"
       ],
       "movement_pattern_applicability": [
@@ -1978,7 +1968,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2207,7 +2196,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2231,7 +2219,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2255,7 +2242,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2279,7 +2265,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2303,7 +2288,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2327,7 +2311,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2351,7 +2334,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2375,7 +2357,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2399,7 +2380,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2423,7 +2403,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2447,7 +2426,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2471,7 +2449,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2495,7 +2472,6 @@
         "mma",
         "rugby_union",
         "rugby_league",
-        "crossfit",
         "grip_sport"
       ],
       "movement_pattern_applicability": [
@@ -2514,10 +2490,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2570,10 +2544,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2627,10 +2599,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2673,10 +2643,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2723,10 +2691,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2769,10 +2735,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2817,10 +2781,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2866,10 +2828,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2912,10 +2872,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",
@@ -2960,10 +2918,8 @@
         "powerlifting",
         "general_strength",
         "rugby_union",
-        "crossfit",
         "strongman",
         "street_lifting",
-        "hyrox",
         "olympic_weightlifting",
         "football_soccer",
         "netball",

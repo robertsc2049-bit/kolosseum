@@ -213,14 +213,14 @@ test(
 
       const declare = await request(
         baseUrl, "PATCH", "/account/onboarding/activity",
-        { new_activity_id: "crossfit", apply_at: "immediately" },
+        { new_activity_id: "swimming", apply_at: "immediately" },
         { cookie: athlete.cookie, csrf: athlete.csrf }
       );
       assertStatus(declare, 200, "first-time self-service activity declaration");
       assert.equal(declare.json.request_state, "applied");
 
       const afterDeclare = await getOnboardingState(baseUrl, athlete);
-      assert.equal(afterDeclare.current_effective_declaration.fields.activity_id, "crossfit");
+      assert.equal(afterDeclare.current_effective_declaration.fields.activity_id, "swimming");
       assert.equal(afterDeclare.current_effective_declaration.declaration_version, 2);
 
       // The beta16 compile-admission records now exist, for the first time
@@ -238,7 +238,7 @@ test(
       baseUrl = `http://127.0.0.1:${address.port}`;
 
       const restarted = await getOnboardingState(baseUrl, athlete);
-      assert.equal(restarted.current_effective_declaration.fields.activity_id, "crossfit");
+      assert.equal(restarted.current_effective_declaration.fields.activity_id, "swimming");
     }
     finally {
       await closeServer(server);

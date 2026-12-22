@@ -63,8 +63,6 @@ test("REG-FULL-07 canonical programme inventory passes complete registry-backed 
       general_strength: 3,
       rugby_union: 4,
       strongman: 3,
-      hyrox: 3,
-      crossfit: 3,
       football_soccer: 4,
       netball: 4,
       basketball: 4,
@@ -92,7 +90,7 @@ test("REG-FULL-07 canonical programme inventory passes complete registry-backed 
       street_lifting: 3,
       grip_sport: 3
     },
-    low_equipment_templates: 30
+    low_equipment_templates: 29
   });
 });
 

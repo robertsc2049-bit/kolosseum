@@ -34,7 +34,6 @@ If the authorities do not support a claim, the claim must fail.
 | onboarding_phase1_to_phase6 | SUPPORTED | limited to active v0 engine path only |
 | activity_powerlifting | SUPPORTED | supported in current v0 |
 | activity_general_strength | SUPPORTED | supported in current v0 |
-| activity_hyrox | SUPPORTED | supported in current v0 |
 | compile_program_to_session | SUPPORTED | compile path exists in active v0 |
 | session_execution | SUPPORTED | start, progress, and factual session state exist |
 | split_return | SUPPORTED | continue and skip are factual runtime outcomes |

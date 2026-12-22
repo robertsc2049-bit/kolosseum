@@ -13,8 +13,8 @@ import { V1_ACTIVITIES } from "../../../shared/v1-boundary/v1ActivityRegistry.mj
 // continuum cross-referenced against this codebase's own real programme
 // template data for each activity), not a guess at each sport's public
 // reputation - see the FULL-UI-84-adjacent plan/PR for the full reasoning.
-// A sport can belong to more than one category (e.g. CrossFit under both
-// Power and Strength & conditioning) since this is an inclusive filter,
+// A sport can belong to more than one category (e.g. rugby union under
+// more than one) since this is an inclusive filter,
 // not an exclusive resolve.
 export const CATEGORIES = [
   { id: "strength", label: "Strength" },
@@ -32,19 +32,19 @@ export const CATEGORY_ACTIVITY_IDS: Record<string, readonly string[]> = {
   ],
   body_composition: ["general_strength"],
   conditioning: [
-    "hyrox", "football_soccer", "basketball", "rugby_sevens", "field_hockey",
+    "football_soccer", "basketball", "rugby_sevens", "field_hockey",
     "ice_hockey", "cricket", "athletics", "swimming", "cycling", "rowing",
     "kayaking", "boxing", "muay_thai", "mma", "tennis", "triathlon"
   ],
-  strength_and_conditioning: ["crossfit", "swimming", "rowing", "kayaking", "brazilian_jiu_jitsu"],
+  strength_and_conditioning: ["swimming", "rowing", "kayaking", "brazilian_jiu_jitsu"],
   power: [
-    "crossfit", "rugby_union", "rugby_league", "football_soccer", "netball", "basketball",
+    "rugby_union", "rugby_league", "football_soccer", "netball", "basketball",
     "rugby_sevens", "field_hockey", "ice_hockey", "volleyball", "cricket",
     "american_football", "athletics", "olympic_weightlifting", "boxing",
     "wrestling", "judo", "muay_thai", "mma", "tennis"
   ],
   plyometric: [
-    "rugby_union", "rugby_league", "hyrox", "football_soccer", "netball", "basketball",
+    "rugby_union", "rugby_league", "football_soccer", "netball", "basketball",
     "rugby_sevens", "field_hockey", "ice_hockey", "volleyball",
     "american_football", "athletics", "boxing", "muay_thai", "tennis"
   ]

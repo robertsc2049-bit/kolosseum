@@ -3207,8 +3207,8 @@
           "persistence": "server_product_records",
           "state": "implemented",
           "governing_boundary": null,
-          "direct_test": "test/full_ui_82_crossfit_group_workouts_surface.test.mjs",
-          "integration_test": "test/full_ui_82c_crossfit_group_workouts_persistent.integration.test.mjs",
+          "direct_test": "test/full_ui_82_group_workouts_surface.test.mjs",
+          "integration_test": "test/full_ui_82c_group_workouts_persistent.integration.test.mjs",
           "coverage": {
             "loading": "covered_or_declared",
             "empty": "covered_or_declared",
@@ -4339,8 +4339,8 @@
           "persistence": "server_sessions",
           "state": "implemented",
           "governing_boundary": null,
-          "direct_test": "test/full_ui_82_crossfit_group_workouts_surface.test.mjs",
-          "integration_test": "test/full_ui_82c_crossfit_group_workouts_persistent.integration.test.mjs",
+          "direct_test": "test/full_ui_82_group_workouts_surface.test.mjs",
+          "integration_test": "test/full_ui_82c_group_workouts_persistent.integration.test.mjs",
           "coverage": {
             "loading": "covered_or_declared",
             "empty": "covered_or_declared",

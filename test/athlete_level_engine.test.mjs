@@ -150,22 +150,6 @@ test("athlete level: strength-sport beginners still learn their competition lift
   assert.ok(!ids("street_lifting").includes("muscle_up"), "street lifting beginner: no muscle-ups");
 });
 
-test("athlete level: the CrossFit AMRAP group survives at every level", () => {
-  for (const level of ["beginner", "amateur", "pro"]) {
-    const amrap = plan("crossfit", level).filter((x) => x.group_type === "amrap");
-    assert.equal(amrap.length, 3, `crossfit/${level}: 3-movement AMRAP`);
-    assert.ok(amrap.every((x) => x.group_time_cap_seconds === 720));
-  }
-});
-
-test("athlete level: a CrossFit beginner does banded pull-ups, knee raises and single-unders, not strict pull-ups, toes-to-bar and double-unders", () => {
-  const beginner = plan("crossfit", "beginner").map((x) => x.exercise_id);
-  for (const rx of ["pull_up", "toes_to_bar", "double_under"]) assert.ok(!beginner.includes(rx), `beginner gets ${rx}`);
-  for (const scaled of ["band_assisted_pull_up", "hanging_knee_raise", "jump_rope"]) assert.ok(beginner.includes(scaled), `beginner missing ${scaled}`);
-  const amateur = plan("crossfit", "amateur").map((x) => x.exercise_id);
-  for (const rx of ["pull_up", "toes_to_bar", "double_under"]) assert.ok(amateur.includes(rx), `amateur keeps ${rx}`);
-});
-
 // Carries, sleds, sprints, runs and static holds are dosed by distance or time;
 // "4 x 1 rep" of a yoke walk is not a prescription an athlete can execute.
 const DISTANCE_OR_TIME = /carry|sled|sprint|acceleration|_run$|yoke_walk|static_hold/;
@@ -183,7 +167,7 @@ test("athlete level: every carry, sled, sprint, run and hold is prescribed by di
       }
     }
   }
-  assert.ok(checked >= 50, `expected the distance/time items across all levels, saw ${checked}`);
+  assert.ok(checked >= 45, `expected the distance/time items across all levels, saw ${checked}`);
 });
 
 test("athlete level: distance and time doses match the coaching intent", () => {
@@ -192,8 +176,6 @@ test("athlete level: distance and time doses match the coaching intent", () => {
     assert.ok(it, `${activity}/${level}: ${id} planned`);
     return it.distance_value ?? `${it.duration_seconds}s`;
   };
-  assert.equal(dose("hyrox", "amateur", "tempo_run"), 1000, "HYROX runs 1 km repeats (race run segment)");
-  assert.equal(dose("hyrox", "pro", "sled_push"), 25, "HYROX sled push in 25 m lengths");
   assert.equal(dose("strongman", "beginner", "yoke_walk"), 20);
   assert.equal(dose("strongman", "pro", "farmers_carry"), 30);
   assert.equal(dose("rugby_sevens", "amateur", "ten_metre_acceleration"), 10);

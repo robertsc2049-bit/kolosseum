@@ -40,7 +40,7 @@ function extractCategoryGrouping(source) {
 
 test("locked activity ids were extracted from the registry (sanity check on the extraction regex itself)", () => {
   assert.ok(lockedActivityIds.length >= 6, "expected at least the 6 known locked activities");
-  for (const id of ["powerlifting", "general_strength", "rugby_union", "strongman", "hyrox", "crossfit"]) {
+  for (const id of ["powerlifting", "general_strength", "rugby_union", "strongman"]) {
     assert.ok(lockedActivityIds.includes(id), `expected ${id} in the extracted locked activity list`);
   }
 });

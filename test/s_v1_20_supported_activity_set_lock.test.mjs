@@ -11,8 +11,6 @@ const expectedActivities = Object.freeze([
   "general_strength",
   "rugby_union",
   "strongman",
-  "hyrox",
-  "crossfit",
   "football_soccer",
   "netball",
   "basketball",
@@ -63,7 +61,7 @@ test("S-V1-20 locks the supported activity set exactly", () => {
   assert.deepEqual(
     boundary.V1_SUPPORTED_ACTIVITIES,
     expectedActivities,
-    "V1_SUPPORTED_ACTIVITIES must stay exactly powerlifting, general_strength, rugby_union, strongman, hyrox"
+    "V1_SUPPORTED_ACTIVITIES must stay exactly the locked v1 set"
   );
 
   for (const activityId of expectedActivities) {

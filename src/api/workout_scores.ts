@@ -1,5 +1,5 @@
 // DEV NOTE: API boundary surface (pure). Workout scores for timed groups
-// (AMRAP, EMOM, for time) - the way CrossFit keeps them: the same workout's
+// (AMRAP, EMOM, for time): the same workout's
 // results over time, with Rx and scaled kept apart (a scaled score is never
 // compared with, or counted as a best against, an Rx one). Records facts only.
 

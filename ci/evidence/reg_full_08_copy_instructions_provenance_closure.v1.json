@@ -1,9 +1,9 @@
 {
-  "canonical_copy_registry_sha256": "643173263093a08a3c107598542b87d56841f292a64d335b4ff87ec93c783a4f",
-  "copy_schema_sha256": "d79a449d8ddcd3e32a64141567df5cf756f945511f618f4a8c1de2ae6685f450",
+  "canonical_copy_registry_sha256": "b2cadd9efc170545aa13a08c532a4d6b46892e19b84e49fe558ee2d4d0b2f1b0",
+  "copy_schema_sha256": "6ee18302eac2d0d7c15379318dd50e40307a1c80e223fc82148f3dfaeacc9b6a",
   "coverage_policy": "every_explicit_active_source_record",
   "evidence_version": "1.0.0",
-  "exact_copy_control_count": 50183,
+  "exact_copy_control_count": 49672,
   "licensed_content_inference": false,
   "no_runtime_inference": true,
   "no_source_content_mutation": true,
@@ -15,16 +15,16 @@
     "manual_review_status": "approved",
     "source": "canonical_project_document"
   },
-  "provenance_record_count": 44755,
+  "provenance_record_count": 44234,
   "slice_id": "REG-FULL-08",
   "source_file_count": 18,
   "source_files": [
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/activity/activity.registry.json",
-      "source_file_sha256": "f712125ea381f2197dd2683a8c357a7dcbe7c32f79f5e60cdad669c0bcc4dcac",
-      "source_git_blob_sha": "444e79debc4e7a06ff7aa2c9265a15e0321bb8c6",
-      "source_record_count": 32,
+      "source_file_sha256": "0afe0979ae6d0fdc2ce13b051a68562458f34d35fdc0ab6326eb4260018d4e8d",
+      "source_git_blob_sha": "0fb5bbea74d99ad67f74e2c3ed3ff675e2731b56",
+      "source_record_count": 30,
       "source_registry_id": "activity_registry_1"
     },
     {
@@ -54,32 +54,32 @@
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/movement/movement.registry.json",
-      "source_file_sha256": "4f588172df58d40f2ee79008623a322143eac0261e4268038281faf87c2191cd",
-      "source_git_blob_sha": "ef3547d248e788c1b60d7297f0edd2c84e86104b",
+      "source_file_sha256": "a1f2f7bc1faf105c1f756e758f8f5e13e870cdbde57e28bd8257ebf11c674a15",
+      "source_git_blob_sha": "ffc8dc3cd14d282406caeb20f1cfaceaff5b44ac",
       "source_record_count": 56,
       "source_registry_id": "movement_registry_3"
     },
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/exercise/exercise.registry.json",
-      "source_file_sha256": "833ca7ee294254b6dbead91e50f6e41823ad74bb9b3e8e8e8a657af06a081d4c",
-      "source_git_blob_sha": "65b0515c4d0ed20d51f81eafe13f1a1ed0587437",
+      "source_file_sha256": "273ec8220b2af48561b1f3b225f335493b192ecf6a3ad822023ddfad129fa6ea",
+      "source_git_blob_sha": "5dc0e12fad13346134fe4d79407e551123dda18f",
       "source_record_count": 556,
       "source_registry_id": "exercise_registry_3a"
     },
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/exercise_token/exercise_token.registry.json",
-      "source_file_sha256": "be83e6847f1e013b4e2a5441f37795b6f9650d3a27b05159122e382e10a7748f",
-      "source_git_blob_sha": "6a85fcee590e76b5c0713a254eed2939059d6a36",
+      "source_file_sha256": "6c5ae516e837a710cebf5c43fa436bf12bf21a3f0f547b89a1c00f01c09279cd",
+      "source_git_blob_sha": "1561acd12cf5855bb55b55cf7039114188fa849d",
       "source_record_count": 4,
       "source_registry_id": "exercise_token_registry_3b"
     },
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/equipment/equipment.registry.json",
-      "source_file_sha256": "255907f6864d822ec294eb1d179d1ade367734b85a0f54dc932c3c8e88151a64",
-      "source_git_blob_sha": "32d8c01a5890f445bc7e4d9d02f0c6e56ebb7d5a",
+      "source_file_sha256": "98cc40ae85fd58d0c306e5640d113854964026e1699bcb2974f025fa913d206b",
+      "source_git_blob_sha": "b3e9486a25aed4d5d327705f5197235497d357f9",
       "source_record_count": 76,
       "source_registry_id": "equipment_environment_registry_3e"
     },
@@ -102,33 +102,33 @@
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/exercise_activity_applicability/exercise_activity_applicability.registry.json",
-      "source_file_sha256": "9ee17b4c061eefab2fcf83ebe6b1a245e142dd0baad56cc4ede9a4080add41f2",
-      "source_git_blob_sha": "65340023c71ee5b997f0e60d538cbabb0e1615ec",
-      "source_record_count": 39156,
+      "source_file_sha256": "75ae65b6022c69d8ba9fe646b18ef192eda357aaf8c6e4db9112a77ef6bd03c4",
+      "source_git_blob_sha": "968978f0f4a7ef282eee565643e9972f06041f28",
+      "source_record_count": 38535,
       "source_registry_id": "exercise_sport_applicability_registry_6x"
     },
     {
       "source_authority": "compatibility_projection",
       "source_file": "registries/program/program.registry.json",
-      "source_file_sha256": "661f82dbf00334149a7622568f74ffdfc13035574fe40a4670a6b1c82962849b",
-      "source_git_blob_sha": "6c5147445c277a8b3ab2b3bedf2fe5d5e9506382",
-      "source_record_count": 32,
+      "source_file_sha256": "b1dff107dce57958730ba0f345dbb8f5e62e0281b838702bfeeaf80cb140b01d",
+      "source_git_blob_sha": "d4c56d12760491d2289dcfc301c15518dd2c59b4",
+      "source_record_count": 30,
       "source_registry_id": "sport_program_template_registry_5f"
     },
     {
       "source_authority": "authoritative",
       "source_file": "registries/program/sport_program_template.registry.json",
-      "source_file_sha256": "cefc4bab791bfbf08b425cd9996e60ae2abcdaf07fb6161838fde5a6586a1924",
-      "source_git_blob_sha": "205daee4ccdcc1904ff09eea0a06210b600dbcd3",
-      "source_record_count": 108,
+      "source_file_sha256": "b55dc50f7c131570afc4a1e8962c5a84694d2e99031ed9c3f2653825ed413d06",
+      "source_git_blob_sha": "8fbc85d193bc9cd74ee38427e6f53b52d3c10c14",
+      "source_record_count": 102,
       "source_registry_id": "sport_program_template_registry_5f"
     },
     {
       "source_authority": "authoritative",
       "source_file": "registries/substitution/substitution.registry.json",
-      "source_file_sha256": "9319483548ff55ba4cbacf7f657a79547faa3a0959dcd910b69a1d1a3e23100f",
-      "source_git_blob_sha": "ff0631569fcea71acf434d9947a5dd821ef55936",
-      "source_record_count": 3558,
+      "source_file_sha256": "d4ecdb4922352d5b23aba1e9d9ba331669455d9b680b352511d879480e98f524",
+      "source_git_blob_sha": "d2eecc959908eeb8ff866b6085491c0133eebe0a",
+      "source_record_count": 3668,
       "source_registry_id": "substitution_registry"
     },
     {
@@ -164,6 +164,6 @@
       "source_registry_id": "copy_registry"
     }
   ],
-  "source_record_count": 44755,
+  "source_record_count": 44234,
   "status": "authoritative"
 }

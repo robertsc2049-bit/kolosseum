@@ -45,7 +45,9 @@ export function CopyAndAdaptSection({ template }: { template: JsonRecord }) {
     );
   }
 
-  const recognised = /\(based on /iu.test(sourceName);
+  // The wording recognised_programmes.mjs puts in the description; copies made
+  // before it carry "(based on ...)" in the name.
+  const recognised = /Follows a known programme/iu.test(String(template.description ?? "")) || /\(based on /iu.test(sourceName);
   const changingLoads = load !== "0" || rpe !== "0";
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {

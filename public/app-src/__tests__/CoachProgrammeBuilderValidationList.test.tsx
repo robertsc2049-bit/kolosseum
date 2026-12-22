@@ -142,7 +142,7 @@ test("flags an emom group whose members carry different round parameters", () =>
   assert.ok(issues.some((issue) => issue.code === "work_item_group_emom_params_invalid"));
 });
 
-test("flags a HYROX rounds-for-time group whose members go round a different number of times", () => {
+test("flags a rounds-for-time group whose members go round a different number of times", () => {
   const record = draftToValidationRecord(draftWithGroupedWorkItems([
     { exercise_id: "tempo_run", group_id: "g4", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 4 },
     { exercise_id: "wall_ball", group_id: "g4", group_type: "for_time", group_time_cap_seconds: 3000, group_total_rounds: 3 }

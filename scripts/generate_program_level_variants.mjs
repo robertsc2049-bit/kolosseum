@@ -283,15 +283,14 @@ function attachWeek(label, activity, target, levelTargets, days) {
 }
 // Run directly, this rewrites the program registry's level variants. NOTE: the
 // registry has since been hand-fixed in places this script doesn't reproduce
-// (timed neck holds, beginner weightlifting hang variations, CrossFit scaling),
+// (timed neck holds, beginner weightlifting hang variations),
 // so it is imported for its rules (scripts/apply_role_programmes.mjs) rather
 // than re-run wholesale.
 const FIXED_EXERCISES = {
   powerlifting: ["back_squat", "bench_press", "paused_bench_press", "deadlift"],
   olympic_weightlifting: ["snatch", "clean_and_jerk", "power_clean", "push_jerk"],
   strongman: ["yoke_walk", "farmers_carry", "sandbag_carry", "strongman_log_press", "axle_bar_press", "deadlift", "atlas_stone_carry", "atlas_stone_load", "tire_flip"],
-  street_lifting: ["pull_up", "band_assisted_pull_up", "dip", "back_squat", "muscle_up"],
-  hyrox: ["tempo_run", "sled_push", "sled_drag", "wall_ball", "burpee_broad_jump", "sandbag_lunge", "farmers_carry", "rowing_ergometer", "ski_erg"]
+  street_lifting: ["pull_up", "band_assisted_pull_up", "dip", "back_squat", "muscle_up"]
 };
 export { allowed, ex, STRENGTH, parseItem, weekForLevels, checkWeek, dayOut, variant, asEntry, beginnerOf, proOf, strengthBeginner, strengthPro, FIXED_EXERCISES };
 function main() {
@@ -341,8 +340,8 @@ for (const entry of prog.entries) {
     entry.role_variants[role] = v;
   }
 }
-// Fixed exercises: a sport's competition lifts (and HYROX's race stations and
-// strongman's event implements) are named; every other item outside a timed
+// Fixed exercises: a sport's competition lifts (and strongman's
+// event implements) are named; every other item outside a timed
 // group is an open slot the athlete or coach fills with their own choice.
 
 const markFixed = (target, activity) => {

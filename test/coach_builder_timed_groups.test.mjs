@@ -1,4 +1,4 @@
-// A CrossFit or HYROX coach's timed groups - AMRAP, EMOM and rounds for time -
+// A coach's timed groups - AMRAP, EMOM and rounds for time -
 // survive the coach builder: reopening a saved programme, reloading the page
 // and saving it again keep the grouping, its cap, round length and rounds.
 // Coach review 2026-12-03: the builder kept only superset and circuit, never
@@ -26,7 +26,7 @@ const expected = [
   ["toes_to_bar", "amrap", 720, 0, 0], ["pull_up", "amrap", 720, 0, 0]
 ];
 
-test("reopening a saved HYROX programme keeps 4 rounds for time, the EMOM and the AMRAP with their timing", () => {
+test("reopening a saved programme keeps 4 rounds for time, the EMOM and the AMRAP with their timing", () => {
   const draft = templateRecordToDraft(record);
   assert.deepEqual(shape(draft.blocks[0].weeks[0].sessions[0].work_items), expected);
 });

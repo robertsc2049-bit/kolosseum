@@ -21,8 +21,6 @@ const expectedActivities = Object.freeze([
   "general_strength",
   "rugby_union",
   "strongman",
-  "hyrox",
-  "crossfit",
   "football_soccer",
   "netball",
   "basketball",

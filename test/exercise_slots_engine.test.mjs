@@ -84,16 +84,14 @@ test("exercise slots: every sport, level and event gets the athlete's own exerci
   assert.ok(sessions > 150, `checked ${sessions} sessions`);
 });
 
-test("exercise slots: competition lifts, race stations, event implements and timed-group movements are never open", () => {
+test("exercise slots: competition lifts, event implements and timed-group movements are never open", () => {
   const fixedIn = (activity, extra = {}) => new Set(slotsOf(activity, "amateur", extra).flatMap((d) => d.items.filter((i) => i.kind === "fixed").map((i) => i.exercise_id)));
   const slotsIn = (activity, extra = {}) => slotsOf(activity, "amateur", extra).flatMap((d) => d.items.filter((i) => i.kind === "slot"));
   for (const lift of ["back_squat", "paused_bench_press", "deadlift"]) assert.ok(fixedIn("powerlifting").has(lift), `powerlifting ${lift}`);
   assert.ok(fixedIn("powerlifting", { competition_event: "bench_only" }).has("paused_bench_press"));
   for (const lift of ["snatch", "clean_and_jerk", "push_jerk"]) assert.ok(fixedIn("olympic_weightlifting").has(lift), lift);
-  for (const station of ["sled_push", "sled_drag", "wall_ball", "burpee_broad_jump", "sandbag_lunge", "tempo_run"]) assert.ok(fixedIn("hyrox").has(station), station);
   for (const implement of ["yoke_walk", "strongman_log_press", "axle_bar_press"]) assert.ok(fixedIn("strongman").has(implement), implement);
   for (const lift of ["pull_up", "dip"]) assert.ok(fixedIn("street_lifting").has(lift), lift);
-  for (const move of ["burpee", "air_squat", "thruster"]) assert.ok(fixedIn("crossfit").has(move), `crossfit metcon ${move}`);
   // Everything else is open: a rugby or boxing programme names nothing.
   assert.equal(fixedIn("rugby_union").size, 0);
   assert.equal(fixedIn("boxing").size, 0);

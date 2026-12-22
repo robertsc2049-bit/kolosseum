@@ -342,7 +342,7 @@ test(
     // A 3-occurrence recurring gym event (2026-09-08 is a Tuesday).
     // ============================================================
     const created = await request(baseUrl, "POST", `/org/organisations/${encodeURIComponent(orgId)}/attendance-events`, {
-      title: "Tuesday CrossFit", description: "Whole-gym class", location: "Main gym", activity_label: "CrossFit",
+      title: "Tuesday barbell class", description: "Whole-gym class", location: "Main gym", activity_label: "Barbell class",
       occurrence_date: "2026-09-08", start_time: "18:00", end_time: "19:00",
       recurrence_rule: { frequency: "weekly", interval: 1, weekdays: ["tue"], ends: { type: "after_count", value: 3 } }
     }, { cookie: owner.cookie, csrf: owner.csrf });
@@ -419,7 +419,7 @@ test(
     const scheduledEvent = events.find((event) => event.uid === occScheduled.occurrence_id);
     assert.match(scheduledEvent.dtstart, /^;TZID=/u, "a timed occurrence uses a TZID-qualified DTSTART, not an all-day one");
     assert.match(scheduledEvent.dtstart, /20260908T180000$/u, "the scheduled occurrence keeps its ORIGINAL date/time");
-    assert.equal(scheduledEvent.summary, "Tuesday CrossFit");
+    assert.equal(scheduledEvent.summary, "Tuesday barbell class");
 
     const rescheduledEvent = events.find((event) => event.uid === occRescheduled.occurrence_id);
     assert.match(rescheduledEvent.dtstart, /20260930T200000$/u, "the rescheduled occurrence uses its NEW date/time, not the original");

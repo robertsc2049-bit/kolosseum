@@ -12,6 +12,7 @@ import {
 import { analyseAthlete, findings, weekStarts } from "../dist/src/api/coach_analysis_metrics.js";
 import { exerciseMuscleFields } from "../dist/src/api/exercise_muscles.js";
 import { PROGRAMMES } from "../product/programmes/kolosseum_programmes_v1.mjs";
+import { RECOGNISED_PROGRAMMES } from "../product/programmes/recognised_programmes.mjs";
 
 test("a beginner's ceiling is below an amateur's, an amateur's below a pro's, for every group; minimums only on the major groups", () => {
   const groups = Object.keys(MUSCLE_VOLUME_RANGES.amateur);
@@ -51,9 +52,9 @@ test("no week of a Kolosseum-written programme reads 'over' for the levels it's 
   const flat = (items) => items.flatMap((item) => (Array.isArray(item?.items) ? flat(item.items) : [item]));
   const over = [];
   let weeksChecked = 0;
-  // Kolosseum's own programmes only: a recognised programme ("(based on ...)")
+  // Kolosseum's own programmes only: a recognised programme
   // is kept identical to its original, and the builder's ranges warn instead.
-  for (const programme of PROGRAMMES.filter((p) => !/\(based on [^)]+\)$/.test(p.listing?.title ?? ""))) {
+  for (const programme of PROGRAMMES.filter((p) => !RECOGNISED_PROGRAMMES.some((r) => r.key === p.key))) {
     for (const block of programme.blocks) {
       block.weeks.forEach((week, weekIndex) => {
         weeksChecked += 1;

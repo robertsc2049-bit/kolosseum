@@ -299,16 +299,16 @@ test("a coach's 55 seeded Kolosseum drafts are grouped by sport, A-Z, not by whe
     template({ template_id: "t2_v1", template_family_id: "t2", template_name: "Collision off-season: forwards and linemen", activity_id: "general_strength", updated_at_iso8601: "2026-10-15T12:00:02.000Z" }),
     template({ template_id: "t3_v1", template_family_id: "t3", template_name: "Powerlifting meet prep (pro)", activity_id: "powerlifting", updated_at_iso8601: "2026-10-15T12:00:01.000Z" }),
     template({ template_id: "t4_v1", template_family_id: "t4", template_name: "Powerlifting meet prep", activity_id: "powerlifting", updated_at_iso8601: "2026-10-15T12:00:04.000Z" }),
-    template({ template_id: "t5_v1", template_family_id: "t5", template_name: "My own crossfit block", activity_id: "crossfit", updated_at_iso8601: "2026-10-15T12:00:05.000Z" })
+    template({ template_id: "t5_v1", template_family_id: "t5", template_name: "My own boxing block", activity_id: "boxing", updated_at_iso8601: "2026-10-15T12:00:05.000Z" })
   ]);
   render(<CoachProgrammeLibraryPanel />);
-  await screen.findByText("My own crossfit block");
+  await screen.findByText("My own boxing block");
   const groups = [...document.querySelectorAll(".programme-sport-group")].map((group) => [
     group.querySelector(".programme-sport-heading")?.firstChild?.textContent?.trim(),
     [...group.querySelectorAll(".template-card h3")].map((h) => h.textContent)
   ]);
   assert.deepEqual(groups, [
-    ["CrossFit", ["My own crossfit block"]],
+    ["Boxing", ["My own boxing block"]],
     ["Powerlifting", ["Powerlifting meet prep", "Powerlifting meet prep (pro)"]],
     ["Rugby and American football", ["Collision off-season: forwards and linemen"]],
     ["Strongman", ["Strongman strength and events"]]

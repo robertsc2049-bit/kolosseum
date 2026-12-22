@@ -91,7 +91,7 @@ The programme then carries on where it left off. The athlete is told why.
 ## Timed to the competition
 
 A programme that ends in a taper week (powerlifting, weightlifting,
-strongman and street lifting meet preps, the HYROX race build, fight camp)
+strongman and street lifting meet preps, fight camp)
 is timed to the competition, not to how many sessions the athlete has done.
 The date is the event the coach linked the programme to, else the
 competition date the athlete declared in their training plan.
@@ -893,66 +893,13 @@ strength. Muscle-ups are practised strict and fresh.
   added weight. A true street-lifting e1RM includes bodyweight. That's a
   product gap, noted in the review.
 
-## 12. HYROX (amateur, pro · 5 days a week · 12 weeks)
+## 12. Removed
 
-**Why this structure:** HYROX is 8 × 1 km runs, each followed by a station,
-in a fixed order:
+The sport this section covered was removed from the app on 2026-12-22.
 
-1. SkiErg 1,000 m
-2. Sled push
-3. Sled pull (hand over hand on a rope)
-4. Burpee broad jumps 80 m
-5. Row 1,000 m
-6. Farmer's carry
-7. Sandbag lunges
-8. Wall balls
+## 13. Removed
 
-The deciding quality is **compromised running**: running well straight
-after station work - and the running itself is half the race. So the
-programme has five days:
-- **Strength:** squat, RDL, a heavy sled push and pull-ups.
-- **Compromised running:** rounds of a 1 km run straight into a pair of
-  stations, as one For Time piece. The pair rotates through all eight
-  stations in race order week by week, and rounds build from 2 to 4.
-- **Race simulation in week 10:** all eight stations in order, with a 1 km
-  run before each pair (4 km of running). The builder can't hold the same
-  exercise twice in one session, so it's 4 × 1 km rather than 8. Then a
-  taper.
-- **Station strength-endurance:** an AMRAP of wall balls, sandbag lunges,
-  farmer's carry and rowing, plus hard SkiErg repeats.
-- **Threshold run:** 2–4 repeats of 6–15 minutes at a comfortably hard
-  effort (a pace you could hold for about an hour), 2 minutes easy between.
-- **Easy run:** 5–10 km at conversational pace - the aerobic base the
-  whole race runs on.
-
-**Division weights** (Open/Pro, men's/women's) are never set here. Every
-station note says to use your division's race weight. The sled pull is the
-race's rope pull, hand over hand from the box.
-
-## 13. CrossFit (amateur, pro · 4 days a week · 8 weeks)
-
-**Why this structure:** strength or skill comes first while fresh, then one
-conditioning piece a day, in a deliberately different time domain:
-
-| Day | First | Then |
-|---|---|---|
-| 1 | Back squat 5 × 5 | **For Time** (8 min cap) |
-| 2 | Power clean + push jerk 5 × 2 | **AMRAP** 12 min |
-| 3 | Strict pull-ups, strict handstand push-ups | **EMOM** 12 min |
-| 4 | Snatch 5 × 2 | **Chipper For Time** (20 min cap) |
-
-**Varied, with a benchmark:** each time domain has four different workouts
-that rotate week to week (thrusters and pull-ups; wall balls and
-toes-to-bar; rowing and burpees; deadlifts and box jumps for the short For
-Time, and so on), so no workout repeats inside a four-week wave. Week 1's
-short For Time is a benchmark: logged, then repeated in week 8 to show what
-the eight weeks did.
-
-- **Gymnastics:** strict comes before kipping. The notes say kip only with
-  10 strict pull-ups.
-- **Olympic lifts:** always in doubles, never high reps under fatigue.
-- **Scoring:** Rx or scaled is logged.
-- **Lighter weeks:** weeks 4 and 8, with shorter caps.
+The sport this section covered was removed from the app on 2026-12-22.
 
 ## 14. Olympic weightlifting (amateur, pro · 4 days a week · 12 weeks)
 
@@ -1040,8 +987,6 @@ own foundation instead (listed first for them):
 | Field, court and racket foundation | football, field hockey, ice hockey, netball, basketball, volleyball, cricket, tennis | The same main lifts, plus Nordic curls, Copenhagen planks (short lever) and landing practice from week one |
 | Weightlifting foundation | Olympic weightlifting | The snatch and clean & jerk every week, light and perfect (triples and doubles at RPE 6–7), power and hang variants, pulls, squats |
 | Street lifting foundation | street lifting | Eight weeks of strict bodyweight pull-up and dip volume, then the first weighted sets; tendon care every week |
-| CrossFit on-ramp | CrossFit | Barbell basics, banded strict gymnastics, one short scaled workout a day |
-| HYROX first race | HYROX | Full-body strength, all eight stations learned light (half race dose) every four weeks, an easy run building to 6 km |
 
 Each leads on to the sport's amateur programme when it's finished.
 
@@ -1057,8 +1002,6 @@ that, and the lifting preps peak at 95%. Taper weeks are unchanged.
 | Olympic weightlifting meet prep | Heavy singles in the snatch and clean & jerk: by effort in the build, then 90, 92.5 and 95% in the peak |
 | Strongman | A second event day: the other stone event, axle clean and press, a vehicle-pull stand-in, tyre, grip |
 | Street lifting | Heavy weighted pull-up and dip singles (RPE 7 → 9) with muscle-up practice |
-| HYROX | Race-pace 1 km intervals with heavy sled push and pull |
-| CrossFit | Gymnastics volume (muscle-ups, rope climbs) and a long aerobic piece |
 
 ## 18. Grip sport (beginner, amateur, pro)
 
@@ -1092,9 +1035,10 @@ support and wrist work at RPE 6 to build the tendons before heavy attempts.
 
 The programmes coaches already know by name, entered as published so a coach
 can start from the one they'd have written out by hand. Each is named for
-what it is and credits the programme it's based on in its title ("Wave
-5s/3s/1s with 5×10 (based on 5/3/1 Boring But Big)"), which is also the name a
-coach's copy keeps; every summary ends "Independent - not endorsed by ...".
+what it does. The originals' names are often trade marks, so since 2026-12-22
+they stay out of titles, summaries and notes; the credit is the citation shown
+under "Based on", and every summary ends "Independent - not endorsed by its
+authors."
 
 **As published, with warnings - not adjusted.** The coach (the product owner)
 decided these must be identical to the originals. They are not held to
@@ -1135,7 +1079,7 @@ Volume Training, Westside max effort.
 | Wave 5s/3s/1s with 5×10 | 5/3/1 Boring But Big | Amateur, Pro | 4 |
 | Rep waves 10s, 8s, 5s, 3s | the Juggernaut Method 2.0 | Amateur, Pro | 4 |
 | Three-lift strength waves | Tactical Barbell Operator | Amateur, Pro | 3 |
-| Easy strength, 40 days | Easy Strength | Amateur, Pro | 5 |
+| Submaximal strength, 40 days | Easy Strength | Amateur, Pro | 5 |
 | Power and hypertrophy upper/lower | PHUL | Amateur, Pro | 4 |
 | Power and hypertrophy, 5 days | PHAT | Amateur, Pro | 5 |
 | Push/pull/legs, 6 days | the r/Fitness PPL | Beginner, Amateur | 6 |
@@ -1196,7 +1140,5 @@ set-by-set detail.
   bowling workload: Orchard et al. (2009, 2015); Hulin et al. (2014).
 - Strength, power and sprint performance; strength before power: Suchomel
   et al. (2016, 2018); Haff and Nimphius (2012).
-- HYROX race format (8 × 1 km runs, 8 stations in order): HYROX official
-  rulebook; station weights are per division and set by the athlete.
 - Weighted pull-up and dip standards vary by federation (e.g. WSWCF, ISLF);
   the programme defers to the athlete's federation.
