@@ -4,14 +4,14 @@ import React from "react";
 // in the form video viewer work. The heights put the camera level with the
 // middle of the bar's travel, where the picture is distorted least. The side
 // view is for bar path; the corner view is for depth and position.
-type Lift = Readonly<{ id: string; name: string; is: RegExp; height: string; side?: string; corner: string; also: string }>;
+type Lift = Readonly<{ id: string; name: string; is: RegExp; height: string; corner: string; also: string }>;
 
 // First match wins: a squat clean is filmed as a clean.
 const LIFTS: readonly Lift[] = [
   { id: "deadlift", name: "Deadlift", is: /deadlift|\b(block|rack) pull/iu, height: "just above knee height", corner: "your hips and start position, which the plates can hide from the side", also: "Keep the floor and the plates in the picture, so the start of the pull shows." },
   { id: "olympic", name: "Snatch and clean", is: /\b(snatch|clean)/iu, height: "waist height", corner: "how you catch the bar, your knees and your feet", also: "Leave room above for the bar at arm's length, and stand further back if you need to." },
   { id: "overhead", name: "Overhead press and jerk", is: /\b(overhead press|push press|military press|shoulder press|strict press|log press|axle bar press|circus dumbbell press|viking press|jerk)/iu, height: "level with your head", corner: "your elbows, and whether the bar stays level", also: "Leave room above for the bar at arm's length." },
-  { id: "bench", name: "Bench press", is: /\b((bench|floor|pin|spoto) press|(incline|decline)( dumbbell)? press)/iu, height: "level with the bar halfway up", side: "bar path, where the bar touches, your arch and your feet", corner: "your elbows, wrists and grip", also: "Turn the phone on its side. Keep your feet, your shoulders and the bar in the picture." },
+  { id: "bench", name: "Bench press", is: /\b((bench|floor|pin|spoto) press|(incline|decline)( dumbbell)? press)/iu, height: "level with the bar halfway up", corner: "your elbows, wrists and grip", also: "Turn the phone on its side. Keep your feet, your shoulders and the bar in the picture." },
   { id: "squat", name: "Squat", is: /squat/iu, height: "hip height", corner: "depth, your knees and your feet", also: "Keep your feet and the bar in the picture from standing to the bottom." }
 ];
 
@@ -74,7 +74,7 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
     <div className="filming-guide">
       {exercise ? (
         <>
-          <p><strong>Side view</strong> shows {lift?.side ?? "bar path"}. <strong>Corner view</strong> shows {lift?.corner ?? "both sides of your body and how you're positioned"}.</p>
+          <p><strong>Side view</strong> shows bar path. <strong>Corner view</strong> shows {lift?.corner ?? "both sides of your body and how you're positioned"}.</p>
           <p>Phone {lift ? lift.height.replace(/^(?!level)/u, "at ") : "level with the middle of the movement"}, about 3 to 5 metres away, propped up and still. {lift?.also ?? "Keep your whole body in the picture."}</p>
         </>
       ) : null}
@@ -105,7 +105,7 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
         <h4>Bench press views</h4>
         <BenchFromAbove />
         <ul>
-          <li><strong>Side view: for bar path.</strong> Straight out from the end of the bar. Also shows where the bar touches, the pause, your arch, and your feet and hips. Set the phone where the rack post doesn't cover the end of the bar.</li>
+          <li><strong>Side view: for bar path only.</strong> Straight out from the end of the bar. Set the phone where the rack post doesn't cover the end of the bar.</li>
           <li><strong>Corner view: for elbows and wrists.</strong> Halfway between the side and your feet. Shows how far your elbows go out, and your grip.</li>
           <li><strong>Foot end: for an even press.</strong> Straight on, past your feet. Shows whether the bar stays level and both arms lock out together. Raise the phone until your knees don't hide the bar.</li>
         </ul>
