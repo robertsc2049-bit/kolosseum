@@ -308,7 +308,7 @@ export async function followBar(video: HTMLVideoElement, tap: { x: number; y: nu
   } finally {
     if (!stopped()) video.pause();
   }
-  return { path, complete: !tracker.gone && video.duration - path[path.length - 1]!.t < 1 };
+  return { path, complete: !tracker.gone && runsOf(path).length === 1 && video.duration - path[path.length - 1]!.t < 1 };
 }
 
 // The path split into reps, by where the bar turns round. It works for lifts

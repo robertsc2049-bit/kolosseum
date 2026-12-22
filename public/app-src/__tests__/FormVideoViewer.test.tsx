@@ -259,6 +259,9 @@ test("a coach taps the bar once, sees one rep at a time, and sends that rep", as
     fireEvent.click(screen.getByRole("button", { name: "0.5x" }));
     await act(async () => {
       surface.dispatchEvent(Object.assign(new window.MouseEvent("pointerdown", { bubbles: true, clientX: 104, clientY: lift(0) * TALL - 5 })));
+      await new Promise((resolve) => setImmediate(resolve));
+      fireEvent.click(screen.getByRole("button", { name: "0.25x" }));
+      assert.deepEqual([video.playbackRate, video.muted], [1, true], "the coach's speed waits until it's done");
       // Play it through, a frame at a time.
       for (let i = 1; i <= 290; i++) {
         await new Promise((resolve) => setImmediate(resolve));
@@ -273,7 +276,7 @@ test("a coach taps the bar once, sees one rep at a time, and sends that rep", as
     });
     const pressed = () => [1, 2, 3].filter((n) => screen.getByRole("button", { name: `Rep ${n}` }).getAttribute("aria-pressed") === "true");
     assert.deepEqual(pressed(), [1], "the rep on screen");
-    assert.deepEqual([now, paused, video.playbackRate, video.muted], [0, true, 0.5, true], "back at the tap, at the coach's own speed");
+    assert.deepEqual([now, paused, video.playbackRate, video.muted], [0, true, 0.25, true], "back at the tap, at the coach's own speed");
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rep 3" })); fireEvent.seeked(video); });
     assert.ok(now > 6 && now < 7.2, String(now));
     assert.deepEqual(pressed(), [3]);

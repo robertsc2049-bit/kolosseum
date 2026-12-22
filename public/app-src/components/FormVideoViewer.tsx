@@ -229,8 +229,12 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     return () => window.removeEventListener("resize", draw);
   }, [draw]);
   useEffect(() => {
-    if (videoRef.current) videoRef.current.playbackRate = speed;
-  }, [speed]);
+    const video = videoRef.current;
+    // Following the bar plays the video silently at its own speed.
+    if (!video || bar === "working") return;
+    video.playbackRate = speed;
+    video.muted = speed < 1;
+  }, [speed, bar]);
 
   const goTo = useCallback((seconds: number) => {
     const video = videoRef.current;
@@ -298,15 +302,10 @@ export function FormVideoViewer({ src, poster, label, canMark = false, onMark, s
     goTo(0);
     setBar("tap");
   }
-  // Following plays the video silently at its own speed; put that back.
   function finishFollowing(next: Bar) {
-    const video = videoRef.current;
+    videoRef.current?.pause();
     barRef.current = next;
     setBar(next);
-    if (!video) return;
-    video.pause();
-    video.muted = speed < 1;
-    video.playbackRate = speed;
   }
   async function followFrom(tap: { x: number; y: number }) {
     const video = videoRef.current;
