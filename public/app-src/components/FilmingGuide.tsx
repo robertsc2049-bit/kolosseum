@@ -1,18 +1,60 @@
 import React from "react";
 
 // How to film a lift so a coach can judge it, and so the lines and bar path
-// in the form video viewer work. The heights put the camera level with the
-// middle of the bar's travel, where the picture is distorted least. The side
-// view is for bar path; the corner view is for depth and position.
-type Lift = Readonly<{ id: string; name: string; is: RegExp; height: string; corner: string; also: string }>;
+// in the form video viewer work.
+//
+// Squat, bench and deadlift follow what powerlifting referees look for. The
+// IPF rulebook (2026: squat 4.1, bench 4.2, deadlift 4.3) says what counts,
+// and lets referees pick their own best spot within 4 m (7.5). The spots come
+// from the APF's judging review (rev 0, 2009): squat depth with the eyes level
+// with the top of the knee; bench side judges 45 degrees from the foot end;
+// deadlift side judges about 15 degrees forward of square. A level camera at
+// knee height shows whether the hip is below the knee from the side or the
+// corner alike, which is why depth is filmed low. Bar path heights are the
+// middle of the bar's travel, where the picture is distorted least.
+type View = Readonly<{ name: string; where: string; shows: string }>;
+type Lift = Readonly<{ id: string; name: string; is: RegExp; views: readonly View[]; also: string }>;
 
 // First match wins: a squat clean is filmed as a clean.
 const LIFTS: readonly Lift[] = [
-  { id: "deadlift", name: "Deadlift", is: /deadlift|\b(block|rack) pull/iu, height: "just above knee height", corner: "your hips and start position, which the plates can hide from the side", also: "Keep the floor and the plates in the picture, so the start of the pull shows." },
-  { id: "olympic", name: "Snatch and clean", is: /\b(snatch|clean)/iu, height: "waist height", corner: "how you catch the bar, your knees and your feet", also: "Leave room above for the bar at arm's length, and stand further back if you need to." },
-  { id: "overhead", name: "Overhead press and jerk", is: /\b(overhead press|push press|military press|shoulder press|strict press|log press|axle bar press|circus dumbbell press|viking press|jerk)/iu, height: "level with your head", corner: "your elbows, and whether the bar stays level", also: "Leave room above for the bar at arm's length." },
-  { id: "bench", name: "Bench press", is: /\b((bench|floor|pin|spoto) press|(incline|decline)( dumbbell)? press)/iu, height: "level with the bar halfway up", corner: "your elbows, wrists and grip", also: "Turn the phone on its side. Keep your feet, your shoulders and the bar in the picture." },
-  { id: "squat", name: "Squat", is: /squat/iu, height: "hip height", corner: "depth, your knees and your feet", also: "Keep your feet and the bar in the picture from standing to the bottom." }
+  {
+    id: "squat", name: "Squat", is: /^(?!.*\b(snatch|clean)).*squat/iu, also: "Keep your feet and the bar in the picture from standing to the bottom.",
+    views: [
+      { name: "Depth", where: "Corner view, phone level with the top of your knee at the bottom of the squat", shows: "Shows whether the top of your thigh at the hip goes below the top of your knee. Higher than your knee, the phone looks down on you and the plates can hide your hip." },
+      { name: "Bar path", where: "Side view, phone at hip height", shows: "Shows the line the bar takes." },
+      { name: "Knees and feet", where: "Front view, phone at hip height", shows: "Shows your knees, whether your feet move, and whether the bar stays level." }
+    ]
+  },
+  {
+    id: "bench", name: "Bench press", is: /\b((bench|floor|pin|spoto) press|(incline|decline)( dumbbell)? press)/iu, also: "Turn the phone on its side.",
+    views: [
+      { name: "Bar touch and lockout", where: "Corner view from the foot end, phone level with your chest", shows: "Shows the bar touching your chest, how low your elbows go, both arms locking out, and your hips and feet staying down." },
+      { name: "Bar path", where: "Side view, phone level with the bar halfway up", shows: "Shows the line the bar takes, and nothing else. Set the phone where the rack post doesn't cover the end of the bar." },
+      { name: "Even press", where: "Head end, phone just above the bar at lockout", shows: "Shows whether the bar stays level and both arms finish together. If a spotter is standing there, film from the foot end." }
+    ]
+  },
+  {
+    id: "deadlift", name: "Deadlift", is: /deadlift|\b(block|rack) pull/iu, also: "Keep the floor, the plates and your head in the picture.",
+    views: [
+      { name: "Lockout", where: "Side view, then one step towards the front, phone at waist height", shows: "Shows your knees locked and shoulders back at the top, and whether the bar dips or rests on your thighs on the way up." },
+      { name: "Bar path", where: "Side view, phone just above knee height", shows: "Shows the line the bar takes." },
+      { name: "Grip and feet", where: "Front view, phone at waist height", shows: "Shows your grip, your feet, and whether the bar comes up level." }
+    ]
+  },
+  {
+    id: "olympic", name: "Snatch and clean", is: /\b(snatch|clean)/iu, also: "Leave room above for the bar at arm's length, and stand further back if you need to.",
+    views: [
+      { name: "Bar path", where: "Side view, phone at waist height", shows: "Shows the line the bar takes." },
+      { name: "Catch", where: "Corner view, phone at waist height", shows: "Shows how you catch the bar, your knees and your feet." }
+    ]
+  },
+  {
+    id: "overhead", name: "Overhead press and jerk", is: /\b(overhead press|push press|military press|shoulder press|strict press|log press|axle bar press|circus dumbbell press|viking press|jerk)/iu, also: "Leave room above for the bar at arm's length.",
+    views: [
+      { name: "Bar path", where: "Side view, phone level with your head", shows: "Shows the line the bar takes." },
+      { name: "Lockout", where: "Corner view, phone level with your head", shows: "Shows your elbows, and whether the bar stays level." }
+    ]
+  }
 ];
 
 export function liftFor(exercise: string): Lift | null {
@@ -22,10 +64,11 @@ export function liftFor(exercise: string): Lift | null {
 // From above: where the lifter, the bar and the two camera spots are.
 function WhereToStand() {
   return (
-    <svg className="filming-guide-plan" viewBox="0 0 330 190" role="img" aria-label="Seen from above: the side view is straight out from the end of the bar, for bar path. The corner view is halfway between the side and the front, for depth.">
+    <svg className="filming-guide-plan" viewBox="0 0 330 230" role="img" aria-label="Seen from above. Side view: straight out from the end of the bar, for bar path. Corner view: halfway between the side and the front, for squat depth. Front view: straight in front of you.">
       <g className="sight">
         <path d="M232 62H140" />
         <path d="M196 146 118 80" />
+        <path d="M78 190v-62" />
       </g>
       <g className="bar">
         <path d="M22 62h112" />
@@ -37,7 +80,9 @@ function WhereToStand() {
       <rect className="phone best" x="234" y="50" width="12" height="24" rx="3" />
       <text x="254" y="60"><tspan className="strong">Side</tspan><tspan x="254" dy="20">Bar path</tspan></text>
       <rect className="phone" x="196" y="140" width="12" height="24" rx="3" transform="rotate(40 202 152)" />
-      <text x="222" y="152"><tspan className="strong">Corner</tspan><tspan x="222" dy="20">Depth</tspan></text>
+      <text x="222" y="152"><tspan className="strong">Corner</tspan><tspan x="222" dy="20">Squat depth</tspan></text>
+      <rect className="phone" x="66" y="196" width="24" height="12" rx="3" />
+      <text x="100" y="207"><tspan className="strong">Front</tspan></text>
     </svg>
   );
 }
@@ -45,27 +90,31 @@ function WhereToStand() {
 // The bench from above: lying down, "the front" is the foot end.
 function BenchFromAbove() {
   return (
-    <svg className="filming-guide-plan" viewBox="0 0 330 230" role="img" aria-label="A bench press seen from above. Side view: straight out from the end of the bar. Corner view: halfway between the side and your feet. Foot end: straight on, past your feet.">
+    <svg className="filming-guide-plan" viewBox="0 0 330 230" role="img" aria-label="A bench press seen from above. Corner view: halfway between the side and your feet, for the bar touch and lockout. Side view: straight out from the end of the bar, for bar path. Head end: behind your head, for an even press.">
       <g className="sight">
-        <path d="M218 62H140" />
-        <path d="M184 146 118 80" />
-        <path d="M78 190v-28" />
+        <path d="M218 102H140" />
+        <path d="M184 186 118 120" />
+        <path d="M78 30v26" />
       </g>
-      <rect className="phone" x="62" y="22" width="32" height="96" rx="4" />
-      <circle className="lifter" cx="78" cy="38" r="11" />
-      <path className="body" d="M78 60v50M78 110 58 146M78 110l20 36" />
+      <rect className="phone" x="62" y="62" width="32" height="96" rx="4" />
+      <circle className="lifter" cx="78" cy="78" r="11" />
+      <path className="body" d="M78 100v50M78 150 58 186M78 150l20 36" />
       <g className="bar">
-        <path d="M22 62h112" />
-        <path className="plate" d="M36 42v40M120 42v40" />
+        <path d="M22 102h112" />
+        <path className="plate" d="M36 82v40M120 82v40" />
       </g>
-      <rect className="phone best" x="222" y="50" width="12" height="24" rx="3" />
-      <text x="242" y="60"><tspan className="strong">Side</tspan><tspan x="242" dy="20">Bar path</tspan></text>
-      <rect className="phone" x="184" y="140" width="12" height="24" rx="3" transform="rotate(45 190 152)" />
-      <text x="212" y="152"><tspan className="strong">Corner</tspan><tspan x="212" dy="20">Elbows</tspan></text>
-      <rect className="phone" x="66" y="196" width="24" height="12" rx="3" />
-      <text x="100" y="202"><tspan className="strong">Foot end</tspan><tspan x="100" dy="20">Bar level</tspan></text>
+      <rect className="phone" x="66" y="12" width="24" height="12" rx="3" />
+      <text x="100" y="18"><tspan className="strong">Head end</tspan><tspan x="100" dy="20">Even press</tspan></text>
+      <rect className="phone best" x="222" y="90" width="12" height="24" rx="3" />
+      <text x="242" y="100"><tspan className="strong">Side</tspan><tspan x="242" dy="20">Bar path</tspan></text>
+      <rect className="phone" x="184" y="180" width="12" height="24" rx="3" transform="rotate(45 190 192)" />
+      <text x="212" y="192"><tspan className="strong">Corner</tspan><tspan x="212" dy="20">Bar touch</tspan></text>
     </svg>
   );
+}
+
+function Views({ lift }: { lift: Lift }) {
+  return <ul>{lift.views.map((view) => <li key={view.name}><strong>{view.name}:</strong> {view.where.charAt(0).toLowerCase() + view.where.slice(1)}. {view.shows}</li>)}</ul>;
 }
 
 export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
@@ -73,46 +122,42 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
   return (
     <div className="filming-guide">
       {exercise ? (
-        <>
-          <p><strong>Side view</strong> shows bar path. <strong>Corner view</strong> shows {lift?.corner ?? "both sides of your body and how you're positioned"}.</p>
-          <p>Phone {lift ? lift.height.replace(/^(?!level)/u, "at ") : "level with the middle of the movement"}, about 3 to 5 metres away, propped up and still. {lift?.also ?? "Keep your whole body in the picture."}</p>
-        </>
+        <div className="filming-guide-lead">
+          {lift ? <ul>{lift.views.map((view) => <li key={view.name}><strong>{view.name}:</strong> {view.where.charAt(0).toLowerCase() + view.where.slice(1)}.</li>)}</ul> : <p>Phone level with the middle of the movement. Side view for bar path, corner view for your position.</p>}
+          <p>Stand it 3 to 5 metres away, propped up, level and still. {lift?.also ?? "Keep your whole body in the picture."}</p>
+        </div>
       ) : null}
       <details>
         <summary>How to film your lifts</summary>
         <h4>Where to put the phone</h4>
         <WhereToStand />
         <ul>
-          <li><strong>Side view: for bar path.</strong> Straight out from the end of the bar. The Bar path line and joint angles only read true from here. The plates can hide your hips, so it isn't the best view for depth.</li>
-          <li><strong>Corner view: for depth and position.</strong> Halfway between the side and the front. Your hips, knees and feet show clear of the plates, so it's the best view for judging squat depth.</li>
-          <li><strong>Film a set from each if you can.</strong> If you only film one, pick the view for what you want checked, or ask your coach.</li>
+          <li><strong>Side view:</strong> straight out from the end of the bar. The Bar path line and joint angles only read true from here.</li>
+          <li><strong>Corner view:</strong> halfway between the side and the front. Your body shows clear of the plates.</li>
+          <li><strong>Front view:</strong> straight in front of you.</li>
+          <li><strong>Each view shows different things.</strong> Pick the one for what you want checked, or film a set from each.</li>
           <li><strong>3 to 5 metres back.</strong> Too close bends the picture. If you can't get that far, go as far as you can. Don't use the 0.5x lens.</li>
-          <li><strong>Upright and level</strong>, on a tripod, bench or box. Don't lean it on the floor pointing up, because that changes how deep a squat looks.</li>
+          <li><strong>Upright and level</strong>, on a tripod, bench or box. Don't lean it on the floor pointing up, because that changes how deep a squat looks. When it needs to be low, keep it level.</li>
         </ul>
         <h4>Lift by lift</h4>
-        <dl>
-          {LIFTS.map((one) => (
-            <div key={one.id} className={one === lift ? "current" : undefined}>
-              <dt>{one.name}</dt>
-              <dd>{one.height.charAt(0).toUpperCase() + one.height.slice(1)}. {one.also} {one.id === "bench" ? "It has its own views, below." : `Corner view shows ${one.corner}.`}</dd>
-            </div>
-          ))}
-          <div>
-            <dt>Anything else</dt>
-            <dd>Level with the middle of the movement, with your whole body in the picture.</dd>
-          </div>
-        </dl>
-        <h4>Bench press views</h4>
-        <BenchFromAbove />
-        <ul>
-          <li><strong>Side view: for bar path only.</strong> Straight out from the end of the bar. Set the phone where the rack post doesn't cover the end of the bar.</li>
-          <li><strong>Corner view: for elbows and wrists.</strong> Halfway between the side and your feet. Shows how far your elbows go out, and your grip.</li>
-          <li><strong>Foot end: for an even press.</strong> Straight on, past your feet. Shows whether the bar stays level and both arms lock out together. Raise the phone until your knees don't hide the bar.</li>
-        </ul>
+        <p>For squat, bench press and deadlift these are based on where powerlifting referees watch from. A video can't tell you for certain that a lift would pass.</p>
+        {LIFTS.map((one) => (
+          <section key={one.id} className={one === lift ? "current" : undefined}>
+            <h5>{one.name}</h5>
+            {one.id === "bench" ? <BenchFromAbove /> : null}
+            <Views lift={one} />
+            <p>{one.also}</p>
+          </section>
+        ))}
+        <section>
+          <h5>Anything else</h5>
+          <p>Level with the middle of the movement, with your whole body in the picture.</p>
+        </section>
         <h4>What to check</h4>
         <ul>
-          <li>Side view: the end of the bar shows for the whole set, with no rack post or person in front of it.</li>
-          <li>Corner view: your hips, knees and feet show at the bottom of the rep. On bench, your elbows and hands show.</li>
+          <li>Bar path: the end of the bar shows for the whole set, with no rack post or person in front of it.</li>
+          <li>Squat depth: your hip and the top of your knee both show at the bottom.</li>
+          <li>Bench press: your chest, the bar and both elbows show when the bar touches.</li>
           <li>The light is behind the phone, not behind you.</li>
           <li>Your top and shorts stand out from each other and aren't too baggy, so your hips and knees show.</li>
           <li>Film one rep and watch it back before the set that counts.</li>
@@ -125,6 +170,7 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
           <li>Keep the phone clear of the plates, your spotter and walkways.</li>
           <li>Check your gym allows filming, and keep other people out of the picture.</li>
         </ul>
+        <p className="muted small">Based on the <a href="https://www.powerlifting.sport/rules/codes/info/technical-rules" target="_blank" rel="noreferrer">IPF Technical Rulebook</a> (2026) and the American Powerlifting Federation's <a href="https://worldpowerliftingcongress.com/wp-content/uploads/2020/01/Judging_-_Rules_Review_on_Day_of_Competition.pdf" target="_blank" rel="noreferrer">judging review</a> (2009).</p>
       </details>
     </div>
   );

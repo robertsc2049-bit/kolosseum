@@ -12,21 +12,20 @@ test.afterEach(() => { cleanup(); });
 
 test("each lift gets its own camera height, and other exercises a general one", () => {
   for (const [exercise, lift] of [
-    ["Back squat", "squat"], ["Bulgarian split squat", "squat"], ["Squat clean", "olympic"], ["Power snatch", "olympic"], ["Snatch-grip deadlift", "deadlift"], ["Romanian deadlift", "deadlift"],
+    ["Back squat", "squat"], ["Bulgarian split squat", "squat"], ["Squat clean", "olympic"], ["Overhead squat", "squat"], ["Power snatch", "olympic"], ["Snatch-grip deadlift", "deadlift"], ["Romanian deadlift", "deadlift"],
     ["Close-grip bench press", "bench"], ["Floor press", "bench"], ["Push press", "overhead"], ["Clean and jerk", "olympic"], ["Rack pull", "deadlift"], ["Pin press", "bench"], ["Low-incline dumbbell press", "bench"], ["Strongman log press", "overhead"], ["Leg press", undefined], ["Machine chest press", undefined], ["Pull-up", undefined], ["Bench dip", undefined]
   ] as const) assert.equal(liftFor(exercise)?.id, lift, exercise);
 });
 
 test("the lift on screen leads; without one only the full guide shows", () => {
   const { container, rerender } = render(<FilmingGuide exercise="Back squat" />);
-  const lead = () => [...container.querySelectorAll(".filming-guide > p")].map((p) => p.textContent).join(" ");
-  assert.match(lead(), /^Side view shows bar path\. Corner view shows depth, your knees and your feet\. Phone at hip height, about 3 to 5 metres away/u);
-  assert.equal(container.querySelector("dl .current dt")?.textContent, "Squat");
+  const lead = () => container.querySelector(".filming-guide-lead")?.textContent ?? "";
+  assert.match(lead(), /^Depth: corner view, phone level with the top of your knee at the bottom of the squat\.Bar path: side view, phone at hip height\./u);
+  assert.equal(container.querySelector("section.current h5")?.textContent, "Squat");
   rerender(<FilmingGuide exercise="Bench press" />);
-  assert.match(lead(), /^Side view shows bar path\. Corner view shows your elbows, wrists and grip\. Phone level with the bar halfway up,/u);
-  assert.match(container.textContent!, /Foot end: for an even press\./u);
+  assert.match(lead(), /^Bar touch and lockout: corner view from the foot end, phone level with your chest\.Bar path: side view,/u);
   rerender(<FilmingGuide exercise="Pull-up" />);
-  assert.match(lead(), /Phone level with the middle of the movement,/u);
+  assert.match(lead(), /^Phone level with the middle of the movement\./u);
   rerender(<FilmingGuide />);
   assert.equal(lead(), "");
   assert.equal(container.querySelectorAll("details").length, 1);
