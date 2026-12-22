@@ -12,13 +12,29 @@ import React from "react";
 // knee height shows whether the hip is below the knee from the side or the
 // corner alike, which is why depth is filmed low. Bar path heights are the
 // middle of the bar's travel, where the picture is distorted least.
+//
+// The other judged lifts:
+// - Snatch, clean, jerk: IWF rules (2024). All three referees sit in front, the
+//   side ones 3-4 m either side of the centre (3.1.2.2). Press-out and bending
+//   the elbows 2.5.1.4-5, elbows on the knees in the clean 2.5.3.2, uneven
+//   arms and feet in line 2.6.
+// - Strongman presses: Arnold Master's (2025) and Official Strongman's English
+//   Open qualifier. Hips, knees, elbows locked, feet in line, head through.
+// - Pull-up: World Pull-Up Organization (v1.9, 2022) 5.3.4 films the chin and
+//   the bar from the side; the chin passes the bar and the arms lock out below.
+// - Dip and muscle-up: FinalRep (2025). Dip: back of the shoulder below the top
+//   of the elbow. Muscle-up: straight arms, no kick, elbows over together.
+// - Wall ball and lunge: HYROX singles (25/26). Hips below knees; back knee
+//   touches, then stand tall.
+// None of these but the pull-up says where to film from: the views are worked
+// out from what the judge has to see.
 type View = Readonly<{ name: string; where: string; shows: string }>;
 type Lift = Readonly<{ id: string; name: string; is: RegExp; views: readonly View[]; also: string }>;
 
 // First match wins: a squat clean is filmed as a clean.
 const LIFTS: readonly Lift[] = [
   {
-    id: "squat", name: "Squat", is: /^(?!.*\b(snatch|clean)).*squat/iu, also: "Keep your feet and the bar in the picture from standing to the bottom.",
+    id: "squat", name: "Squat", is: /^(?!.*\b(snatch|clean|split)\b).*squat/iu, also: "Keep your feet and the bar in the picture from standing to the bottom.",
     views: [
       { name: "Depth", where: "Corner view, phone level with the top of your knee at the bottom of the squat", shows: "Shows whether the top of your thigh at the hip goes below the top of your knee. Higher than your knee, the phone looks down on you and the plates can hide your hip." },
       { name: "Bar path", where: "Side view, phone at hip height", shows: "Shows the line the bar takes." },
@@ -42,20 +58,66 @@ const LIFTS: readonly Lift[] = [
     ]
   },
   {
-    id: "olympic", name: "Snatch and clean", is: /\b(snatch|clean)/iu, also: "Leave room above for the bar at arm's length, and stand further back if you need to.",
+    id: "olympic", name: "Snatch, clean and jerk", is: /\b(snatch|clean|jerk)/iu, also: "Leave room above for the bar at arm's length, and stand further back if you need to.",
     views: [
-      { name: "Bar path", where: "Side view, phone at waist height", shows: "Shows the line the bar takes." },
-      { name: "Catch", where: "Corner view, phone at waist height", shows: "Shows how you catch the bar, your knees and your feet." }
+      { name: "Lockout and feet", where: "Front view, phone at waist height", shows: "Shows both arms locking out together, any press-out or bent elbows as you stand up, and your feet finishing in line." },
+      { name: "Elbows in the clean", where: "Corner view, phone at waist height", shows: "Shows whether your elbows or upper arms touch your knees or thighs at the bottom." },
+      { name: "Bar path", where: "Side view, phone at waist height", shows: "Shows the line the bar takes." }
     ]
   },
   {
-    id: "overhead", name: "Overhead press and jerk", is: /\b(overhead press|push press|military press|shoulder press|strict press|log press|axle bar press|circus dumbbell press|viking press|jerk)/iu, also: "Leave room above for the bar at arm's length.",
+    id: "overhead", name: "Overhead, log and axle press", is: /\b(overhead press|push press|military press|shoulder press|strict press|log press|axle bar press|circus dumbbell press|viking press)/iu, also: "Leave room above for the bar at arm's length.",
     views: [
-      { name: "Bar path", where: "Side view, phone level with your head", shows: "Shows the line the bar takes." },
-      { name: "Lockout", where: "Corner view, phone level with your head", shows: "Shows your elbows, and whether the bar stays level." }
+      { name: "Lockout", where: "Front view, phone level with your chest", shows: "Shows your elbows and knees locked, your feet in line, and whether the bar stays level." },
+      { name: "Bar path", where: "Side view, phone level with your head", shows: "Shows the line the bar takes, and your head coming through at the top." }
+    ]
+  },
+  {
+    id: "muscleup", name: "Muscle-up", is: /muscle[- ]up/iu, also: "Keep your whole body in the picture, from hanging to the top.",
+    views: [
+      { name: "Elbows", where: "Front view, phone level with the bar or rings", shows: "Shows both elbows going over together, and your arms straight at the bottom and the top." },
+      { name: "Swing", where: "Side view, phone level with your chest when you hang", shows: "Shows how much you swing or kick to get over." }
+    ]
+  },
+  {
+    id: "pullup", name: "Pull-up and chin-up", is: /\b(pull|chin)[- ]up/iu, also: "Keep your whole body in the picture when you hang.",
+    views: [
+      { name: "Chin over the bar", where: "Side view, phone level with the bar", shows: "Shows whether your chin goes over and past the bar. From below, it looks higher or lower than it is." },
+      { name: "Straight arms", where: "Front view, phone level with your chest when you hang", shows: "Shows your elbows straight before each rep, and any kick from your legs." }
+    ]
+  },
+  {
+    id: "dip", name: "Dip", is: /^(?!.*\b(bench|machine)\b).*\bdip\b/iu, also: "Keep your head, elbows and hips in the picture.",
+    views: [
+      { name: "Depth", where: "Side view, phone level with your elbow at the bottom", shows: "Shows whether the back of your shoulder goes below the top of your elbow. Make sure the bar upright doesn't cover either." },
+      { name: "Lockout", where: "Front view, phone level with your chest", shows: "Shows both arms straight at the start and the end." }
+    ]
+  },
+  {
+    id: "lunge", name: "Lunge and split squat", is: /^(?!.*\b(lateral|curtsy|stretch)\b).*(\blunge|split squat)/iu, also: "For walking lunges, film a stretch of two or three steps as you pass the phone.",
+    views: [
+      { name: "Back knee", where: "Side view, phone low and level, at shin height", shows: "Shows how low your back knee goes and whether it touches the floor, and whether you stand up fully." },
+      { name: "Front knee", where: "Front view, phone at hip height", shows: "Shows the line of your front knee over your foot, and your hips staying level." }
+    ]
+  },
+  {
+    id: "wallball", name: "Wall ball and thruster", is: /wall ball|thruster/iu, also: "Keep your feet in the picture.",
+    views: [
+      { name: "Depth", where: "Side view, phone level with the top of your knee at the bottom", shows: "Shows whether your hips go lower than your knees." },
+      { name: "Finish", where: "Side view, phone at chest height, further back", shows: "Shows you standing up fully, and the ball hitting the target or the bar locked out overhead." }
     ]
   }
 ];
+
+const SOURCES = [
+  ["Powerlifting: IPF Technical Rulebook, 2026", "https://www.powerlifting.sport/rules/codes/info/technical-rules"],
+  ["Powerlifting: American Powerlifting Federation judging review, 2009", "https://worldpowerliftingcongress.com/wp-content/uploads/2020/01/Judging_-_Rules_Review_on_Day_of_Competition.pdf"],
+  ["Weightlifting: IWF Technical and Competition Rules, 2024", "https://pzpc.pl/download/file/7080"],
+  ["Strongman: Official Strongman, The English Open online qualifier, 2026", "https://officialstrongman.com/english-open-online-qualifier"],
+  ["Pull-ups: World Pull-Up Organization rules, 2022", "https://worldpullup.org/wp/wp-content/uploads/World_Pull-Up_Organization_Technical_and_Competition_Rules.pdf"],
+  ["Dips and muscle-ups: FinalRep rulebook, 2025", "https://files.supersite.aruba.it/media/34071_61cc1b4890859f79cbbe5248b5cf032f517a0b08.pdf"],
+  ["Wall balls and lunges: HYROX singles rulebook, 2025/26", "https://hyrox.co.in/wp-content/uploads/2026/03/HYROX_RulebookSingles_EN.pdf"]
+] as const;
 
 export function liftFor(exercise: string): Lift | null {
   return LIFTS.find((lift) => lift.is.test(exercise)) ?? null;
@@ -140,19 +202,16 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
           <li><strong>Upright and level</strong>, on a tripod, bench or box. Don't lean it on the floor pointing up, because that changes how deep a squat looks. When it needs to be low, keep it level.</li>
         </ul>
         <h4>Lift by lift</h4>
-        <p>For squat, bench press and deadlift these are based on where powerlifting referees watch from. A video can't tell you for certain that a lift would pass.</p>
+        <p>Based on what competition judges look for. A video can't tell you for certain that a rep would count.</p>
         {LIFTS.map((one) => (
-          <section key={one.id} className={one === lift ? "current" : undefined}>
-            <h5>{one.name}</h5>
+          <details key={one.id} className={one === lift ? "current" : undefined} open={one === lift}>
+            <summary>{one.name}</summary>
             {one.id === "bench" ? <BenchFromAbove /> : null}
             <Views lift={one} />
             <p>{one.also}</p>
-          </section>
+          </details>
         ))}
-        <section>
-          <h5>Anything else</h5>
-          <p>Level with the middle of the movement, with your whole body in the picture.</p>
-        </section>
+        <p><strong>Anything else:</strong> level with the middle of the movement, with your whole body in the picture.</p>
         <h4>What to check</h4>
         <ul>
           <li>Bar path: the end of the bar shows for the whole set, with no rack post or person in front of it.</li>
@@ -170,7 +229,12 @@ export function FilmingGuide({ exercise = "" }: { exercise?: string }) {
           <li>Keep the phone clear of the plates, your spotter and walkways.</li>
           <li>Check your gym allows filming, and keep other people out of the picture.</li>
         </ul>
-        <p className="muted small">Based on the <a href="https://www.powerlifting.sport/rules/codes/info/technical-rules" target="_blank" rel="noreferrer">IPF Technical Rulebook</a> (2026) and the American Powerlifting Federation's <a href="https://worldpowerliftingcongress.com/wp-content/uploads/2020/01/Judging_-_Rules_Review_on_Day_of_Competition.pdf" target="_blank" rel="noreferrer">judging review</a> (2009).</p>
+        <details>
+          <summary>Rules this is based on</summary>
+          <ul>
+            {SOURCES.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}
+          </ul>
+        </details>
       </details>
     </div>
   );

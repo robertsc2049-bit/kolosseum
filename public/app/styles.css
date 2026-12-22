@@ -3701,10 +3701,12 @@ html[data-a11y-screen-reader-optimised="true"] [tabindex]:focus-visible {
 .filming-guide summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .filming-guide h4 { margin: var(--k-space-4) 0 var(--k-space-2); }
 .filming-guide ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--k-space-2); }
-.filming-guide section { margin-top: var(--k-space-3); }
-.filming-guide section p { margin-top: var(--k-space-2); }
-.filming-guide h5 { margin: 0 0 var(--k-space-2); font-size: 1rem; font-weight: 700; }
-.filming-guide .current { padding-left: var(--k-space-2); border-left: 3px solid var(--k-primary); }
+.filming-guide details details { border-top: 1px solid var(--k-border); }
+.filming-guide details details summary { font-weight: 700; text-decoration: none; justify-content: space-between; }
+.filming-guide details details summary::after { content: "+"; content: "+" / ""; font-size: 1.25rem; }
+.filming-guide details details[open] summary::after { content: "\2212"; content: "\2212" / ""; }
+.filming-guide details details p { margin-top: var(--k-space-2); }
+.filming-guide details.current { padding-left: var(--k-space-2); border-left: 3px solid var(--k-primary); }
 .filming-guide-plan { display: block; width: 100%; max-width: 360px; margin-bottom: var(--k-space-2); }
 .filming-guide-plan text { fill: var(--k-text); font-size: 18px; }
 .filming-guide-plan .strong { font-weight: 700; }
