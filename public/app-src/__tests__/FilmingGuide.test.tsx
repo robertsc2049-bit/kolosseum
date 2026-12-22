@@ -23,7 +23,8 @@ test("the lift on screen leads; without one only the full guide shows", () => {
   assert.match(lead(), /^Side view shows bar path\. Corner view shows depth, your knees and your feet\. Phone at hip height, about 3 to 5 metres away/u);
   assert.equal(container.querySelector("dl .current dt")?.textContent, "Squat");
   rerender(<FilmingGuide exercise="Bench press" />);
-  assert.match(lead(), /Phone level with the bar halfway up,/u);
+  assert.match(lead(), /^Side view shows bar path, where the bar touches, your arch and your feet\. Corner view shows your elbows, wrists and grip\. Phone level with the bar halfway up,/u);
+  assert.match(container.textContent!, /Foot end: for an even press\./u);
   rerender(<FilmingGuide exercise="Pull-up" />);
   assert.match(lead(), /Phone level with the middle of the movement,/u);
   rerender(<FilmingGuide />);

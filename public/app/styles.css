@@ -3710,6 +3710,7 @@ html[data-a11y-screen-reader-optimised="true"] [tabindex]:focus-visible {
 .filming-guide-plan path { fill: none; stroke: var(--k-text); stroke-width: 3; stroke-linecap: round; }
 .filming-guide-plan .plate { stroke-width: 9; }
 .filming-guide-plan .sight path { stroke-width: 1.5; stroke-dasharray: 4 6; }
+.filming-guide-plan .body { stroke-width: 8; }
 .filming-guide-plan .facing { stroke-width: 2; }
 .filming-guide-plan .lifter { fill: var(--k-text); }
 .filming-guide-plan .phone { fill: none; stroke: var(--k-text); stroke-width: 2; }
