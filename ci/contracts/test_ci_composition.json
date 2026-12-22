@@ -481,6 +481,10 @@
       "value": "node test/security_headers.test.mjs"
     },
     {
+      "kind": "command",
+      "value": "node test/video_marked_frame.test.mjs"
+    },
+    {
       "kind": "npm_command",
       "value": "test:react"
     },

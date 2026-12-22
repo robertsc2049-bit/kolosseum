@@ -50,3 +50,6 @@ var/
 
 # local Claude Code tool state (per-machine, never shared)
 .claude/
+
+# Copied from @mediapipe/tasks-vision by the build
+public/app/pose/runtime/

@@ -7,6 +7,7 @@
 // Ownership/relationship checks are duplicated locally here rather than
 // shared, matching every other service in this family.
 
+import { parseMarkedFrame } from "./marked_frame.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
 
@@ -363,7 +364,8 @@ export async function getSubmissionDetailForCoach(
 export async function addFeedback(
   coachUserId: string,
   submissionId: string,
-  feedbackText: unknown
+  feedbackText: unknown,
+  markedFrame?: unknown
 ): Promise<Readonly<JsonRecord>> {
   const coach = cleanString(coachUserId);
   const id = cleanString(submissionId);
@@ -374,6 +376,8 @@ export async function addFeedback(
   if (!text || text.length > MAX_FEEDBACK_LENGTH) {
     throw new VideoFeedbackError("feedback_text_required");
   }
+  const marked = parseMarkedFrame(markedFrame);
+  if (marked === undefined) throw new VideoFeedbackError("marked_frame_invalid");
 
   const row = await loadSubmissionRow(id);
   if (!row || cleanString(row.coach_user_id) !== coach) {
@@ -385,9 +389,9 @@ export async function addFeedback(
     await client.query("BEGIN");
 
     await client.query(
-      `INSERT INTO product_video_submission_feedback (feedback_id, submission_id, coach_user_id, feedback_text)
-       VALUES ($1, $2, $3, $4)`,
-      [randomId("video_feedback"), id, coach, text]
+      `INSERT INTO product_video_submission_feedback (feedback_id, submission_id, coach_user_id, feedback_text, marked_frame)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [randomId("video_feedback"), id, coach, text, marked ? JSON.stringify(marked) : null]
     );
 
     await client.query(

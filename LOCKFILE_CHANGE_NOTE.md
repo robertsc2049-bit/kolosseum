@@ -351,3 +351,14 @@ package moved.
 This change does not alter Kolosseum engine law, deterministic output,
 registry content, sealed artefact bytes, access-policy decisions, or
 any user-facing behaviour.
+
+## Form video viewer: body tracking library
+
+Commit subject: feat: form video viewer with slow motion, lines, joint angles and marked moments
+
+package-lock.json changed because `@mediapipe/tasks-vision` 1.5.0 (Apache-2.0)
+was added to package.json as a dev dependency. Vite bundles it into the coach's
+screens; the server does not load it. No other package moved.
+
+This change does not alter Kolosseum engine law, deterministic output,
+registry content, or sealed artefact bytes.

@@ -182,7 +182,7 @@ export async function loadVideoSubmissions(userId: string): Promise<JsonRecord[]
       [userId]
     ),
     pool.query(
-      `SELECT f.feedback_id, f.submission_id, f.feedback_text, f.created_at
+      `SELECT f.feedback_id, f.submission_id, f.feedback_text, f.marked_frame, f.created_at
        FROM product_video_submission_feedback f JOIN product_video_submissions s ON s.submission_id = f.submission_id
        WHERE s.athlete_user_id = $1 OR s.coach_user_id = $1 ORDER BY f.created_at ASC`,
       [userId]
@@ -200,7 +200,7 @@ export async function loadVideoSubmissions(userId: string): Promise<JsonRecord[]
     created_at_iso8601: iso(row.created_at),
     feedback: feedback.rows
       .filter((f) => f.submission_id === row.submission_id)
-      .map((f) => ({ feedback_id: f.feedback_id, text: f.feedback_text, created_at_iso8601: iso(f.created_at) }))
+      .map((f) => ({ feedback_id: f.feedback_id, text: f.feedback_text, marked_moment: f.marked_frame ?? null, created_at_iso8601: iso(f.created_at) }))
   }));
 }
 

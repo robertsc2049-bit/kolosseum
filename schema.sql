@@ -3598,6 +3598,9 @@ CREATE TABLE IF NOT EXISTS product_video_submission_feedback (
   created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- The moment the coach marked (time, joint points, angles shown), if any.
+ALTER TABLE product_video_submission_feedback ADD COLUMN IF NOT EXISTS marked_frame JSONB;
+
 CREATE INDEX IF NOT EXISTS
   idx_product_video_submission_feedback_submission
 ON product_video_submission_feedback (
