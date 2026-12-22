@@ -10,7 +10,7 @@
     },
     {
       "path": "registries/exercise/exercise.registry.json",
-      "sha256": "273ec8220b2af48561b1f3b225f335493b192ecf6a3ad822023ddfad129fa6ea"
+      "sha256": "d3d9864c09ef3c555187875036712a44b17638cb8d840daf6df67f90fc0831ff"
     },
     {
       "path": "registries/exercise/exercise_substitution_graph.json",
@@ -30,7 +30,7 @@
     },
     {
       "path": "registries/equipment/equipment.registry.json",
-      "sha256": "98cc40ae85fd58d0c306e5640d113854964026e1699bcb2974f025fa913d206b"
+      "sha256": "3e391d963e97236c8b8ccd1306f2dcd71d298394dc209037c49be4ddf85235f2"
     },
     {
       "path": "registries/sport_subdivision/sport_subdivision.registry.json",
@@ -58,7 +58,7 @@
     },
     {
       "path": "registries/exercise_activity_applicability/exercise_activity_applicability.registry.json",
-      "sha256": "75ae65b6022c69d8ba9fe646b18ef192eda357aaf8c6e4db9112a77ef6bd03c4"
+      "sha256": "89bfb1e8766850a7d133034cf15b5697b1d13e214764072917abecb9aa0f6846"
     }
   ]
 }
