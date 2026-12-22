@@ -965,8 +965,10 @@ test("video upload succeeds for a supported file and closes the panel", async ()
   fireEvent.click(screen.getByText("Record form-check video"));
   await waitFor(() => screen.getByText("Record a form-check video"));
 
+  assert.ok(screen.getByText("How to film your lifts"));
   const file = new File(["binary"], "form-check.mp4", { type: "video/mp4" });
   const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+  assert.equal(fileInput.hasAttribute("capture"), false, "a clip filmed earlier can be picked, not only a new one");
   fireEvent.change(fileInput, { target: { files: [file] } });
 
   await act(async () => {
