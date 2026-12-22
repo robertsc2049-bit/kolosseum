@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import { type JsonRecord } from "../../api/transport";
+import { FilmingGuide } from "../../components/FilmingGuide";
 import { FormVideoViewer } from "../../components/FormVideoViewer";
 import { type MarkedFrame, clock } from "../../utils/poseAngles";
 import { formatDate } from "../../utils/format";
@@ -163,6 +164,7 @@ export function CoachVideoFeedbackQueuePanel() {
               show={show}
             />
             {selected.caption ? <p className="muted">{String(selected.caption)}</p> : null}
+            <FilmingGuide />
             {markedHere ? (
               <div className="form-video-marked">
                 <button type="button" className="text-button" onClick={() => setShow({ frame: markedHere })}>Marked at {clock(markedHere.time_seconds)}</button>

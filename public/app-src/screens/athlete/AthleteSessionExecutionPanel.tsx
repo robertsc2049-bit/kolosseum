@@ -9,6 +9,7 @@ import { MuscleGroupSelect } from "../../components/MuscleGroupSelect";
 import { ExerciseSearchInput } from "../../components/ExerciseSearchInput";
 import { inMuscleGroup, matchesExerciseSearch, musclesText } from "../../utils/muscleGroups";
 import { PlateWarmupCalculator } from "../../components/PlateWarmupCalculator";
+import { FilmingGuide } from "../../components/FilmingGuide";
 import { borgAnchorLabel, cr10AnchorLabel, exerciseDetails, exerciseName, groupTimingLabel, programmeReentryNote, rpeReserveLabel, shortDurationLabel, titleCase } from "../../utils/format";
 import { trainingCycleSummary } from "../../utils/trainingPlan";
 import { programmePositionLine } from "./AthleteProgrammeCard";
@@ -741,7 +742,8 @@ export function AthleteSessionExecutionPanel() {
                 <div className="pain-report-panel">
                   <h3>Record a form-check video</h3>
                   <p>Upload a short video of this exercise for your coach to review and reply to.</p>
-                  <label><span>Video (MP4/MOV, up to 50MB)</span><input ref={fileInputRef} type="file" accept="video/mp4,video/quicktime" capture="environment" /></label>
+                  <FilmingGuide exercise={exerciseName(exercise)} />
+                  <label><span>Video (MP4/MOV, up to 50MB)</span><input ref={fileInputRef} type="file" accept="video/mp4,video/quicktime" /></label>
                   <label><span>Note for your coach (optional)</span><textarea ref={captionInputRef} rows={2} maxLength={4000}></textarea></label>
                   {session.videoError ? <p className="muted">{session.videoError}</p> : null}
                   <div className="button-row">
