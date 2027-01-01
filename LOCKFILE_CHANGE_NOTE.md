@@ -362,3 +362,18 @@ screens; the server does not load it. No other package moved.
 
 This change does not alter Kolosseum engine law, deterministic output,
 registry content, or sealed artefact bytes.
+
+## ws security update (2027-01-01)
+
+Commit subject: fix(deps): ws 8.23.4 for four high denial-of-service advisories
+
+package-lock.json changed by `npm update ws`: ws 8.23.1 -> 8.23.4, within the
+declared range. ws is a direct production dependency (live messaging,
+src/api/realtime_hub.ts) and is also used by jsdom in tests. The advisories
+(high, denial of service) are GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr,
+GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525; they failed the BETA-28
+production dependency audit. No other package moved.
+
+This change does not alter Kolosseum engine law, deterministic output,
+registry content, sealed artefact bytes, access-policy decisions, or
+any user-facing behaviour.
